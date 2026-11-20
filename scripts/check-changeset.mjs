@@ -11,6 +11,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import ts from 'typescript';
 
 const PACKAGE_NAME = '@devart/ui-react';
 const RANK = { none: 0, patch: 1, minor: 2, major: 3 };
@@ -100,6 +101,84 @@ function changedFiles(baseSha) {
     });
 }
 
+/**
+ * Every name a module hands a consumer, however it is written: a declaration
+ * with `export` in front of it, a named or namespace re-export, a default.
+ * The name recorded is the one a consumer imports, so `a as b` counts as `b`.
+ *
+ * `export * from './x'` names nothing of its own, so the specifier stands in
+ * for it — a specifier that goes missing still reads as a removal.
+ *
+ * Comparing names is the point: a widened `export { … }` line rewrites the
+ * whole line, and a line-by-line read of the diff calls that a removal and
+ * demands a major for a branch that only added a name.
+ */
+function exportedNames(source, fileName) {
+  const file = ts.createSourceFile(
+    fileName,
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    fileName.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS
+  );
+  const names = new Set();
+
+  for (const statement of file.statements) {
+    if (ts.isExportDeclaration(statement)) {
+      const clause = statement.exportClause;
+      if (clause && ts.isNamedExports(clause)) {
+        for (const element of clause.elements) names.add(element.name.text);
+      } else if (clause && ts.isNamespaceExport(clause)) {
+        names.add(clause.name.text);
+      } else {
+        names.add(`* from ${statement.moduleSpecifier?.getText(file) ?? '?'}`);
+      }
+      continue;
+    }
+
+    if (ts.isExportAssignment(statement)) {
+      names.add('default');
+      continue;
+    }
+
+    const modifiers = ts.canHaveModifiers(statement)
+      ? ts.getModifiers(statement)
+      : undefined;
+    if (!modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)) {
+      continue;
+    }
+    if (modifiers.some((m) => m.kind === ts.SyntaxKind.DefaultKeyword)) {
+      names.add('default');
+      continue;
+    }
+
+    if (ts.isVariableStatement(statement)) {
+      for (const declaration of statement.declarationList.declarations) {
+        if (ts.isIdentifier(declaration.name)) names.add(declaration.name.text);
+      }
+      continue;
+    }
+
+    if (statement.name && ts.isIdentifier(statement.name)) {
+      names.add(statement.name.text);
+    }
+  }
+
+  return names;
+}
+
+/** A file's text at `sha`, or an empty string when it was not tracked there. */
+function fileAt(sha, file) {
+  try {
+    return execFileSync('git', ['show', `${sha}:${file}`], {
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+    });
+  } catch {
+    return '';
+  }
+}
+
 /** Bump implied by the diff, plus the reasons, so the failure is actionable. */
 function requiredBump(baseSha, entries) {
   let bump = 'none';
@@ -129,17 +208,15 @@ function requiredBump(baseSha, entries) {
     }
 
     if (isPublic) {
-      const diff = git('diff', '-U0', `${baseSha}...HEAD`, '--', file);
-      const removedExports = diff
-        .split('\n')
-        .filter(
-          (l) =>
-            l.startsWith('-') && !l.startsWith('---') && /\bexport\b/.test(l)
-        );
-      if (removedExports.length > 0) {
-        raise('major', `export removed or changed in ${file}`);
-      } else if (/^\+.*\bexport\b/m.test(diff)) {
-        raise('minor', `export added in ${file}`);
+      const before = exportedNames(fileAt(baseSha, file), file);
+      const after = exportedNames(fileAt('HEAD', file), file);
+      const removed = [...before].filter((name) => !after.has(name));
+      const added = [...after].filter((name) => !before.has(name));
+
+      if (removed.length > 0) {
+        raise('major', `export removed from ${file}: ${removed.join(', ')}`);
+      } else if (added.length > 0) {
+        raise('minor', `export added in ${file}: ${added.join(', ')}`);
       } else {
         raise('patch', `implementation change in ${file}`);
       }
