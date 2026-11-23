@@ -60,8 +60,13 @@ function TableActionsCell({
         // a 1.83 dL* step on light — and exactly 0.00 on dark, where
         // `--tbl-row-hover` and `--state-hover` are the same value, so the
         // hover is invisible. Lifting it one rung restores 3.33 / 3.60.
-        'group-hover/row:[&>[data-variant=tertiary]:hover]:bg-state-pressed',
-        'group-hover/row:[&>[data-variant=destructiveTertiary]:hover]:bg-destructiveTertiary-bg-press',
+        // A refused control is not hovered: the lift below is for an action
+        // that can be taken, and a disabled button that lights up red under the
+        // pointer reads as a Remove about to happen. The button's own recipe
+        // already clears its hover when disabled; this rule sat outside it and
+        // painted over that.
+        'group-hover/row:[&>[data-variant=tertiary]:not(:disabled):not([aria-disabled=true]):hover]:bg-state-pressed',
+        'group-hover/row:[&>[data-variant=destructiveTertiary]:not(:disabled):not([aria-disabled=true]):hover]:bg-destructiveTertiary-bg-press',
         reveal &&
           cn(
             '[&>*]:opacity-0 [&>*]:transition-opacity [&>*]:duration-fast',

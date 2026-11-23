@@ -4201,3 +4201,34 @@ shared `Grid` / `Group`, with `index.tsx` re-exporting.
 **Both products.** Documentation; nothing imports it.
 
 **minor.**
+
+## 195. `TableActionsCell` — a refused action lights up under the pointer
+
+`src/components/Table/TableActionsCell.tsx`
+
+The cell lifts an action’s hover one rung so it clears the fill the hovered row is already
+painting (§ the comment above the rule). The lift is written as two `group-hover/row` selectors on
+the cell, and neither of them excludes a control that cannot be pressed — so a **disabled** Remove
+in a row takes the destructive press fill the moment the pointer crosses it:
+
+```diff
+- 'group-hover/row:[&>[data-variant=tertiary]:hover]:bg-state-pressed',
+- 'group-hover/row:[&>[data-variant=destructiveTertiary]:hover]:bg-destructiveTertiary-bg-press',
++ 'group-hover/row:[&>[data-variant=tertiary]:not(:disabled):not([aria-disabled=true]):hover]:bg-state-pressed',
++ 'group-hover/row:[&>[data-variant=destructiveTertiary]:not(:disabled):not([aria-disabled=true]):hover]:bg-destructiveTertiary-bg-press',
+```
+
+The button’s own recipe already clears its hover when disabled (`disabled:hover:bg-transparent`,
+and the same for `aria-disabled`). This rule sits OUTSIDE that recipe, on the cell, so it paints
+over it — which is why the fault survives however carefully the button is written. Both forms of
+the state are excluded, since a Button rendered `asChild` carries `aria-disabled` rather than the
+attribute.
+
+Found in LinkAI, on a list where Remove stays in the row and is refused for rows that cannot be
+removed — the Internal authentication source, a built-in role. A greyed control that answers the
+pointer with the press fill of a destructive act is the one hover in the system that says the
+opposite of what is true.
+
+**Both products.** Every table with row actions.
+
+**patch.**
