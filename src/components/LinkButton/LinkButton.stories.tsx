@@ -37,13 +37,34 @@ export const Variants: Story = {
     <div className="flex flex-col gap-3">
       <LinkButton href="#">Primary — the default</LinkButton>
       <LinkButton href="#" variant="secondary">
-        Secondary — inside copy it must not outshout the sentence
+        Secondary — the quiet one: it takes the colour around it
       </LinkButton>
       <div className="rounded-md bg-brand-primary p-3">
         <LinkButton href="#" variant="white">
           White — on a solid fill
         </LinkButton>
       </div>
+    </div>
+  ),
+};
+
+/** `secondary` has no colour of its own. It is the link for a name that is read
+ *  far more often than it is followed — a row's name, a source in a cell, a
+ *  crumb — so it reads as the text around it and says it is a link with the
+ *  rule on hover alone. Put it in four surroundings and it is four colours;
+ *  `primary` beside it is the brand ink in all four, which is the difference. */
+export const SecondaryInherits: Story = {
+  render: () => (
+    <div className="flex flex-col gap-2">
+      {(['primary', 'body', 'secondary', 'accent'] as const).map((tone) => (
+        <Typography key={tone} textColor={tone} textStyle="body14">
+          Marketing Analytics —{' '}
+          <LinkButton href="#" variant="secondary">
+            Campaign Performance
+          </LinkButton>{' '}
+          (textColor="{tone}")
+        </Typography>
+      ))}
     </div>
   ),
 };
@@ -57,8 +78,10 @@ export const Disabled: Story = {
 };
 
 /** Inside a sentence there is nothing else to mark a link, so the rule is always
- *  there — at 25% of the ink, so it does not cut the line of text in half. Hover
- *  brings it to full strength rather than adding it. */
+ *  there, in the link's own ink (`decoration-current`) rather than a quarter of
+ *  it — a pale line under dark text read as a rendering fault, not as a link
+ *  (§199). It is one pixel, a quarter of a line below the text, which is what
+ *  keeps it out of the way. */
 export const Inline: Story = {
   render: () => (
     <Typography>

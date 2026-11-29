@@ -4232,3 +4232,54 @@ opposite of what is true.
 **Both products.** Every table with row actions.
 
 **patch.**
+
+## 201. `LinkButton` — the quiet link had a colour of its own
+
+`src/components/LinkButton/index.tsx`
+
+`variant="secondary"` is the link for a name that is read far more often than it is followed — a
+row's name, a source in a cell, a crumb, a group under a role. It was written as two inks:
+`text-ink-body hover:text-ink-highlight`. So it painted twice, and neither paint was the text
+around it.
+
+- **`secondary` is `text-inherit`.** The link takes the colour of the line it stands in — body,
+  secondary, a heading's ink, the ink of a status — and says that it is a link with the rule
+  alone: nothing at rest, the underline on hover (`no-underline hover:underline`), or always,
+  in its own ink, with `inline` (§199).
+- **One link type now serves a highlighted line and an ordinary one.** Naming an ink cannot: a
+  link put in a line of `--ink-secondary` was `--ink-body`, a link put in a heading was
+  `--ink-body` too. That is the reason for the change, and it is a capability rather than a
+  repaint (owner's call, 2026-11-30: «ідея в тому, щоб цей тип лінка можна було використати і
+  там, де текст хайлайтний, і там, де він будь-який інший»).
+- **The disabled treatment is untouched.** `aria-disabled:text-ink-inactive` is a variant utility
+  and still outranks the inherited colour, so a refused link is grey as in every other variant.
+- **`primary`, `white` and `inline` are untouched.** `primary` is the brand ink by design — the
+  link inside prose that has to be found; `white` sits on a solid fill and has nowhere to inherit
+  from.
+
+**Why the hover colour was the louder half of the fault.** `--ink-highlight` is the brand hue in
+every palette (`#3870B8` in LinkAI's Blue), so the hover did not emphasise the link, it
+reclassified it: a column of plain-looking names turned blue one by one as the pointer crossed
+them, and the same name read as two different things a second apart. The underline already says
+everything a hover has to say here.
+
+**Measured** (LinkAI, Blue palette, the privilege matrix of the User management section, the
+`Source` column — a cell of group names inside a sentence set in `--ink-secondary`):
+
+| | Surrounding text | Link at rest | Link on hover |
+|---|---|---|---|
+| Before | `rgb(90, 106, 128)` | `rgb(51, 65, 85)` | `rgb(56, 112, 184)` + underline |
+| After | `rgb(90, 106, 128)` | `rgb(90, 106, 128)` | `rgb(90, 106, 128)` + underline |
+
+One line, three colours, became one line, one colour. The rule is 1px at a 25% offset in both
+states, as before.
+
+**Where it shows.** Every `ObjectLink` and `UsersLink` in LinkAI — the first column of each list,
+the `Source` and `Through` cells, the breadcrumb trail, the lines of a role window — and anything
+in Insightis on the same variant. A caller that wants a fixed ink passes one: `className` wins
+over the variant through `cn`.
+
+**A story for it.** `SecondaryInherits` puts the same link in four surroundings and shows it as
+four colours, with `primary` beside it as one colour in all four.
+
+**patch.**

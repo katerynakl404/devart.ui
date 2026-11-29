@@ -24,15 +24,32 @@ const linkButtonVariants = cva(
     variants: {
       variant: {
         primary: 'text-ink-highlight',
-        secondary: 'text-ink-body hover:text-ink-highlight',
+        // The quiet link has no colour of its own: it takes the colour of the
+        // text it stands in — body, secondary, a heading's ink, the ink of a
+        // status — and says that it is a link with the rule alone. It used to
+        // paint twice, `text-ink-body hover:text-ink-highlight`: a third
+        // colour inside the line it belonged to, and the brand hue under the
+        // pointer, so a column of plain-looking names turned blue one by one
+        // as the pointer crossed it (owner's call, 2026-11-30). Inheriting is
+        // also what lets one link type serve a line of body text and a line of
+        // highlighted text, which naming an ink cannot. `aria-disabled` still
+        // wins — a refused link is `text-ink-inactive`, as in every variant.
+        secondary: 'text-inherit',
         white: 'text-content-on-solid',
       },
       inline: {
         // Standalone: nothing else around it, so the rule appears on hover.
         false: 'no-underline hover:underline',
-        // Inside a sentence the rule is always there, at 25% of the ink so it
-        // does not cut the line in half; hover brings it to full strength.
-        true: 'underline decoration-link-underline hover:decoration-current',
+        // Inside a sentence the rule is always there, in the link's own ink.
+        // It was 25% of it (`--link-underline`), on the reasoning that a full
+        // rule cuts the line in half; on screen it read as a fault instead —
+        // a pale grey line under dark text looks like a rendering artefact,
+        // not like a link, and the link had to be hovered before its rule
+        // agreed with it (owner's call, 2026-11-25: "підкреслення в колір
+        // тексту"). The rule is thin already (`decoration-1`) and sits at 25%
+        // of the line below the text (`underline-offset-[25%]`), which is what
+        // keeps it out of the way.
+        true: 'underline decoration-current',
       },
     },
     defaultVariants: { variant: 'primary', inline: false },
