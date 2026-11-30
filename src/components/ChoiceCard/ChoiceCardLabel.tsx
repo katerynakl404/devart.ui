@@ -29,8 +29,19 @@ const ChoiceCardLabel = ({
     className={className}
     style={style}
   >
-    {children}
+    {/* ── The mark is FIRST in the DOM and last on screen ──────────────
+        A label hands its click to its first labelable descendant, and
+        the body can hold one: a description with a `ClampedText` ends
+        in a "See more" `<button>`. With the body first, pressing the
+        card's TITLE folded the description and chose nothing —
+        measured in LinkAI's Add workspaces dialog, two trusted clicks
+        from one press, the second landing on `link-button` rather than
+        on the checkbox. A card whose description is short has no
+        button in it, which is why this only showed on the long ones.
+        `order-1` on the Checkbox keeps it at the trailing edge, so
+        nothing moves. */}
     <Checkbox {...checkbox} />
+    {children}
   </label>
 );
 

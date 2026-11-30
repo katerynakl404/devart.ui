@@ -270,6 +270,27 @@ describe('ChoiceCard standalone', () => {
     expect(onSelect).toHaveBeenCalledExactlyOnceWith(true);
   });
 
+  /* A label hands its click to its FIRST labelable descendant. A
+     description may hold one — "See more" under a clamped text is a
+     `<button>` — and with the body first the card's own surface folded
+     that text instead of choosing the card. */
+  it('keeps the checkbox the label’s first labelable descendant', () => {
+    const { container } = render(
+      <ChoiceCard
+        title="Support"
+        indicator="checkbox"
+        selected={false}
+        description={<button type="button">See more</button>}
+      />
+    );
+
+    const label = container.querySelector('[data-slot="choice-card"]');
+    expect(label?.tagName).toBe('LABEL');
+    expect(
+      label?.querySelector('button, input, select, textarea')
+    ).toHaveAttribute('role', 'checkbox');
+  });
+
   it('does not report a disabled card', () => {
     const onSelect = vi.fn();
     render(<ChoiceCard title="Sales" disabled onSelect={onSelect} />);
