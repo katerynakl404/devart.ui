@@ -51,9 +51,6 @@
   "components/File/index.tsx": {
     "active-variant": 1
   },
-  "components/Foundations/index.tsx": {
-    "components-per-file": 14
-  },
   "components/IconButton/index.tsx": {
     "conditional-class": 1
   },

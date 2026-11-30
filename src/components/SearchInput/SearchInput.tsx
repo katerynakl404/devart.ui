@@ -7,7 +7,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '../InputGroup';
 import { SearchInputClearButton } from './SearchInputClearButton';
 import type { SearchInputProps } from './types';
 
-// Title Case: it is an icon button's tooltip (CONTENT-RULES, 2026-11-19).
+// Title Case: it is an icon button's tooltip.
 const DEFAULT_CLEAR_LABEL = 'Clear Search';
 
 const searchInputVariants = cva(

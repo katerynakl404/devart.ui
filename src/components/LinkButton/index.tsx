@@ -30,9 +30,9 @@ const linkButtonVariants = cva(
         // paint twice, `text-ink-body hover:text-ink-highlight`: a third
         // colour inside the line it belonged to, and the brand hue under the
         // pointer, so a column of plain-looking names turned blue one by one
-        // as the pointer crossed it (owner's call, 2026-11-30). Inheriting is
-        // also what lets one link type serve a line of body text and a line of
-        // highlighted text, which naming an ink cannot. `aria-disabled` still
+        // as the pointer crossed it. Inheriting is also what lets one link
+        // type serve a line of body text and a line of highlighted text, which
+        // naming an ink cannot. `aria-disabled` still
         // wins — a refused link is `text-ink-inactive`, as in every variant.
         secondary: 'text-inherit',
         white: 'text-content-on-solid',
@@ -45,10 +45,9 @@ const linkButtonVariants = cva(
         // rule cuts the line in half; on screen it read as a fault instead —
         // a pale grey line under dark text looks like a rendering artefact,
         // not like a link, and the link had to be hovered before its rule
-        // agreed with it (owner's call, 2026-11-25: "підкреслення в колір
-        // тексту"). The rule is thin already (`decoration-1`) and sits at 25%
-        // of the line below the text (`underline-offset-[25%]`), which is what
-        // keeps it out of the way.
+        // agreed with it. The rule is thin already (`decoration-1`) and sits
+        // at 25% of the line below the text (`underline-offset-[25%]`), which
+        // is what keeps it out of the way.
         true: 'underline decoration-current',
       },
     },
@@ -76,7 +75,7 @@ export interface LinkButtonProps
  * which is why it never lined up with the heading beside it.
  *
  * **With `href` it is an `<a>`; without one it is a `<button type="button">`**
- * with the same look (2026-10-27). A link-styled control that ACTS rather than
+ * with the same look. A link-styled control that ACTS rather than
  * goes somewhere — "Select all", "View more", "Set up" on a row — was an `<a>`
  * with an `onClick` and no `href`: not in the tab order, not a button to a
  * screen reader, and Enter did nothing. Pages wrapped a `<button>` in

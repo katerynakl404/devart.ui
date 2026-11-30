@@ -27,7 +27,7 @@ interface ModalBodyProps extends PropsWithChildren<ComponentProps<'div'>> {
  * body, as bottom padding, with the margin pulled back by as much: at rest
  * nothing moves, but content that scrolls passes under the footer's divider
  * instead of being cut a gap above it, and a body that overflows by less than
- * that gap shows all its content (§198). A caller's own bottom padding or
+ * that gap shows all its content. A caller's own bottom padding or
  * margin in `style` turns the move off — the move adds to the body's padding,
  * and an inline one is the caller's to keep.
  */
