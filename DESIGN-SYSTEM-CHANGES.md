@@ -57,7 +57,7 @@ rewrites that entry; it does not add a section beside it.
 |---|---|
 | `Accordion` | §49 `AccordionItem` `standalone` — an item that is its own surface<br>§69 `AccordionTrigger` `size` — a trigger that is a section heading · draft |
 | `ActivityTray` | §79 the kit's values on their tray — the chevron, the scrollbar, the exits |
-| `Alert` | §95 `title` is optional — a description-only Alert |
+| `Alert` | §95 a description with no title is the message, and reads like one |
 | `Annotation` | §121 **new** — `AnnotationGroup`, labels that point at controls inside a lit area · draft |
 | `Badge` | §192 `tooltip` — a status that can explain itself, and `flat`, the opt-out from the hairline<br>§65 a fixed-height pill whose label could wrap<br>§83 `leading-none` clipped every descender<br>§86 `xs` was the same pill as `sm` — removed |
 | `Banner` | §85 the dismiss was a tertiary button on a painting<br>§90 `sm` kept the default's line gap |
@@ -88,7 +88,6 @@ rewrites that entry; it does not add a section beside it.
 | `ProgressBar` | §105 `trackVariant` — a bar split in two · draft |
 | `PromoCard` | §116 the hover holds over the dismiss |
 | `RowMenuButton` | §137 **new** — the ⋮ at the end of a list row · draft |
-| `SearchInput` | §145 `results` — the matches while typing; `variant`, `disabled`, `autoFocus` and the rest passed through · draft |
 | `SegmentedControl` | §73 `tone`, `tinted`, `deselectable`, `semantics` — a fact with a consequence, a value in effect, none chosen, a radio group · draft |
 | `SelectableListCard` | §138 keyboard, `aria-selected`, `menu`<br>§190 the checkbox of a row whose content is two lines; `checkboxAlign` |
 | `Separator` | §170 a border, not a filled pixel — thick at 125% display scaling |
@@ -101,7 +100,6 @@ rewrites that entry; it does not add a section beside it.
 | `Stepper` | §36 `StepperIndicator` — the numbered rail the headless Stepper never shipped · draft |
 | `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer |
 | `Tabs` | §8 `TabsContent` — the inactive panel came back as an empty box<br>§171 the list's line out of the layout — the strip was 39.8px at 125% scaling |
-| `TextArea` | §41 `hintText` — the counter row's empty slot<br>§70 the hint at 400; the counter and error lines |
 | `Toast` | §75 a stack of toasts, each a different width |
 | `Tooltip` | §13 the gap — tip 4px, bubble 8px from the trigger<br>§63 the delay before it opens<br>§177 above a dialog (`z-[110]`), not behind it<br>§184 a long tip wraps at 288px<br>§189 a long press where there is no hover · draft |
 | `Tour` | §122 **new** — a guided walk: Spotlight, their `GuideCard`, annotations; the card's placement, sheet, role and focus · draft |
@@ -116,6 +114,7 @@ rewrites that entry; it does not add a section beside it.
 Retired numbers, and where what they said lives now: §18 → §51 · §21 → §33 ·
 §23 → §75 · §27 → §142 · §58, §61, §77 → §97 (`IconCard`) · §110 → §15 · §118 → in `upstream` (`ChoiceCard`, `ChoiceGroup`) · §120 → in `upstream` as
 `GuideCard`, its placement in §122 ·
+§41, §70, §145 → in `upstream` (!41 and !40, merged 2026-11-24) ·
 §1, §17, §25, §28, §30, §68, §89, §91 → in `upstream` · §57, §163, §164 and §99's `Checkbox` → in `upstream` (1f6a577, MR !22):
 Lucide `Check` / `Minus`, 10px at `stroke-[3.6]` · one entry per part made here (2026-11-03): §81, §127, §128, §129 → §48 (`CodeBlock`) · §108, §115 → §16 (`ConnectorLogo`) · §158 → §46 (`LinkButton`) · §134 → §52 (`MetaRow`) · §67, §111, §135 → §15 (`PageHeader`) · §96, §103, §168 → §73 (`SegmentedControl`) · §116 was given twice —
 `PromoCard` keeps it, `SearchInput` is §145 · §147 withdrawn (2026-11-10): the developers' name
@@ -201,11 +200,12 @@ it:
 
 # `Alert`
 
-## 95. `Alert` — the title is optional
+## 95. `Alert` — a description with no title is the message, and reads like one
 
-- **`Alert`** — `title` is now optional (`title?: string`). Without it the
-  title line is not rendered, the description is the whole message, and the
-  glyph sits on the description's first line (same line box at both sizes).
+`title?: string` itself is in `upstream` (9cec0c2): without it the title line is
+not rendered and the glyph sits on the description's first line. What is still
+ours is what that description then reads as.
+
 - **`Alert`** — a description with no title reads in `text-ink-primary`;
   under a title it stays `text-ink-secondary`.
 - **Stories** — new `DescriptionOnly`.
@@ -1633,39 +1633,6 @@ kebab. Insightis carried its own copy of this in its custom kit; owner's call (2
 
 ---
 
-# `SearchInput`
-
-## 145. `SearchInput` — the matches while typing
-
-`src/components/SearchInput/`
-
-`upstream`'s `SearchInput` is the field: `value`, `onValueChange`, `onClear`,
-`placeholder`, `clearLabel`, `size`, `ref`, and the ✕ while there is text. On
-top of it, here:
-
-- **`results`** — with `getResultLabel`, `renderResult`, `onSelect`,
-  `emptyText` (`No matches`). What matches the
-  query, in a list under the field that opens only while something is typed:
-  not on focus, not on a click into the field, not with the picked name still
-  in it — there is no whole list to browse, so there is no chevron. At most
-  seven and a half rows (5.5 until 2026-11-05; raised with Autocomplete's list
-  limit), measured off the rendered rows; the half says there is more. Picking puts the result's name in the field and calls `onSelect`. The
-  caller matches; the field shows what it is given. The list is `Autocomplete`'s
-  combobox mechanics (`useAutocomplete`) and its option row, so the two lists
-  look and behave alike.
-- **Pass-throughs** — `variant`, `aria-label`, `autoFocus`: the ones LinkAI
-  and Insightis set. `disabled`, `id`, `style`, `onKeyDown`, `maxVisibleResults`
-  and `enterKeyHint` were dropped on 2026-11-10 — nothing used them. The
-  browser's own suggestions are off only with the list (the combobox sets
-  `autocomplete="off"`); a plain search field keeps them.
-- The 7.5-row cap never applied until 2026-11-10: it was measured before the
-  portal had mounted the list. The list node is now held in state.
-
-First call sites: every search field in the LinkAI prototype, and its Effective
-access search with results. Written as `SearchField` until §146.
-
----
-
 # `SegmentedControl`
 
 ## 73. `SegmentedControl` — `tone`, `tinted`, `deselectable`, `semantics` · **DRAFT**
@@ -2539,55 +2506,6 @@ so it inherits, and the row is the thing being described.
 Radix hides the inactive panel with the `hidden` attribute — a UA-stylesheet
 `display:none`, which any display class from the consumer (`flex`, `grid`)
 beats. The panel came back as an empty block and pushed the active one down.
-
----
-
-# `TextArea`
-
-## 41. `TextArea` — the counter row had a slot nothing could fill
-
-`src/components/TextArea/index.tsx`
-
-`showCount` (`upstream`'s) draws the counter into a two-column row whose left half only
-ever held `errorText`. F-25 in the connections PRD wants a standing caveat
-there — *"Do not include passwords, API tokens, or personal data…"* — beside the
-counter, and the component had no way to put it there. So the page turned
-`showCount` off and rebuilt the row by hand:
-
-```jsx
-<div className="-mt-2 flex items-start justify-between gap-4">
-  <Typography … className="min-w-0 flex-1">{AI_WARNING}</Typography>
-  <Typography … className="shrink-0 whitespace-nowrap tabular-nums">
-    {instructions.length}/4000
-  </Typography>
-</div>
-```
-
-Three utilities and a negative margin to reproduce a row the component already
-draws, and a counter the component already counts.
-
-```ts
-hintText?: ReactNode;
-```
-
-It takes the left half, and **yields it to `errorText` when the field is
-invalid**: an error about what you just typed outranks advice about what to
-type. That ordering is the reason it is one slot and not two.
-
-**Both products.** Additive; a `TextArea` without `hintText` renders exactly as
-before. Any field with a limit and a caveat stops hand-building the row.
-
-## 70. `TextArea` — the hint at 400, and the counter and error lines
-
-`src/components/TextArea/index.tsx`, `TextAreaCount.tsx`
-
-- **`hintText`** (§41) is `textStyle="body12"` — 12/400. Written as
-  `variant="span"` it took that ladder's `font-medium`, and helper text sat a
-  weight above the body copy around it ("why is the font still bold").
-- **The counter** is `textStyle="body12"`, a 16px line, where `upstream`'s
-  `TextAreaCount` is `leading-5`.
-- **The error line** is `text-xs font-medium`, as in `InputGroup`, where
-  `upstream`'s is `text-sm`.
 
 ---
 
@@ -3550,8 +3468,8 @@ The extensions:
   `titleLeft` at the start of the row (§15).
 - **`StepProgress`** — `size`, a state per bar (§117); the rest is theirs
   since 1.3.0 (§154).
-- **`Alert`** — the optional `title` (§95), the `illustration` slot,
-  `glyphStroke` (§92).
+- **`Alert`** — the message ink of a title-less Alert (§95), the
+  `illustration` slot, `glyphStroke` (§92).
 - **`TextArea`** — `hintText` (§41) and its type (§70); `required` — the asterisk
   and a required field, as `InputGroup`'s (2026-11-10). `wrapperClassName` was
   dropped on 2026-11-10: nothing used it.
