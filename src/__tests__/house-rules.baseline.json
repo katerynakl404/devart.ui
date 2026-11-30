@@ -24,9 +24,6 @@
   "components/Checkbox/CheckboxGroup.tsx": {
     "conditional-class": 2
   },
-  "components/CodeBlock/index.tsx": {
-    "conditional-class": 6
-  },
   "components/Datepicker/Calendar.tsx": {
     "conditional-class": 2
   },
@@ -52,11 +49,9 @@
     "components-per-file": 2
   },
   "components/File/index.tsx": {
-    "active-variant": 1,
-    "conditional-class": 5
+    "active-variant": 1
   },
   "components/FilterMenu/index.tsx": {
-    "conditional-class": 3,
     "components-per-file": 2
   },
   "components/Foundations/index.tsx": {
@@ -90,7 +85,6 @@
     "components-per-file": 3
   },
   "components/Sidebar/SidebarChatItem.tsx": {
-    "conditional-class": 2,
     "active-variant": 1
   },
   "components/Sidebar/SidebarMenuButton.tsx": {
@@ -113,14 +107,8 @@
   "components/StatusView/index.tsx": {
     "components-per-file": 3
   },
-  "components/Stepper/StepperIndicator.tsx": {
-    "conditional-class": 6
-  },
   "components/Table/TableHead.tsx": {
     "components-per-file": 2
-  },
-  "components/Table/index.tsx": {
-    "conditional-class": 1
   },
   "components/TextArea/index.tsx": {
     "conditional-class": 1
@@ -132,7 +120,6 @@
     "active-variant": 8
   },
   "components/Tree/index.tsx": {
-    "conditional-class": 2,
     "components-per-file": 3
   }
 }

@@ -2,6 +2,7 @@
 
 import { Check } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { cva } from '../../lib/cva';
 import { cn } from '../../lib/utils';
 import { Typography } from '../Typography';
 
@@ -60,6 +61,63 @@ const GLYPH = { sm: 12, md: 14 } as const;
  * selection, so it also sits on top of a tab set or any other index the page
  * already owns.
  */
+/** Which of the three looks a step's marker wears. */
+const markerState = (isActive: boolean, isDone: boolean) =>
+  isActive ? 'active' : isDone ? 'done' : 'upcoming';
+
+const stepperListVariants = cva('flex gap-2', {
+  variants: {
+    orientation: {
+      vertical: 'flex-col items-start',
+      horizontal: 'flex-row flex-wrap items-center',
+    },
+  },
+  defaultVariants: { orientation: 'horizontal' },
+});
+
+const stepperRuleVariants = cva('bg-stroke', {
+  variants: {
+    orientation: {
+      vertical: 'ms-3 h-4 w-px',
+      horizontal: 'h-px w-6',
+    },
+  },
+  defaultVariants: { orientation: 'horizontal' },
+});
+
+const stepperStepVariants = cva(
+  cn(
+    'flex items-center gap-2 rounded-md px-2 py-1',
+    'transition-colors duration-fast',
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-page'
+  ),
+  {
+    variants: {
+      interactive: {
+        true: 'cursor-pointer hover:bg-state-hover',
+        // A step you cannot go to is not a broken button — it is not a button.
+        // No dimming, because the marker and the label already carry the state.
+        false: 'cursor-default disabled:pointer-events-none',
+      },
+    },
+    defaultVariants: { interactive: false },
+  }
+);
+
+const stepperMarkerVariants = cva(
+  'flex shrink-0 items-center justify-center rounded-full font-medium',
+  {
+    variants: {
+      state: {
+        active: 'bg-brand-primary text-content-on-solid',
+        done: 'bg-state-pressed text-ink-body',
+        upcoming: 'bg-state-disabled text-ink-inactive',
+      },
+    },
+    defaultVariants: { state: 'upcoming' },
+  }
+);
+
 function StepperIndicator({
   steps,
   current,
@@ -73,13 +131,7 @@ function StepperIndicator({
   return (
     <ol
       aria-label={ariaLabel}
-      className={cn(
-        'flex gap-2',
-        orientation === 'vertical'
-          ? 'flex-col items-start'
-          : 'flex-row flex-wrap items-center',
-        className
-      )}
+      className={cn(stepperListVariants({ orientation }), className)}
     >
       {steps.map((step, index) => {
         const isDone = index < current;
@@ -94,10 +146,7 @@ function StepperIndicator({
             {index > 0 ? (
               <span
                 aria-hidden
-                className={cn(
-                  'bg-stroke',
-                  orientation === 'vertical' ? 'ms-3 h-4 w-px' : 'h-px w-6'
-                )}
+                className={stepperRuleVariants({ orientation })}
               />
             ) : null}
 
@@ -106,26 +155,15 @@ function StepperIndicator({
               disabled={!interactive}
               aria-current={isActive ? 'step' : undefined}
               onClick={() => interactive && onStepSelect?.(index)}
-              className={cn(
-                'flex items-center gap-2 rounded-md px-2 py-1',
-                'transition-colors duration-fast',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-page',
-                interactive
-                  ? 'cursor-pointer hover:bg-state-hover'
-                  : // A step you cannot go to is not a broken button — it is
-                    // not a button. No dimming, because the marker and the
-                    // label already carry the state.
-                    'cursor-default disabled:pointer-events-none'
-              )}
+              className={stepperStepVariants({ interactive })}
             >
               <span
                 aria-hidden
                 className={cn(
-                  'flex shrink-0 items-center justify-center rounded-full font-medium',
                   MARKER[size],
-                  isActive && 'bg-brand-primary text-content-on-solid',
-                  isDone && 'bg-state-pressed text-ink-body',
-                  !isActive && !isDone && 'bg-state-disabled text-ink-inactive'
+                  stepperMarkerVariants({
+                    state: markerState(isActive, isDone),
+                  })
                 )}
               >
                 {isDone ? <Check size={GLYPH[size]} /> : index + 1}

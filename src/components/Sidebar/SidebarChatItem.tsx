@@ -3,6 +3,7 @@
 import { Slot } from '@radix-ui/react-slot';
 import { EllipsisVertical } from 'lucide-react';
 import type { ComponentProps, ReactNode } from 'react';
+import { cva } from '../../lib/cva';
 import { cn } from '../../lib/utils';
 import { Counter } from '../Counter';
 import {
@@ -93,6 +94,79 @@ export interface SidebarChatItemProps
  * </SidebarChatItem>
  * ```
  */
+const chatIndicatorVariants = cva(
+  cn(
+    'z-[1] flex size-4 shrink-0 items-center justify-center text-brand-primary',
+    'transition-opacity duration-fast'
+  ),
+  {
+    variants: {
+      hasCount: { true: 'w-auto', false: '' },
+      // It steps aside for the kebab, which appears on hover or focus.
+      menu: {
+        true: cn(
+          'group-focus-within/chat:opacity-0 group-hover/chat:opacity-0 group-has-[[aria-expanded=true]]/chat:opacity-0',
+          // Beside an always-on kebab there is room for both.
+          'max-lg:!opacity-100 [@media(hover:none)]:!opacity-100'
+        ),
+        false: '',
+      },
+    },
+    defaultVariants: { hasCount: false, menu: false },
+  }
+);
+
+const chatLinkVariants = cva(
+  cn(
+    'relative flex h-7 w-full min-w-0 items-center gap-2 overflow-hidden rounded-md px-2',
+    'font-medium text-ink-secondary text-sm',
+    'transition-colors duration-fast',
+    'hover:bg-state-hover',
+    'group-has-[[aria-expanded=true]]/chat:bg-state-hover',
+    'active:bg-state-pressed',
+    'group-data-[active=true]/chat:bg-state-pressed group-data-[active=true]/chat:text-ink-body',
+    // Kept inside the row box, so it cannot overlap the rows above and below
+    // in a 1px-gap list.
+    'outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-inset'
+  ),
+  {
+    variants: {
+      // No hover to wait for: the kebab is always on, so its room is kept for
+      // good — the 24px button, its 4px inset and a 4px gap.
+      menu: {
+        true: 'max-lg:pr-8 [@media(hover:none)]:pr-8',
+        false: '',
+      },
+      // The fade is off on a row that carries a count, or the title runs under
+      // the number instead of stopping before it.
+      hasCount: { true: '', false: '' },
+    },
+    compoundVariants: [
+      {
+        hasCount: false,
+        class: cn(
+          'after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-9 after:rounded-r-md',
+          'after:bg-[linear-gradient(90deg,transparent_0,var(--chat-fade)_70%)]',
+          'after:transition-[width] after:duration-fast'
+        ),
+      },
+      {
+        hasCount: false,
+        menu: true,
+        class: cn(
+          'group-focus-within/chat:after:w-[72px] group-hover/chat:after:w-[72px] group-has-[[aria-expanded=true]]/chat:after:w-[72px]',
+          // …where the fade ends at that room, and keeps its rest width: a tap
+          // leaves `:hover` and focus behind, and the wide fade would eat the
+          // open chat's title.
+          'max-lg:after:!w-9 max-lg:after:right-8',
+          '[@media(hover:none)]:after:!w-9 [@media(hover:none)]:after:right-8'
+        ),
+      },
+    ],
+    defaultVariants: { menu: false, hasCount: false },
+  }
+);
+
 function SidebarChatItem({
   children,
   asChild = false,
@@ -159,36 +233,7 @@ function SidebarChatItem({
         aria-busy={status === 'loading' || undefined}
         data-sidebar="chat-link"
         className={cn(
-          'relative flex h-7 w-full min-w-0 items-center gap-2 overflow-hidden rounded-md px-2',
-          'font-medium text-ink-secondary text-sm',
-          'transition-colors duration-fast',
-          'hover:bg-state-hover',
-          'group-has-[[aria-expanded=true]]/chat:bg-state-hover',
-          'active:bg-state-pressed',
-          'group-data-[active=true]/chat:bg-state-pressed group-data-[active=true]/chat:text-ink-body',
-          // Kept inside the row box, so it cannot overlap the rows above and
-          // below in a 1px-gap list.
-          'outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-inset',
-          // No hover to wait for: the kebab is always on, so its room is kept
-          // for good — the 24px button, its 4px inset and a 4px gap.
-          menu && 'max-lg:pr-8 [@media(hover:none)]:pr-8',
-          // The fade. It is off on a row that carries a count, or the title
-          // runs under the number instead of stopping before it.
-          !hasCount &&
-            cn(
-              'after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-9 after:rounded-r-md',
-              'after:bg-[linear-gradient(90deg,transparent_0,var(--chat-fade)_70%)]',
-              'after:transition-[width] after:duration-fast',
-              menu &&
-                cn(
-                  'group-focus-within/chat:after:w-[72px] group-hover/chat:after:w-[72px] group-has-[[aria-expanded=true]]/chat:after:w-[72px]',
-                  // …where the fade ends at that room, and keeps its rest
-                  // width: a tap leaves `:hover` and focus behind, and the wide
-                  // fade would eat the open chat's title.
-                  'max-lg:after:!w-9 max-lg:after:right-8',
-                  '[@media(hover:none)]:after:!w-9 [@media(hover:none)]:after:right-8'
-                )
-            ),
+          chatLinkVariants({ menu: Boolean(menu), hasCount }),
           className
         )}
         data-active={isActive}
@@ -200,17 +245,10 @@ function SidebarChatItem({
         {indicator ? (
           <span
             aria-hidden={hasCount ? undefined : true}
-            className={cn(
-              'z-[1] flex size-4 shrink-0 items-center justify-center text-brand-primary',
-              hasCount && 'w-auto',
-              'transition-opacity duration-fast',
-              menu &&
-                cn(
-                  'group-focus-within/chat:opacity-0 group-hover/chat:opacity-0 group-has-[[aria-expanded=true]]/chat:opacity-0',
-                  // Beside an always-on kebab there is room for both.
-                  'max-lg:!opacity-100 [@media(hover:none)]:!opacity-100'
-                )
-            )}
+            className={chatIndicatorVariants({
+              hasCount,
+              menu: Boolean(menu),
+            })}
           >
             {indicator}
           </span>

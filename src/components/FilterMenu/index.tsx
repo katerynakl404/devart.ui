@@ -2,6 +2,7 @@
 
 import { Check, ChevronDown, X } from 'lucide-react';
 import { type KeyboardEvent, type ReactNode, useRef, useState } from 'react';
+import { cva } from '../../lib/cva';
 import { cn, focusRing } from '../../lib/utils';
 import { Button } from '../Button';
 import {
@@ -42,7 +43,10 @@ export interface FilterMenuProps {
   className?: string;
 }
 
-function find(options: FilterMenuOption[], value: string): FilterMenuOption | undefined {
+function find(
+  options: FilterMenuOption[],
+  value: string
+): FilterMenuOption | undefined {
   for (const o of options) {
     if (o.value === value) return o;
     const c = o.children ? find(o.children, value) : undefined;
@@ -64,6 +68,33 @@ function find(options: FilterMenuOption[], value: string): FilterMenuOption | un
  * The pill is `Button` `secondary` `xs` `rounded="full"`, the size of the
  * `FilterChips` chip it stands beside; the menu is `DropdownMenu`'s.
  */
+const filterMenuOptionLabelVariants = cva('min-w-0 flex-1 truncate', {
+  variants: {
+    nested: {
+      true: 'text-ink-body',
+      false: 'font-medium text-ink-primary',
+    },
+  },
+  defaultVariants: { nested: false },
+});
+
+const filterMenuCheckVariants = cva('size-4 shrink-0 text-ink-highlight', {
+  variants: {
+    // The tick keeps its room whether or not the option is on, so the rows do
+    // not shift as one is picked.
+    on: { true: '', false: 'opacity-0' },
+  },
+  defaultVariants: { on: false },
+});
+
+const filterMenuContentVariants = cva('max-h-80 overflow-y-auto', {
+  variants: {
+    // A tree needs room for a second level of labels.
+    tree: { true: 'w-72', false: '' },
+  },
+  defaultVariants: { tree: false },
+});
+
 const FilterMenu = ({
   label,
   value,
@@ -112,18 +143,16 @@ const FilterMenu = ({
             {o.icon ?? null}
           </span>
         ) : null}
-        <span
-          className={cn(
-            'min-w-0 flex-1 truncate',
-            nested ? 'text-ink-body' : 'font-medium text-ink-primary'
-          )}
-        >
+        <span className={filterMenuOptionLabelVariants({ nested })}>
           {o.label}
           {o.count !== undefined ? (
-            <span className="text-xs font-normal tabular-nums text-ink-secondary"> ({o.count})</span>
+            <span className="font-normal text-ink-secondary text-xs tabular-nums">
+              {' '}
+              ({o.count})
+            </span>
           ) : null}
         </span>
-        <Check className={cn('size-4 shrink-0 text-ink-highlight', !on && 'opacity-0')} aria-hidden="true" />
+        <Check className={filterMenuCheckVariants({ on })} aria-hidden="true" />
       </DropdownMenuItem>
     );
   };
@@ -182,10 +211,16 @@ const FilterMenu = ({
           </span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align={align} className={cn('max-h-80 overflow-y-auto', tree && 'w-72')}>
+      <DropdownMenuContent
+        align={align}
+        className={filterMenuContentVariants({ tree })}
+      >
         {tree
           ? options.map((o, i) => (
-              <FilterMenuGroup key={o.value} first={i === 0 && !o.icon && !o.children?.length}>
+              <FilterMenuGroup
+                key={o.value}
+                first={i === 0 && !o.icon && !o.children?.length}
+              >
                 {item(o, false)}
                 {(o.children ?? []).map((c) => item(c, true))}
               </FilterMenuGroup>
@@ -197,7 +232,13 @@ const FilterMenu = ({
 };
 
 /* the first plain option of a tree ("All") stands apart from the groups by a rule */
-const FilterMenuGroup = ({ first, children }: { first: boolean; children: ReactNode }) => (
+const FilterMenuGroup = ({
+  first,
+  children,
+}: {
+  first: boolean;
+  children: ReactNode;
+}) => (
   <>
     {children}
     {first ? <DropdownMenuSeparator /> : null}

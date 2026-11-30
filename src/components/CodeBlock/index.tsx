@@ -123,6 +123,71 @@ export interface CodeBlockProps
  * seconds. A toast for "copied" is a page-level interruption for something the
  * user is watching happen.
  */
+const codeBlockCopyVariants = cva('', {
+  variants: {
+    // In the header, pushed to its end; otherwise in the corner, in the lane
+    // the body keeps clear for it.
+    inHeader: {
+      true: 'ms-auto shrink-0',
+      false: 'absolute end-2 top-2',
+    },
+  },
+  defaultVariants: { inHeader: false },
+});
+
+const codeBlockHeaderVariants = cva(
+  cn(
+    'flex items-center gap-1.5',
+    'border-stroke border-b bg-surface-card',
+    'font-medium font-sans text-ink-primary',
+    '[&>svg]:size-3.5 [&>svg]:shrink-0'
+  ),
+  {
+    variants: {
+      copyable: { true: 'pe-2', false: '' },
+    },
+    defaultVariants: { copyable: false },
+  }
+);
+
+const codeBlockBodyVariants = cva(
+  // The kit draws a hairline scrollbar and this pre never asked for it, so a
+  // long command got the browser default: a 16px trough with stepper arrows on
+  // Windows, under a 4px-radius code block. The preset that ships
+  // `scrollbar-thin` names `.cp-code-pre` as one of the three kit rules it was
+  // copied FROM, so the code block is where the utility came from.
+  'scrollbar-thin overflow-auto',
+  {
+    variants: {
+      wrap: {
+        true: 'whitespace-pre-wrap break-words',
+        false: 'whitespace-pre',
+      },
+      lineNumbers: { true: 'flex', false: '' },
+      // The lane the corner button stands in. A border, not padding: padding
+      // sits after the content, so it clears the button only once the reader
+      // has scrolled to the end, while a border is outside the scrollport at
+      // every scroll position. Transparent, and a background is painted to the
+      // border edge, so the error tint still reaches the block's edge.
+      cornerButton: {
+        true: 'border-e-[2.5rem] border-e-transparent pe-0',
+        false: '',
+      },
+    },
+    defaultVariants: { wrap: false, lineNumbers: false, cornerButton: false },
+  }
+);
+
+const codeBlockCodeVariants = cva('', {
+  variants: {
+    // Beside the gutter the code is a flex item, and a flex item will not
+    // shrink below its longest word unless told to — so it would run out of
+    // the block instead of wrapping.
+    besideGutter: { true: 'min-w-0', false: '' },
+  },
+  defaultVariants: { besideGutter: false },
+});
+
 function CodeBlock({
   code,
   children,
@@ -176,9 +241,7 @@ function CodeBlock({
           aria-label={copied ? copiedLabel : copyLabel}
           size="2xs"
           variant="tertiary"
-          // In the header, pushed to its end; otherwise in the corner, in the
-          // lane the body keeps clear for it.
-          className={header ? 'ms-auto shrink-0' : 'absolute end-2 top-2'}
+          className={codeBlockCopyVariants({ inHeader: Boolean(header) })}
           onClick={copy}
         >
           {copied ? <Check /> : <Copy />}
@@ -209,12 +272,8 @@ function CodeBlock({
         <div
           data-slot="code-block-header"
           className={cn(
-            'flex items-center gap-1.5',
-            'border-stroke border-b bg-surface-card',
-            'font-medium font-sans text-ink-primary',
-            '[&>svg]:size-3.5 [&>svg]:shrink-0',
             SIZE_HEADER[size ?? 'md'],
-            copyable && 'pe-2'
+            codeBlockHeaderVariants({ copyable })
           )}
         >
           {header}
@@ -233,17 +292,12 @@ function CodeBlock({
           // preset that ships `scrollbar-thin` names `.cp-code-pre` as one of
           // the three kit rules it was copied FROM, so the code block is where
           // the utility came from in the first place.
-          'scrollbar-thin overflow-auto',
           SIZE_BODY[size ?? 'md'],
-          wrap ? 'whitespace-pre-wrap break-words' : 'whitespace-pre',
-          lineNumbers && 'flex',
-          // The lane the corner button stands in. A border, not padding:
-          // padding sits after the content, so it clears the button only once
-          // the reader has scrolled to the end, while a border is outside the
-          // scrollport at every scroll position. Transparent, and a background
-          // is painted to the border edge, so the error tint still reaches the
-          // block's edge.
-          copyable && !header && 'border-e-[2.5rem] border-e-transparent pe-0'
+          codeBlockBodyVariants({
+            wrap,
+            lineNumbers,
+            cornerButton: copyable && !header,
+          })
         )}
       >
         {gutter ? (
@@ -258,7 +312,11 @@ function CodeBlock({
         {/* Beside the gutter the code is a flex item, and a flex item will not
             shrink below its longest word unless told to — so it would run out
             of the block instead of wrapping. */}
-        <code className={cn(gutter && wrap && 'min-w-0')}>
+        <code
+          className={codeBlockCodeVariants({
+            besideGutter: Boolean(gutter) && Boolean(wrap),
+          })}
+        >
           {children ?? code}
         </code>
       </pre>

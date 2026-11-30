@@ -1,5 +1,6 @@
 import { type ClassValue, clsx } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
+import { cva } from './cva';
 
 const twMerge = extendTailwindMerge({
   extend: {
@@ -103,9 +104,21 @@ export const ghostDisabled = cn(
  * The transition is scoped rather than `transition-all`: a card that animates
  * every property also animates its own content reflowing.
  */
-export const liftOnHover = (distance: 1 | 2 = 1) =>
+export const liftOnHoverVariants = cva(
   cn(
     'transition-[box-shadow,border-color,transform] duration-base',
-    distance === 1 ? 'hover:-translate-y-px' : 'hover:-translate-y-0.5',
     'hover:border-card-lift-border hover:shadow-lift-hover'
-  );
+  ),
+  {
+    variants: {
+      distance: {
+        1: 'hover:-translate-y-px',
+        2: 'hover:-translate-y-0.5',
+      },
+    },
+    defaultVariants: { distance: 1 },
+  }
+);
+
+export const liftOnHover = (distance: 1 | 2 = 1) =>
+  liftOnHoverVariants({ distance });

@@ -1,6 +1,7 @@
 'use client';
 
 import type { ComponentProps } from 'react';
+import { cva } from '../../lib/cva';
 import { cn } from '../../lib/utils';
 import type { TableActionsCellProps } from './TableActionsCell';
 import { TableActionsCell } from './TableActionsCell';
@@ -12,6 +13,18 @@ import type { TableSortDirection } from './TableHead';
 import { TableHead } from './TableHead';
 import { TableHeader } from './TableHeader';
 import { TableRow } from './TableRow';
+
+export const tableVariants = cva('caption-bottom text-sm', {
+  variants: {
+    // A fixed table fills the frame; an auto table is allowed to outgrow it
+    // and scroll, which is the whole point of the container.
+    layout: {
+      fixed: 'w-full table-fixed',
+      auto: 'w-auto min-w-full',
+    },
+  },
+  defaultVariants: { layout: 'auto' },
+});
 
 interface TableProps extends ComponentProps<'table'> {
   wrapperClassName?: string;
@@ -58,7 +71,7 @@ function Table({
       // dialog — and the system's own lists draw the thin bar, not the
       // platform's 16px one with arrows.
       className={cn(
-        'relative w-full overflow-x-auto rounded-lg border border-stroke bg-surface-card scrollbar-thin',
+        'scrollbar-thin relative w-full overflow-x-auto rounded-lg border border-stroke bg-surface-card',
         wrapperClassName
       )}
     >
@@ -66,13 +79,7 @@ function Table({
         data-slot="table"
         data-layout={layout}
         data-density={density === 'compact' ? 'compact' : undefined}
-        className={cn(
-          'caption-bottom text-sm',
-          // A fixed table fills the frame; an auto table is allowed to outgrow
-          // it and scroll, which is the whole point of the container.
-          layout === 'fixed' ? 'w-full table-fixed' : 'w-auto min-w-full',
-          className
-        )}
+        className={cn(tableVariants({ layout }), className)}
         {...props}
       />
     </div>

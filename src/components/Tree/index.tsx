@@ -65,6 +65,14 @@ export const Tree = ({
   </TreeContext.Provider>
 );
 
+const treeItemIconVariants = cva('flex shrink-0 text-ink-secondary', {
+  variants: {
+    // A head carries its own mark (a source's logo) at its own size.
+    head: { true: '', false: '[&_svg]:size-3.5' },
+  },
+  defaultVariants: { head: false },
+});
+
 const treeItemVariants = cva(
   cn(
     'flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1',
@@ -94,8 +102,10 @@ const treeItemVariants = cva(
          */
         head: 'bg-surface-card2',
       },
+      // Only a row that opens responds to the pointer.
+      expandable: { true: 'cursor-pointer', false: '' },
     },
-    defaultVariants: { variant: 'default' },
+    defaultVariants: { variant: 'default', expandable: false },
   }
 );
 
@@ -173,11 +183,7 @@ export const TreeItem = ({
         onClick?.(e);
         if (!e.defaultPrevented && expandable) toggle();
       }}
-      className={cn(
-        treeItemVariants({ variant }),
-        expandable && 'cursor-pointer',
-        className
-      )}
+      className={cn(treeItemVariants({ variant, expandable }), className)}
       style={{
         paddingInlineStart: inset + level * TREE_INDENT,
         paddingInlineEnd: inset,
@@ -210,11 +216,7 @@ export const TreeItem = ({
       {icon ? (
         <span
           data-slot="tree-item-icon"
-          className={cn(
-            'flex shrink-0 text-ink-secondary',
-            // A head carries its own mark (a source's logo) at its own size.
-            !head && '[&_svg]:size-3.5'
-          )}
+          className={treeItemIconVariants({ head })}
         >
           {icon}
         </span>
