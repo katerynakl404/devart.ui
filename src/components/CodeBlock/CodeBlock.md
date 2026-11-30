@@ -14,7 +14,7 @@ Copy needs a `TooltipProvider` above it, like every tooltip in the package.
 |---|---|---|
 | Frame | `code-block` | border, Surface/Page, mono type; clips its parts to the radius |
 | Header | `code-block-header` | optional bar on Surface/Card, with Copy at its end |
-| Body | `code-block-body` | the `<pre>`: padding, scrolling, wrapping |
+| Body | `code-block-body` | the `<pre>`: padding, scrolling, wrapping, and the lane it holds open for Copy |
 | Gutter | `code-block-gutter` | optional line numbers, Ink/Inactive |
 
 ## Header
@@ -47,6 +47,14 @@ that ("Copy code", "Copy output" when two blocks stand together).
 | `lineNumbers` | source | a gutter numbering the lines of `code`, out of the selection (`select-none`) and the accessibility tree (`aria-hidden`) |
 | `maxHeight` | anything long | any CSS length (`'14rem'`) or a number of pixels; the body scrolls inside it and the header stays put |
 | `wrap` | output read as prose — a log, a traceback | `pre-wrap` with long words broken, instead of scrolling sideways |
+
+Copy never stands on the code. Without a header the body keeps a lane at its
+end — 40px, the button and the air around it — outside the part that scrolls,
+so a line wider than the block passes beside the control and not under it at
+any scroll position. The lane is a transparent border rather than padding:
+padding sits after the content and would clear the button only once the reader
+had scrolled to the very end. With a header, or with `copyable={false}`, there
+is nothing in the corner and no lane is held.
 
 `lineNumbers` and `wrap` are not meant together: the gutter counts lines of
 `code`, and a wrapped line takes two rows, so the numbers fall out of step.

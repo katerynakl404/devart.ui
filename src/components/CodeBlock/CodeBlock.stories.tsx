@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FileCode, SquareTerminal } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { expect } from 'storybook/test';
 import type { VariantProps } from '../../lib/cva';
 import { Badge } from '../Badge';
 import { TooltipProvider } from '../Tooltip';
@@ -80,6 +81,11 @@ const TRACEBACK = `Traceback (most recent call last):
   File "<cell>", line 4, in <module>
     df = pd.read_csv('sales.csv')
 FileNotFoundError: [Errno 2] No such file or directory: 'sales.csv' — the workspace has no file by that name; upload it, or choose one from Files.`;
+
+/* One statement on one line, wider than the block at every size it ships
+   at — the shape the query log of a connection shows. */
+const WIDE_SQL =
+  "SELECT r.region, count(*) AS runs, round(avg(r.duration_ms), 1) AS avg_ms FROM pipeline_runs r JOIN regions g ON g.id = r.region_id WHERE r.started_at > now() - interval '30 days' GROUP BY r.region ORDER BY runs DESC LIMIT 20;";
 
 const LONG_SQL = Array.from(
   { length: 40 },
@@ -241,4 +247,45 @@ export const CodeRun: Story = {
       />
     </div>
   ),
+};
+
+/**
+ * One line wider than the block, with no header — the case where Copy used to
+ * stand on the code. The body keeps a lane at its end that the code cannot
+ * enter, so the measurement holds at every scroll position, not only at the
+ * end of one.
+ */
+export const LongLine: Story = {
+  args: { code: WIDE_SQL, size: 'sm' },
+  play: async ({ canvas }) => {
+    const body = canvas.getByText(WIDE_SQL).closest('pre') as HTMLElement;
+    const copy = canvas.getByRole('button', { name: 'Copy' });
+
+    await expect(body.scrollWidth).toBeGreaterThan(body.clientWidth);
+
+    // The scrollport ends where the border starts: nothing the reader scrolls
+    // can reach past it, so one measurement answers for every position.
+    const port =
+      body.getBoundingClientRect().right -
+      Number.parseFloat(getComputedStyle(body).borderInlineEndWidth);
+    await expect(port).toBeLessThanOrEqual(copy.getBoundingClientRect().left);
+
+    // And at the far end of the scroll the last character is still in view.
+    body.scrollLeft = body.scrollWidth;
+    const text = body.querySelector('code')?.firstChild as Text;
+    const range = document.createRange();
+    range.setStart(text, text.data.length - 1);
+    range.setEnd(text, text.data.length);
+    await expect(range.getBoundingClientRect().right).toBeLessThanOrEqual(
+      copy.getBoundingClientRect().left
+    );
+  },
+};
+
+/** The same line on dark: the lane is transparent, so the body's fill — and
+ *  the error tint over it — still reaches the block's edge. */
+export const LongLineDark: Story = {
+  args: LongLine.args,
+  globals: { theme: 'dark' },
+  play: LongLine.play,
 };

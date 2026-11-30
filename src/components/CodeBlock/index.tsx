@@ -176,8 +176,8 @@ function CodeBlock({
           aria-label={copied ? copiedLabel : copyLabel}
           size="2xs"
           variant="tertiary"
-          // In the header, pushed to its end; otherwise inside the block's own
-          // padding, clear of the first line.
+          // In the header, pushed to its end; otherwise in the corner, in the
+          // lane the body keeps clear for it.
           className={header ? 'ms-auto shrink-0' : 'absolute end-2 top-2'}
           onClick={copy}
         >
@@ -237,11 +237,13 @@ function CodeBlock({
           SIZE_BODY[size ?? 'md'],
           wrap ? 'whitespace-pre-wrap break-words' : 'whitespace-pre',
           lineNumbers && 'flex',
-          // Room for the corner button. Unwrapped, on the first line only —
-          // the rest of the block uses the full width, so a long line is not
-          // indented for nothing. Wrapped, every line could reach the corner,
-          // so the whole column stops short of it.
-          copyable && !header && (wrap ? 'pe-10' : '[&>code]:pe-8')
+          // The lane the corner button stands in. A border, not padding:
+          // padding sits after the content, so it clears the button only once
+          // the reader has scrolled to the end, while a border is outside the
+          // scrollport at every scroll position. Transparent, and a background
+          // is painted to the border edge, so the error tint still reaches the
+          // block's edge.
+          copyable && !header && 'border-e-[2.5rem] border-e-transparent pe-0'
         )}
       >
         {gutter ? (
