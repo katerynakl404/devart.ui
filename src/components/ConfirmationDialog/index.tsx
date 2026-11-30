@@ -46,6 +46,7 @@ interface ConfirmationDialogProps {
   cancelLabel: string;
   icon?: ReactNode;
   bodySlot?: ReactNode;
+  isConfirmDisabled?: boolean;
   isLoading?: boolean;
   variant?: Extract<
     NonNullable<ButtonProps['variant']>,
@@ -72,6 +73,7 @@ function ConfirmationDialog({
   cancelLabel,
   icon,
   bodySlot,
+  isConfirmDisabled = false,
   isLoading = false,
   variant = 'primary',
   isCloseButtonVisible = false,
@@ -82,6 +84,7 @@ function ConfirmationDialog({
   onError,
 }: ConfirmationDialogProps) {
   const descriptionId = useId();
+  const cancelRef = useRef<HTMLButtonElement>(null);
   const confirmRef = useRef<HTMLButtonElement>(null);
 
   const handleOpenChange = (next: boolean) => {
@@ -91,7 +94,7 @@ function ConfirmationDialog({
   };
 
   const handleConfirm = async () => {
-    if (isLoading) return;
+    if (isLoading || isConfirmDisabled) return;
 
     try {
       await onConfirm();
@@ -117,7 +120,9 @@ function ConfirmationDialog({
         closeButtonProps={{ className: 'top-3.5 right-5' }}
         onOpenAutoFocus={(event) => {
           event.preventDefault();
-          confirmRef.current?.focus();
+          // Destructive opens on Cancel, so Enter cannot confirm by accident.
+          const target = variant === 'destructive' ? cancelRef : confirmRef;
+          target.current?.focus();
         }}
         onCloseAutoFocus={(event) => event.preventDefault()}
       >
@@ -144,6 +149,7 @@ function ConfirmationDialog({
             bleed through a padding this surface does not have. */}
         <ModalFooter className="mx-0 mt-0 px-5 py-3.5">
           <Button
+            ref={cancelRef}
             variant="secondary"
             size="sm"
             disabled={isLoading}
@@ -155,6 +161,7 @@ function ConfirmationDialog({
             ref={confirmRef}
             variant={variant}
             size="sm"
+            disabled={isConfirmDisabled && !isLoading}
             isLoading={isLoading}
             onClick={handleConfirm}
           >

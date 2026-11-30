@@ -183,7 +183,8 @@ describe('ConfirmationDialog', () => {
     const confirm = within(dialog).getByRole('button', { name: 'Delete' });
     const cancel = within(dialog).getByRole('button', { name: 'Cancel' });
 
-    await waitFor(() => expect(confirm).toHaveFocus());
+    // Destructive opens on Cancel; while loading Cancel is disabled, so focus
+    // stays on the dialog itself rather than on a button.
     expect(confirm).toHaveAttribute('aria-busy', 'true');
     expect(cancel).toBeDisabled();
 
@@ -204,5 +205,62 @@ describe('ConfirmationDialog', () => {
     expect(props.onOpenChange).not.toHaveBeenCalled();
     expect(props.onCancel).not.toHaveBeenCalled();
     expect(props.onConfirm).not.toHaveBeenCalled();
+  });
+});
+
+describe('ConfirmationDialog initial focus', () => {
+  it('starts on Cancel for destructive, so Enter cannot confirm', async () => {
+    renderDialog({ variant: 'destructive', confirmLabel: 'Delete' });
+    await openDialog();
+
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus()
+    );
+  });
+
+  it('starts on the confirm button for primary', async () => {
+    renderDialog({ variant: 'primary', confirmLabel: 'Delete' });
+    await openDialog();
+
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Delete' })).toHaveFocus()
+    );
+  });
+});
+
+describe('ConfirmationDialog isConfirmDisabled', () => {
+  const openDisabled = async () => {
+    const props = renderDialog({
+      isConfirmDisabled: true,
+      variant: 'destructive',
+      confirmLabel: 'Disconnect',
+    });
+    await openDialog();
+    return props;
+  };
+
+  it('disables only the confirm button', async () => {
+    const { onConfirm } = await openDisabled();
+    const confirm = screen.getByRole('button', { name: 'Disconnect' });
+
+    expect(confirm).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Cancel' })).toBeEnabled();
+
+    fireEvent.click(confirm);
+    expect(onConfirm).not.toHaveBeenCalled();
+  });
+
+  it('still closes through Cancel', async () => {
+    const { onOpenChange } = await openDisabled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
+  });
+
+  it('still closes on Escape', async () => {
+    const { onOpenChange } = await openDisabled();
+
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
   });
 });
