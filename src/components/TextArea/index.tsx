@@ -5,7 +5,7 @@ import { useCallback, useId, useLayoutEffect, useRef } from 'react';
 import { cva, type VariantProps } from '../../lib/cva';
 import { cn } from '../../lib/utils';
 import { FieldLabel } from '../InputGroup/FieldLabel';
-import { getFooterMessage } from './get-footer-message';
+import { getFieldMessage } from '../InputGroup/get-field-message';
 import { TextAreaFooter } from './TextAreaFooter';
 import { useValueLength } from './use-value-length';
 
@@ -137,7 +137,7 @@ export const TextArea = ({
 
   const [length, syncLength] = useValueLength(innerRef, showCount);
 
-  const message = getFooterMessage({
+  const message = getFieldMessage({
     fieldId,
     isInvalid,
     errorText,

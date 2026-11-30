@@ -40,10 +40,14 @@ function InputGroupInput({
   id,
   className,
   ref: refProp,
+  'aria-describedby': ariaDescribedBy,
   ...props
 }: InputProps) {
-  const { size, variant, inputRef, isInvalid, required, inputId } =
+  const { size, variant, inputRef, isInvalid, required, inputId, messageId } =
     useInputGroup();
+
+  const describedBy =
+    [ariaDescribedBy, messageId].filter(Boolean).join(' ') || undefined;
 
   const mergedRef = useCallback(
     (el: HTMLInputElement | null) => {
@@ -68,6 +72,7 @@ function InputGroupInput({
       id={id ?? inputId}
       aria-invalid={isInvalid}
       aria-required={required || undefined}
+      aria-describedby={describedBy}
     />
   );
 }

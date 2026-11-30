@@ -5,6 +5,7 @@ import { cva } from '../../lib/cva';
 import { cn } from '../../lib/utils';
 import { RequiredMark } from '../RequiredMark';
 import { Typography } from '../Typography';
+import { LabelHint } from './LabelHint';
 
 type FieldSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
@@ -44,17 +45,24 @@ export interface FieldLabelProps
    * one product marks what is required, the other marks what is optional.
    */
   required?: boolean;
+  /**
+   * The ⓘ at the end of the row, after the asterisk. It sits OUTSIDE the
+   * `<label>`: the mark carries an accessible name of its own, and inside the
+   * label that name would be read as part of the field's.
+   */
+  hint?: ReactNode;
   children?: ReactNode;
 }
 
 export function FieldLabel({
   size = 'md',
   required = false,
+  hint,
   className,
   children,
   ...props
 }: FieldLabelProps) {
-  return (
+  const label = (
     <Typography
       element="label"
       variant="span"
@@ -66,5 +74,16 @@ export function FieldLabel({
       {children}
       {required ? <RequiredMark /> : null}
     </Typography>
+  );
+
+  if (!hint) {
+    return label;
+  }
+
+  return (
+    <span className="flex items-center gap-2">
+      {label}
+      <LabelHint hint={hint} label={children} />
+    </span>
   );
 }

@@ -1,7 +1,13 @@
 import type { ReactNode } from 'react';
-import type { TextAreaFooterMessage } from './TextAreaFooter';
 
-interface GetFooterMessageParams {
+/** The one line under a field: its guidance, or the error that replaces it. */
+export interface FieldMessageData {
+  id: string;
+  content: ReactNode;
+  tone: 'error' | 'hint';
+}
+
+interface GetFieldMessageParams {
   fieldId: string;
   isInvalid: boolean;
   errorText?: string;
@@ -9,12 +15,12 @@ interface GetFooterMessageParams {
 }
 
 /** An error takes the hint's place. */
-export const getFooterMessage = ({
+export const getFieldMessage = ({
   fieldId,
   isInvalid,
   errorText,
   hintText,
-}: GetFooterMessageParams): TextAreaFooterMessage | undefined => {
+}: GetFieldMessageParams): FieldMessageData | undefined => {
   if (isInvalid && errorText) {
     return { id: `${fieldId}-error`, content: errorText, tone: 'error' };
   }

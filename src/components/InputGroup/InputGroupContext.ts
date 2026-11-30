@@ -13,6 +13,8 @@ const InputGroupContext = createContext<{
   errorText?: string;
   required: boolean;
   inputId?: string;
+  /** The id of the line under the field, for the input's `aria-describedby`. */
+  messageId?: string;
 }>({
   size: 'md',
   variant: 'outline',
@@ -21,6 +23,7 @@ const InputGroupContext = createContext<{
   errorText: undefined,
   required: false,
   inputId: undefined,
+  messageId: undefined,
 });
 
 const useInputGroup = () => {

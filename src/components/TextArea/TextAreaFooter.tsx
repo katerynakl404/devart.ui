@@ -1,15 +1,9 @@
-import type { ReactNode } from 'react';
-import { Typography } from '../Typography';
+import { FieldMessage } from '../InputGroup/FieldMessage';
+import type { FieldMessageData } from '../InputGroup/get-field-message';
 import { TextAreaCount } from './TextAreaCount';
 
-export interface TextAreaFooterMessage {
-  id: string;
-  content: ReactNode;
-  tone: 'error' | 'hint';
-}
-
 interface TextAreaFooterProps {
-  message?: TextAreaFooterMessage;
+  message?: FieldMessageData;
   countId?: string;
   length: number;
   limit?: number;
@@ -27,21 +21,9 @@ export const TextAreaFooter = ({
     return null;
   }
 
-  const isError = message?.tone === 'error';
-
   return (
     <div className="flex items-start justify-between gap-4">
-      {message && (
-        <Typography
-          id={message.id}
-          variant="span"
-          weight={isError ? 'medium' : 'normal'}
-          textColor={isError ? 'destructive' : 'secondary'}
-          className="min-w-0 flex-1 text-xs"
-        >
-          {message.content}
-        </Typography>
-      )}
+      {message && <FieldMessage message={message} className="min-w-0 flex-1" />}
 
       {countId && (
         <TextAreaCount

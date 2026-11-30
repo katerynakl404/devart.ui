@@ -1,10 +1,11 @@
 'use client';
 
-import { type ComponentProps, type ReactNode, useRef } from 'react';
+import { type ComponentProps, type ReactNode, useId, useRef } from 'react';
 import { cva, type VariantProps } from '../../lib/cva';
 import { cn } from '../../lib/utils';
-import { Typography } from '../Typography';
 import { FieldLabel } from './FieldLabel';
+import { FieldMessage } from './FieldMessage';
+import { getFieldMessage } from './get-field-message';
 import { InputGroupAction } from './InputGroupAction';
 import {
   InputGroupAddon,
@@ -54,7 +55,14 @@ interface InputGroupProps
     VariantProps<typeof inputGroupVariants> {
   isInvalid?: boolean;
   errorText?: string;
+  /** Guidance under the field; an error takes its place. */
+  hintText?: ReactNode;
   label?: ReactNode;
+  /**
+   * The ⓘ after the label and its asterisk. A string becomes the library's own
+   * mark with that string as its tooltip; a node is drawn as given.
+   */
+  labelHint?: ReactNode;
   /** Marks the label with an asterisk and sets `aria-required` on the input. */
   required?: boolean;
   inputId?: string;
@@ -71,14 +79,24 @@ function InputGroup({
   variant = 'outline',
   isInvalid = false,
   errorText,
+  hintText,
   label,
+  labelHint,
   required = false,
   inputId,
   ...props
 }: InputGroupProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const generatedId = useId();
   const resolvedSize = size ?? 'md';
   const resolvedVariant = variant ?? 'outline';
+
+  const message = getFieldMessage({
+    fieldId: inputId ?? generatedId,
+    isInvalid,
+    errorText,
+    hintText,
+  });
 
   return (
     <InputGroupContext.Provider
@@ -90,11 +108,17 @@ function InputGroup({
         errorText,
         required,
         inputId,
+        messageId: message?.id,
       }}
     >
       <div className="flex w-full flex-col gap-1">
-        {label ? (
-          <FieldLabel size={resolvedSize} required={required} htmlFor={inputId}>
+        {label || labelHint ? (
+          <FieldLabel
+            size={resolvedSize}
+            required={required}
+            hint={labelHint}
+            htmlFor={inputId}
+          >
             {label}
           </FieldLabel>
         ) : null}
@@ -140,15 +164,7 @@ function InputGroup({
           {...props}
         />
 
-        {isInvalid && errorText && (
-          <Typography
-            variant="span"
-            textColor="destructive"
-            className="font-medium text-fb-red-text text-xs"
-          >
-            {errorText}
-          </Typography>
-        )}
+        {message ? <FieldMessage message={message} /> : null}
       </div>
     </InputGroupContext.Provider>
   );

@@ -70,5 +70,49 @@ keeps field focus neutral for Input, TextArea and InputGroup. Hover is suppresse
 disabled, so the states never stack into a muddier border.
 
 `aria-invalid` is a first-class variant here: set it on the input and the error
-treatment applies. Pair it with a message in `body12` at `textColor="secondary"`
-— or the feedback red when the message *is* the error.
+treatment applies.
+
+## The line under the field
+
+`hintText` is the guidance, `errorText` the error that replaces it while
+`isInvalid`. The field draws one of them, never both, and the one it draws is
+the input's `aria-describedby` — so the words are announced with the field
+rather than read as loose text beside it. `TextArea` takes the same two props
+and hangs the line beside its counter.
+
+```jsx
+<InputGroup label="Email" hintText="We'll use it for sign-in alerts only.">
+  <InputGroupInput type="email" />
+</InputGroup>
+```
+
+Write the hint as guidance a reader needs before typing — a format, a limit,
+what the value is used for. A hint that only repeats the label is noise under
+every field in the form.
+
+## The mark beside the label
+
+`labelHint` is the ⓘ at the end of the label row, after the asterisk, so a
+required field reads `Host * ⓘ`. A string is its tooltip and the component owns
+the glyph, its tone and its accessible name (`About <label>`):
+
+```jsx
+<InputGroup
+  label="Host"
+  labelHint="The server that accepts the connection, without the port."
+  required
+>
+  <InputGroupInput placeholder="db.example.com" />
+</InputGroup>
+```
+
+Pass a node instead to draw your own mark; it is rendered as given, at the same
+place in the row. The mark sits **outside** the `<label>` — it carries a name of
+its own, and inside the label that name would be read out as part of the
+field's. The field needs a `TooltipProvider` above it, like every tooltip in the
+kit.
+
+The mark and the line under the field are independent: a field may have either,
+both, or neither, and an error still replaces the line. Put a short aside in the
+mark and the thing every reader needs in `hintText` — guidance nobody opens is
+guidance nobody reads.
