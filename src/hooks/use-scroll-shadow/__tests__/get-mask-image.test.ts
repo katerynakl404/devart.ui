@@ -29,6 +29,16 @@ describe('getMaskImage', () => {
     expect(getMaskImage('vertical', 24, true, true)).toContain('to bottom');
   });
 
+  it('takes a length per end, never past the size (§198)', () => {
+    expect(getMaskImage('vertical', 40, 0, 12)).toBe(
+      'linear-gradient(to bottom, black, black calc(100% - 12px), transparent)'
+    );
+    expect(getMaskImage('vertical', 40, 8, 90)).toBe(
+      'linear-gradient(to bottom, transparent, black 8px, black calc(100% - 40px), transparent)'
+    );
+    expect(getMaskImage('vertical', 40, 0, 0)).toBe('');
+  });
+
   it('places the stops at the requested size', () => {
     expect(getMaskImage('horizontal', 12, true, true)).toContain('black 12px');
     expect(getMaskImage('horizontal', 12, true, true)).toContain(

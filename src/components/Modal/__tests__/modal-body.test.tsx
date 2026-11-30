@@ -30,6 +30,79 @@ describe('ModalBody', () => {
   });
 });
 
+/**
+ * §198 — the gap above the footer belongs inside the scrolling body, so what
+ * scrolls passes under the footer's divider instead of being cut a gap above
+ * it. Measured: jsdom computes inline styles and simple class rules, so the
+ * footer's margin and the body's own padding are set that way here.
+ */
+describe('ModalBody — the footer’s gap moves inside', () => {
+  it('takes the next element’s top margin as padding, its margin pulled back', () => {
+    render(
+      <div>
+        <ModalBody>body</ModalBody>
+        <div style={{ marginTop: '16px' }}>footer</div>
+      </div>
+    );
+    const el = screen.getByText('body');
+    expect(el.style.paddingBottom).toBe('16px');
+    expect(el.style.marginBottom).toBe('-16px');
+  });
+
+  it('adds the gap to the body’s own bottom padding', () => {
+    const sheet = document.createElement('style');
+    sheet.textContent = '.pb-5 { padding-bottom: 20px; }';
+    document.head.append(sheet);
+    try {
+      render(
+        <div>
+          <ModalBody className="pb-5">body</ModalBody>
+          <div style={{ marginTop: '16px' }}>footer</div>
+        </div>
+      );
+      const el = screen.getByText('body');
+      expect(el.style.paddingBottom).toBe('36px');
+      expect(el.style.marginBottom).toBe('-16px');
+    } finally {
+      sheet.remove();
+    }
+  });
+
+  it('moves nothing when the footer has no gap (ConfirmationDialog’s mt-0)', () => {
+    render(
+      <div>
+        <ModalBody>body</ModalBody>
+        <div style={{ marginTop: '0px' }}>footer</div>
+      </div>
+    );
+    const el = screen.getByText('body');
+    expect(el.style.paddingBottom).toBe('');
+    expect(el.style.marginBottom).toBe('');
+  });
+
+  it('moves nothing with nothing after it', () => {
+    render(
+      <div>
+        <ModalBody>body</ModalBody>
+      </div>
+    );
+    const el = screen.getByText('body');
+    expect(el.style.marginBottom).toBe('');
+  });
+
+  it('leaves a caller’s own inline bottom padding alone', () => {
+    render(
+      <div>
+        <ModalBody style={{ paddingBottom: '8px' }}>body</ModalBody>
+        <div style={{ marginTop: '16px' }}>footer</div>
+      </div>
+    );
+    const el = screen.getByText('body');
+    expect(el.style.paddingBottom).toBe('8px');
+    expect(el.style.marginBottom).toBe('');
+  });
+});
+
 describe('SheetBody', () => {
   it('reaches over SheetContent’s p-6 by default, on the system’s thin bar', () => {
     render(<SheetBody>body</SheetBody>);
