@@ -20,9 +20,12 @@ const isRecipe = (value: unknown): value is Recipe =>
 
 const modules = import.meta.glob<Record<string, unknown>>(
   [
-    '../components/**/*.tsx',
+    // `.ts` too: a recipe shared by two components lives in a module of
+    // its own, and one the snapshot cannot see is one nothing guards.
+    '../components/**/*.{ts,tsx}',
     '!../components/**/*.stories.tsx',
-    '!../components/**/*.test.tsx',
+    '!../components/**/*.test.{ts,tsx}',
+    '!../components/**/__tests__/**',
   ],
   { eager: true }
 );

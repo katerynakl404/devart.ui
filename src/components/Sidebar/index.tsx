@@ -3,13 +3,6 @@
 import type { ComponentProps } from 'react';
 import { cn } from '../../lib/utils';
 import { Sheet, SheetContent } from '../Sheet';
-import {
-  SidebarPromo,
-  SidebarStat,
-  type SidebarStatProps,
-  SidebarUser,
-  type SidebarUserProps,
-} from './SidebarAccount';
 import { SidebarChatItem, type SidebarChatItemProps } from './SidebarChatItem';
 import { SidebarContent } from './SidebarContent';
 import { SidebarFooter } from './SidebarFooter';
@@ -47,6 +40,7 @@ import {
   sidebarPanelHeaderSlotClassName,
   sidebarPanelHeaderTriggerSlotClassName,
 } from './SidebarPanelHeader';
+import { SidebarPromo } from './SidebarPromo';
 import {
   type SidebarContextProps,
   SidebarProvider,
@@ -54,7 +48,9 @@ import {
 } from './SidebarProvider';
 import { SidebarRail, type SidebarRailProps } from './SidebarRail';
 import { SidebarSection, type SidebarSectionProps } from './SidebarSection';
+import { SidebarStat, type SidebarStatProps } from './SidebarStat';
 import { SidebarTrigger, type SidebarTriggerProps } from './SidebarTrigger';
+import { SidebarUser, type SidebarUserProps } from './SidebarUser';
 import {
   type DefaultLink,
   isNavigationGroup,

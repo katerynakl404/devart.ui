@@ -1,7 +1,13 @@
 'use client';
 
 import { Check, ChevronDown, X } from 'lucide-react';
-import { type KeyboardEvent, type ReactNode, useRef, useState } from 'react';
+import {
+  Fragment,
+  type KeyboardEvent,
+  type ReactNode,
+  useRef,
+  useState,
+} from 'react';
 import { cva } from '../../lib/cva';
 import { cn, focusRing } from '../../lib/utils';
 import { Button } from '../Button';
@@ -217,32 +223,20 @@ const FilterMenu = ({
       >
         {tree
           ? options.map((o, i) => (
-              <FilterMenuGroup
-                key={o.value}
-                first={i === 0 && !o.icon && !o.children?.length}
-              >
+              <Fragment key={o.value}>
                 {item(o, false)}
                 {(o.children ?? []).map((c) => item(c, true))}
-              </FilterMenuGroup>
+                {/* The first plain option of a tree ("All") stands apart from
+                    the groups by a rule. */}
+                {i === 0 && !o.icon && !o.children?.length ? (
+                  <DropdownMenuSeparator />
+                ) : null}
+              </Fragment>
             ))
           : options.map((o) => item(o, false))}
       </DropdownMenuContent>
     </DropdownMenu>
   );
 };
-
-/* the first plain option of a tree ("All") stands apart from the groups by a rule */
-const FilterMenuGroup = ({
-  first,
-  children,
-}: {
-  first: boolean;
-  children: ReactNode;
-}) => (
-  <>
-    {children}
-    {first ? <DropdownMenuSeparator /> : null}
-  </>
-);
 
 export { FilterMenu };

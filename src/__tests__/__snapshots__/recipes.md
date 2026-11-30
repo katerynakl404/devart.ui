@@ -1179,6 +1179,17 @@ size=sm
 size=xs
   flex items-center gap-1
 
+## components/Pagination/size.ts — paginationBoxVariants
+
+defaultVariants: size=sm
+
+(defaults)
+  size-8
+size=sm
+  size-8
+size=xs
+  size-6
+
 ## components/PasswordInput/index.tsx — passwordToggleVariants
 
 defaultVariants: size=md
@@ -1536,6 +1547,11 @@ activatable=true
   flex h-8 items-center gap-2 rounded-md px-2 font-medium text-ink-secondary text-sm text-start transition-colors duration-fast hover:bg-state-hover active:bg-state-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card group-data-[collapsible=icon]:size-7 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0 data-[status=active]:bg-state-pressed data-[status=active]:text-ink-body aria-[current=page]:bg-state-pressed aria-[current=page]:text-ink-body
 activatable=false
   flex h-8 items-center gap-2 rounded-md px-2 font-medium text-ink-secondary text-sm text-start transition-colors duration-fast hover:bg-state-hover active:bg-state-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card group-data-[collapsible=icon]:size-7 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0
+
+## components/Sidebar/footer-row.ts — sidebarFooterRowVariants
+
+(defaults)
+  flex w-full items-center rounded-md text-left transition-colors duration-fast pressed:bg-state-pressed hover:bg-state-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card
 
 ## components/Skeleton/index.tsx — skeletonVariants
 
@@ -2133,7 +2149,7 @@ measuring=true
 measuring=false
   fixed z-[calc(var(--spotlight-z)+2)] max-w-[calc(100vw-1.5rem)] [transition:top_var(--spotlight-move),left_var(--spotlight-move)] focus:outline-none motion-reduce:transition-none [@media(max-width:640px)]:!left-3 [@media(max-width:640px)]:right-3 [@media(max-width:640px)]:!top-auto [@media(max-width:640px)]:bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] [@media(max-width:640px)]:w-auto [@media(max-width:640px)]:max-w-none [@media(max-width:640px)]:[&>[data-slot=guide-card-arrow]]:hidden
 
-## components/Tree/index.tsx — treeItemVariants
+## components/Tree/TreeItem.tsx — treeItemVariants
 
 defaultVariants: variant=default, expandable=false
 

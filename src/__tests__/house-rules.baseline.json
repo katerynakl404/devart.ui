@@ -51,9 +51,6 @@
   "components/File/index.tsx": {
     "active-variant": 1
   },
-  "components/FilterMenu/index.tsx": {
-    "components-per-file": 2
-  },
   "components/Foundations/index.tsx": {
     "components-per-file": 14
   },
@@ -81,9 +78,6 @@
   "components/Sheet/index.tsx": {
     "components-per-file": 7
   },
-  "components/Sidebar/SidebarAccount.tsx": {
-    "components-per-file": 3
-  },
   "components/Sidebar/SidebarChatItem.tsx": {
     "active-variant": 1
   },
@@ -104,9 +98,6 @@
   "components/Skeleton/index.tsx": {
     "conditional-class": 1
   },
-  "components/StatusView/index.tsx": {
-    "components-per-file": 3
-  },
   "components/Table/TableHead.tsx": {
     "components-per-file": 2
   },
@@ -118,8 +109,5 @@
   },
   "components/Toggle/index.tsx": {
     "active-variant": 8
-  },
-  "components/Tree/index.tsx": {
-    "components-per-file": 3
   }
 }
