@@ -567,7 +567,7 @@ variant=outline
 variant=row
   group/card transition-[border,shadow] duration-slow group/row flex flex-row items-center gap-3 px-4 py-3 cursor-pointer select-none bg-surface-card font-medium text-ink-body text-sm border border-stroke/45 shadow-rest transition duration-base ease-out hover:border-card-border-hover hover:bg-state-hover hover:shadow-card-hover [&:has([data-state=open])]:border-card-border-hover [&:has([data-state=open])]:bg-state-hover [&:has([data-state=open])]:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-page [&:active:not(:has(button:active)):not(:has([data-state=open]))]:scale-[.99] rounded-lg inline-flex w-auto
 variant=elevated
-  group/card transition-[border,shadow] duration-slow flex flex-col gap-3 p-4 bg-surface-card border border-stroke shadow-rest text-ink-body transition-[box-shadow,border-color,transform] duration-base hover:-translate-y-0.5 hover:border-card-lift-border hover:shadow-lift-hover rounded-lg inline-flex w-auto
+  group/card transition-[border,shadow] duration-slow flex flex-col gap-3 p-4 bg-surface-card border border-stroke shadow-rest text-ink-body transition-[box-shadow,border-color,transform] duration-base hover:border-card-lift-border hover:shadow-lift-hover hover:-translate-y-0.5 rounded-lg inline-flex w-auto
 variant=ghost
   group/card transition-[border,shadow] duration-slow flex flex-col gap-3 p-4 cursor-pointer items-center justify-center border border-ink-secondary/35 border-dashed bg-transparent text-center hover:border-ink-secondary/55 hover:bg-state-hover rounded-lg inline-flex w-auto
 rounded=none
@@ -774,7 +774,7 @@ isExternal=false
 
 ## components/File/index.tsx — fileVariants
 
-defaultVariants: variant=default, size=md, rounded=sm
+defaultVariants: variant=default, size=md, rounded=sm, isLoading=false, isError=false, interactive=false
 
 (defaults)
   flex min-w-0 items-center justify-between gap-2 border border-stroke bg-surface-card min-h-9 px-2 py-1 text-sm rounded-sm
@@ -792,6 +792,18 @@ size=lg
   flex min-w-0 items-center justify-between gap-2 border border-stroke bg-surface-card min-h-10 px-2 py-1 text-sm rounded-sm
 size=xl
   flex min-w-0 items-center justify-between gap-2 border border-stroke bg-surface-card min-h-11 px-2 py-1 text-sm rounded-sm
+isLoading=true
+  flex min-w-0 items-center justify-between gap-2 border border-stroke bg-surface-card min-h-9 px-2 py-1 text-sm pointer-events-none rounded-sm
+isLoading=false
+  flex min-w-0 items-center justify-between gap-2 border border-stroke bg-surface-card min-h-9 px-2 py-1 text-sm rounded-sm
+isError=true
+  flex min-w-0 items-center justify-between gap-2 border border-stroke bg-surface-card min-h-9 px-2 py-1 text-sm border-fb-red/20 bg-fb-red/5 ring-fb-red/20 [&_svg]:text-fb-red-text/75 rounded-sm
+isError=false
+  flex min-w-0 items-center justify-between gap-2 border border-stroke bg-surface-card min-h-9 px-2 py-1 text-sm rounded-sm
+interactive=true
+  flex min-w-0 items-center justify-between gap-2 border border-stroke bg-surface-card min-h-9 px-2 py-1 text-sm has-[[data-slot=file-action]:focus-visible]:ring-2 has-[[data-slot=file-action]:focus-visible]:ring-focus-ring-brand has-[[data-slot=file-action]:focus-visible]:ring-offset-2 rounded-sm
+interactive=false
+  flex min-w-0 items-center justify-between gap-2 border border-stroke bg-surface-card min-h-9 px-2 py-1 text-sm rounded-sm
 rounded=none
   flex min-w-0 items-center justify-between gap-2 border border-stroke bg-surface-card min-h-9 px-2 py-1 text-sm rounded-none
 rounded=sm
@@ -806,6 +818,8 @@ rounded=xl
   flex min-w-0 items-center justify-between gap-2 border border-stroke bg-surface-card min-h-9 px-2 py-1 text-sm rounded-xl
 rounded=full
   flex min-w-0 items-center justify-between gap-2 border border-stroke bg-surface-card min-h-9 px-2 py-1 text-sm rounded-full
+compound[0] interactive=true, isError=false
+  flex min-w-0 items-center justify-between gap-2 border border-stroke bg-surface-card min-h-9 px-2 py-1 text-sm has-[[data-slot=file-action]:focus-visible]:ring-2 has-[[data-slot=file-action]:focus-visible]:ring-focus-ring-brand has-[[data-slot=file-action]:focus-visible]:ring-offset-2 rounded-sm transition-colors duration-fast hover:bg-state-hover has-[[data-slot=file-action]:active]:bg-state-pressed
 
 ## components/GuideCard/GuideCard.tsx — guideCardVariants
 
@@ -941,11 +955,11 @@ compound[2] size=xs, rounded=md
 defaultVariants: disabled=false
 
 (defaults)
-  group/icon-card relative isolate h-32 flex flex-col items-center justify-center gap-2 overflow-hidden p-4 [contain-intrinsic-size:auto_8rem] [content-visibility:auto] transition-[box-shadow,border-color,transform] duration-base hover:-translate-y-px hover:border-card-lift-border hover:shadow-lift-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-surface-page cursor-pointer
+  group/icon-card relative isolate h-32 flex flex-col items-center justify-center gap-2 overflow-hidden p-4 [contain-intrinsic-size:auto_8rem] [content-visibility:auto] transition-[box-shadow,border-color,transform] duration-base hover:border-card-lift-border hover:shadow-lift-hover hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-surface-page cursor-pointer
 disabled=true
-  group/icon-card relative isolate h-32 flex flex-col items-center justify-center gap-2 overflow-hidden p-4 [contain-intrinsic-size:auto_8rem] [content-visibility:auto] transition-[box-shadow,border-color,transform] duration-base hover:-translate-y-px hover:border-card-lift-border hover:shadow-lift-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-surface-page cursor-not-allowed opacity-disabled hover:translate-y-0 hover:border-stroke hover:shadow-rest
+  group/icon-card relative isolate h-32 flex flex-col items-center justify-center gap-2 overflow-hidden p-4 [contain-intrinsic-size:auto_8rem] [content-visibility:auto] transition-[box-shadow,border-color,transform] duration-base hover:border-card-lift-border hover:shadow-lift-hover hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-surface-page cursor-not-allowed opacity-disabled hover:translate-y-0 hover:border-stroke hover:shadow-rest
 disabled=false
-  group/icon-card relative isolate h-32 flex flex-col items-center justify-center gap-2 overflow-hidden p-4 [contain-intrinsic-size:auto_8rem] [content-visibility:auto] transition-[box-shadow,border-color,transform] duration-base hover:-translate-y-px hover:border-card-lift-border hover:shadow-lift-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-surface-page cursor-pointer
+  group/icon-card relative isolate h-32 flex flex-col items-center justify-center gap-2 overflow-hidden p-4 [contain-intrinsic-size:auto_8rem] [content-visibility:auto] transition-[box-shadow,border-color,transform] duration-base hover:border-card-lift-border hover:shadow-lift-hover hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-surface-page cursor-pointer
 
 ## components/IconHint/index.tsx — iconHintVariants
 
@@ -1994,6 +2008,17 @@ width=md
 width=lg
   h-9 px-4 py-0 align-middle [[data-density=compact]_&]:h-7 whitespace-nowrap text-left [[data-layout=fixed]_&]:overflow-hidden [[data-layout=fixed]_&]:text-ellipsis font-medium text-ink-secondary text-xs leading-4 [&:has([role=checkbox])]:pe-0 w-[20%]
 
+## components/Table/index.tsx — tableVariants
+
+defaultVariants: layout=auto
+
+(defaults)
+  caption-bottom text-sm w-auto min-w-full
+layout=fixed
+  caption-bottom text-sm w-full table-fixed
+layout=auto
+  caption-bottom text-sm w-auto min-w-full
+
 ## components/Tabs/TabsTrigger.tsx — tabsTriggerVariants
 
 defaultVariants: size=md
@@ -2110,7 +2135,7 @@ measuring=false
 
 ## components/Tree/index.tsx — treeItemVariants
 
-defaultVariants: variant=default
+defaultVariants: variant=default, expandable=false
 
 (defaults)
   flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1 border-stroke border-b py-1 last:border-b-transparent hover:bg-tbl-row-hover
@@ -2118,6 +2143,10 @@ variant=default
   flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1 border-stroke border-b py-1 last:border-b-transparent hover:bg-tbl-row-hover
 variant=head
   flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1 border-stroke border-b py-1 last:border-b-transparent bg-surface-card2
+expandable=true
+  flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1 border-stroke border-b py-1 last:border-b-transparent hover:bg-tbl-row-hover cursor-pointer
+expandable=false
+  flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1 border-stroke border-b py-1 last:border-b-transparent hover:bg-tbl-row-hover
 
 ## components/Typography/index.tsx — typographyVariants
 
