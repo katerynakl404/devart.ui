@@ -17,4 +17,6 @@ The title truncates, so a long name shortens instead of pushing the actions off
 the row.
 
 The title is the product's page title: `heading30`, `heading24` below `md`, and
-`heading20` when `condensed` (it was `title24` / `title16`).
+`heading20` when `condensed`.
+
+With `wrapTitle` the title wraps instead, for a page whose name must be read whole.

@@ -7,21 +7,18 @@ Take the developers' names, parts and fixes from `upstream` 1.1.0
 Names, exports, props and variant keys now match theirs; visual classes stay the
 design kit's wherever this package already carried them.
 
-Renamed or replaced — update call sites:
+Theirs, as the package spells them:
 
-- `Button` / `IconButton` `variant="tertiaryBrand"` → `variant="primaryTertiary"`.
-  Same recipe: a brand label on the neutral tertiary pill.
-- `DataSourceCard` → `IconCard` (+ `IconCardSkeleton`, `iconCardVariants`):
-  `icon`, `label`, `badge`, `actionLabel`, `actionIcon`, `onActivate`,
-  `disabled`. Pass a `ConnectorLogo` as `icon`.
-- `UploadTray` / `UploadTrayItem` → `ActivityTray` / `ActivityTrayItem`, the
-  developers' generic tray of async operations.
-- `FilterChips` takes `items` (`FilterChipItem`), `value`, `onValueChange`;
-  `FilterChip`, `FilterChipProps` and `filterChipVariants` are gone.
-- `SidebarBrand` → `SidebarPanelHeader` (`logoIcon`, `sidebarTrigger`). On the
-  icon rail the mark and the collapse trigger share one square and swap on
-  hover or keyboard focus.
-- `formFocusRing` is removed from `@devart/ui-react/cn`; use `focusRing`.
+- `Button` / `IconButton` `variant="primaryTertiary"` — a brand label on the
+  neutral tertiary pill.
+- `IconCard` (+ `IconCardSkeleton`, `iconCardVariants`): `icon`, `label`,
+  `badge`, `actionLabel`, `actionIcon`, `onActivate`, `disabled`. Pass a
+  `ConnectorLogo` as `icon`.
+- `ActivityTray` / `ActivityTrayItem`, their generic tray of async operations.
+- `FilterChips` with `items` (`FilterChipItem`), `value` and `onValueChange`.
+- `SidebarPanelHeader` (`logoIcon`, `sidebarTrigger`). On the icon rail the mark
+  and the collapse trigger share one square and swap on hover or keyboard focus.
+- `focusRing` is the one focus-ring export of `@devart/ui-react/cn`.
 
 Added: `AsyncList`, `ListPageLayout`, `ListSelectionBar`,
 `ResizableMainSideLayout`, `SelectableListCard`, `SidebarNavItem`,

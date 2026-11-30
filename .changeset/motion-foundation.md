@@ -2,7 +2,7 @@
 '@devart/ui-react': patch
 ---
 
-The motion tokens get a page, and `Counter` shows both of its sizes.
+The motion tokens get a page.
 
 `Foundations/Motion` is new. The durations, the reading window behind an undo, and the four list
 movements — each one replayable, because a motion recipe shown as a number is a number: the only

@@ -24,3 +24,7 @@ given and a button otherwise.
 
 The hover hangs on the root (`group/promo-card`), not on the link, so it holds while the pointer
 is on the dismiss — a sibling laid over the link's corner (§116).
+
+The focus ring is the package's ring recipe — an earlier `shadow-focus` named a utility the
+preset does not generate, so nothing drew. The dismiss is the shared `IconButton` tertiary `2xs`,
+and the padding is the kit's 10/12.

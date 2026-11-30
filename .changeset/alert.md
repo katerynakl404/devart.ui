@@ -33,6 +33,28 @@ Two deliberate departures, both recorded so they are not "corrected" later:
 There is no `brand` variant: with info on Tertiary the two would be the same teal
 a shade apart.
 
+**Two sizes, because the component does two jobs and they do not want the same
+type.** Tucked inside another surface — a queue band, a card — an Alert is a
+footnote and reads at 12. Standing on a page, above a table, speaking about the
+whole screen, it occupies a full row, and 12px there is a whisper from something
+large. Saying that with `titleClassName` and `descriptionClassName` puts the type
+scale back in the page. `size="sm" | "md"`, default `sm`: the footnote is the
+common case, and the component is drawn for it first.
+
+| | sm | md |
+|---|---|---|
+| Title | `text-xs leading-4` | `text-sm leading-5` |
+| Description | `text-xs leading-4` | `text-sm leading-5` |
+| Glyph | 16px | 20px — stroke 2 at both, `glyphStroke` |
+| Padding / gap | `px-3 py-2.5` · `gap-2.5` | `px-3.5 py-3` · `gap-3` |
+| Title → description gap | 2px | 2px — the line boxes carry their own leading |
+
+Every rung moves together — type, glyph, padding and gap — so `md` is a size, not
+an Alert with a bigger font. The glyph box equals the title's line box at both
+sizes, which is what aligns them. `sm`'s inset is 10/12 (`px-3 py-2.5`), the box
+the Insightis kit has shipped since the component was first copied there, so the
+two systems agree on the Alert box token for token at both sizes.
+
 **Token changes that reach every consumer, not just Alert:**
 
 - **New `--fb-info`**, the fourth feedback colour beside Red, Attention and

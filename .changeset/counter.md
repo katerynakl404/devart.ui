@@ -26,3 +26,6 @@ light / 14.49:1 dark at rest.
 Introduced because the same object had grown twice in a consumer — once as the order
 number on a queued message, once as the per-chat count in the sidebar — as a 20px
 circle in one place and a padded pill in the other.
+
+Two sizes, `md` (20px, `text-xs`) and `sm` (16px, `text-xxs`), each shown in the catalogue beside
+the thing it is sized against — a size is only right relative to its neighbour.
