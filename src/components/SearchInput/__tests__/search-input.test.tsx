@@ -7,7 +7,7 @@ import {
 } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { TooltipProvider } from '../../Tooltip';
-import { SearchInput } from '../index';
+import { SearchInput, SearchInputWithResults } from '../index';
 
 type Props = ComponentProps<typeof SearchInput>;
 
@@ -125,13 +125,17 @@ describe('SearchInput', () => {
       { id: 'p3', label: 'Maria Kovalenko' },
     ];
 
-    const Directory = (props: Partial<Props>) => {
+    // The results list is its own component since the developers split it
+    // (one component, one job): SearchInput no longer takes `results`.
+    type ResultsProps = ComponentProps<typeof SearchInputWithResults>;
+
+    const Directory = (props: Partial<ResultsProps>) => {
       const [value, setValue] = useState('');
       const results = PEOPLE.filter((p) =>
         p.label.toLowerCase().includes(value.trim().toLowerCase())
       );
       return (
-        <SearchInput
+        <SearchInputWithResults
           placeholder="Search users…"
           emptyText="No user matches"
           {...props}

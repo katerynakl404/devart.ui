@@ -1,6 +1,7 @@
 'use client';
 
 import { X } from 'lucide-react';
+import { isButtonKey } from '../../lib/button-keyboard';
 import { InputGroupAction } from '../InputGroup';
 import { useInputGroup } from '../InputGroup/InputGroupContext';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../Tooltip';
@@ -29,6 +30,9 @@ function SearchInputClearButton({
           onClick={() => {
             onClear();
             inputRef?.current?.focus();
+          }}
+          onKeyDown={(event) => {
+            if (isButtonKey(event.key)) event.stopPropagation();
           }}
         >
           <X aria-hidden />

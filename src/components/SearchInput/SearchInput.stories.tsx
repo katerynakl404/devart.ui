@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { type ComponentProps, useMemo, useState } from 'react';
-import { expect, fn, waitFor, within } from 'storybook/test';
+import { type ComponentProps, useState } from 'react';
+import { expect, fn, within } from 'storybook/test';
 import { TooltipProvider } from '../Tooltip';
-import { Typography } from '../Typography';
 import { SearchInput } from './index';
 
 /**
@@ -14,12 +13,7 @@ import { SearchInput } from './index';
  *
  * The clear button carries a tooltip, so a `TooltipProvider` must sit above it.
  *
- * With `results` it also offers what matches, in a short list that opens only
- * while something is typed — no chevron, since there is no whole list to
- * browse — at most seven and a half rows, picked with the
- * pointer or the keys; picking puts the name in the field and calls
- * `onSelect`. The caller matches; the field shows what it is given, or
- * `emptyText`.
+ * To offer matches under the field, use `SearchInputWithResults`.
  */
 const meta = {
   title: 'Compositions/SearchInput',
@@ -44,10 +38,6 @@ const meta = {
     value: { control: false },
     onValueChange: { control: false },
     onClear: { control: false },
-    onSelect: { control: false },
-    results: { control: false },
-    getResultLabel: { control: false },
-    renderResult: { control: false },
     ref: { control: false, table: { disable: true } },
   },
   decorators: [
@@ -165,92 +155,4 @@ export const Sizes: Story = {
       ))}
     </div>
   ),
-};
-
-const PEOPLE = [
-  'Anna Shevchenko',
-  'BI & Reporting Analysts',
-  'David Miller',
-  'External Contractors, Data Migration 2026',
-  'Finance & Accounting, EMEA',
-  'Iryna Bondar',
-  'John Doe',
-  'Maria Kovalenko',
-  'Oleh Fesenko',
-  'Platform Engineering',
-  'Sales Operations',
-  'Taras Melnyk',
-].map((name, i) => ({ id: `p${i}`, label: name }));
-
-/** A search that offers matches — anyone in a directory, found by name. */
-export const WithResults: Story = {
-  args: {
-    placeholder: 'Search users and groups…',
-    emptyText: 'No user or group matches',
-    size: 'md',
-  },
-  render: (args) => {
-    const [value, setValue] = useState('');
-    const [picked, setPicked] = useState<string | null>(null);
-    const results = useMemo(
-      () =>
-        PEOPLE.filter((p) =>
-          p.label.toLowerCase().includes(value.trim().toLowerCase())
-        ),
-      [value]
-    );
-    return (
-      <div className="flex w-96 flex-col gap-3">
-        <SearchInput
-          {...args}
-          value={value}
-          onValueChange={(next) => {
-            setValue(next);
-            args.onValueChange?.(next);
-          }}
-          onClear={() => {
-            setValue('');
-            setPicked(null);
-            args.onClear?.();
-          }}
-          results={results}
-          onSelect={(p) => setPicked(p.label)}
-        />
-        <Typography variant="p" textColor="secondary">
-          {picked ? `Showing ${picked}` : 'Type a name. Try “a”.'}
-        </Typography>
-      </div>
-    );
-  },
-  play: async ({ canvas, userEvent }) => {
-    const page = within(document.body);
-    const field = canvas.getByPlaceholderText('Search users and groups…');
-
-    await userEvent.click(field);
-    await expect(page.queryByRole('listbox')).not.toBeInTheDocument();
-
-    await userEvent.type(field, 'a');
-    const list = await page.findByRole('listbox');
-    const [row] = within(list).getAllByRole('option');
-    await expect(list.clientHeight / (row?.offsetHeight ?? 1)).toBeLessThan(8);
-    await expect(list.scrollHeight).toBeGreaterThan(list.clientHeight);
-
-    await userEvent.keyboard('{ArrowDown}{Enter}');
-    await expect(field).toHaveValue('Anna Shevchenko');
-    await expect(
-      canvas.getByText('Showing Anna Shevchenko')
-    ).toBeInTheDocument();
-
-    await userEvent.clear(field);
-    await userEvent.type(field, 'zzz');
-    await expect(
-      await page.findByText('No user or group matches')
-    ).toBeInTheDocument();
-
-    await userEvent.click(canvas.getByRole('button', { name: 'Clear Search' }));
-    await waitFor(() =>
-      expect(page.queryByRole('listbox')).not.toBeInTheDocument()
-    );
-    await expect(field).toHaveFocus();
-  },
 };

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { type ReactNode, useMemo, useState } from 'react';
-import { SearchInput } from '../../src/components/SearchInput';
+import { SearchInputWithResults } from '../../src/components/SearchInput';
 import { TooltipProvider } from '../../src/components/Tooltip';
 import { ChangeCase, ChangePage, Code, TryIt } from '../Harness';
 import { SearchInput as UpstreamSearchInput } from '../upstream/SearchInput';
@@ -62,7 +62,7 @@ function WithResults({ upstream }: { upstream?: boolean }) {
   return upstream ? (
     <UpstreamSearchInput {...field} />
   ) : (
-    <SearchInput
+    <SearchInputWithResults
       {...field}
       emptyText="No user or group matches"
       results={results}

@@ -1292,7 +1292,7 @@ variant=primary
 size=md
   peer grid shrink-0 place-content-center border-[1.5px] rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card focus-visible:ring-focus-ring-brand disabled:cursor-not-allowed disabled:opacity-disabled transition-colors duration-fast ease-in-out bg-surface-card border-stroke-field-hover enabled:hover:border-ink-secondary data-[state=checked]:bg-brand-primary data-[state=checked]:text-content-on-solid data-[state=checked]:border-transparent enabled:data-[state=checked]:hover:bg-brand-hover aria-invalid:border-input-error enabled:aria-invalid:hover:border-input-error aria-invalid:data-[state=checked]:border-transparent aria-invalid:data-[state=checked]:bg-input-error enabled:aria-invalid:data-[state=checked]:hover:bg-input-error size-[18px]
 
-## components/SearchInput/index.tsx — searchInputVariants
+## components/SearchInput/SearchInput.tsx — searchInputVariants
 
 (defaults)
   [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden
