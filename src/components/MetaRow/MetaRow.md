@@ -99,6 +99,8 @@ components: `ListSelectionBar` owns its select-all toggle and exit control,
   edge. Buttons are `size="sm"` and **tertiary**: the row is a reading with
   actions attached, not a toolbar, and an outlined destructive button here
   outweighs the list it introduces.
+- **`MetaRowAction`** — one action in `MetaRowActions`, with the narrow rule
+  built in. See below.
 
 - **`onClear`** — the way out. See below.
 
@@ -118,3 +120,43 @@ It sits outside `MetaRowActions` on purpose: everything in that cluster *acts on
 the selection, and leaving one is not one of those actions. Give it a handler
 whenever there is a selection to leave, and leave it off when the row is only
 reporting a count.
+
+## On a phone — `MetaRowAction`
+
+```jsx
+<MetaRowActions>
+  <MetaRowAction icon={<RefreshCw />} aria-label="Test 20 selected">Test</MetaRowAction>
+  <MetaRowAction icon={<Trash2 />} variant="destructiveTertiary">Delete</MetaRowAction>
+</MetaRowActions>
+```
+
+| | from `md` (768) | below `md` |
+|---|---|---|
+| shape | `Button` `sm`, glyph + words | the same button, 32px square, glyph only |
+| the words | the label | the tooltip; still the accessible name |
+| variant | `tertiary` / `destructiveTertiary` | the same |
+
+The row has to hold the count, the link, the actions and the ✕ on one line —
+"20 selected · Deselect all · ⟳ 🗑 ✕". With the words in, two actions push it
+onto a second line at 375, and a row that wraps when a selection appears is the
+jump its 44px floor exists to prevent.
+
+It is one `<button>` at every width — the label is hidden with CSS, the
+tooltip only kept shut from `md` up — so a phone turned on its side keeps the
+focus and the loading state on it.
+
+A plain `Button` in `MetaRowActions` keeps its label at every width;
+`MetaRowAction` is how a row opts in.
+
+### How many fit on one line
+
+Measured with "Deselect all" and the ✕, each action 32px and a 4px gap:
+
+| width | actions on one line |
+|---|---|
+| 320 | two, while the count is "99 selected" or shorter |
+| 360 | three, while the count is "99 selected" or shorter; two up to "1,240 selected" |
+
+Past that the row wraps onto a second line (72–84px instead of 44) — the
+jump its floor exists to prevent. Nothing folds the extra actions away yet:
+a row that may hold more than two actions on a phone has no answer here.

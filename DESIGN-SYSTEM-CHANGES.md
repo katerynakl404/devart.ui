@@ -1785,6 +1785,57 @@ arrive is not about any one product (candidate 8).
 
 ---
 
+# `MetaRow`
+
+## 222. New — `MetaRowAction` · **DRAFT**
+
+`src/components/MetaRow/MetaRowAction.tsx`
+
+`MetaRow` is in `upstream` and identical to theirs since 2026-11-20 (§52,
+retired). This part is ours on top of it: one action in `MetaRowActions`.
+
+```ts
+icon: ReactNode
+children: string                                // the words
+variant?: 'tertiary' | 'destructiveTertiary'    // default 'tertiary'
+// …and every Button prop but its shape: ref, aria-label, disabled, isLoading, onClick, …
+```
+
+- **From `md` (768) up** — the row's `sm` tertiary `Button`, glyph and words.
+  Its classes are the `metaRowActionVariants` recipe (`button`, `label`).
+- **Below `md`** — the words are visually hidden (`max-md:sr-only`) and go to
+  the tooltip; the button closes to the 32px square of an `sm` `IconButton`.
+  Weight, size and place in the row stay.
+- **Why** — on a phone the row holds the count, the link, the actions and the
+  ✕ on one line ("20 selected · Deselect all · ⟳ 🗑 ✕"); with the words in,
+  two actions push it onto a second line at 375, and a row that wraps when a
+  selection appears is the jump its 44px floor exists to prevent.
+- **One element at every width** (review of design-system !6, 2026-11-19,
+  `COMPONENT-RULES.md` › "A child keeps its place in the tree"). It was an
+  `IconButton` below `md` and a `Button` above, so turning a phone (375 →
+  812) remounted it: focus dropped, `isLoading` reset. Now the label is hidden
+  by CSS and the tooltip is always mounted, kept shut from `md` up through
+  `useMaxWidth(BREAKPOINTS.md)`. A disabled action is soft-disabled
+  (`aria-disabled`), as any control with a tooltip is, so its tooltip opens.
+- **Opt-in** — a plain `Button` in `MetaRowActions` keeps its label at every
+  width. Whether "below `md` an action keeps its glyph" becomes the library's
+  rule is the owner's to decide (2026-11-20); until then a row opts in.
+- **How many fit** (measured, "Deselect all" and the ✕ in the row): at 320,
+  two actions while the count is "99 selected" or shorter — "999 selected"
+  already wraps the row to 84px; at 360, three with a two-digit count, two up
+  to "1,240 selected". A fourth action, or a longer count at 320, wraps the
+  row; nothing folds actions away yet, and that is an open question, not a
+  rule (`MetaRow.md` › How many fit on one line).
+
+**Used in** — nowhere yet. LinkAI's Connections selection row takes it once
+the bundle carries it; Insightis's chat library is the other candidate.
+
+**Both products.** Additive; a part of our own beside `upstream`'s `MetaRow`.
+
+**minor** (`.changeset/meta-row-action.md`).
+
+---
+
 # `Modal`
 
 ## 71. `Modal` — a `size` ladder, and a height it cannot pass · **DRAFT**
@@ -4431,6 +4482,7 @@ as bugs:
 | `DropdownMenu` | item keyboard focus; item selected / checked |
 | `Toast` | pause countdown on hover; focus-visible |
 | `File` | disabled; pressed (marked optional) |
+| `MetaRow` | §222 **new** — `MetaRowAction`, a selection action whose words go to the tooltip below `md` · draft |
 | `Separator` | a `muted` variant between `border` and `primary` |
 | `Sheet` | surface harmonization — the `Popover` half was retracted (archive), still open in the kit’s own text |
 | `Resizable` | the kit draws a 6px handle, the package a 1px line plus a grip; neither clears 24px, and the kit has no `:active` rule to compare against |
