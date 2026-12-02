@@ -1810,7 +1810,7 @@ size=lg
 
 ## components/StatusView/index.tsx — statusViewActionsVariants
 
-defaultVariants: orientation=inline
+defaultVariants: orientation=inline, fill=false
 
 (defaults)
   flex w-full max-w-xs flex-row items-center justify-center gap-3
@@ -1818,6 +1818,12 @@ orientation=inline
   flex w-full max-w-xs flex-row items-center justify-center gap-3
 orientation=stacked
   flex w-full max-w-xs flex-col gap-3
+fill=true
+  flex w-full max-w-xs flex-row items-center justify-center gap-3
+fill=false
+  flex w-full max-w-xs flex-row items-center justify-center gap-3
+compound[0] orientation=inline, fill=true
+  flex w-full max-w-xs flex-row items-center justify-center gap-3 flex-wrap max-sm:[&:has(>*~*)>*]:w-full max-sm:[&:has(>*~*)]:flex-col
 
 ## components/StatusView/index.tsx — statusViewDescriptionVariants
 

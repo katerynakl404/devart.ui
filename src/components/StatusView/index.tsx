@@ -126,15 +126,35 @@ const statusViewDescriptionVariants = cva('text-balance', {
 });
 
 /* One action or two, and no more. `max-w-xs` caps the row so a stacked pair
-   does not stretch to the width of the block. */
+   does not stretch to the width of the block.
+
+   `fill`, opted into, is for a phone: below `sm` a pair stops being a row and
+   each action takes a line of its own at the row's full width, in the order
+   given — the shape `ModalFooter fill` takes when two labels do not fit their
+   halves. Halves are not offered: an action with a glyph and two words does not
+   fit half of a phone's row. One action keeps its own width. From `sm` up the
+   row may wrap, so a pair in a narrow block on a wide screen puts its second
+   action under the first instead of past the block's edge. Without `fill` the
+   row is as it always was. */
 const statusViewActionsVariants = cva('flex w-full max-w-xs', {
   variants: {
     orientation: {
       inline: 'flex-row items-center justify-center gap-3',
       stacked: 'flex-col gap-3',
     },
+    fill: { true: '', false: '' },
   },
-  defaultVariants: { orientation: 'inline' },
+  compoundVariants: [
+    {
+      orientation: 'inline',
+      fill: true,
+      // `w-full` on the actions, not `items-stretch` on the row: `Button` is
+      // `w-fit`, which a stretch does not override.
+      className:
+        'flex-wrap max-sm:[&:has(>*~*)>*]:w-full max-sm:[&:has(>*~*)]:flex-col',
+    },
+  ],
+  defaultVariants: { orientation: 'inline', fill: false },
 });
 
 const ACTIONS_OFFSET_BY_SIZE = {
@@ -188,6 +208,11 @@ export interface StatusViewProps
   description?: ReactNode;
   actions?: ReactNode;
   actionsOrientation?: 'inline' | 'stacked';
+  /**
+   * Below `sm` a pair of inline actions stacks, each at the row's full width;
+   * one action keeps its own. Opted into, as on `ModalFooter`.
+   */
+  actionsFill?: boolean;
   retryLabel?: string;
   retryButton?: ButtonProps;
   ref?: Ref<HTMLDivElement>;
@@ -207,6 +232,7 @@ const StatusView = ({
   description,
   actions,
   actionsOrientation = 'inline',
+  actionsFill = false,
   retryLabel,
   retryButton,
   className,
@@ -315,7 +341,10 @@ const StatusView = ({
              `max-w-xs` caps the row so a stacked pair does not stretch to the
              width of the block. */
           className={cn(
-            statusViewActionsVariants({ orientation: actionsOrientation }),
+            statusViewActionsVariants({
+              orientation: actionsOrientation,
+              fill: actionsFill,
+            }),
             ACTIONS_OFFSET_BY_SIZE[size ?? 'md']
           )}
         >

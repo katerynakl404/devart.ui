@@ -101,7 +101,7 @@ rewrites that entry; it does not add a section beside it.
 | `Sidebar` | §10 `SidebarHeader` owns the horizontal inset<br>§11 `SidebarMenuButton` tooltips had no styling<br>§12 `SidebarMenuButton` — a 32px box its padding did not fit<br>§14 collapsing could remove the only way to expand<br>§35 the fixed panel was pinned to the viewport<br>§39 `SidebarMenu` rows 4px apart where the kit says 2<br>§64 `SidebarContent` — the nav column had no gutter<br>§72 the collapsed rail was never finished<br>§94 the product shape — sections, chat row, promo slot, compact footer<br>§139 `SidebarUser` — the rail lost the name<br>§140 `SidebarProvider` — the sheet outlived the phone layout<br>§141 `SidebarChatItem` — the ⋮ where there is no hover, `countLabel`<br>§142 `SidebarNavItem` `badge`, an element as `icon`; the label at its icon on a button<br>§143 the triggers' tooltips<br>§144 `SidebarStat` `asChild` |
 | `Spotlight` | §119 **new** — the scrim around a lit target, and `useTargetRect` · draft |
 | `StatusMark` | §188 **new** — one glyph that says the state, with its reason on hover · draft |
-| `StatusView` | §51 the illustration is a pack — empty, and empty search<br>§104 a wider message, 48ch inside the default block<br>§107 `EmptySearchIllustration` visible on a white card |
+| `StatusView` | §51 the illustration is a pack — empty, and empty search<br>§104 a wider message, 48ch inside the default block<br>§107 `EmptySearchIllustration` visible on a white card<br>§223 `actionsFill` — a pair of actions stacked below `sm`, opted into · draft |
 | `StepProgress` | §117 `size="sm"`, a state on each bar, no tooltip without a title · draft |
 | `Stepper` | §36 `StepperIndicator` — the numbered rail the headless Stepper never shipped · draft |
 | `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer <br>§218 the frame counts its own columns; `TableCell spanAll` |
@@ -3040,6 +3040,58 @@ that grey again at 40% and 20%, dashed, white on white: in the workspaces
 prototype's "Find somebody" window only the field showed, and barely. Still the
 same drawing — a search over rows that came back empty, fading — at the
 strength `EmptyStateIllustration` beside it already has.
+
+## 223. `StatusView` `actionsFill` — a pair of actions that stays in the block · **DRAFT**
+
+`src/components/StatusView/index.tsx` (`statusViewActionsVariants`, the prop `actionsFill`)
+
+**From** LinkAI (DBM-25473, 2026-12-02): an empty search offers Clear Search
+and Create …, side by side, `flex-row` with no wrap in a row capped at
+`max-w-xs`. At 320 the pair is ~295px in a row of ~240, so it ran out of
+the block and past the table around it — 8 → 302px in a table of 13 → 297,
+on the Connections list and the Workspaces list alike.
+
+- **`actionsFill`, a boolean, opted into** — default `false`, so every
+  `StatusView` is as it was until it asks; the same terms as `ModalFooter
+  fill` (§187). It acts only on `actionsOrientation="inline"`.
+- **Below `sm` (640), with two actions** — stacked: each a line of its own at
+  the row's full width (`max-w-xs`), in the order given. The shape
+  `ModalFooter fill` takes when two labels do not fit their halves, so a
+  phone shows one answer to "two actions, no room". `Button` is `w-fit`, so
+  the width is set on the actions (`w-full`), not by stretching the row.
+- **Halves are not offered.** At 320 a half is ~115px; "+ Create
+  Connection" is 173px, so the pair would wrap anyway.
+- **One action keeps its own width** at every width — the rule reads
+  `:has(>*~*)`, so "No workspaces yet" and its one button do not change.
+- **`flex-wrap` from `sm` up** is the floor for a block narrower than the
+  pair on a wide screen (a popover, a side column): the second action drops
+  under, centred, instead of overflowing. Where the pair fits, nothing moves.
+- **Why `sm` and not the width where the pair stops fitting.** The pair of
+  the empty search fits from a 376px window, so between 376 and 640 it is
+  stacked though a row would fit. The threshold is the library's ladder, not
+  a number of this one pair: another pair's labels set another width, and
+  the block sits in a card whose width the window does not give. Measuring
+  the block itself (a container query, as LinkAI's list rows do) is the
+  exact answer and is left open below.
+- **Held by** four stories: `TwoActions` (the row, from `sm` up),
+  `TwoActionsOnAPhone` (`play` at 320: equal widths, one under the other,
+  both inside the block), `TwoActionsInANarrowBlock` (`play` in a 240px
+  block on a wide screen: the second action under the first, both inside)
+  and `OneActionOnAPhone` (`play` at 320: the one action keeps its own
+  width, centred).
+
+**Used in** — nowhere yet (2026-12-02). Planned in LinkAI (DBM-25473, its
+merge request not opened yet): the kit's `EmptyState` passes it, so every
+empty state of the product with two actions takes it once the bundle
+carries it — the pair overflowed in the empty search of the Connections
+list, of the Workspaces list and of a workspace's Connections tab, and in
+the catalog's "No connector for …". Insightis: not checked.
+
+**Open**
+1. The order in the column (the action to undo on top, the one that creates
+   at the bottom) is the order given, as in `fill`; whether the main action
+   goes on top is the same question as §187's, asked once for both.
+2. `sm` or the block's own width (a container query) as the threshold.
 
 ---
 
