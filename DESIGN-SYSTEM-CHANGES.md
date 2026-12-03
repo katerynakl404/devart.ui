@@ -67,9 +67,10 @@ rewrites that entry; it does not add a section beside it.
 | `Foundations` | §194 **new** — the token system as pages, generated from the live tokens · draft |
 | `ChoiceCard` | §202 the card handed its click to its own description |
 | `ClampedText` | §153 **new** — a text cut to N lines, See more only when there is more · draft |
-| `CodeBlock` | §48 a snippet and the control that copies it — a header, line numbers, a height, wrapping, an error tint, syntax colours, the kit's scrollbar · draft<br>§200 Copy stood on the scrolling code — the body holds a lane open at its end |
+| `CodeBlock` | §48 a snippet and the control that copies it — a header, line numbers, a height, wrapping, an error tint, syntax colours, the kit's scrollbar · draft<br>§200 Copy stood on the scrolling code — the body holds a lane open at its end<br>§203 `copyValue` — show one string, copy another; the control is `CopyButton` now |
 | `ConfirmationDialog` | §157 `description` — a paragraph that may name its subject in bold |
 | `ConnectorLogo` | §16 connector marks as data-URIs, a monogram for the rest; DB2 and SQLite · draft |
+| `CopyButton` | §203 **new** — copy a value and say so in the control that was pressed · draft |
 | `DropdownMenu` | §43 two rows it could not draw — `accent`, `DropdownMenuRow` · draft<br>§55 a link may open a menu · draft<br>§74 the focus ring a closed menu left behind<br>§130 `DropdownMenuItem` `isExternal`<br>§131 **new** — `DropdownMenuSegmentedItem`, a choice that keeps the menu open · draft |
 | `FilterMenu` | §148 the hierarchy — a source, its mark, its connections under it; the pill itself is theirs now · draft |
 | `HighlightText` | §109 **new** — what a search matched, marked in the name · draft |
@@ -752,7 +753,8 @@ anything.
 
 - **`code`** — what is shown and what is copied, so they cannot drift.
   `children` renders highlighted markup in its place and must render the same
-  lines.
+  lines. `copyValue` (§203) separates the two for a masked secret, and for
+  nothing else.
 - **Copy** — `copyable` (on by default), `copyLabel` / `copiedLabel`. The
   confirmation is the control itself — the glyph becomes a tick for two
   seconds — not a toast. `navigator.clipboard` needs a secure context, which a
@@ -4541,3 +4543,62 @@ guards, and the fault was one line of DOM order (owner, 2026-11-30: "кожен 
 що клік на картку має її вибирати… в кількох місцях ти постійно це ламаєш").
 
 **patch.**
+
+## 203. New — `CopyButton`, and `CodeBlock` `copyValue` · **DRAFT**
+
+`src/components/CopyButton/index.tsx`, `write-to-clipboard.ts`,
+`src/components/CodeBlock/index.tsx`
+
+Two candidates from the LinkAI kit, both about copying. The library already had the behaviour and
+already had the control — both locked inside `CodeBlock`, where a value that is not a block of code
+cannot reach them. So the products wrote it again, three times: LinkAI's `ActivationCode`, LinkAI's
+API-key block, and Insightis's `IK.ChatCopyButton` (`insightis-kit/ChatThread/ChatThread.js:101`),
+before LinkAI folded its two into `linkai-kit/CopyButton`. Three copies of one `useState`, one
+`setTimeout` and one glyph swap.
+
+And a worse symptom than duplication: in LinkAI a workspace's API key shipped as
+`CodeBlock copyable={false}` — the key could not be copied **at all**. The reason was not the key,
+it was the component: `CodeBlock` copies the string it draws, and a masked secret has to show
+`dvk_••••••••86` while the clipboard gets the real one (`linkai-kit/CopyPlate/CopyPlate.jsx:27`,
+`_shared/principals.jsx:1082` and `:1102`).
+
+- **`CopyButton`** — `IconButton` with the answer attached: the glyph becomes a tick, the tooltip
+  becomes `Copied`, both go back after two seconds. `value`, `copyLabel` (`'Copy'`),
+  `copiedLabel` (`'Copied'`), `aria-label`, plus `IconButton`'s own props; `size` defaults to
+  `2xs` and `variant` to `tertiary`, the row-action rung `CodeBlock` was already using.
+- **The answer is in the control, never a toast.** A notice over the page, for an act the reader
+  performed on purpose and whose result they already know, is an interruption. This is not a new
+  decision — it is `CodeBlock`'s, made explicit and given a name so the third hand-written copy has
+  somewhere to go.
+- **The accessible name reports too.** While the tick is up the button is called `Copied`. The
+  kit's copy swapped only the tooltip, so a screen reader was read a button still offering to copy;
+  `CodeBlock` had it right from the start and the behaviour is taken back from there.
+- **`value` may be a function**, read at the press. Insightis's copy reads the rendered text of a
+  chat bubble, which is not known at render; a string prop would have to be recomputed on every
+  render to stay right. This is the one place the API serves the other kit rather than LinkAI's.
+- **A copy that did not happen reports nothing.** `write-to-clipboard.ts` returns whether the text
+  got there — `navigator.clipboard` where there is a secure context, the deprecated command where
+  there is not (a page opened from the filesystem), `false` on anything that throws or is refused.
+  The kit's version swallowed the failure and showed the tick anyway, which is a control claiming
+  a success it did not have.
+- **`aria-label`, not `ariaLabel`** — `IconButton`'s own name, since this extends its props. The
+  kit migration is a rename at every call site.
+- **`CodeBlock` renders `CopyButton`** instead of its own copy of the same state. Nothing moved: the
+  control is the same size, the same variant and in the same two places (the header's end, or the
+  corner over the lane of §200).
+- **`CodeBlock` `copyValue`** — what Copy puts on the clipboard when that is not what the block
+  shows. `code` still owns everything on screen: it is what is drawn, what the reader selects and
+  what the gutter counts. Documented for the masked secret and nothing else — copying a string the
+  reader cannot see is a surprise anywhere the mask is not the whole point.
+
+**What it retires.** `linkai-kit/CopyButton` and the two hand-written copies behind it;
+`IK.ChatCopyButton` in the Insightis kit, whose `getText` is this `value` as a function. Both kit
+components are marked `ds-candidate` for exactly this. `linkai-kit/CopyPlate` loses its reason to
+avoid `CodeBlock`, but not necessarily its reason to exist: the plate is `surface-card2`, 14px and
+truncating where a code block is `surface-page`, mono and scrolling. Whether it becomes a
+`CodeBlock` is the kit's call, not the library's.
+
+**From** — LinkAI, a workspace's API key and the activation code. **Used in** (2026-12-03) — the
+library itself (`CodeBlock`); neither product yet, both pending the bundle.
+
+**minor.**

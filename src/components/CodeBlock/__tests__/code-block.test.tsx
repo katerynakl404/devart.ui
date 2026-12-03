@@ -40,6 +40,26 @@ describe('CodeBlock', () => {
       expect(screen.getByRole('button', { name: 'Copied' })).toBeVisible();
     });
 
+    /** A masked secret: the block reads the mask, the clipboard gets the key. */
+    it('copies `copyValue` instead of `code` when it is given', async () => {
+      const { container } = renderBlock({
+        code: 'dvk_••••••86',
+        copyValue: 'dvk_7f3a91c42e5d8b06',
+        lineNumbers: true,
+      });
+
+      await act(async () => {
+        fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
+      });
+
+      expect(writeText).toHaveBeenCalledWith('dvk_7f3a91c42e5d8b06');
+      // What is drawn, and what the gutter counts, is still `code`.
+      expect(slot(container, 'code-block-body')).toHaveTextContent(
+        'dvk_••••••86'
+      );
+      expect(slot(container, 'code-block-gutter')?.textContent).toBe('1');
+    });
+
     it('renders no control when not copyable', () => {
       renderBlock({ copyable: false });
 
