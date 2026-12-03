@@ -4602,3 +4602,30 @@ truncating where a code block is `surface-page`, mono and scrolling. Whether it 
 library itself (`CodeBlock`); neither product yet, both pending the bundle.
 
 **minor.**
+## 203. `Button` — the label sat up to 1.7px above the middle
+
+`src/components/Button/ButtonLabel.tsx`, `group-text-runs.ts`, `index.tsx`
+
+Reported on LinkAI, the outline destructive "Delete User": the gap above the capitals is smaller
+than the gap under the baseline. Geometrically the label was already centred — DM Sans' ascent
+(0.992 em), descent (0.310 em) and cap height (0.700 em) leave the capitals 0.13px high at 14px.
+What the eye sees is the baseline snapped to whole device pixels, and the snap went up. Measured
+on rendered pixels (headless Chromium, `HELT`, ink edges, 4 DPRs × 5 sizes × 4 page offsets):
+
+| bottom gap − top gap | before | `text-box` | 1px nudge |
+|---|---|---|---|
+| DPR 1.25 (Windows 125%), sm / md | +0.88 avg, +1.68 worst | +0.08 | −1.12 |
+| all cases, mean / mean abs / max abs | 0.49 / 0.56 / 1.68 | 0.09 / 0.43 / 1.30 | −1.51 / 1.51 / 3.20 |
+
+- **The label box is trimmed to the capitals**: `text-box: trim-both cap alphabetic`, so the
+  flex row centres the letters, not the font's ascent and descent. The button's height does not
+  change; an icon's centre lands on the capitals' centre (0.00px at every size).
+- **A text label is now wrapped in `<span data-slot="button-label">`.** The trim does nothing on
+  a flex container or on its anonymous text item. Adjacent strings and numbers stay ONE label
+  (`{n} items`); element children, `leftSlot`, `rightSlot` and `asChild` are left as they were.
+- **`fullWidth` truncates with `overflow-x-clip` instead of `truncate`.** The trimmed box is
+  cap-high, and `overflow: hidden` cut descenders and accents; the ellipsis stays.
+- **The 1px nudge was rejected** on the numbers above: it over-corrects at every DPR.
+- Firefox has no `text-box` and keeps today's position.
+
+**patch.**

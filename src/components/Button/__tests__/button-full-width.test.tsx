@@ -15,7 +15,7 @@ describe('Button — fullWidth and its label box', () => {
 
     const label = labelOf('Add Group or User');
     expect(label).not.toHaveClass('flex-1');
-    expect(label).toHaveClass('min-w-0', 'truncate');
+    expect(label).toHaveClass('min-w-0', 'overflow-x-clip', 'text-ellipsis');
     // The row itself is what centres the pair.
     expect(label.closest('button')).toHaveClass('w-full', 'justify-center');
   });
@@ -25,7 +25,9 @@ describe('Button — fullWidth and its label box', () => {
 
     expect(labelOf('A label long enough to need the ellipsis')).toHaveClass(
       'min-w-0',
-      'truncate'
+      'overflow-x-clip',
+      'text-ellipsis',
+      'whitespace-nowrap'
     );
   });
 
