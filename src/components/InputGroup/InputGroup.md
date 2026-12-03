@@ -51,14 +51,14 @@ written on the icon loses to it.
 
 ## A number
 
-A port, a timeout, a count: `InputGroupInput digitsOnly`, its unit after it.
+A port, a timeout, a count: `InputGroupInput allow="digits"`, its unit after it.
 The field keeps only the digits of what is typed or pasted, so there is no "not
 a number" error to write; a range is still the form's check. Not
 `type="number"` — its spinner steps what nobody steps.
 
 ```jsx
 <InputGroup label="Connection timeout">
-  <InputGroupInput digitsOnly value={timeout} onChange={(e) => setTimeout(e.target.value)} />
+  <InputGroupInput allow="digits" value={timeout} onChange={(e) => setTimeout(e.target.value)} />
   <InputGroupAddon align="inline-end">seconds</InputGroupAddon>
 </InputGroup>
 ```

@@ -4,10 +4,10 @@ import { Slot } from '@radix-ui/react-slot';
 import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
 import { cva, type VariantProps } from '../../lib/cva';
 import {
+  borderedDisabled,
+  borderlessDisabled,
   cn,
-  ghostDisabled,
   glyphStroke,
-  secondaryDisabled,
 } from '../../lib/utils';
 import { Spinner } from '../Spinner';
 import {
@@ -51,28 +51,28 @@ export const iconButtonVariants = cva(
           'hover:bg-state-hover hover:text-btn-primary-tertiary-text-hover',
           'pressed:bg-state-pressed pressed:text-btn-primary-tertiary-text-press',
           'focus-visible:ring-focus-ring-brand',
-          ghostDisabled
+          borderlessDisabled
         ),
         secondary: cn(
           'border-btn-secondary-border bg-surface-card text-ink-body',
           'hover:border-btn-secondary-border-hover hover:bg-btn-secondary-bg-hover',
           'pressed:bg-btn-secondary-bg-press',
           'focus-visible:ring-focus-ring-brand',
-          secondaryDisabled
+          borderedDisabled
         ),
         outline: cn(
           'border-brand-secondary bg-transparent text-ink-body',
           'hover:border-brand-hover hover:bg-btn-outline-bg-hover',
           'pressed:border-brand-hover pressed:bg-btn-outline-bg-press',
           'focus-visible:ring-focus-ring-brand',
-          secondaryDisabled
+          borderedDisabled
         ),
         tertiary: cn(
           'border-transparent bg-transparent text-ink-body',
           'hover:bg-state-hover',
           'pressed:bg-state-pressed',
           'focus-visible:ring-focus-ring-brand',
-          ghostDisabled
+          borderlessDisabled
         ),
         destructive: cn(
           'border-transparent bg-fb-red text-content-on-solid',
@@ -89,7 +89,7 @@ export const iconButtonVariants = cva(
           'hover:border-outlineDestructive-border-hover hover:bg-outlineDestructive-bg-hover',
           'pressed:border-outlineDestructive-border-hover pressed:bg-outlineDestructive-bg-press',
           'focus-visible:ring-focus-ring-brand',
-          secondaryDisabled
+          borderedDisabled
         ),
         // Low-emphasis destructive ghost: red icon, transparent fill, red-tinted
         // hover/press. Tertiary sibling of destructiveOutline (no border).
@@ -98,12 +98,12 @@ export const iconButtonVariants = cva(
           'hover:bg-destructiveTertiary-bg-hover',
           'pressed:bg-destructiveTertiary-bg-press',
           'focus-visible:ring-focus-ring-brand',
-          ghostDisabled
+          borderlessDisabled
         ),
         transparent: cn(
           'm-0 max-h-fit max-w-fit border-none bg-transparent text-ink-body',
           'focus-visible:ring-focus-ring-brand',
-          ghostDisabled
+          borderlessDisabled
         ),
       },
       size: {
@@ -178,7 +178,7 @@ export function IconButton({
 
   const spinnerSize =
     size === '3xs' || size === '2xs' || size === 'xs' ? 'xs' : 'sm';
-  const tip = resolveTooltip(tooltip, props['aria-label']);
+  const tooltipContent = resolveTooltip(tooltip, props['aria-label']);
 
   const button = (
     <Comp
@@ -191,7 +191,7 @@ export function IconButton({
       )}
       aria-busy={isLoading || undefined}
       {...props}
-      {...disabledProps(disabled, tip !== undefined)}
+      {...disabledProps(disabled, tooltipContent !== undefined)}
     >
       {isLoading ? (
         // Decorative: `aria-busy` on the control conveys the loading state.
@@ -203,7 +203,7 @@ export function IconButton({
   );
 
   return (
-    <ControlTooltip content={tip} side={tooltipSide}>
+    <ControlTooltip content={tooltipContent} side={tooltipSide}>
       {button}
     </ControlTooltip>
   );

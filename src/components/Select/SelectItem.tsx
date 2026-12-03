@@ -5,7 +5,7 @@ import { Check } from 'lucide-react';
 import { cva } from '../../lib/cva';
 import { cn } from '../../lib/utils';
 import { dropdownMenuItemVariants } from '../DropdownMenu/DropdownMenuItem';
-import { toRadix } from './radix-value';
+import { toRadixValue } from './radix-value';
 
 // On top of the DropdownMenu item: taller rows and a bolder check
 const selectItemVariants = cva(
@@ -30,7 +30,7 @@ interface SelectItemProps {
 function SelectItem({ id, label, disabled }: SelectItemProps) {
   return (
     <SelectPrimitive.Item
-      value={toRadix(id)}
+      value={toRadixValue(id)}
       disabled={disabled}
       className={cn(dropdownMenuItemVariants(), selectItemVariants())}
     >

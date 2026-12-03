@@ -97,4 +97,22 @@ describe('Button — fullWidth and its label box', () => {
       'BUTTON'
     );
   });
+
+  it('gives no label box to a child React renders nothing for', () => {
+    render(
+      <>
+        <Button aria-label="Empty" fullWidth leftSlot={<svg />}>
+          {''}
+        </Button>
+        <Button aria-label="True" fullWidth leftSlot={<svg />}>
+          {true}
+        </Button>
+      </>
+    );
+
+    for (const name of ['Empty', 'True']) {
+      const button = screen.getByRole('button', { name });
+      expect(button.querySelector('span')).toBeNull();
+    }
+  });
 });

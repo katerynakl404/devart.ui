@@ -83,7 +83,7 @@ function Fields({
 
       <InputGroup size={size} label="Port" inputId={id('port')}>
         <InputGroupInput
-          digitsOnly
+          allow="digits"
           placeholder="5432"
           defaultValue={filled ? '5432' : undefined}
         />
@@ -91,7 +91,7 @@ function Fields({
 
       <InputGroup size={size} label="Timeout" inputId={id('timeout')}>
         <InputGroupInput
-          digitsOnly
+          allow="digits"
           placeholder="30"
           defaultValue={filled ? '30' : undefined}
         />

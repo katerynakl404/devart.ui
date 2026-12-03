@@ -70,7 +70,7 @@ export const pageFloor = 'pb-8';
 export const glyphStroke = '[&_svg]:stroke-2';
 
 /** Disabled bordered button: the secondary border, no fill, faded. */
-export const secondaryDisabled = cn(
+export const borderedDisabled = cn(
   'disabled:border-btn-secondary-border disabled:bg-transparent disabled:text-ink-body disabled:opacity-disabled',
   'disabled:hover:border-btn-secondary-border disabled:hover:bg-transparent',
   'aria-disabled:border-btn-secondary-border aria-disabled:bg-transparent aria-disabled:text-ink-body aria-disabled:opacity-disabled',
@@ -79,7 +79,7 @@ export const secondaryDisabled = cn(
 );
 
 /** Disabled borderless button: no fill, faded. */
-export const ghostDisabled = cn(
+export const borderlessDisabled = cn(
   'disabled:bg-transparent disabled:text-ink-body disabled:opacity-disabled',
   'disabled:hover:bg-transparent disabled:hover:text-ink-body',
   'aria-disabled:bg-transparent aria-disabled:text-ink-body aria-disabled:opacity-disabled',

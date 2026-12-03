@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { InputGroup, InputGroupInput } from '../index';
 
 function Port() {
@@ -9,7 +9,7 @@ function Port() {
     <InputGroup>
       <InputGroupInput
         aria-label="Port"
-        digitsOnly
+        allow="digits"
         value={value}
         onChange={(e) => setValue(e.target.value)}
       />
@@ -17,8 +17,8 @@ function Port() {
   );
 }
 
-describe('Input digitsOnly', () => {
-  it('keeps the digits of what is typed or pasted', () => {
+describe('Input allow="digits"', () => {
+  it('keeps the digits of a value that landed uncleaned', () => {
     render(<Port />);
     const field = screen.getByRole('textbox', { name: 'Port' });
     fireEvent.change(field, { target: { value: '3a0s' } });
@@ -35,7 +35,7 @@ describe('Input digitsOnly', () => {
     expect(field).toHaveValue('30');
   });
 
-  it('turns a letter away before it lands, so a selection typed over stays', () => {
+  it('cancels a typed letter and lets a digit through', () => {
     render(<Port />);
     const field = screen.getByRole('textbox', { name: 'Port' });
     const type = (data: string) =>
@@ -50,10 +50,13 @@ describe('Input digitsOnly', () => {
     expect(type('7')).toBe(true);
   });
 
-  it('pastes only the digits', () => {
+  it('hands the digits of a mixed paste to execCommand', () => {
     const original = document.execCommand;
     const insert = vi.fn(() => true);
     document.execCommand = insert;
+    onTestFinished(() => {
+      document.execCommand = original;
+    });
     render(<Port />);
     const field = screen.getByRole('textbox', { name: 'Port' });
     field.dispatchEvent(
@@ -64,7 +67,6 @@ describe('Input digitsOnly', () => {
       })
     );
     expect(insert).toHaveBeenCalledWith('insertText', false, '30');
-    document.execCommand = original;
   });
 
   it('asks the phone for its numeric keypad', () => {
@@ -73,5 +75,23 @@ describe('Input digitsOnly', () => {
       'inputmode',
       'numeric'
     );
+  });
+
+  it('cleans a number field, which has no selection to restore', () => {
+    const onChange = vi.fn();
+    render(
+      <InputGroup>
+        <InputGroupInput
+          aria-label="Count"
+          type="number"
+          allow="digits"
+          onChange={onChange}
+        />
+      </InputGroup>
+    );
+    const field = screen.getByRole('spinbutton', { name: 'Count' });
+    fireEvent.change(field, { target: { value: '1.5' } });
+    expect(field).toHaveValue(15);
+    expect(onChange).toHaveBeenCalledTimes(1);
   });
 });

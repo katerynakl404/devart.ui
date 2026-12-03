@@ -94,7 +94,7 @@ export const WithUnit: Story = {
   render: (args) => (
     <div className="w-72">
       <InputGroup {...args}>
-        <InputGroupInput digitsOnly defaultValue="30" />
+        <InputGroupInput allow="digits" defaultValue="30" />
         <InputGroupAddon align="inline-end">seconds</InputGroupAddon>
       </InputGroup>
     </div>

@@ -34,8 +34,8 @@ there, not per variant.
 5. **Two disabled looks** (§181). Filled (`primary`, `destructive`):
    `--state-disabled` fill, `--ink-inactive` label. Every other button: its own
    `--ink-body` label, no fill, the whole control at `opacity-disabled`; with a
-   border it keeps the secondary border (`secondaryDisabled`), without one it has
-   none (`ghostDisabled`). Switched off, a red button is not red.
+   border it keeps the secondary border (`borderedDisabled`), without one it has
+   none (`borderlessDisabled`). Switched off, a red button is not red.
 6. **Disabled does not answer the pointer** (§66). No hover, no press, and the
    `aria-disabled` form looks the same as `disabled`.
 7. **The icon stands beside the label**, with `fullWidth` too (§183).

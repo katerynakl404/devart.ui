@@ -35,7 +35,7 @@ function TooltipContent({
         className={cn(
           'z-[110]',
           'px-2 py-1',
-          'w-max max-w-72 whitespace-normal text-left',
+          'max-w-72',
           'rounded-md bg-ink-primary',
           'text-surface-card text-xs',
 

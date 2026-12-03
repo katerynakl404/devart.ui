@@ -4,10 +4,10 @@ import { Slot, Slottable } from '@radix-ui/react-slot';
 import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
 import { cva, type VariantProps } from '../../lib/cva';
 import {
+  borderedDisabled,
+  borderlessDisabled,
   cn,
-  ghostDisabled,
   glyphStroke,
-  secondaryDisabled,
 } from '../../lib/utils';
 
 import { Spinner } from '../Spinner';
@@ -56,7 +56,7 @@ const buttonVariants = cva(
           'hover:bg-state-hover hover:text-btn-primary-tertiary-text-hover',
           'pressed:bg-state-pressed pressed:text-btn-primary-tertiary-text-press',
           'focus-visible:ring-focus-ring-brand',
-          ghostDisabled
+          borderlessDisabled
         ),
         // Card-tone fill with a thin neutral border. Hover and press are
         // opaque blends, so the button keeps its own surface.
@@ -65,7 +65,7 @@ const buttonVariants = cva(
           'hover:border-btn-secondary-border-hover hover:bg-btn-secondary-bg-hover',
           'pressed:bg-btn-secondary-bg-press',
           'focus-visible:ring-focus-ring-brand',
-          secondaryDisabled
+          borderedDisabled
         ),
         // Brand-bordered, transparent fill (previous Secondary look).
         outline: cn(
@@ -73,7 +73,7 @@ const buttonVariants = cva(
           'hover:border-brand-hover hover:bg-btn-outline-bg-hover',
           'pressed:border-brand-hover pressed:bg-btn-outline-bg-press',
           'focus-visible:ring-focus-ring-brand',
-          secondaryDisabled
+          borderedDisabled
         ),
         // Lowest-emphasis ghost: Outlined minus the border — same brand-tinted
         // hover/press overlays.
@@ -82,7 +82,7 @@ const buttonVariants = cva(
           'hover:bg-state-hover',
           'pressed:bg-state-pressed',
           'focus-visible:ring-focus-ring-brand',
-          ghostDisabled
+          borderlessDisabled
         ),
         // Destructive: theme-independent red fill, neutral focus ring.
         destructive: cn(
@@ -102,7 +102,7 @@ const buttonVariants = cva(
           'hover:border-outlineDestructive-border-hover hover:bg-outlineDestructive-bg-hover',
           'pressed:border-outlineDestructive-border-hover pressed:bg-outlineDestructive-bg-press',
           'focus-visible:ring-focus-ring-brand',
-          secondaryDisabled
+          borderedDisabled
         ),
         // Low-emphasis destructive ghost: red label, transparent fill, red-tinted
         // hover/press. Tertiary sibling of destructiveOutline (no border).
@@ -111,18 +111,18 @@ const buttonVariants = cva(
           'hover:bg-destructiveTertiary-bg-hover',
           'pressed:bg-destructiveTertiary-bg-press',
           'focus-visible:ring-focus-ring-brand',
-          ghostDisabled
+          borderlessDisabled
         ),
         // Bare utility (no box, fit-content) for inline/icon triggers.
         transparent: cn(
           'm-0 max-h-fit max-w-fit border-none bg-transparent text-ink-body',
           'focus-visible:ring-focus-ring-brand',
-          ghostDisabled
+          borderlessDisabled
         ),
         transparentUnderline: cn(
           'border-none bg-transparent text-ink-body underline underline-offset-4',
           'focus-visible:ring-focus-ring-brand',
-          ghostDisabled
+          borderlessDisabled
         ),
       },
       size: {
@@ -204,15 +204,14 @@ const Button = ({
 }: ButtonProps) => {
   const Comp = asChild ? Slot : 'button';
   const hasLabel =
-    children !== undefined &&
-    children !== null &&
-    children !== false &&
-    children !== '';
-  // The label stretches only where that keeps `leftSlot` beside it.
+    children != null && typeof children !== 'boolean' && children !== '';
+  const hasLeading = isLoading || Boolean(leftSlot);
+  // A stretched label pushes `rightSlot` to the edge, but would also pull a
+  // leading icon away from a centred or right-aligned label.
   const stretchLabel =
-    (align !== undefined || Boolean(rightSlot)) &&
-    (align === 'left' || !(isLoading || leftSlot));
-  const tip = resolveTooltip(tooltip, props['aria-label']);
+    align === 'left' ||
+    (!hasLeading && (align !== undefined || Boolean(rightSlot)));
+  const tooltipContent = resolveTooltip(tooltip, props['aria-label']);
 
   const button = (
     <Comp
@@ -224,7 +223,7 @@ const Button = ({
       ref={ref}
       aria-busy={isLoading || undefined}
       {...props}
-      {...disabledProps(disabled, tip !== undefined)}
+      {...disabledProps(disabled, tooltipContent !== undefined)}
     >
       {isLoading ? (
         <Spinner
@@ -261,7 +260,7 @@ const Button = ({
   );
 
   return (
-    <ControlTooltip content={tip} side={tooltipSide}>
+    <ControlTooltip content={tooltipContent} side={tooltipSide}>
       {button}
     </ControlTooltip>
   );

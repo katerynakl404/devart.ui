@@ -5,7 +5,7 @@ import { useId, useRef, useState } from 'react';
 import { cva } from '../../lib/cva';
 import { cn } from '../../lib/utils';
 import { InputGroup } from '../InputGroup';
-import { fromRadix, toRadix } from './radix-value';
+import { fromRadixValue, toRadixValue } from './radix-value';
 import { SelectClearButton } from './SelectClearButton';
 import { SelectItem } from './SelectItem';
 import { SelectList } from './SelectList';
@@ -71,9 +71,9 @@ function Select<T extends SelectOptionBase = SelectOption>({
 
   return (
     <SelectPrimitive.Root
-      value={chosen ? toRadix(chosen.id) : ''}
+      value={chosen ? toRadixValue(chosen.id) : ''}
       onValueChange={(next) =>
-        onValueChangeHandler(next === '' ? null : fromRadix(next))
+        onValueChangeHandler(next === '' ? null : fromRadixValue(next))
       }
       required={required}
       disabled={disabled}
@@ -103,7 +103,14 @@ function Select<T extends SelectOptionBase = SelectOption>({
         )}
       </InputGroup>
 
-      {name && <input type="hidden" name={name} value={chosen?.id ?? ''} />}
+      {name && (
+        <input
+          type="hidden"
+          name={name}
+          value={chosen?.id ?? ''}
+          disabled={disabled}
+        />
+      )}
 
       <SelectList triggerRef={triggerRef}>
         {options.map((option) => (
