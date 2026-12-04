@@ -17,7 +17,8 @@
       "!**/gl-code-quality.json",
       "!**/.ds-sync",
       "!**/ds-bundle",
-      "!**/.design-sync"
+      "!**/.design-sync",
+      "!**/.claude"
     ]
   },
   "formatter": {
@@ -76,6 +77,12 @@
     {
       "includes": ["src/generated/**"],
       "linter": {
+        "enabled": false
+      }
+    },
+    {
+      "includes": ["globals.css", "palettes.css"],
+      "formatter": {
         "enabled": false
       }
     }
