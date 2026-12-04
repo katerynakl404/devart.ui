@@ -78,10 +78,8 @@ export const Disabled: Story = {
 };
 
 /** Inside a sentence there is nothing else to mark a link, so the rule is always
- *  there, in the link's own ink (`decoration-current`) rather than a quarter of
- *  it — a pale line under dark text read as a rendering fault, not as a link
- *  (§199). It is one pixel, a quarter of a line below the text, which is what
- *  keeps it out of the way. */
+ *  there, in the link's own ink. It is one pixel and sits a quarter of a line
+ *  below the text, which is what keeps it out of the way. */
 export const Inline: Story = {
   render: () => (
     <Typography>
