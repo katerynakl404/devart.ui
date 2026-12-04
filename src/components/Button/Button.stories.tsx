@@ -246,12 +246,7 @@ export const FullWidth: Story = {
       >
         Account
       </Button>
-      <Button
-        {...args}
-        rightSlot={<ChevronDown />}
-        size="sm"
-        variant="outline"
-      >
+      <Button {...args} rightSlot={<ChevronDown />} size="sm" variant="outline">
         March 2026
       </Button>
     </div>
