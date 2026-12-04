@@ -7,4 +7,4 @@
 so the baseline no longer snaps up to 1.7px above the middle (Windows 125%).
 `fullWidth` truncates with `overflow-x-clip text-ellipsis whitespace-nowrap`
 instead of `truncate`, so descenders are not clipped. Height and icon alignment
-are unchanged. See DESIGN-SYSTEM-CHANGES §203.
+are unchanged. See DESIGN-SYSTEM-CHANGES §208.

@@ -61,7 +61,7 @@ rewrites that entry; it does not add a section beside it.
 | `Annotation` | §121 **new** — `AnnotationGroup`, labels that point at controls inside a lit area · draft |
 | `Badge` | §192 `tooltip` — a status that can explain itself, and `flat`, the opt-out from the hairline<br>§65 a fixed-height pill whose label could wrap<br>§83 `leading-none` clipped every descender<br>§86 `xs` was the same pill as `sm` — removed |
 | `Banner` | §85 the dismiss was a tertiary button on a painting<br>§90 `sm` kept the default's line gap |
-| `Button` and `IconButton` | §66 a switched-off control lit up under the pointer<br>§80 a disabled `secondary` has no fill, and `destructiveOutline` disables the same<br>§165 a disabled `secondary` fades (`--ink-body`, `opacity-disabled`), it is not repainted<br>§179 `primaryTertiary` — the label holds AA in every state, one token a state<br>§180 hover and press — one wash a family: neutral and red<br>§181 one disabled look for every unfilled button<br>§182 `Button` `xs` — the radius of `IconButton` `xs`<br>§183 `fullWidth` — the icon always beside the label<br>§101 `IconButton` `3xs` — 20px, the tree-row toggle · draft<br>§151 `tooltip` on `IconButton` and `Button` — the action or the reason on hover; a disabled control keeps it (`aria-disabled`, painted on every variant) |
+| `Button` and `IconButton` | §66 a switched-off control lit up under the pointer<br>§80 a disabled `secondary` has no fill, and `destructiveOutline` disables the same<br>§165 a disabled `secondary` fades (`--ink-body`, `opacity-disabled`), it is not repainted<br>§179 `primaryTertiary` — the label holds AA in every state, one token a state<br>§180 hover and press — one wash a family: neutral and red<br>§181 one disabled look for every unfilled button<br>§182 `Button` `xs` — the radius of `IconButton` `xs`<br>§183 `fullWidth` — the icon always beside the label<br>§101 `IconButton` `3xs` — 20px, the tree-row toggle · draft<br>§151 `tooltip` on `IconButton` and `Button` — the action or the reason on hover; a disabled control keeps it (`aria-disabled`, painted on every variant)<br>§208 the label sat up to 1.7px above the middle — `ButtonLabel` trims on the capitals |
 | `Card` | §4 `outline` — the hover border tint is gone<br>§59 `liftOnHover` — one elevation recipe, 1px<br>§60 `elevated` and `ghost` carry the card's box<br>§78 `variant="row"` — its height is padding, not a ceiling<br>§123 `CardFooter` `sticky` and `divided` — a tall card keeps its actions in reach, as a band of its own · draft<br>§162 `CardHeader` `actions` — the head's trailing link or button, on the title's line, a link at 14px · draft<br>§171 `CardHeader` — 4px between title and description, on the 4px step |
 | `File` | §191 the chip is a surface, and an interactive one says so |
 | `Foundations` | §194 **new** — the token system as pages, generated from the live tokens · draft |
@@ -4602,7 +4602,8 @@ truncating where a code block is `surface-page`, mono and scrolling. Whether it 
 library itself (`CodeBlock`); neither product yet, both pending the bundle.
 
 **minor.**
-## 203. `Button` — the label sat up to 1.7px above the middle
+
+## 208. `Button` — the label sat up to 1.7px above the middle
 
 `src/components/Button/ButtonLabel.tsx`, `group-text-runs.ts`, `index.tsx`
 
