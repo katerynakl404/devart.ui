@@ -213,10 +213,10 @@ function CodeBlock({
     />
   ) : null;
 
-  /* One number per line of `code` — the text that is copied, so the gutter
-     cannot count lines the reader is not shown. A trailing newline ends the
-     last line rather than opening another: a <pre> does not draw it, so
-     neither does the gutter. */
+  /* One number per line of `code` — the lines on screen, which is what the
+     reader counts along; with `copyValue` the clipboard holds something else
+     entirely. A trailing newline ends the last line rather than opening
+     another: a <pre> does not draw it, so neither does the gutter. */
   const gutter = lineNumbers
     ? Array.from(
         { length: code.replace(/\r?\n$/, '').split(/\r?\n/).length },

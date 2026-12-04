@@ -67,10 +67,10 @@ rewrites that entry; it does not add a section beside it.
 | `Foundations` | §194 **new** — the token system as pages, generated from the live tokens · draft |
 | `ChoiceCard` | §202 the card handed its click to its own description |
 | `ClampedText` | §153 **new** — a text cut to N lines, See more only when there is more · draft |
-| `CodeBlock` | §48 a snippet and the control that copies it — a header, line numbers, a height, wrapping, an error tint, syntax colours, the kit's scrollbar · draft<br>§200 Copy stood on the scrolling code — the body holds a lane open at its end<br>§203 `copyValue` — show one string, copy another; the control is `CopyButton` now |
+| `CodeBlock` | §48 a snippet and the control that copies it — a header, line numbers, a height, wrapping, an error tint, syntax colours, the kit's scrollbar · draft<br>§200 Copy stood on the scrolling code — the body holds a lane open at its end<br>§207 `copyValue` — show one string, copy another; the control is `CopyButton` now |
 | `ConfirmationDialog` | §157 `description` — a paragraph that may name its subject in bold |
 | `ConnectorLogo` | §16 connector marks as data-URIs, a monogram for the rest; DB2 and SQLite · draft |
-| `CopyButton` | §203 **new** — copy a value and say so in the control that was pressed · draft |
+| `CopyButton` | §207 **new** — copy a value and say so in the control that was pressed · draft |
 | `DropdownMenu` | §43 two rows it could not draw — `accent`, `DropdownMenuRow` · draft<br>§55 a link may open a menu · draft<br>§74 the focus ring a closed menu left behind<br>§130 `DropdownMenuItem` `isExternal`<br>§131 **new** — `DropdownMenuSegmentedItem`, a choice that keeps the menu open · draft |
 | `FilterMenu` | §148 the hierarchy — a source, its mark, its connections under it; the pill itself is theirs now · draft |
 | `HighlightText` | §109 **new** — what a search matched, marked in the name · draft |
@@ -753,7 +753,7 @@ anything.
 
 - **`code`** — what is shown and what is copied, so they cannot drift.
   `children` renders highlighted markup in its place and must render the same
-  lines. `copyValue` (§203) separates the two for a masked secret, and for
+  lines. `copyValue` (§207) separates the two for a masked secret, and for
   nothing else.
 - **Copy** — `copyable` (on by default), `copyLabel` / `copiedLabel`. The
   confirmation is the control itself — the glyph becomes a tick for two
@@ -4544,7 +4544,7 @@ guards, and the fault was one line of DOM order (owner, 2026-11-30: "кожен 
 
 **patch.**
 
-## 203. New — `CopyButton`, and `CodeBlock` `copyValue` · **DRAFT**
+## 207. New — `CopyButton`, and `CodeBlock` `copyValue` · **DRAFT**
 
 `src/components/CopyButton/index.tsx`, `write-to-clipboard.ts`,
 `src/components/CodeBlock/index.tsx`

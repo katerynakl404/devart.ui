@@ -99,6 +99,12 @@ export const Sizes: Story = {
 export const AnswersInTheControl: Story = {
   play: async ({ canvas, userEvent }) => {
     const written: string[] = [];
+    /* One `navigator` serves the whole preview and Storybook does not reload
+       between stories, so a stub left behind would send every other Copy in
+       the catalog into this array — a reviewer checking "does it copy" would
+       get a green that proves nothing. Put back in `finally`; deleting the
+       own property restores the real accessor from the prototype. */
+    const real = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
       value: {
@@ -109,12 +115,21 @@ export const AnswersInTheControl: Story = {
       },
     });
 
-    const button = canvas.getByRole('button', { name: 'Copy the API key' });
-    await userEvent.click(button);
+    try {
+      await userEvent.click(
+        canvas.getByRole('button', { name: 'Copy the API key' })
+      );
 
-    await waitFor(() => expect(written).toEqual([KEY]));
-    await waitFor(() =>
-      expect(canvas.getByRole('button', { name: 'Copied' })).toBeVisible()
-    );
+      await waitFor(() => expect(written).toEqual([KEY]));
+      await waitFor(() =>
+        expect(canvas.getByRole('button', { name: 'Copied' })).toBeVisible()
+      );
+    } finally {
+      if (real) {
+        Object.defineProperty(navigator, 'clipboard', real);
+      } else {
+        Reflect.deleteProperty(navigator, 'clipboard');
+      }
+    }
   },
 };

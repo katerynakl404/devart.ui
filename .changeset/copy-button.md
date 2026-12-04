@@ -2,7 +2,7 @@
 '@devart/ui-react': minor
 ---
 
-New `CopyButton`, and `CodeBlock` takes `copyValue` (DESIGN-SYSTEM-CHANGES.md §203).
+New `CopyButton`, and `CodeBlock` takes `copyValue` (DESIGN-SYSTEM-CHANGES.md §207).
 
 `CopyButton` is copy with the answer attached: the glyph becomes a tick and the tooltip becomes
 `Copied` for two seconds, and while the tick is up the button is named `Copied` too, so a screen

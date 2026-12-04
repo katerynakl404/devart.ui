@@ -2,7 +2,7 @@
 '@devart/ui-react': minor
 ---
 
-New `CodeBlock` — a block of code with the one control it always needs (DESIGN-SYSTEM-CHANGES.md §48, §200, §203).
+New `CodeBlock` — a block of code with the one control it always needs (DESIGN-SYSTEM-CHANGES.md §48, §200, §207).
 
 `code` is the text shown and the text copied, so the two cannot drift; `children` renders
 highlighted markup over the same lines, and `codeSyntaxVariants` is exported for it. A `header` is

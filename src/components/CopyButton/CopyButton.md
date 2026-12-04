@@ -34,7 +34,7 @@ move — the tick is a report, not an animation.
 | `copiedLabel` | `'Copied'` | the tooltip and the name while the tick is up |
 | `aria-label` | `copyLabel` | what is being copied: `Copy the API key` |
 | `size` | `'2xs'` | `IconButton`'s scale |
-| `variant` | `'tertiary'` | `IconButton`'s scale |
+| `variant` | `'tertiary'` | one of `IconButton`'s variants — the same set as `Button`'s |
 
 Everything else is `IconButton`'s — `className`, `tooltipSide`, `disabled`,
 `ref`.

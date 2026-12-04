@@ -6,24 +6,15 @@ import { composeEventHandlers } from '../../lib/compose-event-handlers';
 import { IconButton, type IconButtonProps } from '../IconButton';
 import { writeToClipboard } from './write-to-clipboard';
 
-/* CopyButton — copy one value, and say in the control that it happened: the
-   glyph becomes a tick and the tooltip becomes "Copied" for two seconds, then
-   both go back.
-
-   The clipboard is invisible. A press that reports nothing leaves the reader
-   to paste somewhere and look, so the answer is part of the act — and the
-   answer is in the control that was pressed, never a toast. A notice over the
-   page, for something the reader did on purpose and whose result they already
-   know, is an interruption. `CodeBlock` has answered this way since it
-   shipped; this is that behaviour for a value that is not a block of code.
-
-   The report is the accessible name as well as the glyph: while the tick is up
-   the control is called "Copied", so a screen reader hears the answer instead
-   of a button that still offers to copy. A copy that did not reach the
-   clipboard shows nothing — the tick is a report, not an animation. */
+/* CopyButton — copy one value, and report it in the control that was pressed:
+   the glyph, the tooltip and the accessible name all become "Copied" for two
+   seconds. A copy that did not reach the clipboard reports nothing. */
 
 /** How long the tick and "Copied" stay before the control goes back. */
 const COPIED_FOR_MS = 2000;
+
+/** Nothing copied yet, so nothing to report. */
+const NOTHING_COPIED = 0;
 
 export interface CopyButtonProps
   extends Omit<
@@ -55,17 +46,26 @@ export function CopyButton({
   onClick,
   ...props
 }: CopyButtonProps) {
-  const [copied, setCopied] = useState(false);
+  /* Counted rather than a flag: a second press inside the two seconds is a
+     new number, so the effect re-runs and the window starts again. A flag set
+     over itself is not a state change, and the tick would have expired on the
+     first press's clock — with a function `value`, over text that is no
+     longer what the clipboard holds. */
+  const [copyNo, setCopyNo] = useState(NOTHING_COPIED);
+  const copied = copyNo !== NOTHING_COPIED;
 
   useEffect(() => {
-    if (!copied) return;
-    const back = setTimeout(() => setCopied(false), COPIED_FOR_MS);
+    if (copyNo === NOTHING_COPIED) return;
+    const back = setTimeout(() => setCopyNo(NOTHING_COPIED), COPIED_FOR_MS);
     return () => clearTimeout(back);
-  }, [copied]);
+  }, [copyNo]);
 
   const copy = async () => {
     const text = typeof value === 'function' ? value() : value;
-    setCopied(await writeToClipboard(text));
+    const written = await writeToClipboard(text);
+    // A press that failed clears the report of the one before it: the latest
+    // answer is the true one.
+    setCopyNo((previous) => (written ? previous + 1 : NOTHING_COPIED));
   };
 
   return (

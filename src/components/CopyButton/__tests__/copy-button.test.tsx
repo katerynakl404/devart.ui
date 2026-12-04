@@ -62,6 +62,32 @@ describe('CopyButton', () => {
     expect(screen.queryByRole('button', { name: 'Copied' })).toBeNull();
   });
 
+  /** The second press is a fresh answer, not a continuation of the first. */
+  it('starts the two seconds again on a press inside the window', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      renderButton();
+
+      await press();
+      await act(async () => {
+        vi.advanceTimersByTime(1900);
+      });
+      await press('Copied');
+
+      await act(async () => {
+        vi.advanceTimersByTime(1900);
+      });
+      expect(screen.getByRole('button', { name: 'Copied' })).toBeVisible();
+
+      await act(async () => {
+        vi.advanceTimersByTime(200);
+      });
+      expect(screen.getByRole('button', { name: 'Copy' })).toBeVisible();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('names what it copies, and keeps the tooltip label separate', async () => {
     renderButton({ 'aria-label': 'Copy the API key', copyLabel: 'Copy key' });
 
