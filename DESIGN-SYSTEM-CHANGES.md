@@ -61,7 +61,7 @@ rewrites that entry; it does not add a section beside it.
 | `Annotation` | §121 **new** — `AnnotationGroup`, labels that point at controls inside a lit area · draft |
 | `Badge` | §192 `tooltip` — a status that can explain itself, and `flat`, the opt-out from the hairline<br>§65 a fixed-height pill whose label could wrap<br>§83 `leading-none` clipped every descender<br>§86 `xs` was the same pill as `sm` — removed |
 | `Banner` | §85 the dismiss was a tertiary button on a painting<br>§90 `sm` kept the default's line gap |
-| `Button` and `IconButton` | §66 a switched-off control lit up under the pointer<br>§80 a disabled `secondary` has no fill, and `destructiveOutline` disables the same<br>§165 a disabled `secondary` fades (`--ink-body`, `opacity-disabled`), it is not repainted<br>§179 `primaryTertiary` — the label holds AA in every state, one token a state<br>§180 hover and press — one wash a family: neutral and red<br>§181 one disabled look for every unfilled button<br>§182 `Button` `xs` — the radius of `IconButton` `xs`<br>§183 `fullWidth` — the icon always beside the label<br>§101 `IconButton` `3xs` — 20px, the tree-row toggle · draft<br>§151 `tooltip` on `IconButton` and `Button` — the action or the reason on hover; a disabled control keeps it (`aria-disabled`, painted on every variant) |
+| `Button` and `IconButton` |§101 `IconButton` `3xs` — 20px, the tree-row toggle · draft|
 | `Card` | §4 `outline` — the hover border tint is gone<br>§59 `liftOnHover` — one elevation recipe, 1px<br>§60 `elevated` and `ghost` carry the card's box<br>§78 `variant="row"` — its height is padding, not a ceiling<br>§123 `CardFooter` `sticky` and `divided` — a tall card keeps its actions in reach, as a band of its own · draft<br>§162 `CardHeader` `actions` — the head's trailing link or button, on the title's line, a link at 14px · draft<br>§171 `CardHeader` — 4px between title and description, on the 4px step |
 | `File` | §191 the chip is a surface, and an interactive one says so |
 | `Foundations` | §194 **new** — the token system as pages, generated from the live tokens · draft |
@@ -70,12 +70,11 @@ rewrites that entry; it does not add a section beside it.
 | `CodeBlock` | §48 a snippet and the control that copies it — a header, line numbers, a height, wrapping, an error tint, syntax colours, the kit's scrollbar · draft<br>§200 Copy stood on the scrolling code — the body holds a lane open at its end |
 | `ConfirmationDialog` | §157 `description` — a paragraph that may name its subject in bold |
 | `ConnectorLogo` | §16 connector marks as data-URIs, a monogram for the rest; DB2 and SQLite · draft |
-| `DropdownMenu` | §43 two rows it could not draw — `accent`, `DropdownMenuRow` · draft<br>§55 a link may open a menu · draft<br>§74 the focus ring a closed menu left behind<br>§130 `DropdownMenuItem` `isExternal`<br>§131 **new** — `DropdownMenuSegmentedItem`, a choice that keeps the menu open · draft |
+| `DropdownMenu` | §43 two rows it could not draw — `accent`, `DropdownMenuRow` · draft<br>§55 a link may open a menu · draft<br>§130 `DropdownMenuItem` `isExternal`<br>§131 **new** — `DropdownMenuSegmentedItem`, a choice that keeps the menu open · draft |
 | `FilterMenu` | §148 the hierarchy — a source, its mark, its connections under it; the pill itself is theirs now · draft |
 | `HighlightText` | §109 **new** — what a search matched, marked in the name · draft |
 | `IconHint` | §152 **new** — a glyph beside a name that says one thing on hover · draft |
 | `InlineRename` | §132 **new** — a row title edited in place · draft |
-| `Input` | §172 `digitsOnly` — a field that takes digits and nothing else · draft |
 | `InputGroup` | §7 `InputGroupAddon` resized glyphs it did not own<br>§9 a field label as loud as the hint beneath it — `TextArea`'s half<br>§45 `InputGroupAction` — the docked-icon inks<br>§196 `hintText` — the field explains itself; hint or error from one `FieldMessage`<br>§197 `labelHint` — the required asterisk before the caller's ⓘ, not after it |
 | `LinkButton` | §199 the inline rule was a quarter of the link's ink<br>§201 the quiet link had a colour of its own |
 | `ListPageLayout` | §133 the header condenses, and the body takes a class |
@@ -101,12 +100,12 @@ rewrites that entry; it does not add a section beside it.
 | `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer |
 | `Tabs` | §8 `TabsContent` — the inactive panel came back as an empty box<br>§171 the list's line out of the layout — the strip was 39.8px at 125% scaling |
 | `Toast` | §75 a stack of toasts, each a different width |
-| `Tooltip` | §13 the gap — tip 4px, bubble 8px from the trigger<br>§63 the delay before it opens<br>§177 above a dialog (`z-[110]`), not behind it<br>§184 a long tip wraps at 288px<br>§189 a long press where there is no hover · draft |
+| `Tooltip` |§189 a long press where there is no hover · draft |
 | `Tour` | §122 **new** — a guided walk: Spotlight, their `GuideCard`, annotations; the card's placement, sheet, role and focus · draft |
 | `Tree` | §150 **new** — a hierarchy row by row: one step a level, an icon on every level · draft |
 | `Typography` | §100 an 18px rung, as prod sets it<br>§113 `lineThrough` ran along the tops of the lowercase<br>§193 `h3` has no size below `md` — `texl-xl` in their file compiles to nothing |
 | Tokens and colour | §2 dark destructive border — hover made it *less* visible<br>§5 `--ink-icon` / `--ink-icon-hover` — a standalone icon<br>§6a table rows as washes that stack; `--brand-300` retuned<br>§87 **new** — colour packs, `palettes.css` · draft<br>§48 `--code-*` — syntax colours, AA in both themes<br>§124 the chat-landing backgrounds were one product's — removed<br>§125 dark scrim on the page's grey, not on a navy<br>§167 green split like red — `--fb-green` a fill in both themes, `--fb-green-text` the ink<br>§174 dark `--ink-inactive` is grey — the placeholder no longer reads blue beside a faded control |
-| Sizes and glyphs | §40 the size ladder<br>§44 the icon surface — the glyph ladder, and the bundle that had none<br>§92 glyph stroke — one weight, set in CSS |
+| Sizes and glyphs |§92 glyph stroke — one weight, set in CSS |
 | Across components | §99 disabled controls — the not-allowed cursor<br>§155 `pressed:` — an open disclosure is not a held press<br>§186 a field's label — one owner, so `InputGroup`, `TextArea` and `Autocomplete` step together; `Autocomplete` takes `required` |
 | Build and tooling | §19 a variant that is not enumerated is never compiled<br>§20 `pnpm bundle` and `pnpm check-bundle-css`<br>§37 `bg-surface-card/85` compiles to nothing · open<br>§84 the class list — list markers, `last:` borders |
 | Synced from upstream | §97 the developers' 1.1.0 parts — what stays different<br>§146 the developers' 1.2.0 parts — what stays different<br>§154 the developers' 1.3.0 and 1.4.0 parts — what stays different |
@@ -135,6 +134,15 @@ theirs. They renamed on the way, and the names here follow theirs: `LinkButton` 
 instead of `MetaRow.Count` / `MetaRow.End`. What did not come with them is numbered: §148 (the
 `FilterMenu` hierarchy, which they removed in a commit of its own) and §192 (`Badge`'s `tooltip`
 and `flat`).
+
+§172, §40, §44, §66, §80, §165, §179, §180, §181, §182, §183, §13, §63, §177, §184 and
+what was left of §74 and of §151 → in `upstream` (!42 !44 !45 !46 !47, merged 2026-12-01…03,
+master at `8d202d7`). Andrii refactored each on the way — `digitsOnly` is `allow="digits"`,
+`secondaryDisabled` / `ghostDisabled` are `borderedDisabled` / `borderlessDisabled`, `toRadix`
+is `toRadixValue`, and `TooltipContent` keeps `max-w-72` alone — and all of it is in this
+library since 2026-12-04. Still ahead on those components: `duration-fast`, §92's `glyphStroke`,
+`data-variant` (with `Table`), §101's `IconButton` `3xs` (with `Tree`), and `Tooltip`'s
+`portalContainer` (with §203's `PortalContainer`).
 
 Open, and the same in `upstream`, so under *Open against the kit*: §22, §24,
 §26, §29, §31, §32, §38.
@@ -383,54 +391,6 @@ air.
 
 # `Button` and `IconButton`
 
-## 66. `Button` / `IconButton` — a switched-off control lit up under the pointer
-
-Reported plainly: *"a disabled button cannot hover."* It did. `:hover` matches a
-disabled button — it is not focusable and it does not fire, but it is still hit
-by the pointer — and each variant's hover recipe was a plain `hover:` utility,
-so a disabled Secondary took the hover border and the hover fill and then sat
-there looking pressable with an inactive label.
-
-Every variant now switches its own hover recipe off again, at the same
-specificity the state deserves: `disabled:hover:*` is `:disabled:hover`, three
-compound selectors against `hover:*`'s two, so the disabled recipe wins without
-`!important`.
-
-**Not `disabled:pointer-events-none`**, which is the one-line version of this
-fix and would have been wrong. A disabled control is exactly the one that needs
-a tooltip saying why it is disabled, and a tooltip needs the pointer events it
-would have removed. The `aria-disabled` form keeps both its pointer events and
-its focus, which is why a disabled control with a `tooltip` renders that form
-(§151).
-
-`cursor-not-allowed` stays on both forms, and now means something: the cursor is
-the only thing that changes under the pointer.
-
-## 80. A disabled `secondary` has no fill
-
-`src/components/Button/index.tsx`, `src/components/IconButton/index.tsx`
-
-`upstream` paints a disabled `secondary` `--state-disabled`
-(`disabled:bg-state-disabled`), as the kit's `.s-disabled.btn-secondary` does.
-Here it is transparent, which is what `outline` does: the border
-(`--btn-secondary-border`) and the inactive label carry the state. Reported as
-'disable secondary should have no fill'. An opaque fill depends on where it
-lands — on a tinted surface (a chips row, a banner, a table header) a switched-off
-button became the brightest thing in the row. `primary` keeps
-`--state-disabled`: a filled button switched off has nothing else to be.
-
-Measured: `rgba(0, 0, 0, 0)`, the border at `--btn-secondary-border`, the label
-at `--ink-inactive`. **The label changed in §165**: `--ink-body`, the whole control
-faded; no fill still holds.
-
-**`destructiveOutline` and `outline` are switched off the same way** (`outline`
-since §181): disabled each is the disabled `secondary` — `--btn-secondary-border`,
-no fill, the label at `--ink-inactive` (`--ink-body` faded since §165) — on
-`Button` and `IconButton`. Both read one fragment,
-`secondaryDisabled` (`src/lib/utils.ts`). `upstream` and the kit
-(`.s-disabled.btn-outline-destructive`) give it the outline's `--ink-inactive`
-border.
-
 ## 101. `IconButton` — `3xs`, the tree-row toggle · draft
 
 - **`IconButton`** — new `size` value `3xs`: `size-5` (20px) with a 12px
@@ -441,132 +401,6 @@ border.
 of every row in the workspaces' data trees (Data model, Permissions, Effective
 access). One to a row, beside a 14px name, it outweighed the names. Asked for
 in review of the workspaces prototype. Row actions stay `2xs`.
-
-## 165. A disabled `secondary` fades, it is not repainted
-
-`src/lib/utils.ts` (`secondaryDisabled`) — `Button` and `IconButton`,
-`secondary` and `destructiveOutline`
-
-Switched off, the label was `--ink-inactive` (slate-400). On dark it read blue,
-and beside it a `primary` with `isLoading` — faded to `opacity-disabled`, its
-own colours kept — looked like a different system: Deny and Allow in one row,
-one grey-blue, one teal at 65% (Insightis consent screen, designer
-2026-10-29: "text in the disabled button looks bad — too blue"). Now the label
-keeps `--ink-body` and the whole control fades to `opacity-disabled`, the rule
-`Checkbox` already follows (§163): disabled is a fade, not a colour swap.
-
-No fill still holds (§80): the fade is of the border and the label over
-whatever surface the button sits on. Hover stays switched off (§66); the
-pointer events stay, for a tooltip on the `aria-disabled` form.
-
-**`destructiveOutline` loses its red.** It reads the same fragment, so switched
-off it is the disabled `secondary` — `--btn-secondary-border`, the label in
-`--ink-body`, faded — not a faded red button: a red label on a control that
-cannot act would split it from every other switched-off button (designer,
-2026-10-29).
-
-Since §181 every unfilled button is switched off this way.
-
-## 179. `primaryTertiary` — the label holds AA in every state
-
-`globals.css`, `src/lib/constants.ts`, `src/components/Button/index.tsx`,
-`src/components/IconButton/index.tsx`
-
-`upstream` moves the label through the brand ramp — `--brand-primary`,
-`--brand-hover`, `--brand-press` — in both themes. Two of the six states fell
-under AA 4.5 for text: light hover, `--brand-hover` on the hover wash, 3.66:1;
-dark press, `--brand-press` on the press wash, 3.09:1. On dark this package had
-already put the label at `--ink-highlight` through `dark:` classes, on `Button`
-alone; `IconButton` kept the ramp.
-
-Now one token a state, `--btn-primary-tertiary-text{,-hover,-press}`:
-
-| | rest | hover | press |
-|---|---|---|---|
-| light | `--brand-primary` 4.77 | `--brand-press` 6.11 | `--brand-press` 5.88 |
-| dark | `--ink-highlight` 7.89 | `--ink-highlight` 6.99 | `--ink-highlight` 6.52 |
-
-Measured on `--surface-card` under the state wash; on `--surface-page` the
-lowest is 4.55, light at rest. The `dark:` classes and their disabled
-re-assertions are gone from `Button`, and `IconButton`'s glyph reads the same
-tokens, so on dark it is `--ink-highlight` too. Asked for as "it has to pass
-accessibility; if that needs tokens, add tokens" (designer, 2026-11-10).
-
-## 180. Hover and press — one wash a family
-
-`globals.css` (`--btn-secondary-bg-*`, `--btn-outline-bg-*`,
-`--btn-outline-destructive-bg-*`, `--btn-destructive-tertiary-bg-*`),
-`src/components/IconButton/index.tsx`
-
-The buttons that are not filled answered the pointer in four strengths: `secondary`
-a brand blend 5% / 8%, `outline` a brand wash 6% / 8%, `tertiary` the state wash
-8% / 12%, and the two red buttons apart from each other (light 4% / 6% both,
-dark 15% / 20% bordered against 20% / 30% tertiary). Now one wash a family:
-
-| | hover / press, light | dark |
-|---|---|---|
-| `secondary`, `outline`, `tertiary`, `primaryTertiary` | `--state-hover` / `--state-pressed`, 8% / 12% | the same |
-| `destructiveOutline`, `destructiveTertiary` | red 8% / 12% | red 12% / 15% |
-
-`secondary` keeps its white fill and takes the wash on top of it, so it stays a
-white chip on any ground; the developers' replaces the fill with the wash and
-turns the colour of whatever it sits on (a second card, a brand-tinted band).
-Red is `--fb-red`, a dark red in both themes: over a near-black card the light
-strengths barely move it, so dark takes more. The ceiling is the red label
-pressed on a hovered table row: 4.48:1 at 20%, 4.32:1 at 25%, so dark stops at
-15% (4.63:1). Chosen from 12 / 15, 15 / 18 and 15 / 25 seen live (designer,
-2026-11-12). Judged by eye beside the neutral pair; lightness alone (dL*)
-under-read the red, which is how light had sunk to 4% / 6%. `theme-audit`
-now checks both halves — the red no fainter than the neutral (ΔE), and the label
-≥ 4.5 on the card, the page and a hovered row. Every label holds AA 4.5 in every
-state.
-
-Bordered buttons step the border on hover and keep it pressed; `IconButton`'s
-`secondary` put the rest border back on press, `Button`'s did not.
-
-## 181. One disabled look for every unfilled button
-
-`src/lib/utils.ts` (`ghostDisabled`), `Button` and `IconButton`
-
-Switched off, a button keeps its shape and loses its colour, two ways:
-
-- **filled** (`primary`, `destructive`) — `--state-disabled` fill, `--ink-inactive` label, as before;
-- **everything else** — the label in its own `--ink-body`, the whole control at
-  `opacity-disabled`; a bordered one (`secondary`, `outline`,
-  `destructiveOutline`) takes the secondary border (`secondaryDisabled`), a
-  borderless one (`tertiary`, `primaryTertiary`, `destructiveTertiary`,
-  `transparent`, `transparentUnderline`) none (`ghostDisabled`).
-
-`outline` had kept the old recipe — a full-strength `--ink-inactive` border — and
-read heavier than the two bordered buttons beside it ("a disabled outline looks
-like a disabled destructive one, not a bright border", designer, 2026-11-10).
-The tertiaries' `--ink-inactive` label was the blue-grey §165 moved
-`secondary` off. `transparent` did not look switched off at all. Hover stays
-off everywhere (§66).
-
-## 182. `Button` `xs` — the radius of `IconButton` `xs`
-
-`src/components/Button/index.tsx`
-
-`IconButton` takes the smaller radius (`rounded`, 4px) on its 24 and 28px boxes;
-`Button` `xs` is the same 28px and kept `rounded-md` (6px), so a text button and
-an icon button of one size, side by side in a row of actions, had different
-corners. Same compound rule now, scoped to the default `rounded="md"`.
-
-## 183. `fullWidth` — the icon always beside the label
-
-`src/components/Button/index.tsx`
-
-`fullWidth` stretched the label across the row, so `leftSlot` sat at the leading
-edge and the words in the middle — "+ Add Group or User" on LinkAI's
-Permissions read as two things. The label stretches now only where that keeps
-the icon beside it: with no `leftSlot` (the datepicker's month), or a
-left-aligned label (`SidebarMenuRow`). Centred or right-aligned with a leading
-icon, the pair stays together and the row's own `justify` places it. "The icon
-always stands beside the text" (designer, 2026-11-10). The `FullWidth` story
-shows every case; `button-full-width.test.tsx` holds them.
-
----
 
 # `Card`
 
@@ -902,57 +736,6 @@ decision".
 
 **Both products.** Documentation and a storybook state; no component code.
 
-## 74. The focus ring a closed menu left behind
-
-Reported from the connections list: open a row’s Workspaces menu with the
-mouse, close it, and the trigger is left wearing a focus ring — on one row of
-a table nobody is navigating with the keyboard, until the next click somewhere
-else. It reads as "this row is selected", which is a state that column already
-uses for something else.
-
-Radix returns focus to the trigger when an overlay closes, and it has to: a
-keyboard user who opened a menu from a row must land back on that row. It does
-it with a programmatic `focus()`, and Chrome answers a programmatic focus with
-`:focus-visible` — so the ring appears whether or not a keyboard was ever
-involved. The browser’s own heuristic is what is wrong here, which is why no
-stylesheet can fix it after the fact: by the time the ring is painted, the two
-cases are indistinguishable in CSS.
-
-So the component asks the question the heuristic cannot: `lib/focus-modality`
-keeps one boolean — was the last interaction this document saw a keystroke or a
-pointer — from a capture-phase `keydown`/`pointerdown` pair (modifier-only
-presses do not count, or holding Shift before a click would make that click a
-keyboard interaction). `DropdownMenuContent` hands focus back to the trigger
-itself, as Radix would, through `restoreFocus(trigger)` — `focus({ ...options,
-focusVisible })` set from that boolean: after the keyboard the ring shows, after
-the pointer it does not. Focus lands on the trigger either way, so the next Tab
-goes on from the menu’s button. (The first version skipped the restore for the
-pointer altogether; the next Tab then started from the top of the page — found
-handing `Select` over, 2026-11-05.)
-The hand-back runs only when focus went nowhere (`document.body`): an item that
-moved focus on purpose keeps it, and a click into another field stays there. A
-consumer’s own handler runs first and its `preventDefault` still wins.
-`DropdownMenu` and `DropdownMenuTrigger` wrap Radix’s to share the trigger’s
-ref — and the root’s `modal` — through `DropdownMenu/context.ts`.
-
-**The menu half is in `upstream`** (MR !37, `32f88e9`); what is left here is the
-tooltip paragraph below — a trigger's tooltip opening on keyboard focus only.
-
-The developers kept Radix’s own exception when they took this (2026-11-16,
-`e2c1511`): after any outside interaction with a non-modal menu, or a
-right-click / Ctrl+click outside any menu, focus stays where the user put it,
-so `onInteractOutside` sets a flag the close handler reads and clears.
-
-Handing focus back also opened the tooltip around a trigger — `RowMenuButton`’s
-⋮, `SidebarChatItem`’s — because Radix opens one on any focus: after a mouse
-pick the row said “More actions” to nobody. `TooltipTrigger` now opens on focus
-only after the keyboard; hover is unchanged. (The developers’ package has no
-tooltip-wrapped menu trigger yet, so this half goes with `Tooltip`’s own MR.)
-
-`Select` is on Radix Select and hands focus back the same way itself; `Modal`
-and `Popover` can take the same when each one is looked at. `Autocomplete` prevents the restore outright —
-the right answer for a field that keeps its own focus.
-
 ## 130. `DropdownMenuItem` — `isExternal`
 
 `src/components/DropdownMenu/DropdownMenuItem.tsx`
@@ -1048,38 +831,6 @@ blur and commit before the person typed anything. Built on the bare `Input` at
 ---
 
 # `Input`
-
-## 172. `Input` — `digitsOnly`
-
-`src/components/Input/index.tsx` · `InputGroup/InputGroupInput.tsx` (takes `InputProps`)
-
-```ts
-digitsOnly?: boolean   // default false
-```
-
-- **What** — a field that takes digits and nothing else: a port, a timeout, a
-  count. A letter typed, pasted or dropped never reaches the value — "30s"
-  pasted is 30, a letter typed leaves the value as it was — so the form has no
-  "Enter a whole number" to show (2026-11-03).
-- **How** — a letter is stopped before it lands (`beforeinput`): typed over a
-  selection, the selected digits stay; a paste goes in as its digits only,
-  through the field's own undo history. What gets past that — a drop, autofill
-  — is cleaned in `onChange` before the caller's handler runs, and the caret
-  keeps its place less what was dropped before it. `inputMode="numeric"` for
-  the phone's keypad, unless the caller passes its own.
-- **Fixed 2026-11-04** — cleaning only in `onChange` let the letter in first:
-  digits selected and a letter typed over them were wiped ("8080" → empty).
-- **Not `type="number"`** — its spinner steps a value nobody steps (a port is
-  typed), it takes `e`, `-` and `.`, and its value reads empty while it holds
-  them.
-- A range (a port's 1–65535) is still the caller's check.
-- **From** — LinkAI, the connection form's number fields.
-- **Used in** (2026-11-03) — LinkAI: every number field of the connection form
-  (Port, timeouts, counts). Insightis: no number fields.
-
-**minor** (`.changeset/input-digits-only.md`).
-
----
 
 # `InputGroup`
 
@@ -2530,84 +2281,6 @@ and an explicit `width` option still overrides it.
 
 # `Tooltip`
 
-## 13. `Tooltip` — the arrow put the gap off the 4px scale
-
-`src/components/Tooltip/TooltipContent.tsx`
-
-The arrow is **8×4**, not Radix's default 10×5, and `sideOffset` is **4**: the
-arrow's tip is 4px from the trigger and the bubble 8px — every number on the
-4px scale.
-
-Corrected 2026-10-28, measured in Chromium: this section first assumed Radix
-draws the arrow **into** the `sideOffset` gap. It draws it **beside** the gap —
-with `sideOffset = 8` the tip sat 8px and the bubble 12px from the trigger, and
-a tooltip under a checkbox read as detached. `sideOffset` 8 → 4 moves every
-tooltip 4px closer to what it names.
-
-**A second cause, in the consumer.** Radix measures `sideOffset` from the
-trigger, not from the glyph inside it. An icon-only trigger left as a plain
-inline `<span>` grows to the line box — **20px around a 14px icon** — so the tip
-drifted a further 6px. `inline-flex` makes the box hug the icon.
-
-That half is not fixed in the package because the trigger belongs to the
-consumer, but it is a consequence of a package decision:
-`.design-sync/tailwind-export.css` overrides preflight with `svg { display:
-inline-block }`. That is one of the two reasons a component can behave
-differently in a bundle than in Storybook — see §20.
-
-## 63. `Tooltip` — the delay before it opens
-
-`src/components/Tooltip/index.tsx`
-
-`TooltipProvider` was a bare re-export of Radix’s, so the delay was whatever
-each call site passed: 200ms in `ModalContent` and three stories, 500ms in the
-sidebar rail, and Radix’s own 700ms anywhere a consumer forgot.
-
-It now defaults to **300ms**, the kit’s value — `[data-tip]` opens on
-`transition: opacity .12s .3s`. At 200 the bubble appears while the pointer is
-still crossing the row; at 700 it reads as never coming.
-
-The three 200s are removed so they take the default — `upstream`'s
-`ModalContent` still passes 200 — and so is the sidebar's 500 (§72).
-
-Unchanged, and worth knowing: the bubble itself is not a transition but a
-`tailwindcss-animate` keyframe — 150ms `ease`, `fade-in-0 zoom-in-95` plus an
-8px slide from the trigger’s side. That 150 is the plugin’s default, not
-`--motion-*`.
-
-## 177. `Tooltip` — above a dialog, not behind it
-
-`src/components/Tooltip/TooltipContent.tsx`, `src/components/Modal/ModalContent.tsx`
-
-**From** Insightis (Create metric in a workspace, 2026-11-09: a disabled
-"Data Source" segment whose tooltip says why). **Used in** every tooltip on a
-control inside a `Modal`.
-
-`TooltipContent` was `z-50`; `Modal`'s overlay and content are `z-[100]`. A
-tooltip on anything inside a dialog opened behind it — only the sliver past the
-dialog's edge showed. `Autocomplete`'s list and `Select`'s were each lifted to
-`z-[110]` with a comment, and `ModalContent` lifted its own close button's
-tooltip the same way, per call.
-
-Now `TooltipContent` is `z-[110]` itself, and the close button's per-call
-`className="z-[110]"` is gone. `Popover` and `DropdownMenu` are still `z-50` —
-the same gap, no reported symptom yet, so not changed on the strength of this one.
-
-**patch** (`.changeset/tooltip.md`).
-
-## 184. `Tooltip` — a long tip wraps at 288px
-
-`src/components/Tooltip/TooltipContent.tsx`
-
-The bubble is `w-max max-w-72 whitespace-normal text-left`: a short tip hugs its
-text, a long one stops at 288px — the width of a medium menu — and wraps onto two
-or three lines. Without it a tip is one line however long, and an error message
-or a setting's explanation runs off the viewport.
-
-In the library since 2026-09-15 (reference-kit alignment) without a number;
-numbered 2026-11-12 so it is handed over with the rest of `Tooltip`. Story:
-`Tooltip` → Widths.
-
 ## 185. `Modal` — the title clears the close button, and never truncates
 
 `src/components/Modal/ModalHeader.tsx` · `ModalTitle.tsx` · `ModalContext.ts` ·
@@ -2953,114 +2626,6 @@ edit.
 
 # Sizes and glyphs
 
-## 40. The size ladder
-
-**The canonical ladder. Four sources carry this table and must agree:** this
-file, `Insightis/legacy-html/reports/2026-09-04-insightis-ux-audit.md` (#15, #36),
-`Insightis/legacy-html/reports/2026-09-19-prod-interaction-states-migration.md` and
-`Insightis/legacy-html/pages/kit-theme.css`.
-
-| step | height | button padding | field padding | gap | label | glyph |
-|---|---|---|---|---|---|---|
-| xs | 28 | 8 | 8 | 4 | 12 | 14 |
-| sm | 32 | 12 | 12 | 6 | 14 | 16 |
-| md | 36 | 12 | 12 | 8 | 14 | 16 |
-| lg | 40 | **16** | 12 | 8 | 16 | 20 |
-| xl | 44 | **20** | 12 | 8 | 16 | 20 |
-
-The button opens out at `lg` and `xl`; the field family — `Input`,
-`InputGroup`, `Autocomplete`, `TextArea` — holds 12px. They share an edge at
-`xs`, `sm` and `md`, which is every step the product uses. The gap has three
-steps, not two. No half-steps.
-
-### What the package had
-
-| | was | is |
-|---|---|---|
-| `Button` padding | `px-2.5` = 10 at every step | 8 / 12 / 12 / 16 / 20 |
-| `Button` gap | `gap-1.5` = 6 at every step | 4 / 6 / 8 / 8 / 8 |
-| `Button` label | 12 at `xs`, 14 above it | 12 / 14 / 14 / 16 / 16 |
-| `Button` glyph | 12 at `xs`, 16 above it | 14 / 16 / 16 / 20 / 20 |
-| `IconButton` glyph | 16 / 12 / 16 / 20 / 20 / 20 for `2xs`…`xl` | 14 / 14 / 16 / 16 / 20 / 20 |
-
-Only the height was on a ladder. `IconButton` had no glyph ladder at all: 12px
-at `xs`, one step *below* the 16px it gave `2xs`.
-
-### The field is built differently from the kit, deliberately
-
-The kit has two field implementations and they put the inset in different
-places: `.field` carries it on the shell, `.igrp` carries it on the parts
-(`.igrp-add{padding-left:12px}`, `.igrp-input{padding:0 12px 0 8px}`). The
-package puts it on the shell in both cases, so one component owns the field
-edge. Rendered result is what has to match, and does.
-
-Field text also moved: `sm` 12 → 14, `lg`/`xl` 14 → 16. The `sm` step is a
-correction in its own right — the earlier "13 → 14" migration rounded it down to
-12, where the kit's `sm` field has always been Body M.
-
-## 44. The icon surface
-
-Three things, one of which is the reason the other two would not have shipped.
-
-(A fourth — an ink rule on the leading glyph — is in the archive: it was
-invented inside the package and stepped away from the kit.)
-
-### The ladder stops at 20px, and the type at 16px
-
-The kit's `--icon-xl` is 24px. On a 44px field that reads as an icon that
-outgrew its control. The ladder repeats at both ends — **14 / 16 / 16 / 20 / 20** —
-the way it already repeats 16 across `sm` and `md`.
-
-The type took the same cap: `xl` was 18px, now 16, the same rung as `lg`. So
-`Typography` keeps `label16` and the two 18px control rungs are gone again —
-§100 brought `heading18` / `title18` back for headings, the one place prod still
-sets 18.
-
-Changed in three places, because the ladder exists in three: the package,
-`Insightis/legacy-html/pages/kit-theme.css` (`.btn-xl`, `.igrp.is-xl .igrp-input`,
-`.field.is-xl input`, `.ta.is-xl`) and this file.
-
-`Typography`'s prose scale keeps `text-lg` in `h4`, `h5` and `large` — headings
-in running text, not control labels.
-
-### A field's two glyphs were sized by two mechanisms
-
-`PasswordInput`: the leading lock grew with the field, the trailing eye stayed
-16px at every step.
-
-The lock is a direct child of `InputGroupAddon`, so `[&>svg]:size-*` reaches it
-and beats the `size-4` written on the icon. The eye sits inside an
-`IconButton`, which the addon does not reach (§7), and whose own
-`[&_svg]:size-*` beats any class on the glyph. Either way the icon's own
-`className` did nothing.
-
-Fix: stop writing sizes on icons. The lock carries no size class; the eye takes
-the field's step from `passwordToggleVariants` (14/16/16/20/20) on the toggle,
-so it does not lean on the `IconButton` ladder, which the developers' package
-still draws differently at `xs` and `md`.
-
-The eye shows the action, as the toggle's label does: an open eye to show, a
-crossed-out one to hide — the same as the Insightis sign-in page.
-
-### `xs` field edge — 6px, reverted to 8px
-
-Moved to 6px on the argument that an 8px edge crowds a 14px glyph at 28px tall.
-Reverted: `Button` `xs` stayed at 8, so a field and a button beside it stopped
-lining up, and the package was the only one of four sources carrying 6. The
-ladder has no half-steps.
-
-### The glyph rules were absent from the bundle
-
-`.design-sync/.cache/ds-classlist.txt` contained zero `svg`-scoped classes.
-Every glyph rule in the library is a child or descendant selector —
-`[&_svg]:size-4` in `Button`, `IconButton`, `Badge`, `File`; `[&>svg]:size-*`
-in `InputGroupAddon`; `[&_svg]:stroke-[1.75]` (now `stroke-2`, §92) in `DropdownMenuItem` — and the
-enumerated vocabulary generated none of them.
-
-So in the bundle no glyph ladder existed, no shrink guard, no menu stroke
-weight: every icon fell back to whatever `lucide-react` renders, and nothing
-failed. §19 at library scale.
-
 ## 92. Glyph stroke — one weight, set in CSS
 
 - **`glyphStroke`** (`src/lib/utils.ts`) — `[&_svg]:stroke-2`, on `Button`,
@@ -3194,57 +2759,6 @@ caller's.
 ---
 
 # `IconButton`, `Button`, `Switch` tooltip
-
-## 151. `IconButton`, `Button` — `tooltip`; a disabled control keeps it
-
-`src/components/Tooltip/ControlTooltip.tsx` (internal) ·
-`src/components/IconButton/index.tsx` · `src/components/Button/index.tsx` ·
-`src/lib/utils.ts` (`secondaryDisabled`)
-
-**`Switch`'s half is in `upstream`** (MR !26, `e88067c`): the same props, the
-track keeping its own `data-state` under the trigger, the off look on
-`data-disabled`, and — since the developers' `f7463ae` — a soft-disabled switch
-that submits nothing in a form. What is left here is `Button` and `IconButton`.
-
-```ts
-tooltip?: ReactNode | true   // true → the aria-label; a node → that, over a longer accessible name
-tooltipSide?: 'top' | 'right' | 'bottom' | 'left'   // default 'top'
-```
-
-- **`IconButton`** — an icon-only control names its action on hover and
-  keyboard focus. Every product page built it by hand — an `IconButton` inside
-  a `TooltipTrigger` (the LinkAI prototype's `IconAction`, 19 uses) —
-  now a prop, the way `Badge` carries its own.
-- `true` shows the `aria-label`; a node shows a shorter word over a longer
-  name ("Set Up" over "Set up Finance warehouse in Data Analyze").
-- Without `tooltip` the component renders exactly as before.
-- **`Button`** (2026-10-27) — the same props on the same code
-  (`ControlTooltip`: the control is the trigger, `asChild`). Its first use is
-  the reason a button is off; the prototype built it three times as a disabled
-  `Button` in a focusable span in a `Tooltip` ("Add Workspace", "Set Up" on an
-  inactive connection, a workspace's Set Up while creating).
-- **A disabled control keeps its tooltip** (2026-10-27) — on all three. A
-  `disabled` button is out of the tab order and, in the products' browsers,
-  reports no hover, so the reason reached nobody. With `disabled` and a
-  `tooltip` the control renders `aria-disabled` instead: focusable, announced
-  as unavailable, the tooltip on hover and focus; the click is swallowed
-  (default prevented — no submit, no toggle — and propagation stopped, so a
-  row behind it does not open).
-- **The `aria-disabled` form on every variant** (2026-10-27) — `Button` and
-  `IconButton` painted it only on the three tertiaries; `primary`, `outline`,
-  `destructive` and the secondaries (`secondaryDisabled`) now paint it as they
-  paint `disabled`, hover and press switched off. The snapshot moves on every
-  `buttonVariants` / `iconButtonVariants` line, because the default
-  `primary` is on every line.
-- **The soft-disabled form carries `data-disabled`** as well as
-  `aria-disabled`, set by `disabledProps` (2026-11-18, the developers' shape of
-  the helper), so a recipe may key an off look on the attribute.
-- Like every `Tooltip`, it needs a `TooltipProvider` above it.
-
-**minor** (`.changeset/hint-and-clamp.md`; `Button`, `Switch` and the
-disabled form: `.changeset/control-tooltip.md`).
-
----
 
 # `IconHint`
 
@@ -3562,7 +3076,6 @@ either side until the design answers:
 | | |
 |---|---|
 | **`--tbl-row-pressed`** | Prose says neutral, `--tint-6` of `--ink-primary`. CSS says `color-mix(in srgb, #07807E 4%, transparent)` — brand teal, off the tint scale. |
-| **18px in the type scale** | `Body XL` and `Label 2XL` are 18/28 and on the list of nineteen; the same section lists 18px under *не на шкалі* with migration 18→20. See §44 and §100. |
 | **Sidebar active ink** | The row table says active is *"`Text/Body` (no brand colour)"*; the Collapsed row two lines down says *"(active = teal icon)"*. The package follows the first. |
 
 Eight more are the kit's own ⚠ markers — agreed to be *needed*, never specified,

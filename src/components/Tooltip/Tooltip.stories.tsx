@@ -82,9 +82,9 @@ export const Sides: Story = {
 };
 
 /**
- * One recipe at every length. `w-max` keeps a short tip hugging its text,
- * `max-w-72` (288px — the same width as a medium menu) stops a long one, and
- * the text wraps onto two or three lines instead of running off the viewport.
+ * One recipe at every length. A short tip hugs its text, `max-w-72`
+ * (288px — the same width as a medium menu) stops a long one, and the text
+ * wraps onto two or three lines instead of running off the viewport.
  *
  * All three are rendered open so the wrap ceiling is visible without hovering.
  */
