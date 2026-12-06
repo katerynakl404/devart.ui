@@ -367,11 +367,11 @@ export const Page: Story = {
             form as it paints <Code>disabled</Code>. On an enabled{' '}
             <Code>IconButton</Code>, <Code>tooltip</Code> draws what pages
             already built by hand, an <Code>IconButton</Code> inside a{' '}
-            <Code>TooltipTrigger</Code> (19 times in the LinkAI
-            prototype): the pixels are the same, the prop is the change.{' '}
-            <Code>Switch</Code> takes the same two props and keeps its reason
-            the same way. Like every <Code>Tooltip</Code>, it needs a{' '}
-            <Code>TooltipProvider</Code> above it.
+            <Code>TooltipTrigger</Code> (19 times in the LinkAI prototype): the
+            pixels are the same, the prop is the change. <Code>Switch</Code>{' '}
+            takes the same two props and keeps its reason the same way. Like
+            every <Code>Tooltip</Code>, it needs a <Code>TooltipProvider</Code>{' '}
+            above it.
           </>
         }
         n={151}

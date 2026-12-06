@@ -62,6 +62,28 @@ Source keeps its lines and scrolls; output wraps and is not numbered.
 
 A trailing newline does not add a number — a `<pre>` does not draw it either.
 
+## A masked secret
+
+`code` is what is drawn and, by default, what is copied. `copyValue` separates
+the two, and it exists for one case: a secret shown masked that has to reach
+the clipboard whole.
+
+```jsx
+<CodeBlock code={maskKey(apiKey)} copyValue={apiKey} size="sm" />
+```
+
+The block reads `dvk_••••••••86` and Copy puts the key there. Everything else
+still follows `code`: it is what the gutter counts and what the reader selects,
+because those are the lines on screen.
+
+Use it for nothing else. Copying a string the reader cannot see is a surprise
+everywhere except here, where the mask is the whole point and the reader knows
+what is under it.
+
+The control itself is `CopyButton`, so the answer to a press — the tick, and
+the button named `Copied` for two seconds — is the same here as anywhere else a
+value is copied.
+
 ## Error
 
 `variant="error"` tints the body with Feedback/Red-text at the 8% tint step,

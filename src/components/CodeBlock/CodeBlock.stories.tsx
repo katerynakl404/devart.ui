@@ -122,6 +122,16 @@ export const Inline: Story = {
   args: { code: 'db2 get instance', size: 'sm' },
 };
 
+/** The block shows the mask, Copy puts the key on the clipboard. The one case
+ *  `copyValue` is for: `code` still owns what is drawn and what is selected. */
+export const MaskedSecret: Story = {
+  args: {
+    code: 'dvk_••••••••••••86',
+    copyValue: 'dvk_7f3a91c42e5d8b06',
+    size: 'sm',
+  },
+};
+
 /** Without the control, for a snippet that is read rather than pasted. */
 export const NotCopyable: Story = {
   args: { copyable: false, code: 'SELECT 1;', size: 'sm' },
