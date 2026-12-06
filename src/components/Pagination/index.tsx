@@ -65,6 +65,21 @@ export interface PaginationProps {
   totalItems?: number;
   /** Items per page — with `totalItems`, the range readout. **Draft.** */
   pageSize?: number;
+  /**
+   * Draw nothing while there is only one page. **Draft.**
+   *
+   * The guard every caller wrote itself, in as many spellings as there were
+   * call sites — `rows.length > PER_PAGE` at one, `pageCount > 1` at the
+   * next — so a list that fits on one page showed a dead pager at some
+   * places and nothing at others. One page has nowhere to go: First, Prev,
+   * Next and Last are all disabled and the single number is already current.
+   *
+   * Off by default: a pager that renders is what every caller already has,
+   * and a new prop here does not move anything that exists. Opt in and the
+   * component returns `null` at `totalPages <= 1` — the range readout with
+   * it, since there is no control left for it to annotate.
+   */
+  hideOnSinglePage?: boolean;
   onPageChange: (page: number) => void;
   /** Accessible labels for the navigation buttons, overriding their defaults. */
   labels?: {
@@ -87,6 +102,7 @@ const Pagination = ({
   size = 'sm',
   totalItems,
   pageSize,
+  hideOnSinglePage = false,
   labels,
 }: PaginationProps) => {
   const paginationRange = useMemo(
@@ -99,6 +115,11 @@ const Pagination = ({
       }),
     [currentPage, totalPages, siblingCount, boundaryCount]
   );
+
+  // One page has nowhere to go: every control is disabled and the single
+  // number is already current. The range readout goes with the pager — there
+  // is nothing left for it to annotate.
+  if (hideOnSinglePage && totalPages <= 1) return null;
 
   const isFirstPage = currentPage === 1;
   const isLastPage = currentPage === totalPages;
