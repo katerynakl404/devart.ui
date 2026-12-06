@@ -10,9 +10,18 @@ import {
 import { type ReactNode, useState } from 'react';
 import { Badge } from '../Badge';
 import { Card } from '../Card';
+import { FilterChips } from '../FilterChips';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '../InputGroup';
 import { Switch } from '../Switch';
-import { Tree, TreeItem, TreeLoadingRow } from './index';
+import {
+  filterTree,
+  pruneTree,
+  Tree,
+  TreeItem,
+  TreeLoadingRow,
+  type TreeNode,
+  useTreeState,
+} from './index';
 
 const meta = {
   title: 'Components/Tree',
@@ -311,4 +320,144 @@ export const Loading: Story = {
       </Tree>
     </Card>
   ),
+};
+
+/* ── The caller's half: search, filter, branches read on demand ───────── */
+
+interface Col extends TreeNode {
+  kind: 'table' | 'column';
+  picked?: boolean;
+  children: Col[];
+}
+
+const TABLES: Col[] = [
+  {
+    key: 'deals',
+    kind: 'table',
+    name: 'deals',
+    children: [
+      {
+        key: 'deals.amount',
+        kind: 'column',
+        name: 'amount',
+        picked: true,
+        children: [],
+      },
+      { key: 'deals.stage', kind: 'column', name: 'stage', children: [] },
+      {
+        key: 'deals.close_date',
+        kind: 'column',
+        name: 'close_date',
+        picked: true,
+        children: [],
+      },
+    ],
+  },
+  {
+    key: 'invoices',
+    kind: 'table',
+    name: 'invoices',
+    children: [
+      {
+        key: 'invoices.invoice_id',
+        kind: 'column',
+        name: 'invoice_id',
+        children: [],
+      },
+      { key: 'invoices.total', kind: 'column', name: 'total', children: [] },
+    ],
+  },
+  {
+    key: 'owners',
+    kind: 'table',
+    name: 'owners',
+    children: [
+      { key: 'owners.email', kind: 'column', name: 'email', children: [] },
+    ],
+  },
+];
+const ROOT: Col = { key: 'root', kind: 'table', name: '', children: TABLES };
+
+/**
+ * `pruneTree` (search), `filterTree` (Included / All) and `useTreeState`
+ * (open, read on demand, folded after a search) — the caller's half of a
+ * tree. "invo" keeps `invoices` and opens it for `invoice_id`; a table opened
+ * by hand the first time is read first.
+ */
+export const SearchFilterAndLoad: Story = {
+  render: () => {
+    const [query, setQuery] = useState('');
+    const [only, setOnly] = useState<'all' | 'included'>('all');
+    const tree = useTreeState<Col>([], {
+      load: () => new Promise((done) => setTimeout(done, 600)),
+    });
+    const filtered =
+      only === 'included'
+        ? filterTree(ROOT, (n) => n.kind === 'column' && !!n.picked)
+        : ROOT;
+    const shown = filtered ? pruneTree(filtered, query) : null;
+    return (
+      <div className="flex w-[36rem] flex-col gap-3">
+        <InputGroup>
+          <InputGroupAddon>
+            <Search />
+          </InputGroupAddon>
+          <InputGroupInput
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              tree.reopen();
+            }}
+            aria-label="Search the tables"
+          />
+        </InputGroup>
+        <FilterChips
+          items={[
+            { value: 'all', label: 'All' },
+            { value: 'included', label: 'Included' },
+          ]}
+          value={only}
+          onValueChange={(v) => {
+            if (!v) return;
+            setOnly(v as 'all' | 'included');
+            tree.reopen();
+          }}
+        />
+        <Card variant="outline" className="overflow-clip p-0">
+          <Tree inset={24}>
+            {(shown?.children ?? []).map((t) => {
+              const node = t as Col;
+              const open = tree.isOpen(node);
+              const loading = tree.loading.has(node.key);
+              return (
+                <div key={node.key}>
+                  <TreeItem
+                    name={node.name}
+                    icon={<Table2 />}
+                    expandable
+                    open={open}
+                    query={query}
+                    onOpenChange={() => tree.toggle(node)}
+                  />
+                  {loading && (
+                    <TreeLoadingRow level={1} text="Loading columns…" />
+                  )}
+                  {open &&
+                    node.children.map((c) => (
+                      <TreeItem
+                        key={c.key}
+                        name={c.name}
+                        icon={<Columns3 />}
+                        level={1}
+                        query={query}
+                      />
+                    ))}
+                </div>
+              );
+            })}
+          </Tree>
+        </Card>
+      </div>
+    );
+  },
 };
