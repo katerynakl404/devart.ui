@@ -78,9 +78,10 @@ rewrites that entry; it does not add a section beside it.
 | `InputGroup` | §7 `InputGroupAddon` resized glyphs it did not own<br>§9 a field label as loud as the hint beneath it — `TextArea`'s half<br>§45 `InputGroupAction` — the docked-icon inks<br>§196 `hintText` — the field explains itself; hint or error from one `FieldMessage`<br>§197 `labelHint` — the required asterisk before the caller's ⓘ, not after it |
 | `LinkButton` | §199 the inline rule was a quarter of the link's ink<br>§201 the quiet link had a colour of its own |
 | `ListPageLayout` | §133 the header condenses, and the body takes a class |
+| `ListSelectionBar` | §204 select-all was a copy of the link recipe — it IS the `LinkButton` now |
 | `Modal` | §71 a `size` ladder — sm, md, lg, xl — and a height it cannot pass · draft<br>§159 **new** — `ModalDescription`, the line under the title, and the dialog's description · draft<br>§176 `ModalBody` — the scrollbar in the dialog's padding, the fields inset 16px on both sides<br>§185 the title clears the close button, and never truncates<br>§198 `ModalBody` — a scrolling body cut its last field in mid-air (with `ScrollShadow`) |
 | `PageHeader` | §15 the back control and the slots; `condensed`, moving as one; the title truncates, `wrapTitle` · draft |
-| `Pagination` | §82 `showPageNumbers` — a stream read in order · draft<br>§93 a `size` rung, and the `pageFloor` recipe · draft<br>§161 `totalItems` + `pageSize` — "Showing x–y of z" beside the pager · draft |
+| `Pagination` | §82 `showPageNumbers` — a stream read in order · draft<br>§93 a `size` rung, and the `pageFloor` recipe · draft<br>§161 `totalItems` + `pageSize` — "Showing x–y of z" beside the pager · draft<br>§205 `hideOnSinglePage` — one page draws no pager · draft |
 | `PinToggle` | §136 **new** — pin a row · draft |
 | `Popover` | §34 a closed panel stayed painted<br>§88 floated on the page colour |
 | `PortalContainer` | §203 **new** — overlays render inside a themed subtree, not `document.body` · draft |
@@ -956,6 +957,53 @@ holds it there.
 
 ---
 
+# `ListSelectionBar`
+
+## 204. `ListSelectionBar` — select-all was a copy of the link recipe
+
+`src/components/ListSelectionBar/index.tsx`
+
+The select-all control was a `Button variant="transparent" size="sm"` carrying five
+lines of `linkButtonVariants` by hand. It is the `LinkButton` now, `variant="primary"`,
+and the copied classes are gone.
+
+Three measurable drifts the copy had (measured in Storybook, `Idle` and `EmptyList`):
+
+- **The underline sat 1.5px high.** `underline-offset-2` is 2px flat; the system's link
+  is `underline-offset-[25%]`, which at 14px is 3.5px. Every other link in the library
+  drew its rule lower than this one.
+- **It carried a button's box.** `size="sm"` is `h-8 px-3` — a 32px control with 12px
+  of padding each side, beside a 20px caption. Computed now: `padding: 0px`,
+  `margin: 0px`, 20px tall, top-aligned with the caption to the pixel. The bar's own
+  `min-h-[37px]` is unchanged, so nothing around it moves.
+- **It named its own size.** A link takes the size of the text it sits in, and the row
+  it sits in named none — so the row sets `text-sm` once, for the caption and the link
+  alike. Both measure 14px, as the `size="sm"` button did.
+
+**What did not change, and is worth knowing.** The expectation was that the swap would
+move the refused state from `disabled` to `aria-disabled` and keep the control in the
+tab order. It does not: `LinkButton` without `href` renders a `<button>` and gives it
+the native `disabled` as well as `aria-disabled` — its own documented rule, "disabled
+blocks the click, not only the colour". Measured on `EmptyList`: `aria-disabled="true"`,
+the `disabled` attribute present, `focus()` refused, ink `--ink-inactive`. Whether a
+link-styled control should stay focusable while refused is a question for `LinkButton`
+and every caller of it, not for this bar, and it is not answered here.
+
+**The labels are untouched** — `Select All` / `Deselect All`. `CONTENT-RULES.md` now says
+two things about this string: "a `LinkButton` is sentence case, whatever it does", and,
+among the Title Case defaults, "`Select All` / `Deselect All` (`ListSelectionBar` — a
+`Button`)". The parenthetical is what has gone stale, not the casing. Open, and not
+decided here: it is one sweep through the demo copy either way.
+
+Props, labels and the `toggleSelectAll` branch are unchanged, and `onSelectAll` /
+`onClearSelection` fire as before. Two tests hold the swap: the control is
+`data-slot="link-button"` with `underline-offset-[25%]` and no box, and a refused one
+carries `aria-disabled`.
+
+**patch** (`.changeset/list-selection-bar-link.md`).
+
+---
+
 # `Modal`
 
 ## 71. `Modal` — a `size` ladder, and a height it cannot pass · **DRAFT**
@@ -1203,6 +1251,36 @@ pageSize?: number
   alone, as before.
 
 **minor** (`.changeset/pagination-range.md`).
+
+---
+
+## 205. `Pagination` — `hideOnSinglePage`, the guard every caller wrote · **DRAFT**
+
+`src/components/Pagination/index.tsx`
+
+```ts
+hideOnSinglePage?: boolean   // default false — at totalPages <= 1, render nothing
+```
+
+- **What** — one page has nowhere to go: First, Prev, Next and Last are all disabled and
+  the single number is already current. Ten call sites in the LinkAI prototype wrote that
+  guard themselves (2026-12-06), and wrote it in two spellings — `rows.length > PER_PAGE`
+  at some, `pageCount > 1` at others — which is the whole reason the kit grew a wrapper
+  component around the pager. Ant ships the prop under this exact name; Cloudscape simply
+  draws no pager at one page.
+- **Default `false`, so the prop is opt-in.** That is what this component already does
+  with every prop it has gained: `showPageNumbers`, `showFirstLast` and `showPrevNext`
+  each default to the behaviour that was there before them, and `totalItems` / `pageSize`
+  leave the pager "alone, as before" when absent (§161). A default of `true` would take a
+  control away from every caller that never asked, which is the one thing a new prop here
+  must not do. The cost is that each call site passes it.
+- **The range readout goes with it.** At `totalPages <= 1` the component returns `null`
+  before the band is built: "Showing 1–12 of 12" annotates controls, and there are none
+  left. A caller that wants the count without the pager puts the count on its own page.
+- `totalPages={0}` — an empty list — is hidden too. A test holds both, and a story shows
+  the three cases side by side: hidden, the same page with the prop off, and two pages.
+
+**minor** (`.changeset/pagination-hide-on-single-page.md`).
 
 ---
 
