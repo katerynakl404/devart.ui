@@ -34,7 +34,7 @@ describe('ListSelectionBar', () => {
     expect(screen.queryByText('3 selected')).toBeNull();
     expect(exitButton()).toBeNull();
 
-    fireEvent.click(linkButton('Select All'));
+    fireEvent.click(linkButton('Select all'));
 
     expect(onSelectAll).toHaveBeenCalledOnce();
     expect(onClearSelection).not.toHaveBeenCalled();
@@ -48,7 +48,7 @@ describe('ListSelectionBar', () => {
     expect(screen.getByText('3 selected')).toBeInTheDocument();
     expect(screen.queryByText('24 files')).toBeNull();
 
-    fireEvent.click(linkButton('Select All'));
+    fireEvent.click(linkButton('Select all'));
     expect(onSelectAll).toHaveBeenCalledOnce();
 
     const exit = exitButton();
@@ -67,9 +67,9 @@ describe('ListSelectionBar', () => {
       onClearSelection,
     });
 
-    expect(screen.queryByRole('button', { name: 'Select All' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Select all' })).toBeNull();
 
-    fireEvent.click(linkButton('Deselect All'));
+    fireEvent.click(linkButton('Deselect all'));
 
     expect(onClearSelection).toHaveBeenCalledOnce();
     expect(onSelectAll).not.toHaveBeenCalled();
@@ -83,7 +83,7 @@ describe('ListSelectionBar', () => {
   it('renders select-all as a LinkButton', () => {
     renderBar();
 
-    const link = linkButton('Select All');
+    const link = linkButton('Select all');
     expect(link).toHaveAttribute('data-slot', 'link-button');
     expect(link).toHaveClass('underline-offset-[25%]', 'p-0', 'm-0');
     expect(link).not.toHaveClass('underline-offset-2');
@@ -92,24 +92,24 @@ describe('ListSelectionBar', () => {
   it('announces a refused select-all with aria-disabled', () => {
     renderBar({ isEmpty: true });
 
-    expect(linkButton('Select All')).toHaveAttribute('aria-disabled', 'true');
+    expect(linkButton('Select all')).toHaveAttribute('aria-disabled', 'true');
   });
 
   /** Zero of zero is "all", yet an empty list must still offer to select. */
   it('ignores allSelected while nothing is selected', () => {
     renderBar({ allSelected: true, isEmpty: true });
 
-    expect(linkButton('Select All')).toBeDisabled();
-    expect(screen.queryByRole('button', { name: 'Deselect All' })).toBeNull();
+    expect(linkButton('Select all')).toBeDisabled();
+    expect(screen.queryByRole('button', { name: 'Deselect all' })).toBeNull();
   });
 
   it('disables select-all only when the list is empty and nothing is selected', () => {
     const { unmount } = renderBar({ isEmpty: true });
-    expect(linkButton('Select All')).toBeDisabled();
+    expect(linkButton('Select all')).toBeDisabled();
     unmount();
 
     renderBar({ isEmpty: true, selectedCount: 3 });
-    expect(linkButton('Select All')).toBeEnabled();
+    expect(linkButton('Select all')).toBeEnabled();
   });
 
   it('renders no controls while pending and keeps the caption under the skeleton', () => {

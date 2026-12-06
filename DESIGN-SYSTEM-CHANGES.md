@@ -78,7 +78,7 @@ rewrites that entry; it does not add a section beside it.
 | `InputGroup` | §7 `InputGroupAddon` resized glyphs it did not own<br>§9 a field label as loud as the hint beneath it — `TextArea`'s half<br>§45 `InputGroupAction` — the docked-icon inks<br>§196 `hintText` — the field explains itself; hint or error from one `FieldMessage`<br>§197 `labelHint` — the required asterisk before the caller's ⓘ, not after it |
 | `LinkButton` | §199 the inline rule was a quarter of the link's ink<br>§201 the quiet link had a colour of its own |
 | `ListPageLayout` | §133 the header condenses, and the body takes a class |
-| `ListSelectionBar` | §204 select-all was a copy of the link recipe — it IS the `LinkButton` now |
+| `ListSelectionBar` | §204 select-all was a copy of the link recipe — it IS the `LinkButton` now, and its labels are sentence case |
 | `Modal` | §71 a `size` ladder — sm, md, lg, xl — and a height it cannot pass · draft<br>§159 **new** — `ModalDescription`, the line under the title, and the dialog's description · draft<br>§176 `ModalBody` — the scrollbar in the dialog's padding, the fields inset 16px on both sides<br>§185 the title clears the close button, and never truncates<br>§198 `ModalBody` — a scrolling body cut its last field in mid-air (with `ScrollShadow`) |
 | `PageHeader` | §15 the back control and the slots; `condensed`, moving as one; the title truncates, `wrapTitle` · draft |
 | `Pagination` | §82 `showPageNumbers` — a stream read in order · draft<br>§93 a `size` rung, and the `pageFloor` recipe · draft<br>§161 `totalItems` + `pageSize` — "Showing x–y of z" beside the pager · draft<br>§205 `hideOnSinglePage` — one page draws no pager · draft |
@@ -989,16 +989,22 @@ the `disabled` attribute present, `focus()` refused, ink `--ink-inactive`. Wheth
 link-styled control should stay focusable while refused is a question for `LinkButton`
 and every caller of it, not for this bar, and it is not answered here.
 
-**The labels are untouched** — `Select All` / `Deselect All`. `CONTENT-RULES.md` now says
-two things about this string: "a `LinkButton` is sentence case, whatever it does", and,
-among the Title Case defaults, "`Select All` / `Deselect All` (`ListSelectionBar` — a
-`Button`)". The parenthetical is what has gone stale, not the casing. Open, and not
-decided here: it is one sweep through the demo copy either way.
+**The two labels drop to sentence case** — `Select all` / `Deselect all` (owner's call,
+2026-12-06). `CONTENT-RULES.md` had held them as Title Case for one reason, written into
+the rule itself: "(`ListSelectionBar` — a `Button`)". It is not a `Button` any more, and
+the file's other rule — "a `LinkButton` is sentence case, whatever it does" — is the one
+that now applies. The rest of the library had already settled there: every `Select all` in
+`MetaRow`, in `LinkButton`'s own stories and in `ClampedText`'s `See more` is sentence
+case, and this bar was the only Title Case holdout among them. The pair moves out of the
+Title Case list in `CONTENT-RULES.md` and into the `LinkButton` rule as its example; the
+three tooltip defaults beside it — `Exit Selection`, `Clear Selection`, `Clear Search` —
+are unaffected, and so is this bar's own `exitSelectionLabel`.
 
-Props, labels and the `toggleSelectAll` branch are unchanged, and `onSelectAll` /
-`onClearSelection` fire as before. Two tests hold the swap: the control is
-`data-slot="link-button"` with `underline-offset-[25%]` and no box, and a refused one
-carries `aria-disabled`.
+A caller passing `selectAllLabel` / `deselectAllLabel` is unaffected; one taking the
+defaults sees the new casing. Props, the `toggleSelectAll` branch and both callbacks are
+unchanged, and `onSelectAll` / `onClearSelection` fire as before. Two tests hold the swap:
+the control is `data-slot="link-button"` with `underline-offset-[25%]` and no box, and a
+refused one carries `aria-disabled`.
 
 **patch** (`.changeset/list-selection-bar-link.md`).
 
