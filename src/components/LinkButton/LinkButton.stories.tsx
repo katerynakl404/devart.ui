@@ -57,7 +57,7 @@ export const SecondaryInherits: Story = {
   render: () => (
     <div className="flex flex-col gap-2">
       {(['primary', 'body', 'secondary', 'accent'] as const).map((tone) => (
-        <Typography key={tone} textColor={tone} textStyle="body14">
+        <Typography key={tone} textColor={tone}>
           Marketing Analytics —{' '}
           <LinkButton href="#" variant="secondary">
             Campaign Performance
