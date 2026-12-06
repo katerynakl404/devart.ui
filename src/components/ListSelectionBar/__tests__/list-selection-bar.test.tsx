@@ -75,6 +75,26 @@ describe('ListSelectionBar', () => {
     expect(onSelectAll).not.toHaveBeenCalled();
   });
 
+  /**
+   * The select-all control IS the library's link, not a button repainting its
+   * recipe: the underline offset, the absent box and the disabled treatment
+   * all come from `linkButtonVariants`.
+   */
+  it('renders select-all as a LinkButton', () => {
+    renderBar();
+
+    const link = linkButton('Select All');
+    expect(link).toHaveAttribute('data-slot', 'link-button');
+    expect(link).toHaveClass('underline-offset-[25%]', 'p-0', 'm-0');
+    expect(link).not.toHaveClass('underline-offset-2');
+  });
+
+  it('announces a refused select-all with aria-disabled', () => {
+    renderBar({ isEmpty: true });
+
+    expect(linkButton('Select All')).toHaveAttribute('aria-disabled', 'true');
+  });
+
   /** Zero of zero is "all", yet an empty list must still offer to select. */
   it('ignores allSelected while nothing is selected', () => {
     renderBar({ allSelected: true, isEmpty: true });

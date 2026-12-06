@@ -3,8 +3,8 @@
 import { X } from 'lucide-react';
 import type { CSSProperties, ReactNode } from 'react';
 import { cn } from '../../lib/utils';
-import { Button } from '../Button';
 import { IconButton } from '../IconButton';
+import { LinkButton } from '../LinkButton';
 import { Skeleton } from '../Skeleton';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../Tooltip';
 import { Typography } from '../Typography';
@@ -75,7 +75,9 @@ const ListSelectionBar = ({
       )}
       style={sticky ? { top: stickyOffset ?? 0, ...style } : style}
     >
-      <div className="flex min-w-0 items-center gap-3">
+      {/* The link takes the size of the text it sits in, so the row sets it
+          once for the caption and the link alike. */}
+      <div className="flex min-w-0 items-center gap-3 text-sm">
         <Skeleton isLoaded={!isPending}>
           <Typography
             variant="span"
@@ -88,19 +90,13 @@ const ListSelectionBar = ({
         </Skeleton>
 
         {!isPending && (
-          <Button
-            variant="transparent"
-            size="sm"
-            className={cn(
-              'font-medium text-ink-highlight',
-              'decoration-1 underline-offset-2 hover:underline',
-              'disabled:text-ink-inactive disabled:no-underline'
-            )}
+          <LinkButton
+            variant="primary"
             disabled={!isSelecting && isEmpty}
             onClick={toggleSelectAll ? onClearSelection : onSelectAll}
           >
             {toggleSelectAll ? deselectAllLabel : selectAllLabel}
-          </Button>
+          </LinkButton>
         )}
       </div>
 
