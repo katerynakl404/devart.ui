@@ -76,7 +76,7 @@ rewrites that entry; it does not add a section beside it.
 | `IconHint` | §152 **new** — a glyph beside a name that says one thing on hover · draft |
 | `InlineRename` | §132 **new** — a row title edited in place · draft |
 | `InputGroup` | §7 `InputGroupAddon` resized glyphs it did not own<br>§9 a field label as loud as the hint beneath it — `TextArea`'s half<br>§45 `InputGroupAction` — the docked-icon inks<br>§196 `hintText` — the field explains itself; hint or error from one `FieldMessage`<br>§197 `labelHint` — the required asterisk before the caller's ⓘ, not after it |
-| `LinkButton` | §199 the inline rule was a quarter of the link's ink<br>§201 the quiet link had a colour of its own |
+| `LinkButton` | §199 the inline rule was a quarter of the link's ink<br>§201 the quiet link had a colour of its own<br>§206 `tooltip` — a refused link that can say why |
 | `ListPageLayout` | §133 the header condenses, and the body takes a class |
 | `ListSelectionBar` | §204 select-all was a copy of the link recipe — it IS the `LinkButton` now, and its labels are sentence case |
 | `Modal` | §71 a `size` ladder — sm, md, lg, xl — and a height it cannot pass · draft<br>§159 **new** — `ModalDescription`, the line under the title, and the dialog's description · draft<br>§176 `ModalBody` — the scrollbar in the dialog's padding, the fields inset 16px on both sides<br>§185 the title clears the close button, and never truncates<br>§198 `ModalBody` — a scrolling body cut its last field in mid-air (with `ScrollShadow`) |
@@ -4106,6 +4106,58 @@ over the variant through `cn`.
 four colours, with `primary` beside it as one colour in all four.
 
 **patch.**
+
+## 206. `LinkButton` — `tooltip`, and a refused link that can say why
+
+`src/components/LinkButton/index.tsx`
+
+```ts
+tooltip?: ReactNode | true   // true shows the aria-label
+tooltipSide?: TooltipSide    // default 'top'
+```
+
+`LinkButton` was the one control in the library that did not go through
+`disabledProps(disabled, hasTooltip)` (`src/components/Tooltip/ControlTooltip.tsx`). It had no
+`tooltip` prop at all and hardcoded the native `disabled` on the `<button>` it renders without
+`href`. `Button`, `IconButton` and `Switch` all use that helper, and its reason is written into
+its own JSDoc: a natively disabled button takes no hover and no focus, so its tooltip would never
+open.
+
+- **The prop is `Button`'s, spelled the same** — `resolveTooltip(tooltip, props['aria-label'])`,
+  the element built into a variable, the whole thing returned inside `ControlTooltip`. Nothing new
+  was invented for this: a reader who knows one control knows the other.
+- **Only the `<button>` branch takes `disabledProps`**, spread last so it can replace `onClick`.
+  With no tooltip it returns `{ disabled: true }` and nothing moves. With one it returns
+  `aria-disabled`, `data-disabled` and a swallowed click, so Tab reaches the control and the
+  reason opens.
+- **The `<a>` and `asChild` branches are untouched.** `disabled` is not an attribute an anchor
+  has, and both already carried the soft-disabled shape — `aria-disabled` plus a cancelled click —
+  so a tooltip opens on them as they were.
+- **`aria-disabled` stays on all three branches**, set as before rather than left to the helper.
+  `disabledProps` returns it only in the tooltip case, and `linkButtonVariants` paints the refused
+  state through `aria-disabled:` utilities, so taking it out would have lost the
+  `--ink-inactive` ink on every plain disabled link.
+
+**Nothing in the repository was broken when this was written.** No `LinkButton` is wrapped in a
+`Tooltip` today, and the only call site passing `disabled` is `ListSelectionBar`'s select-all
+(§204), which has no tooltip and keeps the native attribute. This closes the gap before it is
+stood on: owner's call, 2026-12-07, "колись може бути задізейблена і треба буде тултіп".
+
+**Checked against the industry, not only against the repository.** The rule the sources give is
+the same one the helper encodes — the native attribute by default, `aria-disabled` when the
+control must stay focusable or show a tooltip ([PatternFly](https://patternfly.org/components/button/accessibility),
+[James Scholes on the W3C ARIA Practices list](https://lists.w3.org/Archives/Public/public-aria-practices/2023Jul/0006.html),
+[MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-disabled)).
+The APG itself is mid-revision on whether disabled controls should be focusable at all
+([issue 2318, October 2025](https://www.w3.org/2025/10/28-aria-apg-minutes.html)), so there is no
+settled outside answer that would overrule the library's; this change does not pick a side in
+that, it only stops one control from answering differently from its three siblings.
+
+**Five tests and a `WithTooltip` story** hold both halves: soft-disabled with a tooltip
+(`aria-disabled`, no native attribute, `data-disabled`, focusable, click blocked), natively
+disabled without one, and a disabled `<a>` unchanged.
+
+**minor** (`.changeset/link-button-tooltip.md`).
 
 ## 202. `ChoiceCard` — the card handed its click to its own description
 
