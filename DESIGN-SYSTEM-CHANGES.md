@@ -59,6 +59,7 @@ rewrites that entry; it does not add a section beside it.
 | `ActivityTray` | §79 the kit's values on their tray — the chevron, the scrollbar, the exits |
 | `Alert` | §95 a description with no title is the message, and reads like one |
 | `Annotation` | §121 **new** — `AnnotationGroup`, labels that point at controls inside a lit area · draft |
+| `Avatar` | §215 the ladder is spelled as IconButton's, with the 24 step it lacked; the initials follow it |
 | `Badge` | §192 `tooltip` — a status that can explain itself, and `flat`, the opt-out from the hairline<br>§65 a fixed-height pill whose label could wrap<br>§83 `leading-none` clipped every descender<br>§86 `xs` was the same pill as `sm` — removed |
 | `Banner` | §85 the dismiss was a tertiary button on a painting<br>§90 `sm` kept the default's line gap |
 | `Button` and `IconButton` |§101 `IconButton` `3xs` — 20px, the tree-row toggle · draft<br>§208 the label sat up to 1.7px above the middle — `ButtonLabel` trims on the capitals|
@@ -254,6 +255,49 @@ the same texts instead (`Tour` does that).
 ---
 
 # `Autocomplete`
+
+# `Avatar`
+
+## 215. `Avatar` — the 24 step, and initials that follow the avatar
+
+`src/components/Avatar/index.tsx`
+
+Two faults, one component. The ladder had no 24, which is the size a product's
+own account avatar is drawn at; and `avatarFallbackVariants` had no size axis at
+all, so the initials were one size at every step — 14px inside a 20px mark,
+where there is no room for them, and the same 14px inside a 44px one, sitting in
+the middle of an empty disc. The developers' package has no size variant there
+either, so there was nothing to take.
+
+**The ladder is now spelled as `IconButton` spells its own:**
+
+| | 3xs | 2xs | xs | sm | md | lg | xl |
+|---|---|---|---|---|---|---|---|
+| box | 20 | **24 — new** | 28 | 32 | 36 | 40 | 44 |
+| initials | 10 | 10 | 12 | 12 | 14 | 16 | 16 |
+
+**`xxs` is gone and the 20 step is `3xs`.** Not a rename for its own sake: this
+package already draws 20 and 24 as `3xs` and `2xs` on `IconButton`, and adding a
+24 beside an `xxs` would have put `xxs` and `2xs` — two spellings a reader takes
+for one thing — on one ladder two steps apart. Nothing in the library used
+`size="xxs"`, and neither did `linkai-kit` or `insightis-kit`.
+
+**Where the initials' numbers come from.** No source states them, so the basis is
+written down instead of the numbers alone: the letters hold about 40% of the
+diameter, snapped to the type scale the package already has. 20 and 24 share
+10px because the scale stops at `--font-size-xxs`; 40 and 44 share 16px for the
+same reason at the other end, `text-lg` being a heading step rather than a
+label's.
+
+`rounded` already came from the avatar through `AvatarContext`; `size` now comes
+the same way, so a fallback still takes no size prop of its own and cannot
+disagree with the mark it fills.
+
+**major** (`.changeset/avatar-ladder.md`) — the bump is for the one removed name.
+Nothing found uses it, but the package is published, and a consumer outside
+these two products would break on it rather than on anything it could see.
+
+---
 
 # `Badge`
 
