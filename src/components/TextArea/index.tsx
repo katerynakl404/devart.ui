@@ -64,6 +64,12 @@ export interface TextAreaProps
   maxRowsBeforeScroll?: number;
   ref?: Ref<HTMLTextAreaElement>;
   label?: ReactNode;
+  /**
+   * The ⓘ after the label and its asterisk. A string becomes the library's own
+   * mark with that string as its tooltip; a node is drawn as given. The same
+   * prop `InputGroup` carries, so a form does not grow a third hint shape.
+   */
+  labelHint?: ReactNode;
   isInvalid?: boolean;
   errorText?: string;
   showCount?: boolean;
@@ -112,6 +118,7 @@ export const TextArea = ({
   className,
   id,
   label,
+  labelHint,
   isInvalid = false,
   errorText,
   showCount = false,
@@ -220,16 +227,17 @@ export const TextArea = ({
     />
   );
 
-  if (!label && !errorText && !showCount && !hintText) {
+  if (!label && !labelHint && !errorText && !showCount && !hintText) {
     return textareaElement;
   }
 
   return (
     <div className="flex w-full flex-col gap-1">
-      {label ? (
+      {label || labelHint ? (
         <FieldLabel
           size={size ?? 'md'}
           required={required}
+          hint={labelHint}
           htmlFor={resolvedId}
         >
           {label}

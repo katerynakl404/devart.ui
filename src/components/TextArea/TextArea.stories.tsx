@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { type ComponentProps, useState } from 'react';
 import { expect } from 'storybook/test';
+import { TooltipProvider } from '../Tooltip';
 import { TextArea } from './index';
 
 const NEAR_LIMIT_TEXT = 'Lorem ipsum dolor sit amet, '.repeat(8).slice(0, 185);
@@ -240,4 +241,22 @@ export const Sizes: Story = {
       </div>
     );
   },
+};
+
+/**
+ * `labelHint` is the ⓘ at the end of the label row — the same prop `InputGroup`
+ * and `Select` carry. It renders a tooltip, so the story brings its own
+ * provider.
+ */
+export const WithLabelHint: Story = {
+  render: (args) => (
+    <TooltipProvider>
+      <TextArea
+        {...args}
+        label="Notes"
+        labelHint="Only your team can read this."
+        required
+      />
+    </TooltipProvider>
+  ),
 };

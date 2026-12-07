@@ -93,6 +93,7 @@ rewrites that entry; it does not add a section beside it.
 | `RowMenuButton` | §137 **new** — the ⋮ at the end of a list row · draft |
 | `SearchInput` | §216 `noun` — one word writes the placeholder and the accessible name |
 | `SegmentedControl` | §73 `tone`, `tinted`, `deselectable`, `semantics` — a fact with a consequence, a value in effect, none chosen, a radio group · draft |
+| `Select` and `TextArea` | §217 `labelHint` — the ⓘ the two fields had to be assembled by hand |
 | `SelectableListCard` | §138 keyboard, `aria-selected`, `menu`<br>§190 the checkbox of a row whose content is two lines; `checkboxAlign` |
 | `Separator` | §170 a border, not a filled pixel — thick at 125% display scaling |
 | `Sheet` | §156 the edge in the system's line — a white stripe down a dark sheet<br>§178 `SheetBody` — the bar against the sheet's edge, the content inset alike |
@@ -1664,6 +1665,38 @@ forty-row scope tree, read at a glance for the exceptions.
 - **From** — LinkAI, the workspace's Data model and Permissions trees.
 - **Used in** (2026-11-03) — LinkAI: `LevelToggle`, the row toggle of both
   trees, and the review kit's access page. Insightis: none.
+
+---
+
+# `Select` and `TextArea`
+
+## 217. `labelHint` on both — the ⓘ that had to be assembled by hand
+
+`src/components/Select/types.ts`, `Select.tsx`, `src/components/TextArea/index.tsx`
+
+`InputGroup` has carried `labelHint` since §197 — the ⓘ at the end of the label
+row, after the asterisk, a string becoming the library's own mark with that
+string as its tooltip. `Select` and `TextArea` did not, so a form that needed one
+beside those two built it: five labels in LinkAI's User management are a
+`Typography` and an `IconHint` put together by hand, each with its own spacing —
+a third hint shape nobody chose (candidate 4).
+
+Both now take the same prop, with the same type and the same words. Neither
+draws anything new: `Select` already renders its label through `InputGroup`, so
+it passes the prop straight down; `TextArea` renders `FieldLabel` itself and now
+hands it `hint`. That is the whole change — the ⓘ, its spacing, its `About
+<label>` name and its tooltip are `FieldLabel`'s, in one place, for all three.
+
+- A hint with no label beside it draws, as it does on `InputGroup`.
+- `TextArea`'s early return — the one that skips the wrapper when a field has no
+  label, error, counter or hint — counts the hint now, or a lone hint would have
+  rendered nothing.
+- Both stories bring their own `TooltipProvider`: the mark is a tooltip, and
+  Storybook has no global one.
+
+The kit's `LabelledField`, which existed to hold this together, can go.
+
+**minor** (`.changeset/label-hint-select-textarea.md`).
 
 ---
 

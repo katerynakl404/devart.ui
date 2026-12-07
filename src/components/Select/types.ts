@@ -25,6 +25,12 @@ export interface SelectProps<T extends SelectOptionBase = SelectOption>
   /** Submits the chosen `id` with a form. */
   name?: string;
   label?: ReactNode;
+  /**
+   * The ⓘ after the label and its asterisk. A string becomes the library's own
+   * mark with that string as its tooltip; a node is drawn as given. The same
+   * prop `InputGroup` carries, so a form does not grow a third hint shape.
+   */
+  labelHint?: ReactNode;
   'aria-label'?: string;
   placeholder?: string;
 
