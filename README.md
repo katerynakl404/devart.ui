@@ -166,13 +166,13 @@ Breakpoints behave unlike every other token. `--breakpoint-sm` / `--breakpoint-m
 
 ## Component catalog
 
-85 directories under `src/components/`, each reachable as
+86 directories under `src/components/`, each reachable as
 `@devart/ui-react/<Name>` through the `./*` wildcard export.
 
 **The complete list, with every part each entry point exports, is
 [`COMPONENTS.md`](COMPONENTS.md)** — generated from `src/components/` by
 `pnpm gen-components`, so it cannot drift. The table below is the curated half:
-what each component is based on and the axes it varies on. 66 of the 85 have a
+what each component is based on and the axes it varies on. 67 of the 86 have a
 row here; the rest are in `COMPONENTS.md` only.
 
 | Component | Based on | Variants |
@@ -257,7 +257,7 @@ that value rather than storing it.
 
 Per-component usage notes — anatomy, the states a page must wire up, and the
 patterns that go wrong — live next to the component as `<Name>.md` and ship into
-`ds-bundle/guidelines/`. **31 of the 85 carry one today** — they are the ones
+`ds-bundle/guidelines/`. **32 of the 86 carry one today** — they are the ones
 marked `†` in [`COMPONENTS.md`](COMPONENTS.md), plus the four Foundations pages.
 The rest are undocumented — and an undocumented component is the one an agent
 assembles wrong, because it has no pattern to copy.

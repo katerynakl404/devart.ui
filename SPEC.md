@@ -4,7 +4,7 @@
 
 ```
 packages/ui/
-├── src/components/          — 85 component directories; each `<Name>/index.tsx` is the public entry, with co-located parts, `constants.ts`, `types.ts`, `*.stories.tsx`. The generated roster of all of them, with every part they export, is `COMPONENTS.md` (`pnpm gen-components`, gated by `pnpm check-components`)
+├── src/components/          — 86 component directories; each `<Name>/index.tsx` is the public entry, with co-located parts, `constants.ts`, `types.ts`, `*.stories.tsx`. The generated roster of all of them, with every part they export, is `COMPONENTS.md` (`pnpm gen-components`, gated by `pnpm check-components`)
 ├── src/hooks/               — `use-mobile.tsx` (exported); `use-autocomplete/`, `use-scroll-shadow/` (internal, reachable only through their components)
 ├── src/lib/                 — `utils.ts` (`cn`), `constants.ts` (`THEME_COLORS`), `breakpoints.ts` (`BREAKPOINTS` — one source for `screens`, `--breakpoint-*` and the JS media queries), `cva.ts` (`cva` with its config kept on the recipe — components import it from here, never from `class-variance-authority`), `button-keyboard.ts` (`onButtonKeyDown` for anything carrying `role="button"`), `focus-modality.ts` (`restoreFocus`, `lastInteractionWasKeyboard`)
 ├── src/tailwind-preset.ts   — the Tailwind v3 preset consuming apps spread in (`theme.extend`, the `pressed:` variant plugin, `tailwindcss-animate`) plus `contentGlobs` (absolute globs into the package's `src`/`dist`, since v3 presets can't carry `content`)
@@ -22,7 +22,7 @@ packages/ui/
 
 ## Concept
 
-**ui** (`@devart/ui-react`) is the design-system package: 84 components (plus the docs-only `Foundations`) over 16 Radix primitives, `sonner`, `react-day-picker` and `react-resizable-panels`, all styled exclusively through CVA recipes over CSS-variable design tokens. It owns the token system and the Tailwind theme that consuming apps inherit. It holds no server state, no routing, no i18n and no domain knowledge — feature-specific compositions belong in `apps/web`. Usage recipes: `README.md`.
+**ui** (`@devart/ui-react`) is the design-system package: 85 components (plus the docs-only `Foundations`) over 16 Radix primitives, `sonner`, `react-day-picker` and `react-resizable-panels`, all styled exclusively through CVA recipes over CSS-variable design tokens. It owns the token system and the Tailwind theme that consuming apps inherit. It holds no server state, no routing, no i18n and no domain knowledge — feature-specific compositions belong in `apps/web`. Usage recipes: `README.md`.
 
 ---
 
