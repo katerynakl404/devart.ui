@@ -91,6 +91,7 @@ rewrites that entry; it does not add a section beside it.
 | `ProgressBar` | §105 `trackVariant` — a bar split in two · draft |
 | `PromoCard` | §116 the hover holds over the dismiss |
 | `RowMenuButton` | §137 **new** — the ⋮ at the end of a list row · draft |
+| `SearchInput` | §216 `noun` — one word writes the placeholder and the accessible name |
 | `SegmentedControl` | §73 `tone`, `tinted`, `deselectable`, `semantics` — a fact with a consequence, a value in effect, none chosen, a radio group · draft |
 | `SelectableListCard` | §138 keyboard, `aria-selected`, `menu`<br>§190 the checkbox of a row whose content is two lines; `checkboxAlign` |
 | `Separator` | §170 a border, not a filled pixel — thick at 125% display scaling |
@@ -1567,6 +1568,46 @@ kebab. Insightis carried its own copy of this in its custom kit; owner's call (2
   row menus read alike. Needs a `TooltipProvider` above.
 
 **minor** (`.changeset/list-row-actions.md`).
+
+---
+
+# `SearchInput`
+
+## 216. `SearchInput` — `noun`, one word for the placeholder and the name
+
+`src/components/SearchInput/types.ts`, `SearchInput.tsx`
+
+```tsx
+<SearchInput noun="connections" />
+// placeholder "Search connections…"   accessible name "Search connections"
+```
+
+- **What** — sixteen sites wrote the placeholder and the accessible name by hand
+  and nothing checked that the two agreed (LinkAI, candidate 6). One noun now
+  writes both. Cloudscape and Polaris derive the rest from one label the same
+  way.
+- **The ellipsis belongs to the placeholder only.** `Search connections…` is text
+  cut off, which is what `CONTENT-RULES.md` keeps the character for; the spoken
+  name is `Search connections`, because a screen reader reads the character out.
+- **Either string still wins when given.** `placeholder` and `aria-label` are
+  unchanged and override what the noun writes, so a field that needs its own
+  words keeps them.
+- **`placeholder` is no longer required**, and a field given neither falls back to
+  `Search…` with no accessible name of its own.
+
+**The house rule did not fit, and that is worth recording.** `COMPONENT-RULES.md`
+says a requirement like "one of these two" lives in the types as a union. Written
+that way — `{ noun: string; placeholder?: string } | { noun?: undefined;
+placeholder: string }` — the component itself compiles, and every story of
+`SearchInput` and `SearchInputWithResults` stops: Storybook builds a story's
+`args` type by intersecting a union's members, which collapses this one to
+`never`, taking the stories' own helpers with it. Three encodings were tried
+(`noun?: string`, `noun?: never`, `noun?: undefined`) and all three collapse. A
+type nobody can use is worse than a requirement written down, so both props are
+optional, the reason sits in `types.ts` where the union would have been, and a
+test holds what a field with neither does.
+
+**minor** (`.changeset/search-input-noun.md`).
 
 ---
 

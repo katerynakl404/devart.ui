@@ -156,3 +156,17 @@ export const Sizes: Story = {
     </div>
   ),
 };
+
+/**
+ * `noun` writes both strings the field needs: the placeholder `Search
+ * connections…` and the accessible name `Search connections`. Sixteen sites
+ * wrote the two by hand and nothing checked that they agreed.
+ */
+export const FromANoun: Story = {
+  args: { noun: 'connections', placeholder: undefined },
+};
+
+/** Either string still wins when it is given outright. */
+export const NounWithItsOwnPlaceholder: Story = {
+  args: { noun: 'connections', placeholder: 'Type a host or a port' },
+};
