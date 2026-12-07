@@ -1098,6 +1098,19 @@ inline=false
 inline=true
   inline-flex items-center gap-1.5 cursor-pointer font-medium text-[length:inherit] leading-[inherit] m-0 appearance-none border-none bg-transparent p-0 text-start font-[family-name:inherit] transition-colors decoration-1 underline-offset-[25%] [&_svg]:size-4 [&_svg]:shrink-0 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card aria-disabled:cursor-not-allowed aria-disabled:text-ink-inactive aria-disabled:no-underline aria-disabled:hover:text-ink-inactive text-ink-highlight underline decoration-current
 
+## components/ListSkeleton/index.tsx — listSkeletonBarVariants
+
+defaultVariants: width=wide
+
+(defaults)
+  h-4 w-full
+width=wide
+  h-4 w-full
+width=medium
+  h-4 w-3/4
+width=narrow
+  h-4 w-1/2
+
 ## components/MetaRow/MetaRow.tsx — metaRowPartVariants
 
 defaultVariants: part=count

@@ -82,6 +82,7 @@ rewrites that entry; it does not add a section beside it.
 | `LinkButton` | §199 the inline rule was a quarter of the link's ink<br>§201 the quiet link had a colour of its own<br>§206 `tooltip` — a refused link that can say why |
 | `ListPageLayout` | §133 the header condenses, and the body takes a class |
 | `ListSelectionBar` | §204 select-all was a copy of the link recipe — it IS the `LinkButton` now, and its labels are sentence case |
+| `ListSkeleton` | §219 **new** — a table's body while its rows are on their way |
 | `Modal` | §71 a `size` ladder — sm, md, lg, xl — and a height it cannot pass · draft<br>§159 **new** — `ModalDescription`, the line under the title, and the dialog's description · draft<br>§176 `ModalBody` — the scrollbar in the dialog's padding, the fields inset 16px on both sides<br>§185 the title clears the close button, and never truncates<br>§198 `ModalBody` — a scrolling body cut its last field in mid-air (with `ScrollShadow`) |
 | `PageHeader` | §15 the back control and the slots; `condensed`, moving as one; the title truncates, `wrapTitle` · draft |
 | `Pagination` | §82 `showPageNumbers` — a stream read in order · draft<br>§93 a `size` rung, and the `pageFloor` recipe · draft<br>§161 `totalItems` + `pageSize` — "Showing x–y of z" beside the pager · draft<br>§205 `hideOnSinglePage` — one page draws no pager · draft |
@@ -1111,6 +1112,44 @@ the control is `data-slot="link-button"` with `underline-offset-[25%]` and no bo
 refused one carries `aria-disabled`.
 
 **patch** (`.changeset/list-selection-bar-link.md`).
+
+---
+
+# `ListSkeleton`
+
+## 219. New — `ListSkeleton`, a table's body while its rows are on their way
+
+`src/components/ListSkeleton/index.tsx`
+
+```tsx
+<Table>
+  {header}
+  <ListSkeleton rows={5} />
+</Table>
+```
+
+The package had `Skeleton` and nothing that spent it on a table, so every paged
+list drew its own: a different number of rows each time, bars of different
+widths, and in two places a body that was simply **empty** while it loaded —
+which reads as "nothing here" rather than as "not yet". A list before its rows
+arrive is not about any one product (candidate 8).
+
+- **It IS the body**, not something put inside one: it renders `TableBody`, so
+  it goes where `TableBody` would. The rows then carry the table's own dividers
+  and padding, and a consumer cannot put a skeleton row in a body that styles it
+  differently.
+- **The columns come from the table**, through the same count §218 gave
+  `TableCell spanAll` — so the bars stand under the columns they stand in for
+  and nobody writes the number. `columns` is for a skeleton outside the table it
+  imitates; with neither it draws one column rather than none.
+- **`rows` defaults to 5** — enough that the block reads as a list rather than
+  as one stray row, few enough that it does not promise a page of data that may
+  turn out to be three.
+- **The bars are three widths, cycled by column.** A column of identical bars
+  reads as a pattern, and the eye stops taking it for content at all; three
+  widths read as rows of words without pretending to know the words.
+
+**minor** (`.changeset/list-skeleton.md`).
 
 ---
 
