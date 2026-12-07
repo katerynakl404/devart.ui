@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FileImage } from 'lucide-react';
 import { expect, fn } from 'storybook/test';
-import { File } from './index';
+import { File, FileSkeleton } from './index';
 
 /**
  * `File` is a compact file chip: leading icon, name + optional size, and a
@@ -160,6 +160,22 @@ export const Variants: Story = {
       <File {...args} size="lg" name="lg.pdf" />
       <File {...args} size="xl" name="xl.pdf" />
       <File {...args} variant="tertiary" name="tertiary.pdf" onClick={fn()} />
+    </div>
+  ),
+};
+
+/**
+ * `FileSkeleton` holds the chip's footprint while the list loads. Each slot is
+ * opt-in, so the placeholder matches the shape of the chip that will replace
+ * it rather than a generic bar.
+ */
+export const SkeletonPlaceholder: Story = {
+  render: () => (
+    <div className="flex w-72 flex-col gap-2">
+      <FileSkeleton showLeading showMetadataLine showTrailing />
+      <FileSkeleton showLeading showMetadataLine />
+      <FileSkeleton showLeading />
+      <FileSkeleton />
     </div>
   ),
 };

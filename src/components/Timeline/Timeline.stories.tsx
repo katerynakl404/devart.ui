@@ -6,6 +6,7 @@ import {
   TimelineContent,
   TimelineHeader,
   TimelineStep,
+  TimelineStepMarker,
 } from './index';
 
 const meta = {
@@ -124,5 +125,24 @@ export const StandaloneStep: Story = {
     >
       Retrieved schema for 5 tables.
     </TimelineStep>
+  ),
+};
+
+/**
+ * `TimelineStepMarker` is the disc a step carries. It is sized to its icon so
+ * that it masks the connector exactly over the glyph, which is what makes the
+ * spine read as one continuous line. `TimelineStep` renders it; it is exported
+ * for a row that is not a timeline step but must line up with one.
+ */
+export const StepMarkers: Story = {
+  render: () => (
+    <div className="flex items-center gap-6">
+      {(['pending', 'active', 'success', 'error'] as const).map((status) => (
+        <div className="flex flex-col items-center gap-2" key={status}>
+          <TimelineStepMarker status={status} />
+          <span className="text-ink-secondary text-xs">{status}</span>
+        </div>
+      ))}
+    </div>
   ),
 };

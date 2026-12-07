@@ -2,7 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SearchX } from 'lucide-react';
 import { fn } from 'storybook/test';
 import { Button } from '../Button';
-import { StatusView } from './index';
+import {
+  EmptySearchIllustration,
+  EmptyStateIllustration,
+  StatusView,
+} from './index';
 
 const meta = {
   title: 'Compositions/StatusView',
@@ -194,4 +198,30 @@ export const PartSizes: Story = {
     description:
       "Start from your assistant's connector directory, for example in Claude or ChatGPT. Once you approve it, it shows up here.",
   },
+};
+
+/**
+ * Both illustrations are exported on their own, for a layout that needs the
+ * artwork without the rest of `StatusView`. `EmptyStateIllustration` mirrors
+ * the list that is missing; `EmptySearchIllustration` says that nothing matched
+ * the query, which is a different thing from nothing existing. Every colour is
+ * a token, so they re-theme with the page.
+ */
+export const Illustrations: Story = {
+  render: () => (
+    <div className="flex items-end gap-12">
+      <div className="flex flex-col items-center gap-3">
+        <EmptyStateIllustration />
+        <span className="text-ink-secondary text-xs">
+          EmptyStateIllustration
+        </span>
+      </div>
+      <div className="flex flex-col items-center gap-3">
+        <EmptySearchIllustration />
+        <span className="text-ink-secondary text-xs">
+          EmptySearchIllustration
+        </span>
+      </div>
+    </div>
+  ),
 };
