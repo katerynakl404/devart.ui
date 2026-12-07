@@ -70,6 +70,7 @@ rewrites that entry; it does not add a section beside it.
 | `CodeBlock` | §48 a snippet and the control that copies it — a header, line numbers, a height, wrapping, an error tint, syntax colours, the kit's scrollbar · draft<br>§200 Copy stood on the scrolling code — the body holds a lane open at its end<br>§207 `copyValue` — show one string, copy another; the control is `CopyButton` now |
 | `ConfirmationDialog` | §157 `description` — a paragraph that may name its subject in bold |
 | `ConnectorLogo` | §16 connector marks as data-URIs, a monogram for the rest; DB2 and SQLite · draft |
+| `Counter` | §213 a circle at one digit, widening sideways from there |
 | `CopyButton` | §207 **new** — copy a value and say so in the control that was pressed · draft |
 | `DropdownMenu` | §43 two rows it could not draw — `accent`, `DropdownMenuRow` · draft<br>§55 a link may open a menu · draft<br>§130 `DropdownMenuItem` `isExternal`<br>§131 **new** — `DropdownMenuSegmentedItem`, a choice that keeps the menu open · draft |
 | `FilterMenu` | §148 the hierarchy — a source, its mark, its connections under it; the pill itself is theirs now · draft |
@@ -679,6 +680,61 @@ anything.
   prototype's logos where the pack has none.
 
 **minor** (`.changeset/connector-logo.md`).
+
+---
+
+# `Counter`
+
+## 213. `Counter` — a circle at one digit, widening sideways from there
+
+`src/components/Counter/index.tsx`
+
+The box was a fixed 1:1 at any value — `size-5` at `md`, `size-4` at `sm` — with the rule
+written beside it that a count which outgrows the circle grows on BOTH axes or is
+abbreviated, and never becomes an oval. It is now `h-5 min-w-5 px-1.5` and `h-4 min-w-4
+px-1`: the minimum width is the box's own height, so one digit is a true circle, and two or
+three widen the box sideways while the height never moves.
+
+Measured at `md`, before → after:
+
+| value | before | after |
+|---|---|---|
+| `1` | 20×20 | 20×20 |
+| `10` | 20×20 | 24.3×20 |
+| `100` | 20×20, content outside the box | 32.4×20 |
+| `1000` | 20×20, content outside the box | 40.5×20 |
+
+At `sm`: 16×16, 18.2×16, 24.9×16, 31.6×16. Nothing spills at any value now.
+
+**What the old rule cost.** A count that outgrew the circle had nowhere to go: the content
+ran out of the box from three digits up, and no caller abbreviates — so the products that
+needed a wider count reached for `Badge variant="secondary" size="sm" rounded="full"`
+instead. `Badge` sizes itself to its label, so at one digit it is 17.7×20 and at "3" 20.8×20
+— a vertical ellipse, a different width per digit, and the digit reading off-centre inside a
+shape that is meant to be a circle. That is what is on LinkAI's tab strip and card heads
+today, through the kit's `CountBadge`, written out eighteen times before it became a
+component.
+
+**Which of the two draws a count was never written down**, and that is the other half of
+this. `Counter`'s own source says it: a badge labels a thing and sizes itself to its label,
+so it is a pill; this holds a number, and the number is the whole content. By that rule the
+round count beside a name is a `Counter`. The products read the shapes rather than the rule,
+and the shapes said otherwise. Now they agree.
+
+**Owner's call, 2026-12-07** — the count widens sideways rather than growing on both axes or
+abbreviating. Both readings were defensible and the two written rules contradicted each
+other: hers of 2026-12-04 ("коло по дефолту та за необхідності розширятись") against the
+component's own "never an oval". The height staying put is what keeps a column of counts on
+one rung, which was the fixed box's actual job.
+
+`active`, both sizes, the tokens and the API are untouched; a caller passing one digit sees
+no change at all. `tabular-nums` and `justify-center` were already in the base and are what
+make the widened box land symmetrically.
+
+**Not done here**: LinkAI's `CountBadge` can be retired for `Counter` once the bundle lands,
+and `Tabs` still has no count in its API — a count in a tab is drawn by hand.
+
+**patch** (`.changeset/counter-widens.md`).
 
 ---
 

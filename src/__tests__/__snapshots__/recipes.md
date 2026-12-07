@@ -747,15 +747,15 @@ size=lg
 defaultVariants: active=false, size=md
 
 (defaults)
-  inline-flex shrink-0 items-center justify-center box-border rounded-full font-medium tabular-nums leading-none bg-surface-card2 text-ink-body size-5 text-xs
+  inline-flex shrink-0 items-center justify-center box-border rounded-full font-medium tabular-nums leading-none bg-surface-card2 text-ink-body h-5 min-w-5 px-1.5 text-xs
 active=false
-  inline-flex shrink-0 items-center justify-center box-border rounded-full font-medium tabular-nums leading-none bg-surface-card2 text-ink-body size-5 text-xs
+  inline-flex shrink-0 items-center justify-center box-border rounded-full font-medium tabular-nums leading-none bg-surface-card2 text-ink-body h-5 min-w-5 px-1.5 text-xs
 active=true
-  inline-flex shrink-0 items-center justify-center box-border rounded-full font-medium tabular-nums leading-none bg-btn-primary-bg text-btn-primary-text size-5 text-xs
+  inline-flex shrink-0 items-center justify-center box-border rounded-full font-medium tabular-nums leading-none bg-btn-primary-bg text-btn-primary-text h-5 min-w-5 px-1.5 text-xs
 size=md
-  inline-flex shrink-0 items-center justify-center box-border rounded-full font-medium tabular-nums leading-none bg-surface-card2 text-ink-body size-5 text-xs
+  inline-flex shrink-0 items-center justify-center box-border rounded-full font-medium tabular-nums leading-none bg-surface-card2 text-ink-body h-5 min-w-5 px-1.5 text-xs
 size=sm
-  inline-flex shrink-0 items-center justify-center box-border rounded-full font-medium tabular-nums leading-none bg-surface-card2 text-ink-body size-4 text-xxs
+  inline-flex shrink-0 items-center justify-center box-border rounded-full font-medium tabular-nums leading-none bg-surface-card2 text-ink-body h-4 min-w-4 px-1 text-xxs
 
 ## components/DropdownMenu/DropdownMenuContent.tsx — dropdownMenuContentVariants
 
