@@ -4,6 +4,7 @@ import * as TabsPrimitive from '@radix-ui/react-tabs';
 import type { ComponentProps } from 'react';
 import { cva } from '../../lib/cva';
 import { cn } from '../../lib/utils';
+import { Counter } from '../Counter';
 import { useTabs } from './TabsContext';
 
 // Active = brand underline (::after, full button width) + --ink-highlight text.
@@ -48,18 +49,55 @@ const tabsTriggerVariants = cva(
   }
 );
 
+export interface TabsTriggerProps
+  extends ComponentProps<typeof TabsPrimitive.Trigger> {
+  /**
+   * How many things are behind this tab, drawn as a `Counter` after the name.
+   *
+   * A number, never a node: a tab that passed a string drew the count and a
+   * tab that passed a node built the chip into its own label, so two screens
+   * computed a number nothing rendered. `undefined` means this tab has no
+   * count at all, which is a different thing from `0` — zero IS drawn, because
+   * a tab that hides its count when there is nothing teaches that no number
+   * means "many".
+   */
+  count?: number;
+  /**
+   * What the count means — "3 unread". Spoken in place of the bare number,
+   * which on its own joins the tab's name as "Workspaces 3". Without it the
+   * number is read as part of the name, which is what a sighted reader sees
+   * anyway; with it the number is hidden from assistive tech and this is said
+   * instead.
+   */
+  countLabel?: string;
+}
+
 const TabsTrigger = ({
   className,
+  count,
+  countLabel,
+  children,
   ref,
   ...props
-}: ComponentProps<typeof TabsPrimitive.Trigger>) => {
+}: TabsTriggerProps) => {
   const { size } = useTabs();
+  // `sm` at both rungs: `Counter.md` is for 14px body text in a list row, and
+  // beside a tab's label — a navigation word, as the sidebar's — it reads as a
+  // token dropped on the row rather than as that word's count.
   return (
     <TabsPrimitive.Trigger
       ref={ref}
       className={cn(tabsTriggerVariants({ size }), className)}
       {...props}
-    />
+    >
+      {children}
+      {count === undefined ? null : (
+        <Counter aria-hidden={countLabel ? true : undefined} size="sm">
+          {count}
+        </Counter>
+      )}
+      {countLabel ? <span className="sr-only">{countLabel}</span> : null}
+    </TabsPrimitive.Trigger>
   );
 };
 

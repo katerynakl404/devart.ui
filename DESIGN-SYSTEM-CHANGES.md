@@ -101,7 +101,7 @@ rewrites that entry; it does not add a section beside it.
 | `StepProgress` | §117 `size="sm"`, a state on each bar, no tooltip without a title · draft |
 | `Stepper` | §36 `StepperIndicator` — the numbered rail the headless Stepper never shipped · draft |
 | `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer |
-| `Tabs` | §8 `TabsContent` — the inactive panel came back as an empty box<br>§171 the list's line out of the layout — the strip was 39.8px at 125% scaling |
+| `Tabs` | §8 `TabsContent` — the inactive panel came back as an empty box<br>§171 the list's line out of the layout — the strip was 39.8px at 125% scaling<br>§214 `count` on a trigger, and the label that says what it means |
 | `Toast` | §75 a stack of toasts, each a different width |
 | `Tooltip` |§189 a long press where there is no hover · draft |
 | `Tour` | §122 **new** — a guided walk: Spotlight, their `GuideCard`, annotations; the card's placement, sheet, role and focus · draft |
@@ -2402,6 +2402,43 @@ beats. The panel came back as an empty block and pushed the active one down.
 
 ---
 
+## 214. `Tabs` — `count` on a trigger, and the label that says what it means
+
+`src/components/Tabs/TabsTrigger.tsx`
+
+```ts
+count?: number        // drawn as a Counter after the name; 0 is drawn, undefined is not
+countLabel?: string   // spoken in place of the bare number
+```
+
+- **What** — a tab's count had no home, so each screen invented one. Two built the
+  chip into `label` as a node and two passed a prop nothing read, so a number was
+  computed and never drawn (LinkAI, 2026-12-04, candidate 7). It is now the
+  trigger's own prop, drawn as `Counter size="sm"` after the children.
+- **A number, never a node.** That is the whole reason the prop exists: a node
+  lets a caller build its own chip, which is how the four screens diverged. The
+  type says the tab owns the number and the library owns its shape.
+- **`0` is drawn, `undefined` is not.** A tab with no count at all is a different
+  thing from a tab whose count is zero, and a tab that hides its zero teaches
+  that no number means "many" — the rule LinkAI's `CountBadge` already wrote
+  down.
+- **`sm` at both rungs of the tab list.** `Counter.md` is for 14px body text in a
+  list row; beside a tab's label, which is a navigation word as the sidebar's is,
+  it reads as a token dropped on the row rather than as that word's count.
+- **The spoken form.** With no `countLabel` the digits join the tab's name, so a
+  screen reader says "Workspaces 3" — which is what a sighted reader sees, so it
+  is the honest default. `countLabel` hides the number from assistive tech and is
+  spoken instead ("3 still sending"), the same pair `SidebarChatItem` already
+  carries. It is an `sr-only` span rather than that component's tooltip, so a
+  consumer of `Tabs` needs no `TooltipProvider` it did not have before.
+
+This also closes the kit's own open marker, "`Tabs` — tab with a counter /
+badge", which was agreed to be needed and never specified.
+
+**minor** (`.changeset/tabs-count.md`).
+
+---
+
 # `Toast`
 
 ## 75. A stack of toasts, each a different width
@@ -3226,7 +3263,6 @@ as bugs:
 
 | Component | What the kit leaves open |
 |---|---|
-| `Tabs` | tab with a counter / badge |
 | `Card` | focus (for focusable cards) and disabled; self-hover on `secondary` |
 | `DropdownMenu` | item keyboard focus; item selected / checked |
 | `Toast` | pause countdown on hover; focus-visible |
