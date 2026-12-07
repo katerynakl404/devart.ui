@@ -27,7 +27,7 @@ export const Default: Story = {};
 
 export const Active: Story = { args: { active: true } };
 
-/** Both states beside each other, and the digits that prove the box does not stretch. */
+/** Both states beside each other, and the digits that show where the box widens. */
 export const States: Story = {
   render: () => (
     <div className="flex items-center gap-4">
@@ -41,7 +41,7 @@ export const States: Story = {
     docs: {
       description: {
         story:
-          'A second digit does not widen the box — the same rule every mark in the kit follows. If a count outgrows it, the box grows on BOTH axes or the count is abbreviated; it never becomes an oval.',
+          'One digit is a circle, because the minimum width is the box own height. A second and a third widen the box sideways; the height never moves, so a column of counts still lines up on one baseline and one rung. The box used to be a fixed 1:1 at any value, which read well in a column and spilled its content at three digits.',
       },
     },
   },
@@ -114,4 +114,35 @@ export const InAList: Story = {
       },
     },
   },
+};
+
+/**
+ * One digit is a circle; two and three widen the box sideways while the height
+ * stays put. Measured at `md`: 20x20, 24.3x20, 32.4x20, 40.5x20 — and nothing
+ * spills at any value, which the fixed 1:1 box did from three digits up.
+ */
+export const Widens: Story = {
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center gap-4">
+        <Counter>1</Counter>
+        <Counter>8</Counter>
+        <Counter>10</Counter>
+        <Counter>100</Counter>
+        <Counter>1000</Counter>
+      </div>
+      <div className="flex items-center gap-4">
+        <Counter size="sm">1</Counter>
+        <Counter size="sm">8</Counter>
+        <Counter size="sm">10</Counter>
+        <Counter size="sm">100</Counter>
+        <Counter size="sm">1000</Counter>
+      </div>
+      <div className="flex items-center gap-4">
+        <Counter active>1</Counter>
+        <Counter active>10</Counter>
+        <Counter active>100</Counter>
+      </div>
+    </div>
+  ),
 };
