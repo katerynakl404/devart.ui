@@ -11,6 +11,10 @@ pnpm storybook
 
 Use `pnpm` only (`packageManager` is pinned).
 
+`COMPONENTS.md` is generated from `src/components/`. Run `pnpm gen-components` after adding,
+renaming or removing a component or one of the parts its entry point exports; `pnpm check-components`
+fails when the file no longer matches the source.
+
 ## Versioning (Changesets)
 
 1. Author opens MR with code changes.
