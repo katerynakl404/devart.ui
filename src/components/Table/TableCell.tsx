@@ -1,7 +1,25 @@
 import type { ComponentProps } from 'react';
 import { cn } from '../../lib/utils';
+import { useTableColumnCount } from './TableContext';
 
-function TableCell({ className, ...props }: ComponentProps<'td'>) {
+interface TableCellProps extends ComponentProps<'td'> {
+  /**
+   * Spans every column of the table — the empty body, the loading body, the
+   * one-line message under the header.
+   *
+   * The number comes from the frame, which counts its own header cells, so no
+   * row carries a `colSpan` anybody has to keep in step with the columns. An
+   * explicit `colSpan` still wins, and outside a `Table` this does nothing.
+   */
+  spanAll?: boolean;
+}
+
+function TableCell({ className, spanAll, colSpan, ...props }: TableCellProps) {
+  const columnCount = useTableColumnCount();
+  // 0 while the frame has not counted yet, and `colSpan={0}` is not "all" in
+  // any engine that ships — it is 1. So nothing is set until there is a count.
+  const span = colSpan ?? (spanAll && columnCount ? columnCount : undefined);
+
   return (
     <td
       data-slot="table-cell"
@@ -89,9 +107,10 @@ function TableCell({ className, ...props }: ComponentProps<'td'>) {
         'group-data-[state=selected]/row:group-active/row:!bg-tbl-row-pressed',
         className
       )}
+      colSpan={span}
       {...props}
     />
   );
 }
 
-export { TableCell };
+export { TableCell, type TableCellProps };

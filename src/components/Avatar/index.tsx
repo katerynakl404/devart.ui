@@ -8,8 +8,13 @@ import { AvatarContext, useAvatarContext } from './AvatarProvider';
 
 const avatarVariants = cva('relative flex shrink-0 overflow-hidden', {
   variants: {
+    // The ladder is spelled as IconButton spells its own: 3xs 20 · 2xs 24 · xs
+    // 28 · sm 32 · md 36 · lg 40 · xl 44. The 20 step used to be `xxs`, which is
+    // the same name IconButton gives nothing and reads as a synonym of `2xs`;
+    // no call site in the library or in either product kit used it.
     size: {
-      xxs: 'size-5',
+      '3xs': 'size-5',
+      '2xs': 'size-6',
       xs: 'size-7',
       sm: 'size-8',
       md: 'size-9',
@@ -48,9 +53,27 @@ const avatarFallbackVariants = cva(
         xl: 'rounded-xl',
         full: 'rounded-full',
       },
+      /* The initials follow the avatar, rather than being one size at every
+         step: on a 20px mark a 14px letter had no room left, and on a 44px one
+         it sat in the middle of an empty disc.
+
+         No source states these numbers — the developers' package has no size
+         variant here either — so the basis is written down instead: the letters
+         hold about 40% of the diameter, snapped to the type scale the package
+         already has. 20 and 24 land on 10px because the scale stops there. */
+      size: {
+        '3xs': 'text-xxs',
+        '2xs': 'text-xxs',
+        xs: 'text-xs',
+        sm: 'text-xs',
+        md: 'text-sm',
+        lg: 'text-base',
+        xl: 'text-base',
+      },
     },
     defaultVariants: {
       rounded: 'md',
+      size: 'md',
     },
   }
 );
@@ -88,12 +111,12 @@ const AvatarFallback = ({
   ref,
   ...props
 }: ComponentPropsWithRef<typeof AvatarPrimitive.Fallback>) => {
-  const { rounded } = useAvatarContext();
+  const { rounded, size } = useAvatarContext();
 
   return (
     <AvatarPrimitive.Fallback
       ref={ref}
-      className={cn(avatarFallbackVariants({ rounded }), className)}
+      className={cn(avatarFallbackVariants({ rounded, size }), className)}
       {...props}
     />
   );

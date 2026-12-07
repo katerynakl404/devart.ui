@@ -2,7 +2,7 @@
 
 # The components that exist
 
-These 86 are the whole library. **Nothing outside this list exists in this package.**
+These 87 are the whole library. **Nothing outside this list exists in this package.**
 In particular there is none of
 
 `Box` · `Stack` · `Container` · `Flex` · `Grid` · `Spacer` · `Text` (it is `Typography`) · `Divider` (it is `Separator`) · `Dialog` (it is `Modal`) · `Drawer` (it is `Sheet`) · `Chip` (it is `Badge`) · `Loader` (it is `Spinner`)
@@ -65,6 +65,7 @@ assembled wrong.
 | `LinkButton` | — |
 | `ListPageLayout` | — |
 | `ListSelectionBar` | — |
+| `ListSkeleton` | — |
 | `MetaRow` † | `MetaRowActions` · `MetaRowCount` |
 | `Modal` † | `ModalBody` · `ModalClose` · `ModalContent` · `ModalDescription` · `ModalFooter` · `ModalHeader` · `ModalOverlay` · `ModalPortal` · `ModalTitle` · `ModalTrigger` |
 | `PageHeader` † | — |

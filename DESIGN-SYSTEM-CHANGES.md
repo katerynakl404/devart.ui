@@ -59,6 +59,7 @@ rewrites that entry; it does not add a section beside it.
 | `ActivityTray` | §79 the kit's values on their tray — the chevron, the scrollbar, the exits |
 | `Alert` | §95 a description with no title is the message, and reads like one |
 | `Annotation` | §121 **new** — `AnnotationGroup`, labels that point at controls inside a lit area · draft |
+| `Avatar` | §215 the ladder is spelled as IconButton's, with the 24 step it lacked; the initials follow it |
 | `Badge` | §192 `tooltip` — a status that can explain itself, and `flat`, the opt-out from the hairline<br>§65 a fixed-height pill whose label could wrap<br>§83 `leading-none` clipped every descender<br>§86 `xs` was the same pill as `sm` — removed |
 | `Banner` | §85 the dismiss was a tertiary button on a painting<br>§90 `sm` kept the default's line gap |
 | `Button` and `IconButton` |§101 `IconButton` `3xs` — 20px, the tree-row toggle · draft<br>§208 the label sat up to 1.7px above the middle — `ButtonLabel` trims on the capitals|
@@ -81,6 +82,7 @@ rewrites that entry; it does not add a section beside it.
 | `LinkButton` | §199 the inline rule was a quarter of the link's ink<br>§201 the quiet link had a colour of its own<br>§206 `tooltip` — a refused link that can say why |
 | `ListPageLayout` | §133 the header condenses, and the body takes a class |
 | `ListSelectionBar` | §204 select-all was a copy of the link recipe — it IS the `LinkButton` now, and its labels are sentence case |
+| `ListSkeleton` | §219 **new** — a table's body while its rows are on their way |
 | `Modal` | §71 a `size` ladder — sm, md, lg, xl — and a height it cannot pass · draft<br>§159 **new** — `ModalDescription`, the line under the title, and the dialog's description · draft<br>§176 `ModalBody` — the scrollbar in the dialog's padding, the fields inset 16px on both sides<br>§185 the title clears the close button, and never truncates<br>§198 `ModalBody` — a scrolling body cut its last field in mid-air (with `ScrollShadow`) |
 | `PageHeader` | §15 the back control and the slots; `condensed`, moving as one; the title truncates, `wrapTitle` · draft |
 | `Pagination` | §82 `showPageNumbers` — a stream read in order · draft<br>§93 a `size` rung, and the `pageFloor` recipe · draft<br>§161 `totalItems` + `pageSize` — "Showing x–y of z" beside the pager · draft<br>§205 `hideOnSinglePage` — one page draws no pager · draft |
@@ -90,7 +92,9 @@ rewrites that entry; it does not add a section beside it.
 | `ProgressBar` | §105 `trackVariant` — a bar split in two · draft |
 | `PromoCard` | §116 the hover holds over the dismiss |
 | `RowMenuButton` | §137 **new** — the ⋮ at the end of a list row · draft |
+| `SearchInput` | §216 `noun` — one word writes the placeholder and the accessible name |
 | `SegmentedControl` | §73 `tone`, `tinted`, `deselectable`, `semantics` — a fact with a consequence, a value in effect, none chosen, a radio group · draft |
+| `Select` and `TextArea` | §217 `labelHint` — the ⓘ the two fields had to be assembled by hand |
 | `SelectableListCard` | §138 keyboard, `aria-selected`, `menu`<br>§190 the checkbox of a row whose content is two lines; `checkboxAlign` |
 | `Separator` | §170 a border, not a filled pixel — thick at 125% display scaling |
 | `Sheet` | §156 the edge in the system's line — a white stripe down a dark sheet<br>§178 `SheetBody` — the bar against the sheet's edge, the content inset alike |
@@ -100,8 +104,8 @@ rewrites that entry; it does not add a section beside it.
 | `StatusView` | §51 the illustration is a pack — empty, and empty search<br>§104 a wider message, 48ch inside the default block<br>§107 `EmptySearchIllustration` visible on a white card |
 | `StepProgress` | §117 `size="sm"`, a state on each bar, no tooltip without a title · draft |
 | `Stepper` | §36 `StepperIndicator` — the numbered rail the headless Stepper never shipped · draft |
-| `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer |
-| `Tabs` | §8 `TabsContent` — the inactive panel came back as an empty box<br>§171 the list's line out of the layout — the strip was 39.8px at 125% scaling |
+| `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer <br>§218 the frame counts its own columns; `TableCell spanAll` |
+| `Tabs` | §8 `TabsContent` — the inactive panel came back as an empty box<br>§171 the list's line out of the layout — the strip was 39.8px at 125% scaling<br>§214 `count` on a trigger, and the label that says what it means |
 | `Toast` | §75 a stack of toasts, each a different width |
 | `Tooltip` |§189 a long press where there is no hover · draft |
 | `Tour` | §122 **new** — a guided walk: Spotlight, their `GuideCard`, annotations; the card's placement, sheet, role and focus · draft |
@@ -254,6 +258,49 @@ the same texts instead (`Tour` does that).
 ---
 
 # `Autocomplete`
+
+# `Avatar`
+
+## 215. `Avatar` — the 24 step, and initials that follow the avatar
+
+`src/components/Avatar/index.tsx`
+
+Two faults, one component. The ladder had no 24, which is the size a product's
+own account avatar is drawn at; and `avatarFallbackVariants` had no size axis at
+all, so the initials were one size at every step — 14px inside a 20px mark,
+where there is no room for them, and the same 14px inside a 44px one, sitting in
+the middle of an empty disc. The developers' package has no size variant there
+either, so there was nothing to take.
+
+**The ladder is now spelled as `IconButton` spells its own:**
+
+| | 3xs | 2xs | xs | sm | md | lg | xl |
+|---|---|---|---|---|---|---|---|
+| box | 20 | **24 — new** | 28 | 32 | 36 | 40 | 44 |
+| initials | 10 | 10 | 12 | 12 | 14 | 16 | 16 |
+
+**`xxs` is gone and the 20 step is `3xs`.** Not a rename for its own sake: this
+package already draws 20 and 24 as `3xs` and `2xs` on `IconButton`, and adding a
+24 beside an `xxs` would have put `xxs` and `2xs` — two spellings a reader takes
+for one thing — on one ladder two steps apart. Nothing in the library used
+`size="xxs"`, and neither did `linkai-kit` or `insightis-kit`.
+
+**Where the initials' numbers come from.** No source states them, so the basis is
+written down instead of the numbers alone: the letters hold about 40% of the
+diameter, snapped to the type scale the package already has. 20 and 24 share
+10px because the scale stops at `--font-size-xxs`; 40 and 44 share 16px for the
+same reason at the other end, `text-lg` being a heading step rather than a
+label's.
+
+`rounded` already came from the avatar through `AvatarContext`; `size` now comes
+the same way, so a fallback still takes no size prop of its own and cannot
+disagree with the mark it fills.
+
+**major** (`.changeset/avatar-ladder.md`) — the bump is for the one removed name.
+Nothing found uses it, but the package is published, and a consumer outside
+these two products would break on it rather than on anything it could see.
+
+---
 
 # `Badge`
 
@@ -1068,6 +1115,44 @@ refused one carries `aria-disabled`.
 
 ---
 
+# `ListSkeleton`
+
+## 219. New — `ListSkeleton`, a table's body while its rows are on their way
+
+`src/components/ListSkeleton/index.tsx`
+
+```tsx
+<Table>
+  {header}
+  <ListSkeleton rows={5} />
+</Table>
+```
+
+The package had `Skeleton` and nothing that spent it on a table, so every paged
+list drew its own: a different number of rows each time, bars of different
+widths, and in two places a body that was simply **empty** while it loaded —
+which reads as "nothing here" rather than as "not yet". A list before its rows
+arrive is not about any one product (candidate 8).
+
+- **It IS the body**, not something put inside one: it renders `TableBody`, so
+  it goes where `TableBody` would. The rows then carry the table's own dividers
+  and padding, and a consumer cannot put a skeleton row in a body that styles it
+  differently.
+- **The columns come from the table**, through the same count §218 gave
+  `TableCell spanAll` — so the bars stand under the columns they stand in for
+  and nobody writes the number. `columns` is for a skeleton outside the table it
+  imitates; with neither it draws one column rather than none.
+- **`rows` defaults to 5** — enough that the block reads as a list rather than
+  as one stray row, few enough that it does not promise a page of data that may
+  turn out to be three.
+- **The bars are three widths, cycled by column.** A column of identical bars
+  reads as a pattern, and the eye stops taking it for content at all; three
+  widths read as rows of words without pretending to know the words.
+
+**minor** (`.changeset/list-skeleton.md`).
+
+---
+
 # `Modal`
 
 ## 71. `Modal` — a `size` ladder, and a height it cannot pass · **DRAFT**
@@ -1526,6 +1611,46 @@ kebab. Insightis carried its own copy of this in its custom kit; owner's call (2
 
 ---
 
+# `SearchInput`
+
+## 216. `SearchInput` — `noun`, one word for the placeholder and the name
+
+`src/components/SearchInput/types.ts`, `SearchInput.tsx`
+
+```tsx
+<SearchInput noun="connections" />
+// placeholder "Search connections…"   accessible name "Search connections"
+```
+
+- **What** — sixteen sites wrote the placeholder and the accessible name by hand
+  and nothing checked that the two agreed (LinkAI, candidate 6). One noun now
+  writes both. Cloudscape and Polaris derive the rest from one label the same
+  way.
+- **The ellipsis belongs to the placeholder only.** `Search connections…` is text
+  cut off, which is what `CONTENT-RULES.md` keeps the character for; the spoken
+  name is `Search connections`, because a screen reader reads the character out.
+- **Either string still wins when given.** `placeholder` and `aria-label` are
+  unchanged and override what the noun writes, so a field that needs its own
+  words keeps them.
+- **`placeholder` is no longer required**, and a field given neither falls back to
+  `Search…` with no accessible name of its own.
+
+**The house rule did not fit, and that is worth recording.** `COMPONENT-RULES.md`
+says a requirement like "one of these two" lives in the types as a union. Written
+that way — `{ noun: string; placeholder?: string } | { noun?: undefined;
+placeholder: string }` — the component itself compiles, and every story of
+`SearchInput` and `SearchInputWithResults` stops: Storybook builds a story's
+`args` type by intersecting a union's members, which collapses this one to
+`never`, taking the stories' own helpers with it. Three encodings were tried
+(`noun?: string`, `noun?: never`, `noun?: undefined`) and all three collapse. A
+type nobody can use is worse than a requirement written down, so both props are
+optional, the reason sits in `types.ts` where the union would have been, and a
+test holds what a field with neither does.
+
+**minor** (`.changeset/search-input-noun.md`).
+
+---
+
 # `SegmentedControl`
 
 ## 73. `SegmentedControl` — `tone`, `tinted`, `deselectable`, `semantics` · **DRAFT**
@@ -1579,6 +1704,38 @@ forty-row scope tree, read at a glance for the exceptions.
 - **From** — LinkAI, the workspace's Data model and Permissions trees.
 - **Used in** (2026-11-03) — LinkAI: `LevelToggle`, the row toggle of both
   trees, and the review kit's access page. Insightis: none.
+
+---
+
+# `Select` and `TextArea`
+
+## 217. `labelHint` on both — the ⓘ that had to be assembled by hand
+
+`src/components/Select/types.ts`, `Select.tsx`, `src/components/TextArea/index.tsx`
+
+`InputGroup` has carried `labelHint` since §197 — the ⓘ at the end of the label
+row, after the asterisk, a string becoming the library's own mark with that
+string as its tooltip. `Select` and `TextArea` did not, so a form that needed one
+beside those two built it: five labels in LinkAI's User management are a
+`Typography` and an `IconHint` put together by hand, each with its own spacing —
+a third hint shape nobody chose (candidate 4).
+
+Both now take the same prop, with the same type and the same words. Neither
+draws anything new: `Select` already renders its label through `InputGroup`, so
+it passes the prop straight down; `TextArea` renders `FieldLabel` itself and now
+hands it `hint`. That is the whole change — the ⓘ, its spacing, its `About
+<label>` name and its tooltip are `FieldLabel`'s, in one place, for all three.
+
+- A hint with no label beside it draws, as it does on `InputGroup`.
+- `TextArea`'s early return — the one that skips the wrapper when a field has no
+  label, error, counter or hint — counts the hint now, or a lone hint would have
+  rendered nothing.
+- Both stories bring their own `TooltipProvider`: the mark is a tooltip, and
+  Storybook has no global one.
+
+The kit's `LabelledField`, which existed to hold this together, can go.
+
+**minor** (`.changeset/label-hint-select-textarea.md`).
 
 ---
 
@@ -2386,6 +2543,41 @@ so it inherits, and the row is the thing being described.
 
 ---
 
+## 218. `Table` — the frame counts its own columns, so a row can span them
+
+`src/components/Table/index.tsx`, `TableContext.ts`, `TableCell.tsx`
+
+```tsx
+<TableCell spanAll>Nothing here yet</TableCell>   // was colSpan={4}
+```
+
+- **What** — every state that is not a row of data spans the table: the empty
+  body, the loading body, a message under the header. Each one carried a
+  hand-written `colSpan`, a number nobody compares against the header and one
+  that is wrong the moment a column is added. Measured on LinkAI (2026-12-04),
+  **two of fourteen were already wrong**, and the fault only shows in the state
+  nobody looks at (candidate 1).
+- **The count is measured, not declared.** `Table` holds a ref to its own
+  `<table>` and counts the cells of the header's first row, re-counting under a
+  `MutationObserver` because a column can be added, hidden or swapped long after
+  mount. It goes to the cells through `TableContext`.
+- **`columnCount` on `Table` overrides it**, for a table whose header is drawn
+  elsewhere or has none at all. That is the only case where a number is written
+  by hand, and then it is written once rather than on every spanning row.
+- **`colSpan` still wins** where a cell really does span two of five, and outside
+  a `Table` `spanAll` does nothing: the context is `null` there, so a loose
+  `TableCell` stays a cell.
+- **Nothing is set until there is a count.** `colSpan={0}` is "all remaining
+  columns" in the HTML 4 spec and 1 in every engine that ships, so the attribute
+  is left off entirely for the render before the header has been counted.
+
+The package's own `Empty` and `Loading` stories carried the same hand-written
+`colSpan={4}`; both are `spanAll` now, which is the demonstration and the proof.
+
+**minor** (`.changeset/table-span-all.md`).
+
+---
+
 # `Tabs`
 
 ## 8. `TabsContent` — the inactive panel came back as an empty box
@@ -2399,6 +2591,43 @@ so it inherits, and the row is the thing being described.
 Radix hides the inactive panel with the `hidden` attribute — a UA-stylesheet
 `display:none`, which any display class from the consumer (`flex`, `grid`)
 beats. The panel came back as an empty block and pushed the active one down.
+
+---
+
+## 214. `Tabs` — `count` on a trigger, and the label that says what it means
+
+`src/components/Tabs/TabsTrigger.tsx`
+
+```ts
+count?: number        // drawn as a Counter after the name; 0 is drawn, undefined is not
+countLabel?: string   // spoken in place of the bare number
+```
+
+- **What** — a tab's count had no home, so each screen invented one. Two built the
+  chip into `label` as a node and two passed a prop nothing read, so a number was
+  computed and never drawn (LinkAI, 2026-12-04, candidate 7). It is now the
+  trigger's own prop, drawn as `Counter size="sm"` after the children.
+- **A number, never a node.** That is the whole reason the prop exists: a node
+  lets a caller build its own chip, which is how the four screens diverged. The
+  type says the tab owns the number and the library owns its shape.
+- **`0` is drawn, `undefined` is not.** A tab with no count at all is a different
+  thing from a tab whose count is zero, and a tab that hides its zero teaches
+  that no number means "many" — the rule LinkAI's `CountBadge` already wrote
+  down.
+- **`sm` at both rungs of the tab list.** `Counter.md` is for 14px body text in a
+  list row; beside a tab's label, which is a navigation word as the sidebar's is,
+  it reads as a token dropped on the row rather than as that word's count.
+- **The spoken form.** With no `countLabel` the digits join the tab's name, so a
+  screen reader says "Workspaces 3" — which is what a sighted reader sees, so it
+  is the honest default. `countLabel` hides the number from assistive tech and is
+  spoken instead ("3 still sending"), the same pair `SidebarChatItem` already
+  carries. It is an `sr-only` span rather than that component's tooltip, so a
+  consumer of `Tabs` needs no `TooltipProvider` it did not have before.
+
+This also closes the kit's own open marker, "`Tabs` — tab with a counter /
+badge", which was agreed to be needed and never specified.
+
+**minor** (`.changeset/tabs-count.md`).
 
 ---
 
@@ -3226,7 +3455,6 @@ as bugs:
 
 | Component | What the kit leaves open |
 |---|---|
-| `Tabs` | tab with a counter / badge |
 | `Card` | focus (for focusable cards) and disabled; self-hover on `secondary` |
 | `DropdownMenu` | item keyboard focus; item selected / checked |
 | `Toast` | pause countdown on hover; focus-visible |

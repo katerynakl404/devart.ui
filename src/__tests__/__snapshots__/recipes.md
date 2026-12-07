@@ -226,22 +226,36 @@ measuring=false
 
 ## components/Avatar/index.tsx — avatarFallbackVariants
 
-defaultVariants: rounded=md
+defaultVariants: rounded=md, size=md
 
 (defaults)
-  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-md
+  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-md text-sm
 rounded=none
-  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-none
+  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-none text-sm
 rounded=sm
-  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-sm
+  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-sm text-sm
 rounded=md
-  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-md
+  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-md text-sm
 rounded=lg
-  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-lg
+  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-lg text-sm
 rounded=xl
-  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-xl
+  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-xl text-sm
 rounded=full
-  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-full
+  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-full text-sm
+size=3xs
+  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-md text-xxs
+size=2xs
+  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-md text-xxs
+size=xs
+  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-md text-xs
+size=sm
+  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-md text-xs
+size=md
+  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-md text-sm
+size=lg
+  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-md text-base
+size=xl
+  flex h-full w-full items-center justify-center bg-avatar-bg text-content-on-solid rounded-md text-base
 
 ## components/Avatar/index.tsx — avatarVariants
 
@@ -249,8 +263,10 @@ defaultVariants: size=md, rounded=full
 
 (defaults)
   relative flex shrink-0 overflow-hidden size-9 rounded-full
-size=xxs
+size=3xs
   relative flex shrink-0 overflow-hidden size-5 rounded-full
+size=2xs
+  relative flex shrink-0 overflow-hidden size-6 rounded-full
 size=xs
   relative flex shrink-0 overflow-hidden size-7 rounded-full
 size=sm
@@ -1081,6 +1097,19 @@ inline=false
   inline-flex items-center gap-1.5 cursor-pointer font-medium text-[length:inherit] leading-[inherit] m-0 appearance-none border-none bg-transparent p-0 text-start font-[family-name:inherit] transition-colors decoration-1 underline-offset-[25%] [&_svg]:size-4 [&_svg]:shrink-0 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card aria-disabled:cursor-not-allowed aria-disabled:text-ink-inactive aria-disabled:no-underline aria-disabled:hover:text-ink-inactive text-ink-highlight no-underline hover:underline
 inline=true
   inline-flex items-center gap-1.5 cursor-pointer font-medium text-[length:inherit] leading-[inherit] m-0 appearance-none border-none bg-transparent p-0 text-start font-[family-name:inherit] transition-colors decoration-1 underline-offset-[25%] [&_svg]:size-4 [&_svg]:shrink-0 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card aria-disabled:cursor-not-allowed aria-disabled:text-ink-inactive aria-disabled:no-underline aria-disabled:hover:text-ink-inactive text-ink-highlight underline decoration-current
+
+## components/ListSkeleton/index.tsx — listSkeletonBarVariants
+
+defaultVariants: width=wide
+
+(defaults)
+  h-4 w-full
+width=wide
+  h-4 w-full
+width=medium
+  h-4 w-3/4
+width=narrow
+  h-4 w-1/2
 
 ## components/MetaRow/MetaRow.tsx — metaRowPartVariants
 

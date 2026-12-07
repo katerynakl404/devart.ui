@@ -40,6 +40,7 @@ function Select<T extends SelectOptionBase = SelectOption>({
   id,
   name,
   label,
+  labelHint,
   'aria-label': ariaLabel,
   placeholder,
   required = false,
@@ -81,6 +82,7 @@ function Select<T extends SelectOptionBase = SelectOption>({
       <InputGroup
         size={size}
         label={label}
+        labelHint={labelHint}
         required={required}
         inputId={fieldId}
         isInvalid={isInvalid}

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useState } from 'react';
 import { useArgs } from 'storybook/preview-api';
 import { expect, fn, waitFor, within } from 'storybook/test';
+import { TooltipProvider } from '../Tooltip';
 import {
   Select,
   type SelectOption,
@@ -332,4 +333,22 @@ export const ErrorState: Story = {
 export const Disabled: Story = {
   args: { disabled: true, value: 'password' },
   render: renderSelect,
+};
+
+/**
+ * `labelHint` is the ⓘ at the end of the label row — the same prop `InputGroup`
+ * carries, so a form does not grow a third hint shape. It renders a tooltip, so
+ * the story brings its own provider.
+ */
+export const WithLabelHint: Story = {
+  render: (args) => (
+    <TooltipProvider>
+      <Select
+        {...args}
+        label="Dialect"
+        labelHint="The engine the connection speaks, not the driver."
+        required
+      />
+    </TooltipProvider>
+  ),
 };
