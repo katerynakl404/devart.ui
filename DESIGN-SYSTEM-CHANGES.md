@@ -103,7 +103,7 @@ rewrites that entry; it does not add a section beside it.
 | `StatusView` | §51 the illustration is a pack — empty, and empty search<br>§104 a wider message, 48ch inside the default block<br>§107 `EmptySearchIllustration` visible on a white card |
 | `StepProgress` | §117 `size="sm"`, a state on each bar, no tooltip without a title · draft |
 | `Stepper` | §36 `StepperIndicator` — the numbered rail the headless Stepper never shipped · draft |
-| `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer |
+| `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer <br>§218 the frame counts its own columns; `TableCell spanAll` |
 | `Tabs` | §8 `TabsContent` — the inactive panel came back as an empty box<br>§171 the list's line out of the layout — the strip was 39.8px at 125% scaling<br>§214 `count` on a trigger, and the label that says what it means |
 | `Toast` | §75 a stack of toasts, each a different width |
 | `Tooltip` |§189 a long press where there is no hover · draft |
@@ -2501,6 +2501,41 @@ else, so a `data-[…]` variant of it is never compiled unless it is named (§19
 
 On the row rather than on the cells, unlike the fills: a cursor is not painted,
 so it inherits, and the row is the thing being described.
+
+---
+
+## 218. `Table` — the frame counts its own columns, so a row can span them
+
+`src/components/Table/index.tsx`, `TableContext.ts`, `TableCell.tsx`
+
+```tsx
+<TableCell spanAll>Nothing here yet</TableCell>   // was colSpan={4}
+```
+
+- **What** — every state that is not a row of data spans the table: the empty
+  body, the loading body, a message under the header. Each one carried a
+  hand-written `colSpan`, a number nobody compares against the header and one
+  that is wrong the moment a column is added. Measured on LinkAI (2026-12-04),
+  **two of fourteen were already wrong**, and the fault only shows in the state
+  nobody looks at (candidate 1).
+- **The count is measured, not declared.** `Table` holds a ref to its own
+  `<table>` and counts the cells of the header's first row, re-counting under a
+  `MutationObserver` because a column can be added, hidden or swapped long after
+  mount. It goes to the cells through `TableContext`.
+- **`columnCount` on `Table` overrides it**, for a table whose header is drawn
+  elsewhere or has none at all. That is the only case where a number is written
+  by hand, and then it is written once rather than on every spanning row.
+- **`colSpan` still wins** where a cell really does span two of five, and outside
+  a `Table` `spanAll` does nothing: the context is `null` there, so a loose
+  `TableCell` stays a cell.
+- **Nothing is set until there is a count.** `colSpan={0}` is "all remaining
+  columns" in the HTML 4 spec and 1 in every engine that ships, so the attribute
+  is left off entirely for the render before the header has been counted.
+
+The package's own `Empty` and `Loading` stories carried the same hand-written
+`colSpan={4}`; both are `spanAll` now, which is the demonstration and the proof.
+
+**minor** (`.changeset/table-span-all.md`).
 
 ---
 

@@ -1,13 +1,16 @@
 'use client';
 
 import type { ComponentProps } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { cva } from '../../lib/cva';
 import { cn } from '../../lib/utils';
 import type { TableActionsCellProps } from './TableActionsCell';
 import { TableActionsCell } from './TableActionsCell';
 import { TableBody } from './TableBody';
 import { TableCaption } from './TableCaption';
+import type { TableCellProps } from './TableCell';
 import { TableCell } from './TableCell';
+import { TableContext } from './TableContext';
 import { TableFooter } from './TableFooter';
 import type { TableSortDirection } from './TableHead';
 import { TableHead } from './TableHead';
@@ -53,6 +56,19 @@ interface TableProps extends ComponentProps<'table'> {
    * list of forty connections gains four more rows on screen.
    */
   density?: 'comfortable' | 'compact';
+  /**
+   * How many columns the frame has, for the rows that must span all of them —
+   * an empty body, a loading body, a message under the header.
+   *
+   * Leave it out and the frame counts its own header cells, which is the
+   * point: a hand-written `colSpan` on those rows is a number nobody compares
+   * against the header, and it is wrong the moment a column is added. Measured
+   * on LinkAI (2026-12-04), two of fourteen were already wrong, and the fault
+   * only shows in the state nobody looks at.
+   *
+   * Give it only when the header is drawn elsewhere, or when there is none.
+   */
+  columnCount?: number;
 }
 
 function Table({
@@ -60,8 +76,36 @@ function Table({
   wrapperClassName,
   layout = 'auto',
   density = 'comfortable',
+  columnCount,
   ...props
 }: TableProps) {
+  const tableRef = useRef<HTMLTableElement>(null);
+  const [counted, setCounted] = useState(0);
+
+  // The header is the only honest source: it is the row that defines the
+  // columns. Re-counted on every change under the table, because a column can
+  // be added, hidden or swapped long after mount.
+  useEffect(() => {
+    if (columnCount !== undefined) return;
+    const table = tableRef.current;
+    if (!table) return;
+
+    const count = () => {
+      const row = table.tHead?.rows[0];
+      setCounted(row ? row.cells.length : 0);
+    };
+    count();
+
+    const observer = new MutationObserver(count);
+    observer.observe(table, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [columnCount]);
+
+  const value = useMemo(
+    () => ({ columnCount: columnCount ?? counted }),
+    [columnCount, counted]
+  );
+
   return (
     <div
       data-slot="table-container"
@@ -75,13 +119,16 @@ function Table({
         wrapperClassName
       )}
     >
-      <table
-        data-slot="table"
-        data-layout={layout}
-        data-density={density === 'compact' ? 'compact' : undefined}
-        className={cn(tableVariants({ layout }), className)}
-        {...props}
-      />
+      <TableContext.Provider value={value}>
+        <table
+          ref={tableRef}
+          data-slot="table"
+          data-layout={layout}
+          data-density={density === 'compact' ? 'compact' : undefined}
+          className={cn(tableVariants({ layout }), className)}
+          {...props}
+        />
+      </TableContext.Provider>
     </div>
   );
 }
@@ -97,6 +144,7 @@ export {
   TableHeader,
   TableRow,
   type TableActionsCellProps,
+  type TableCellProps,
   type TableProps,
   type TableSortDirection,
 };

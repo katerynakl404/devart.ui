@@ -533,7 +533,7 @@ export const Empty: Story = {
       </TableHeader>
       <TableBody>
         <TableRow>
-          <TableCell colSpan={4} className="h-24 text-center">
+          <TableCell spanAll className="h-24 text-center">
             <Typography textColor="secondary">No invoices found.</Typography>
           </TableCell>
         </TableRow>
@@ -555,7 +555,7 @@ export const Loading: Story = {
       </TableHeader>
       <TableBody>
         <TableRow>
-          <TableCell colSpan={4} className="h-24 text-center">
+          <TableCell spanAll className="h-24 text-center">
             <div className="flex items-center justify-center gap-2">
               <Spinner size="sm" />
               <Typography textColor="secondary">Loading invoices…</Typography>
