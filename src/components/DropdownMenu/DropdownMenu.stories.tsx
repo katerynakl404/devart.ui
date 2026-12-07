@@ -28,6 +28,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
+  DropdownMenuRow,
   DropdownMenuSegmentedItem,
   DropdownMenuSeparator,
   DropdownMenuShortcut,
@@ -402,4 +403,36 @@ export const NonModalOutsideClick: Story = {
     await new Promise((resolve) => setTimeout(resolve, 300));
     await expect(trigger).not.toHaveFocus();
   },
+};
+
+/**
+ * `DropdownMenuRow` is a row that is **not** an action: a label and its own
+ * reading or control. It sits on the item rail, so every label in the menu
+ * shares one left edge, and it carries no hover fill and no pointer cursor,
+ * because nothing happens when it is clicked.
+ */
+export const Rows: Story = {
+  render: (args) => (
+    <DropdownMenu defaultOpen>
+      <DropdownMenuTrigger asChild>
+        <Button variant="secondary">Workspace</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent {...args} align="start" className="w-64">
+        <DropdownMenuLabel>Plan</DropdownMenuLabel>
+        <DropdownMenuRow>
+          <span>Seats used</span>
+          <span className="text-ink-secondary">12 of 20</span>
+        </DropdownMenuRow>
+        <DropdownMenuRow>
+          <span>Renews</span>
+          <span className="text-ink-secondary">14 March</span>
+        </DropdownMenuRow>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={fn()}>
+          <Settings />
+          Manage plan
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  ),
 };

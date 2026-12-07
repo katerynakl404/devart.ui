@@ -3,6 +3,7 @@ import { Button } from '../Button';
 import { Typography } from '../Typography';
 import {
   Sheet,
+  SheetBody,
   SheetClose,
   SheetContent,
   SheetDescription,
@@ -122,6 +123,43 @@ export const WithoutCloseButton: Story = {
             Dismiss via the overlay or the footer action.
           </SheetDescription>
         </SheetHeader>
+        <SheetFooter>
+          <SheetClose asChild>
+            <Button variant="secondary">Close</Button>
+          </SheetClose>
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
+  ),
+};
+
+/**
+ * `SheetBody` is the scrolling middle section. It spans the sheet's width and
+ * puts the padding back inside, so the scrollbar sits against the sheet's edge
+ * while the content stays inset alike on both sides, with a bar or without one.
+ */
+export const ScrollingBody: Story = {
+  render: (args) => (
+    <Sheet defaultOpen>
+      <SheetTrigger asChild>
+        <Button variant="secondary">Open</Button>
+      </SheetTrigger>
+      <SheetContent {...args} className="flex flex-col">
+        <SheetHeader>
+          <SheetTitle>Connection log</SheetTitle>
+          <SheetDescription>
+            Everything the connector reported since the last restart.
+          </SheetDescription>
+        </SheetHeader>
+        <SheetBody>
+          <div className="flex flex-col gap-3 py-2">
+            {Array.from({ length: 24 }, (_, index) => (
+              <Typography key={`entry-${index + 1}`} variant="p">
+                Entry {index + 1}: the connector answered in 42 ms.
+              </Typography>
+            ))}
+          </div>
+        </SheetBody>
         <SheetFooter>
           <SheetClose asChild>
             <Button variant="secondary">Close</Button>

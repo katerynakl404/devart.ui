@@ -27,8 +27,16 @@ const componentsDir = join(packageRoot, 'src/components');
  * portals and overlays, context objects, and the internal fallbacks. They are
  * still exported, and still covered indirectly by the stories of the part that
  * mounts them.
+ *
+ * A name belongs here only when a story of it would show nothing — a bare
+ * layout box, or a part that cannot be mounted without its parent's props.
+ * "The parent's stories already show it" is not a reason: that is the case the
+ * check exists for, and the fix is to name the part in a story.
  */
 const NOT_RENDERABLE = new Set([
+  // Needs `day` and `modifiers` from react-day-picker, which only the calendar
+  // can supply; every Datepicker story mounts it through the library.
+  'CalendarDayButton',
   'DialogTitleFallback',
   'DropdownMenuPortal',
   'DropdownMenuSub',
@@ -38,6 +46,10 @@ const NOT_RENDERABLE = new Set([
   'PopoverAnchor',
   'PortalContainerContext',
   'PortalContainerProvider',
+  // A bare flex container with no appearance of its own; the sidebar's sections
+  // are built in `SidebarContent`, and a story of the group alone is an empty
+  // box.
+  'SidebarGroup',
   'SheetOverlay',
   'SheetPortal',
   'TooltipProvider',

@@ -1,11 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from '../Tooltip';
-import { Checkbox } from './index';
+import { Checkbox, CheckboxGroup } from './index';
 
 const meta = {
   title: 'Components/Checkbox',
@@ -91,4 +92,50 @@ export const DisabledWithTooltip: Story = {
 
 export const WithoutLabel: Story = {
   args: { label: undefined, 'aria-label': 'Select row' },
+};
+
+/**
+ * `CheckboxGroup` drives a list of options from one `value` array: the labels,
+ * the disabled rows and the orientation come from props, and the state stays
+ * with the caller.
+ */
+export const Group: Story = {
+  render: () => {
+    const [value, setValue] = useState<string[]>(['analytics']);
+
+    return (
+      <CheckboxGroup
+        label="Data to export"
+        description="Pick at least one dataset"
+        options={[
+          { id: 'analytics', label: 'Analytics' },
+          { id: 'billing', label: 'Billing' },
+          { id: 'audit', label: 'Audit log', disabled: true },
+        ]}
+        value={value}
+        onValueChange={setValue}
+      />
+    );
+  },
+};
+
+/** The same group laid out across the line rather than down it. */
+export const GroupHorizontal: Story = {
+  render: () => {
+    const [value, setValue] = useState<string[]>(['sql']);
+
+    return (
+      <CheckboxGroup
+        label="Dialects"
+        orientation="horizontal"
+        options={[
+          { id: 'sql', label: 'SQL' },
+          { id: 'mongo', label: 'MongoDB' },
+          { id: 'cypher', label: 'Cypher' },
+        ]}
+        value={value}
+        onValueChange={setValue}
+      />
+    );
+  },
 };
