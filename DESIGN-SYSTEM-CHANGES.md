@@ -78,11 +78,12 @@ rewrites that entry; it does not add a section beside it.
 | `IconHint` | §152 **new** — a glyph beside a name that says one thing on hover · draft |
 | `InlineRename` | §132 **new** — a row title edited in place · draft |
 | `InputGroup` | §7 `InputGroupAddon` resized glyphs it did not own<br>§9 a field label as loud as the hint beneath it — `TextArea`'s half<br>§45 `InputGroupAction` — the docked-icon inks<br>§196 `hintText` — the field explains itself; hint or error from one `FieldMessage`<br>§197 `labelHint` — the required asterisk before the caller's ⓘ, not after it |
-| `LinkButton` | §199 the inline rule was a quarter of the link's ink<br>§201 the quiet link had a colour of its own |
+| `LinkButton` | §199 the inline rule was a quarter of the link's ink<br>§201 the quiet link had a colour of its own<br>§206 `tooltip` — a refused link that can say why |
 | `ListPageLayout` | §133 the header condenses, and the body takes a class |
+| `ListSelectionBar` | §204 select-all was a copy of the link recipe — it IS the `LinkButton` now, and its labels are sentence case |
 | `Modal` | §71 a `size` ladder — sm, md, lg, xl — and a height it cannot pass · draft<br>§159 **new** — `ModalDescription`, the line under the title, and the dialog's description · draft<br>§176 `ModalBody` — the scrollbar in the dialog's padding, the fields inset 16px on both sides<br>§185 the title clears the close button, and never truncates<br>§198 `ModalBody` — a scrolling body cut its last field in mid-air (with `ScrollShadow`) |
 | `PageHeader` | §15 the back control and the slots; `condensed`, moving as one; the title truncates, `wrapTitle` · draft |
-| `Pagination` | §82 `showPageNumbers` — a stream read in order · draft<br>§93 a `size` rung, and the `pageFloor` recipe · draft<br>§161 `totalItems` + `pageSize` — "Showing x–y of z" beside the pager · draft |
+| `Pagination` | §82 `showPageNumbers` — a stream read in order · draft<br>§93 a `size` rung, and the `pageFloor` recipe · draft<br>§161 `totalItems` + `pageSize` — "Showing x–y of z" beside the pager · draft<br>§205 `hideOnSinglePage` — one page draws no pager · draft |
 | `PinToggle` | §136 **new** — pin a row · draft |
 | `Popover` | §34 a closed panel stayed painted<br>§88 floated on the page colour |
 | `PortalContainer` | §203 **new** — overlays render inside a themed subtree, not `document.body` · draft |
@@ -1014,6 +1015,59 @@ holds it there.
 
 ---
 
+# `ListSelectionBar`
+
+## 204. `ListSelectionBar` — select-all was a copy of the link recipe
+
+`src/components/ListSelectionBar/index.tsx`
+
+The select-all control was a `Button variant="transparent" size="sm"` carrying five
+lines of `linkButtonVariants` by hand. It is the `LinkButton` now, `variant="primary"`,
+and the copied classes are gone.
+
+Three measurable drifts the copy had (measured in Storybook, `Idle` and `EmptyList`):
+
+- **The underline sat 1.5px high.** `underline-offset-2` is 2px flat; the system's link
+  is `underline-offset-[25%]`, which at 14px is 3.5px. Every other link in the library
+  drew its rule lower than this one.
+- **It carried a button's box.** `size="sm"` is `h-8 px-3` — a 32px control with 12px
+  of padding each side, beside a 20px caption. Computed now: `padding: 0px`,
+  `margin: 0px`, 20px tall, top-aligned with the caption to the pixel. The bar's own
+  `min-h-[37px]` is unchanged, so nothing around it moves.
+- **It named its own size.** A link takes the size of the text it sits in, and the row
+  it sits in named none — so the row sets `text-sm` once, for the caption and the link
+  alike. Both measure 14px, as the `size="sm"` button did.
+
+**What did not change, and is worth knowing.** The expectation was that the swap would
+move the refused state from `disabled` to `aria-disabled` and keep the control in the
+tab order. It does not: `LinkButton` without `href` renders a `<button>` and gives it
+the native `disabled` as well as `aria-disabled` — its own documented rule, "disabled
+blocks the click, not only the colour". Measured on `EmptyList`: `aria-disabled="true"`,
+the `disabled` attribute present, `focus()` refused, ink `--ink-inactive`. Whether a
+link-styled control should stay focusable while refused is a question for `LinkButton`
+and every caller of it, not for this bar, and it is not answered here.
+
+**The two labels drop to sentence case** — `Select all` / `Deselect all` (owner's call,
+2026-12-06). `CONTENT-RULES.md` had held them as Title Case for one reason, written into
+the rule itself: "(`ListSelectionBar` — a `Button`)". It is not a `Button` any more, and
+the file's other rule — "a `LinkButton` is sentence case, whatever it does" — is the one
+that now applies. The rest of the library had already settled there: every `Select all` in
+`MetaRow`, in `LinkButton`'s own stories and in `ClampedText`'s `See more` is sentence
+case, and this bar was the only Title Case holdout among them. The pair moves out of the
+Title Case list in `CONTENT-RULES.md` and into the `LinkButton` rule as its example; the
+three tooltip defaults beside it — `Exit Selection`, `Clear Selection`, `Clear Search` —
+are unaffected, and so is this bar's own `exitSelectionLabel`.
+
+A caller passing `selectAllLabel` / `deselectAllLabel` is unaffected; one taking the
+defaults sees the new casing. Props, the `toggleSelectAll` branch and both callbacks are
+unchanged, and `onSelectAll` / `onClearSelection` fire as before. Two tests hold the swap:
+the control is `data-slot="link-button"` with `underline-offset-[25%]` and no box, and a
+refused one carries `aria-disabled`.
+
+**patch** (`.changeset/list-selection-bar-link.md`).
+
+---
+
 # `Modal`
 
 ## 71. `Modal` — a `size` ladder, and a height it cannot pass · **DRAFT**
@@ -1261,6 +1315,36 @@ pageSize?: number
   alone, as before.
 
 **minor** (`.changeset/pagination-range.md`).
+
+---
+
+## 205. `Pagination` — `hideOnSinglePage`, the guard every caller wrote · **DRAFT**
+
+`src/components/Pagination/index.tsx`
+
+```ts
+hideOnSinglePage?: boolean   // default false — at totalPages <= 1, render nothing
+```
+
+- **What** — one page has nowhere to go: First, Prev, Next and Last are all disabled and
+  the single number is already current. Ten call sites in the LinkAI prototype wrote that
+  guard themselves (2026-12-06), and wrote it in two spellings — `rows.length > PER_PAGE`
+  at some, `pageCount > 1` at others — which is the whole reason the kit grew a wrapper
+  component around the pager. Ant ships the prop under this exact name; Cloudscape simply
+  draws no pager at one page.
+- **Default `false`, so the prop is opt-in.** That is what this component already does
+  with every prop it has gained: `showPageNumbers`, `showFirstLast` and `showPrevNext`
+  each default to the behaviour that was there before them, and `totalItems` / `pageSize`
+  leave the pager "alone, as before" when absent (§161). A default of `true` would take a
+  control away from every caller that never asked, which is the one thing a new prop here
+  must not do. The cost is that each call site passes it.
+- **The range readout goes with it.** At `totalPages <= 1` the component returns `null`
+  before the band is built: "Showing 1–12 of 12" annotates controls, and there are none
+  left. A caller that wants the count without the pager puts the count on its own page.
+- `totalPages={0}` — an empty list — is hidden too. A test holds both, and a story shows
+  the three cases side by side: hidden, the same page with the prop off, and two pages.
+
+**minor** (`.changeset/pagination-hide-on-single-page.md`).
 
 ---
 
@@ -4080,6 +4164,58 @@ over the variant through `cn`.
 four colours, with `primary` beside it as one colour in all four.
 
 **patch.**
+
+## 206. `LinkButton` — `tooltip`, and a refused link that can say why
+
+`src/components/LinkButton/index.tsx`
+
+```ts
+tooltip?: ReactNode | true   // true shows the aria-label
+tooltipSide?: TooltipSide    // default 'top'
+```
+
+`LinkButton` was the one control in the library that did not go through
+`disabledProps(disabled, hasTooltip)` (`src/components/Tooltip/ControlTooltip.tsx`). It had no
+`tooltip` prop at all and hardcoded the native `disabled` on the `<button>` it renders without
+`href`. `Button`, `IconButton` and `Switch` all use that helper, and its reason is written into
+its own JSDoc: a natively disabled button takes no hover and no focus, so its tooltip would never
+open.
+
+- **The prop is `Button`'s, spelled the same** — `resolveTooltip(tooltip, props['aria-label'])`,
+  the element built into a variable, the whole thing returned inside `ControlTooltip`. Nothing new
+  was invented for this: a reader who knows one control knows the other.
+- **Only the `<button>` branch takes `disabledProps`**, spread last so it can replace `onClick`.
+  With no tooltip it returns `{ disabled: true }` and nothing moves. With one it returns
+  `aria-disabled`, `data-disabled` and a swallowed click, so Tab reaches the control and the
+  reason opens.
+- **The `<a>` and `asChild` branches are untouched.** `disabled` is not an attribute an anchor
+  has, and both already carried the soft-disabled shape — `aria-disabled` plus a cancelled click —
+  so a tooltip opens on them as they were.
+- **`aria-disabled` stays on all three branches**, set as before rather than left to the helper.
+  `disabledProps` returns it only in the tooltip case, and `linkButtonVariants` paints the refused
+  state through `aria-disabled:` utilities, so taking it out would have lost the
+  `--ink-inactive` ink on every plain disabled link.
+
+**Nothing in the repository was broken when this was written.** No `LinkButton` is wrapped in a
+`Tooltip` today, and the only call site passing `disabled` is `ListSelectionBar`'s select-all
+(§204), which has no tooltip and keeps the native attribute. This closes the gap before it is
+stood on: owner's call, 2026-12-07, "колись може бути задізейблена і треба буде тултіп".
+
+**Checked against the industry, not only against the repository.** The rule the sources give is
+the same one the helper encodes — the native attribute by default, `aria-disabled` when the
+control must stay focusable or show a tooltip ([PatternFly](https://patternfly.org/components/button/accessibility),
+[James Scholes on the W3C ARIA Practices list](https://lists.w3.org/Archives/Public/public-aria-practices/2023Jul/0006.html),
+[MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-disabled)).
+The APG itself is mid-revision on whether disabled controls should be focusable at all
+([issue 2318, October 2025](https://www.w3.org/2025/10/28-aria-apg-minutes.html)), so there is no
+settled outside answer that would overrule the library's; this change does not pick a side in
+that, it only stops one control from answering differently from its three siblings.
+
+**Five tests and a `WithTooltip` story** hold both halves: soft-disabled with a tooltip
+(`aria-disabled`, no native attribute, `data-disabled`, focusable, click blocked), natively
+disabled without one, and a disabled `<a>` unchanged.
+
+**minor** (`.changeset/link-button-tooltip.md`).
 
 ## 202. `ChoiceCard` — the card handed its click to its own description
 

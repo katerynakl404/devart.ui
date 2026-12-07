@@ -28,11 +28,12 @@ product's text until the product overrides it, so it is written to this file fro
 - **Where the string lands decides, not the prop name.** Read the component before you case a
   label: `confirmLabel` sounds like a field label and is a `Button`'s own words. The defaults that
   are Title Case for that reason: `Set Date` (`SingleDatePicker`, `DateRangePicker` — the confirm
-  `Button`), `Show Less` (`AlertStack` — a `Button`), `Select All` / `Deselect All`
-  (`ListSelectionBar` — a `Button`), `Exit Selection`, `Clear Selection` and `Clear Search`
-  (tooltips on an icon button), and `Toggle Sidebar` (`SidebarRail` puts it in `title`; the two
-  triggers can show it as a tooltip).
-- **A `LinkButton` is sentence case, whatever it does**: `See more`, `See less`, `See all`. It
+  `Button`), `Show Less` (`AlertStack` — a `Button`), `Exit Selection`, `Clear Selection`
+  and `Clear Search` (tooltips on an icon button), and `Toggle Sidebar` (`SidebarRail` puts
+  it in `title`; the two triggers can show it as a tooltip).
+- **A `LinkButton` is sentence case, whatever it does**: `See more`, `See less`, `See all`,
+  `Select all` / `Deselect all` (`ListSelectionBar`, owner's call 2026-12-06 — the control
+  used to be a `Button` and was listed above). It
   reads as a link — same weight, same colour, underlined on hover — and a reader cases what they
   see, not what the element turns out to be. Deciding by `href` was tried and dropped
   (owner's call, 2026-11-19): it shipped two identical-looking labels in two cases over a

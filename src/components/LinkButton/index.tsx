@@ -4,6 +4,12 @@ import { Slot, Slottable } from '@radix-ui/react-slot';
 import type { AnchorHTMLAttributes, MouseEvent, ReactNode, Ref } from 'react';
 import { cva, type VariantProps } from '../../lib/cva';
 import { cn } from '../../lib/utils';
+import {
+  ControlTooltip,
+  disabledProps,
+  resolveTooltip,
+  type TooltipSide,
+} from '../Tooltip/ControlTooltip';
 
 const linkButtonVariants = cva(
   cn(
@@ -47,6 +53,12 @@ export interface LinkButtonProps
   disabled?: boolean;
   leftSlot?: ReactNode;
   rightSlot?: ReactNode;
+  /**
+   * Shown on hover and focus; `true` shows the `aria-label`. A disabled link
+   * with a tooltip is rendered `aria-disabled`, so the tooltip still opens.
+   */
+  tooltip?: ReactNode | true;
+  tooltipSide?: TooltipSide;
   ref?: Ref<HTMLElement>;
 }
 
@@ -67,10 +79,14 @@ export interface LinkButtonProps
  * that decides it — whether there is somewhere to go. `asChild` still renders
  * whatever it is given.
  *
- * **`disabled` blocks the click, not only the colour.** The `<button>` gets the
- * native `disabled`. An `<a>` has no such attribute: it gets `aria-disabled`
- * and its click — mouse or Enter — is cancelled. With `asChild` the click is
- * cancelled too, but the child's own handlers still run first.
+ * **`disabled` blocks the click, not only the colour**, and how depends on
+ * whether the control has something to say. A plain `<button>` gets the native
+ * `disabled`. One with a `tooltip` is soft-disabled instead — `aria-disabled`,
+ * still focusable, its click swallowed — because a natively disabled button
+ * takes no hover and no focus, so its tooltip would never open. An `<a>` has no
+ * such attribute either way: it gets `aria-disabled` and its click — mouse or
+ * Enter — is cancelled, so a tooltip opens on it as it is. With `asChild` the
+ * click is cancelled too, but the child's own handlers still run first.
  */
 const LinkButton = ({
   asChild = false,
@@ -79,6 +95,8 @@ const LinkButton = ({
   inline,
   leftSlot = null,
   rightSlot = null,
+  tooltip,
+  tooltipSide = 'top',
   className,
   children,
   onClick,
@@ -87,6 +105,7 @@ const LinkButton = ({
 }: LinkButtonProps) => {
   const classes = cn(linkButtonVariants({ variant, inline }), className);
   const ariaDisabled = disabled || undefined;
+  const tooltipContent = resolveTooltip(tooltip, props['aria-label']);
 
   const handleClick = (event: MouseEvent<HTMLElement>) => {
     if (disabled) {
@@ -97,31 +116,53 @@ const LinkButton = ({
     onClick?.(event);
   };
 
-  if (asChild) {
-    return (
-      <Slot
-        ref={ref}
-        data-slot="link-button"
-        className={classes}
-        aria-disabled={ariaDisabled}
-        onClick={handleClick}
-        {...props}
-      >
-        {leftSlot}
-        <Slottable>{children}</Slottable>
-        {rightSlot}
-      </Slot>
-    );
-  }
+  // Only the <button> branch takes `disabledProps`: `disabled` is not an
+  // attribute an anchor has, and both other branches already carry the
+  // soft-disabled shape — `aria-disabled` plus a cancelled click — so a
+  // tooltip opens on them as they are.
+  const renderElement = () => {
+    if (asChild) {
+      return (
+        <Slot
+          ref={ref}
+          data-slot="link-button"
+          className={classes}
+          aria-disabled={ariaDisabled}
+          onClick={handleClick}
+          {...props}
+        >
+          {leftSlot}
+          <Slottable>{children}</Slottable>
+          {rightSlot}
+        </Slot>
+      );
+    }
 
-  if (props.href === undefined) {
+    if (props.href === undefined) {
+      return (
+        <button
+          type="button"
+          ref={ref as Ref<HTMLButtonElement>}
+          data-slot="link-button"
+          className={classes}
+          aria-disabled={ariaDisabled}
+          onClick={handleClick}
+          {...props}
+          {...disabledProps(disabled, tooltipContent !== undefined)}
+        >
+          {leftSlot}
+          {children}
+          {rightSlot}
+        </button>
+      );
+    }
+
     return (
-      <button
-        type="button"
-        ref={ref as Ref<HTMLButtonElement>}
+      <a
+        ref={ref as Ref<HTMLAnchorElement>}
         data-slot="link-button"
         className={classes}
-        disabled={disabled}
+        href={props.href}
         aria-disabled={ariaDisabled}
         onClick={handleClick}
         {...props}
@@ -129,24 +170,14 @@ const LinkButton = ({
         {leftSlot}
         {children}
         {rightSlot}
-      </button>
+      </a>
     );
-  }
+  };
 
   return (
-    <a
-      ref={ref as Ref<HTMLAnchorElement>}
-      data-slot="link-button"
-      className={classes}
-      href={props.href}
-      aria-disabled={ariaDisabled}
-      onClick={handleClick}
-      {...props}
-    >
-      {leftSlot}
-      {children}
-      {rightSlot}
-    </a>
+    <ControlTooltip content={tooltipContent} side={tooltipSide}>
+      {renderElement()}
+    </ControlTooltip>
   );
 };
 

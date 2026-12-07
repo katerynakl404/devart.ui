@@ -26,3 +26,8 @@ band with the controls on the trailing one. Under a table that is `size="xs"`:
   showFirstLast={false}
 />
 ```
+
+A list that fits on one page has nowhere to go — every control is disabled and
+the single number is already current. Pass `hideOnSinglePage` and the pager
+draws nothing at `totalPages <= 1`, the range readout with it. It is opt-in: a
+pager with no `hideOnSinglePage` renders at one page exactly as before.

@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ArrowRight, ChevronDown, ChevronUp } from 'lucide-react';
 import { useState } from 'react';
-import { expect, userEvent } from 'storybook/test';
+import { expect, fn, screen, userEvent, waitFor } from 'storybook/test';
+import { TooltipProvider } from '../Tooltip';
 import { Typography } from '../Typography';
 import { LinkButton } from './index';
 
@@ -139,5 +140,50 @@ export const AsButton: Story = {
     await expect(
       canvas.getByRole('link', { name: /Permissions/ })
     ).toHaveAttribute('href', '#');
+  },
+};
+
+/**
+ * `tooltip` — shown on hover and keyboard focus; `true` shows the `aria-label`.
+ * On a refused link it says why. A natively disabled `<button>` takes no hover
+ * and no focus, so its tooltip would never open; with a tooltip the control is
+ * soft-disabled instead — `aria-disabled`, reachable by Tab, its click
+ * swallowed. An `<a>` has no native `disabled` to begin with, so the one with
+ * `href` behaves the same either way. Tab through the row.
+ */
+export const WithTooltip: Story = {
+  render: () => (
+    <TooltipProvider>
+      <div className="flex flex-wrap items-center gap-4">
+        <LinkButton href="#" tooltip="Opens the workspace permissions page">
+          Permissions
+        </LinkButton>
+        <LinkButton
+          disabled
+          tooltip="There is nothing in this list to select"
+          tooltipSide="bottom"
+          // Never logged in Actions: the click is swallowed.
+          onClick={fn()}
+        >
+          Select all
+        </LinkButton>
+      </div>
+    </TooltipProvider>
+  ),
+  play: async ({ canvas }) => {
+    const selectAll = canvas.getByRole('button', { name: 'Select all' });
+
+    // Soft-disabled: the native attribute is gone, so Tab still reaches it.
+    await expect(selectAll).toHaveAttribute('aria-disabled', 'true');
+    await expect(selectAll).not.toBeDisabled();
+
+    selectAll.focus();
+    await expect(selectAll).toHaveFocus();
+
+    await waitFor(async () => {
+      await expect(
+        await screen.findByText('There is nothing in this list to select')
+      ).toBeVisible();
+    });
   },
 };

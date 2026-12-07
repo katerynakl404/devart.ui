@@ -23,6 +23,7 @@ const meta = {
     boundaryCount: { control: { type: 'number', min: 0 } },
     showFirstLast: { control: 'boolean' },
     showPrevNext: { control: 'boolean' },
+    hideOnSinglePage: { control: 'boolean' },
     onPageChange: { control: false },
   },
 } satisfies Meta<typeof Pagination>;
@@ -91,4 +92,36 @@ export const WithRange: Story = {
       </div>
     );
   },
+};
+
+/**
+ * `hideOnSinglePage` — a list that fits on one page draws no pager. Every
+ * caller used to write this guard itself; the prop is opt-in, so a pager with
+ * no `hideOnSinglePage` renders at one page exactly as before. **Draft.**
+ */
+export const HideOnSinglePage: Story = {
+  parameters: { layout: 'padded' },
+  args: { currentPage: 1, totalPages: 1, hideOnSinglePage: true },
+  render: (args) => (
+    <div className="flex w-full max-w-2xl flex-col gap-4">
+      <div className="flex items-center justify-between">
+        <span className="text-ink-secondary text-sm">
+          One page, {'hideOnSinglePage'} on — nothing is drawn
+        </span>
+        <Pagination {...args} />
+      </div>
+      <div className="flex items-center justify-between">
+        <span className="text-ink-secondary text-sm">
+          One page, the prop off — the pager renders, every control dead
+        </span>
+        <Pagination {...args} hideOnSinglePage={false} />
+      </div>
+      <div className="flex items-center justify-between">
+        <span className="text-ink-secondary text-sm">
+          Two pages — the prop changes nothing
+        </span>
+        <Pagination {...args} totalPages={2} />
+      </div>
+    </div>
+  ),
 };
