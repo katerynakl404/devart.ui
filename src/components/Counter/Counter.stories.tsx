@@ -61,7 +61,8 @@ export const Sizes: Story = {
       <div className="flex items-center gap-3">
         <Counter size="sm">3</Counter>
         <span className="text-ink-body text-sm">
-          sm — beside a 14px nav label, where md reads as a token dropped on the row
+          sm — beside a 14px nav label, where md reads as a token dropped on the
+          row
         </span>
       </div>
       <div className="flex items-center gap-4 border-stroke border-t pt-4">

@@ -270,9 +270,9 @@ export const Page: Story = {
         why={
           <>
             <Code>tone</Code>, <Code>tinted</Code> and <Code>deselectable</Code>{' '}
-            are this package's own draft (§73) — the developers' 1.4.0
-            has none of them, so this section has no Before. Its colour is the
-            After of the three cases above; its semantics move no pixel: with{' '}
+            are this package's own draft (§73) — the developers' 1.4.0 has none
+            of them, so this section has no Before. Its colour is the After of
+            the three cases above; its semantics move no pixel: with{' '}
             <Code>semantics="radio"</Code> a screen reader hears “Allow, radio
             button, checked” instead of “Allow, tab, 1 of 2”, and a tinted
             option adds “in effect”.

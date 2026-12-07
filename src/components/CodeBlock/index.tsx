@@ -1,16 +1,9 @@
 'use client';
 
-import { Check, Copy } from 'lucide-react';
-import {
-  type HTMLAttributes,
-  type ReactNode,
-  useEffect,
-  useState,
-} from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 import { cva, type VariantProps } from '../../lib/cva';
 import { cn } from '../../lib/utils';
-import { IconButton } from '../IconButton';
-import { Tooltip, TooltipContent, TooltipTrigger } from '../Tooltip';
+import { CopyButton } from '../CopyButton';
 
 const codeBlockVariants = cva(
   cn(
@@ -84,8 +77,16 @@ const codeSyntaxVariants = cva('', {
 export interface CodeBlockProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'children'>,
     VariantProps<typeof codeBlockVariants> {
-  /** The text shown, and the text copied. One source, so they cannot drift. */
+  /** The text shown, and — unless `copyValue` overrides it — the text
+   *  copied. One source, so the two cannot drift. */
   code: string;
+  /**
+   * What Copy puts on the clipboard when that is not what the block shows.
+   * For a masked secret, and little else: the block reads `dvk_••••••••86`
+   * and the clipboard gets the key. The gutter still counts the lines of
+   * `code`, because those are the lines on screen.
+   */
+  copyValue?: string;
   /** Rendered instead of the raw text — highlighted markup, for instance. It
    *  must render the same lines as `code`: the gutter counts those. */
   children?: ReactNode;
@@ -110,19 +111,6 @@ export interface CodeBlockProps
   copiedLabel?: string;
 }
 
-/**
- * A block of code with the one control it always needs.
- *
- * Copy lives in the block rather than beside it: a snippet the user is meant
- * to paste somewhere else and a button that does the pasting are one object,
- * and separating them is how a page ends up with a copy button that is not
- * obviously attached to anything. With a `header`, it is the header's last
- * item; without one, it sits in the block's top corner.
- *
- * The confirmation is the button itself — the glyph becomes a tick for two
- * seconds. A toast for "copied" is a page-level interruption for something the
- * user is watching happen.
- */
 const codeBlockCopyVariants = cva('', {
   variants: {
     // In the header, pushed to its end; otherwise in the corner, in the lane
@@ -188,8 +176,21 @@ const codeBlockCodeVariants = cva('', {
   defaultVariants: { besideGutter: false },
 });
 
+/**
+ * A block of code with the one control it always needs.
+ *
+ * Copy lives in the block rather than beside it: a snippet the user is meant
+ * to paste somewhere else and a button that does the pasting are one object,
+ * and separating them is how a page ends up with a copy button that is not
+ * obviously attached to anything. With a `header`, it is the header's last
+ * item; without one, it sits in the block's top corner.
+ *
+ * The control is `CopyButton`, so the answer to a press — the glyph becomes a
+ * tick for two seconds — is the same here as anywhere else a value is copied.
+ */
 function CodeBlock({
   code,
+  copyValue,
   children,
   header,
   lineNumbers = false,
@@ -203,58 +204,19 @@ function CodeBlock({
   className,
   ...props
 }: CodeBlockProps) {
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!copied) return;
-    const t = setTimeout(() => setCopied(false), 2000);
-    return () => clearTimeout(t);
-  }, [copied]);
-
-  const copy = async () => {
-    try {
-      // `navigator.clipboard` needs a secure context, which a page opened from
-      // the filesystem is not. The deprecated command still works there, so the
-      // control keeps its promise instead of silently doing nothing.
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(code);
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = code;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.append(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-      }
-      setCopied(true);
-    } catch {
-      setCopied(false);
-    }
-  };
-
   const copyButton = copyable ? (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <IconButton
-          aria-label={copied ? copiedLabel : copyLabel}
-          size="2xs"
-          variant="tertiary"
-          className={codeBlockCopyVariants({ inHeader: Boolean(header) })}
-          onClick={copy}
-        >
-          {copied ? <Check /> : <Copy />}
-        </IconButton>
-      </TooltipTrigger>
-      <TooltipContent>{copied ? copiedLabel : copyLabel}</TooltipContent>
-    </Tooltip>
+    <CopyButton
+      className={codeBlockCopyVariants({ inHeader: Boolean(header) })}
+      copiedLabel={copiedLabel}
+      copyLabel={copyLabel}
+      value={copyValue ?? code}
+    />
   ) : null;
 
-  /* One number per line of `code` — the text that is copied, so the gutter
-     cannot count lines the reader is not shown. A trailing newline ends the
-     last line rather than opening another: a <pre> does not draw it, so
-     neither does the gutter. */
+  /* One number per line of `code` — the lines on screen, which is what the
+     reader counts along; with `copyValue` the clipboard holds something else
+     entirely. A trailing newline ends the last line rather than opening
+     another: a <pre> does not draw it, so neither does the gutter. */
   const gutter = lineNumbers
     ? Array.from(
         { length: code.replace(/\r?\n$/, '').split(/\r?\n/).length },

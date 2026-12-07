@@ -410,6 +410,17 @@ size=default
 size=sm
   group/banner relative flex items-center gap-5 rounded-xl max-md:flex-col max-md:items-start max-md:gap-3.5 px-6 py-6 max-md:px-5 max-md:py-5 max-sm:p-4 border border-stroke bg-surface-card px-5 py-4 [&_[data-slot=banner-icon]]:size-10 [&_[data-slot=banner-icon]_svg]:size-5 [&_[data-slot=banner-title]]:text-sm [&_[data-slot=banner-title]]:leading-5 [&_[data-slot=banner-action]]:gap-2 [&_[data-slot=banner-body]]:gap-0.5
 
+## components/Button/ButtonLabel.tsx — buttonLabelVariants
+
+defaultVariants: fullWidth=false
+
+(defaults)
+  [text-box:trim-both_cap_alphabetic]
+fullWidth=true
+  [text-box:trim-both_cap_alphabetic] min-w-0 overflow-x-clip text-ellipsis whitespace-nowrap text-center
+fullWidth=false
+  [text-box:trim-both_cap_alphabetic]
+
 ## components/Button/index.tsx — buttonVariants
 
 defaultVariants: variant=primary, size=md, rounded=md, fullWidth=false

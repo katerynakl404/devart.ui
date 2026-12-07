@@ -49,8 +49,12 @@ import { writeFileSync } from 'node:fs';
 
 /* ─── OKLCH ↔ sRGB ──────────────────────────────────────────────────────── */
 
-const toLinear = (v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-const toSrgb = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+const toLinear = (value) => {
+  const v = value / 255;
+  return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+};
+const toSrgb = (v) =>
+  v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055;
 
 const oklchToRgb = (L, C, H) => {
   const h = (H * Math.PI) / 180;
@@ -58,11 +62,11 @@ const oklchToRgb = (L, C, H) => {
   const B = C * Math.sin(h);
   const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3;
   const m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3;
-  const s = (L - 0.0894841775 * A - 1.2914855480 * B) ** 3;
+  const s = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
   return [
     4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
     -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-    -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
   ];
 };
 const inGamut = (rgb) => rgb.every((v) => v >= -0.0005 && v <= 1.0005);
@@ -74,21 +78,37 @@ const clip = (L, C, H) => {
   while (c > 0 && !inGamut(oklchToRgb(L, c, H))) c -= 0.001;
   return Math.max(c, 0);
 };
-const render = (L, C, H) => oklchToRgb(L, clip(L, C, H), H)
-  .map((v) => Math.round(Math.min(1, Math.max(0, toSrgb(v))) * 255));
+const render = (L, C, H) =>
+  oklchToRgb(L, clip(L, C, H), H).map((v) =>
+    Math.round(Math.min(1, Math.max(0, toSrgb(v))) * 255)
+  );
 
-const hex = (rgb) => '#' + rgb.map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+const hex = (rgb) =>
+  '#' +
+  rgb
+    .map((v) => v.toString(16).padStart(2, '0'))
+    .join('')
+    .toUpperCase();
 
 /* The design system stores colours as bare HSL triplets: components read them as
    `hsl(var(--brand-600) / <alpha>)`, so HSL is what has to come out. */
 const rgbToHsl = ([r, g, b]) => {
-  r /= 255; g /= 255; b /= 255;
-  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+  r /= 255;
+  g /= 255;
+  b /= 255;
+  const max = Math.max(r, g, b),
+    min = Math.min(r, g, b),
+    d = max - min;
   const l = (max + min) / 2;
   if (!d) return [0, 0, l * 100];
   const s = d / (1 - Math.abs(2 * l - 1));
-  const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
-  return [((h * 60) + 360) % 360, s * 100, l * 100];
+  const h =
+    max === r
+      ? ((g - b) / d) % 6
+      : max === g
+        ? (b - r) / d + 2
+        : (r - g) / d + 4;
+  return [(h * 60 + 360) % 360, s * 100, l * 100];
 };
 
 const lum = ([r, g, b]) => {
@@ -114,8 +134,16 @@ const DARK_CARD = [23, 23, 30]; /* #17171E — --surface-card in dark mode */
    this system already considers acceptable. Linear interpolation around the wheel
    between them. */
 const CHART_CHROMA = [
-  [12, 0.200], [27, 0.190], [49, 0.160], [90, 0.145], [161, 0.134],
-  [182, 0.102], [200, 0.105], [256, 0.142], [290, 0.175], [330, 0.190],
+  [12, 0.2],
+  [27, 0.19],
+  [49, 0.16],
+  [90, 0.145],
+  [161, 0.134],
+  [182, 0.102],
+  [200, 0.105],
+  [256, 0.142],
+  [290, 0.175],
+  [330, 0.19],
 ];
 const chartChroma = (H) => {
   const h = ((H % 360) + 360) % 360;
@@ -140,13 +168,13 @@ const brandChroma = (H) => chartChroma(H) * BRAND_RATIO;
    so that shift is preserved too: it is what makes a ramp a ramp rather than six
    tints of one colour. */
 const BRAND_PROFILE = {
-  50:  { L: 0.9545, C: 0.011, dH: 24 },
+  50: { L: 0.9545, C: 0.011, dH: 24 },
   100: { L: 0.8836, C: 0.026, dH: 28 },
   200: { L: 0.7784, C: 0.049, dH: 16 },
   300: { L: 0.6643, C: 0.069, dH: 12 },
-  400: { L: 0.6483, C: 0.100, dH: -4 },
+  400: { L: 0.6483, C: 0.1, dH: -4 },
   500: { L: 0.5896, C: 0.097, dH: 0 },
-  600: { L: 0.5430, C: 0.092, dH: 0 },
+  600: { L: 0.543, C: 0.092, dH: 0 },
   700: { L: 0.4687, C: 0.079, dH: 1 },
   800: { L: 0.2731, C: 0.031, dH: 23 },
   900: { L: 0.2062, C: 0.024, dH: 27 },
@@ -154,27 +182,33 @@ const BRAND_PROFILE = {
 
 /* The same, from the cyan tertiary — the brand's lighter relative. */
 const TERTIARY_PROFILE = {
-  50:  { L: 0.9695, C: 0.014, dH: 4 },
+  50: { L: 0.9695, C: 0.014, dH: 4 },
   100: { L: 0.9206, C: 0.041, dH: 2 },
   200: { L: 0.8598, C: 0.075, dH: 1 },
-  300: { L: 0.7920, C: 0.103, dH: 2 },
+  300: { L: 0.792, C: 0.103, dH: 2 },
   400: { L: 0.7323, C: 0.115, dH: 6 },
-  500: { L: 0.6664, C: 0.110, dH: 7 },
-  600: { L: 0.5900, C: 0.098, dH: 10 },
+  500: { L: 0.6664, C: 0.11, dH: 7 },
+  600: { L: 0.59, C: 0.098, dH: 10 },
   700: { L: 0.5018, C: 0.083, dH: 12 },
   800: { L: 0.4233, C: 0.068, dH: 16 },
   900: { L: 0.3625, C: 0.056, dH: 13 },
-  950: { L: 0.2640, C: 0.043, dH: 23 },
+  950: { L: 0.264, C: 0.043, dH: 23 },
 };
 
 /* Destructive. Loud by design — only the hue is touched. */
 const RED_PROFILE = {
-  50:  { L: 0.9705, C: 0.016 }, 100: { L: 0.9358, C: 0.032 },
-  200: { L: 0.8859, C: 0.061 }, 300: { L: 0.7893, C: 0.116 },
-  400: { L: 0.6617, C: 0.193 }, 500: { L: 0.6368, C: 0.208 },
-  600: { L: 0.5771, C: 0.215 }, 700: { L: 0.5054, C: 0.190 },
-  800: { L: 0.4437, C: 0.161 }, 850: { L: 0.3958, C: 0.133 },
-  900: { L: 0.2451, C: 0.081 }, 950: { L: 0.2100, C: 0.050 },
+  50: { L: 0.9705, C: 0.016 },
+  100: { L: 0.9358, C: 0.032 },
+  200: { L: 0.8859, C: 0.061 },
+  300: { L: 0.7893, C: 0.116 },
+  400: { L: 0.6617, C: 0.193 },
+  500: { L: 0.6368, C: 0.208 },
+  600: { L: 0.5771, C: 0.215 },
+  700: { L: 0.5054, C: 0.19 },
+  800: { L: 0.4437, C: 0.161 },
+  850: { L: 0.3958, C: 0.133 },
+  900: { L: 0.2451, C: 0.081 },
+  950: { L: 0.21, C: 0.05 },
 };
 
 /* ─── contrast solver ───────────────────────────────────────────────────── */
@@ -263,32 +297,50 @@ const ARCHIVED = [
   /* Dropped from the shortlist: on the pages they read as the same purple as
      Iris, so all they added was two more clicks in the palette switcher. */
   {
-    id: 'violet', label: 'Violet', hue: 300, tertiaryHue: 317,
+    id: 'violet',
+    label: 'Violet',
+    hue: 300,
+    tertiaryHue: 317,
     note: 'Purple in the middle of the range.',
     extra: {},
   },
   {
-    id: 'plum', label: 'Plum', hue: 318, tertiaryHue: 334,
+    id: 'plum',
+    label: 'Plum',
+    hue: 318,
+    tertiaryHue: 334,
     note: 'Purple with a red note — the warmest of the three.',
     extra: {},
   },
   {
-    id: 'ember', label: 'Ember', hue: 35, tertiaryHue: 52,
+    id: 'ember',
+    label: 'Ember',
+    hue: 35,
+    tertiaryHue: 52,
     note: 'Orange-red — terracotta.',
     extra: { redHue: 12, attention: { L: 0.78, C: 0.16, H: 88 } },
   },
   {
-    id: 'orange', label: 'Orange', hue: 52, tertiaryHue: 68,
+    id: 'orange',
+    label: 'Orange',
+    hue: 52,
+    tertiaryHue: 68,
     note: 'A pure orange.',
     extra: { redHue: 16, attention: { L: 0.83, C: 0.16, H: 96 } },
   },
   {
-    id: 'amber', label: 'Amber', hue: 82, tertiaryHue: 66,
+    id: 'amber',
+    label: 'Amber',
+    hue: 82,
+    tertiaryHue: 66,
     note: 'Yellow-gold. A yellow dark enough to carry white text inevitably reads as bronze.',
     extra: { attention: { L: 0.66, C: 0.18, H: 42 } },
   },
   {
-    id: 'green', label: 'Green (Insightis)', hue: 161, tertiaryHue: 176,
+    id: 'green',
+    label: 'Green (Insightis)',
+    hue: 161,
+    tertiaryHue: 176,
     note: 'The Insightis green. Success (--fb-green) shares its hue with the brand — a property of a green brand, not a mistake.',
     extra: {},
   },
@@ -299,7 +351,7 @@ void ARCHIVED;
 
 const trip = ([h, s, l]) => `${h.toFixed(1)} ${s.toFixed(1)}% ${l.toFixed(1)}%`;
 const decl = (name, rgb, note) =>
-  `  --${name}: ${trip(rgbToHsl(rgb))}; /* ${hex(rgb)}${note ? ' ' + note : ''} */`;
+  `  --${name}: ${trip(rgbToHsl(rgb))}; /* ${hex(rgb)}${note ? ` ${note}` : ''} */`;
 const cw = (rgb) => `· on white ${contrast(rgb, WHITE).toFixed(2)}`;
 const cd = (rgb) => `· on #17171E ${contrast(rgb, DARK_CARD).toFixed(2)}`;
 const NOTE = { 400: cd, 500: cd, 600: cw, 700: cw };
@@ -315,7 +367,9 @@ for (const p of PACKS) {
 
   b.push(`/* ${p.label} — ${p.note} */`);
   b.push(`${sel} {`);
-  b.push('  /* Brand — L and C of the DS teal brand, hue changed and nothing else */');
+  b.push(
+    '  /* Brand — L and C of the DS teal brand, hue changed and nothing else */'
+  );
   for (const [step, v] of Object.entries(brand)) {
     b.push(decl(`brand-${step}`, v.rgb, NOTE[step] ? NOTE[step](v.rgb) : ''));
   }
@@ -323,9 +377,13 @@ for (const p of PACKS) {
   b.push(decl('brand-50-soft', render(0.9692, 0.007, p.hue + 24)));
   b.push(decl('brand-900-soft', render(0.2098, 0.014, p.hue + 20)));
   b.push('');
-  b.push('  /* Tertiary — the brand\x27s lighter relative (in the DS, teal → cyan) */');
+  b.push(
+    '  /* Tertiary — the brand\x27s lighter relative (in the DS, teal → cyan) */'
+  );
   for (const [step, v] of Object.entries(tert)) {
-    b.push(decl(`tertiary-${step}`, v.rgb, NOTE[step] ? NOTE[step](v.rgb) : ''));
+    b.push(
+      decl(`tertiary-${step}`, v.rgb, NOTE[step] ? NOTE[step](v.rgb) : '')
+    );
   }
 
   if (p.extra.redHue !== undefined) {
@@ -347,12 +405,14 @@ for (const p of PACKS) {
 
   blocks.push(b.join('\n'));
 
-  const r6 = brand[600], r5 = brand[500], r4 = brand[400];
+  const r6 = brand[600],
+    r5 = brand[500],
+    r4 = brand[400];
   report.push(
     `${p.id.padEnd(8)} 600 ${hex(r6.rgb)} C ${r6.C.toFixed(3)} ` +
-    `${contrast(r6.rgb, WHITE).toFixed(2)}/white   ` +
-    `500 ${hex(r5.rgb)} ${contrast(r5.rgb, DARK_CARD).toFixed(2)}/dark   ` +
-    `400 ${hex(r4.rgb)} ${contrast(r4.rgb, DARK_CARD).toFixed(2)}/dark`,
+      `${contrast(r6.rgb, WHITE).toFixed(2)}/white   ` +
+      `500 ${hex(r5.rgb)} ${contrast(r5.rgb, DARK_CARD).toFixed(2)}/dark   ` +
+      `400 ${hex(r4.rgb)} ${contrast(r4.rgb, DARK_CARD).toFixed(2)}/dark`
   );
 }
 
@@ -402,14 +462,14 @@ const header = `/*
  *  CONTRAST: the lightness of the key steps is solved against thresholds taken
  *  from the teal original, so no pack is worse than it:
  *
-${report.map((r) => ' *    ' + r).join('\n')}
+${report.map((r) => ` *    ${r}`).join('\n')}
  */
 `;
 
 writeFileSync(
   new URL('../palettes.css', import.meta.url),
-  header + '\n' + blocks.join('\n\n') + '\n',
+  `${header}\n${blocks.join('\n\n')}\n`
 );
 
-console.log('palettes.css — packs: ' + PACKS.length);
+console.log(`palettes.css — packs: ${PACKS.length}`);
 console.log(report.join('\n'));

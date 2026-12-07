@@ -17,6 +17,8 @@ import {
   resolveTooltip,
   type TooltipSide,
 } from '../Tooltip/ControlTooltip';
+import { ButtonLabel } from './ButtonLabel';
+import { groupTextRuns } from './group-text-runs';
 
 const buttonVariants = cva(
   cn(
@@ -240,18 +242,25 @@ const Button = ({
       ) : (
         hasLabel &&
         (fullWidth ? (
-          <span
+          <ButtonLabel
+            fullWidth
             className={cn(
-              'min-w-0 truncate text-center',
               stretchLabel && 'flex-1',
               align === 'left' && 'text-left',
               align === 'right' && 'text-right'
             )}
           >
             {children}
-          </span>
+          </ButtonLabel>
         ) : (
-          children
+          groupTextRuns(children).map((part, index) =>
+            typeof part === 'string' ? (
+              // biome-ignore lint/suspicious/noArrayIndexKey: runs keep their order
+              <ButtonLabel key={`label-${index}`}>{part}</ButtonLabel>
+            ) : (
+              part
+            )
+          )
         ))
       )}
 
@@ -269,3 +278,4 @@ const Button = ({
 Button.displayName = 'Button';
 
 export { Button, buttonVariants };
+export { buttonLabelVariants } from './ButtonLabel';

@@ -192,6 +192,7 @@ row here; the rest are in `COMPONENTS.md` only.
 | **Collapsible** | Radix Collapsible | — |
 | **ConfirmationDialog** | Modal | `variant` *(a two-button confirmation, 360px)* |
 | **ConnectorLogo** | CVA | `size` |
+| **CopyButton** | IconButton | `size`, `variant` *(copies `value`; the glyph becomes a tick and the tooltip `Copied` for two seconds)* |
 | **CtaBanner** | Banner + Button | — *(a `Banner` with one call-to-action)* |
 | **Datepicker** | react-day-picker | — |
 | **DialogTitleFallback** | Radix Dialog | — *(a11y helper: supplies a title when a dialog has none)* |

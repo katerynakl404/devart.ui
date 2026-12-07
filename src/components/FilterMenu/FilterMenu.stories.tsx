@@ -22,7 +22,12 @@ const PROVIDERS: FilterMenuOption[] = [
       { value: 'c:campaign-tasks', label: 'Campaign tasks', count: 2 },
     ],
   },
-  { value: 'g:github', label: 'GitHub', count: 5, icon: <ConnectorLogo connector="github" size="xs" /> },
+  {
+    value: 'g:github',
+    label: 'GitHub',
+    count: 5,
+    icon: <ConnectorLogo connector="github" size="xs" />,
+  },
   {
     value: 'g:salesforce',
     label: 'Salesforce',
@@ -58,7 +63,10 @@ export const Chosen: Story = { args: { value: 'custom' } };
 /** A hierarchy: each source with its mark, its connections under it, every label on one line. */
 export const Tree: Story = { args: { label: 'Provider', options: PROVIDERS } };
 
-export const TreeOpen: Story = { args: { label: 'Provider', options: PROVIDERS, defaultOpen: true }, parameters: { layout: 'padded' } };
+export const TreeOpen: Story = {
+  args: { label: 'Provider', options: PROVIDERS, defaultOpen: true },
+  parameters: { layout: 'padded' },
+};
 
 /** Live: pick, then clear with ✕. */
 export const Interactive: Story = {
@@ -67,8 +75,18 @@ export const Interactive: Story = {
     const [prov, setProv] = useState('c:main-crm');
     return (
       <div className="flex flex-wrap items-center gap-2">
-        <FilterMenu label="Type" value={type} options={TYPES} onValueChange={setType} />
-        <FilterMenu label="Provider" value={prov} options={PROVIDERS} onValueChange={setProv} />
+        <FilterMenu
+          label="Type"
+          value={type}
+          options={TYPES}
+          onValueChange={setType}
+        />
+        <FilterMenu
+          label="Provider"
+          value={prov}
+          options={PROVIDERS}
+          onValueChange={setProv}
+        />
       </div>
     );
   },
