@@ -119,6 +119,7 @@ export const THEME_COLORS = {
     'bg-press': 'var(--btn-outline-destructive-bg-press)',
   },
   counter: {
+    bg: 'var(--counter-bg)',
     border: 'var(--counter-border)',
   },
   badge: {

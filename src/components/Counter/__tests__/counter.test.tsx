@@ -38,7 +38,7 @@ describe('Counter', () => {
 
   it('carries the active fill only when asked', () => {
     const { rerender } = render(<Counter>1</Counter>);
-    expect(screen.getByText('1')).toHaveClass('bg-surface-card2');
+    expect(screen.getByText('1')).toHaveClass('bg-counter-bg');
 
     rerender(<Counter active>1</Counter>);
     expect(screen.getByText('1')).toHaveClass('bg-btn-primary-bg');
@@ -68,5 +68,20 @@ describe('Counter', () => {
   it('keeps the box on its rung with the border inside it', () => {
     render(<Counter>6</Counter>);
     expect(screen.getByText('6')).toHaveClass('box-border', 'h-5', 'min-w-5');
+  });
+
+  /**
+   * The quiet fill is a wash over whatever is behind it, not a colour of its
+   * own: `--surface-card2` is fixed, and a count lands on the page, on a card,
+   * on a chip band, so it both vanished and changed with the surface. jsdom
+   * resolves no `color-mix`, so what the test can hold is that the recipe names
+   * the tint token and no fixed surface.
+   */
+  it('takes its fill from the surface, not from a colour of its own', () => {
+    render(<Counter>1</Counter>);
+
+    const el = screen.getByText('1');
+    expect(el).toHaveClass('bg-counter-bg');
+    expect(el.className).not.toMatch(/bg-surface-/);
   });
 });
