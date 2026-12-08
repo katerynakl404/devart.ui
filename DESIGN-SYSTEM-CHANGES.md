@@ -71,7 +71,7 @@ rewrites that entry; it does not add a section beside it.
 | `CodeBlock` | §48 a snippet and the control that copies it — a header, line numbers, a height, wrapping, an error tint, syntax colours, the kit's scrollbar · draft<br>§200 Copy stood on the scrolling code — the body holds a lane open at its end<br>§207 `copyValue` — show one string, copy another; the control is `CopyButton` now |
 | `ConfirmationDialog` | §157 `description` — a paragraph that may name its subject in bold |
 | `ConnectorLogo` | §16 connector marks as data-URIs, a monogram for the rest; DB2 and SQLite · draft |
-| `Counter` | §213 a circle at one digit, widening sideways from there |
+| `Counter` | §213 a circle at one digit, widening sideways from there <br>§220 it dissolved into the surface, and its digit sat high |
 | `CopyButton` | §207 **new** — copy a value and say so in the control that was pressed · draft |
 | `DropdownMenu` | §43 two rows it could not draw — `accent`, `DropdownMenuRow` · draft<br>§55 a link may open a menu · draft<br>§130 `DropdownMenuItem` `isExternal`<br>§131 **new** — `DropdownMenuSegmentedItem`, a choice that keeps the menu open · draft |
 | `FilterMenu` | §148 the hierarchy — a source, its mark, its connections under it; the pill itself is theirs now · draft |
@@ -1024,6 +1024,42 @@ make the widened box land symmetrically.
 and `Tabs` still has no count in its API — a count in a tab is drawn by hand.
 
 **patch** (`.changeset/counter-widens.md`).
+
+---
+
+## 220. `Counter` — it dissolved into the surface, and its digit sat high
+
+`src/components/Counter/index.tsx`, `globals.css`, `src/lib/constants.ts`
+
+Two faults a count has nowhere to hide from, both reported off a built screen.
+
+**It had no edge.** The quiet fill is `--surface-card2`, and a count sits on the
+page, on a card, on a hovered row — surfaces it can land on almost exactly.
+Measured on Insightis' tab strip: the chip `rgb(241,245,249)` on
+`rgb(248,250,252)`, about **1.06:1**, with no border at all. `Badge` has carried
+a hairline in its BASE for precisely this, with the reason written beside the
+token — "a Secondary badge is `--surface-card2`, which is also what a hovered or
+a selected table row lands on, and the chip dissolves into the row". `Counter`
+is the same case and did not have it.
+
+**Its own strength, not `Badge`'s.** The first pass reused `--badge-border` (25%)
+and read as a drawn ring rather than an edge: 25% around a 28px badge is a
+hairline, and the identical rule around a 20px disc is a circle somebody drew.
+`--counter-border` is the same `color-mix` from `currentColor` at **14%** — a
+Layer-3 token, since it is one control in one state. The mix still follows the
+chip's own ink, so the `active` chip rules itself in white over teal with no
+second token.
+
+**The digit sat high.** `leading-none` centres the font's em box, and DM Sans
+leaves lining figures above the middle of it — the same geometry §208 measured
+on `Button`'s label. The fix is §208's: `[text-box:trim-both cap alphabetic]`,
+which centres the capitals instead. Where `text-box` is unsupported the digit
+keeps its full line box, as the label does.
+
+`box-border` was already on the base, so the rule is drawn inside and no box
+moved: every rung measures what it measured before.
+
+**patch** (`.changeset/counter-hairline.md`).
 
 ---
 
