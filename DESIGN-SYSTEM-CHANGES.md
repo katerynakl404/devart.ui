@@ -260,7 +260,6 @@ the same texts instead (`Tour` does that).
 # `Autocomplete`
 
 # `Avatar`
-
 ## 215. `Avatar` — the 24 step, and initials that follow the avatar
 
 `src/components/Avatar/index.tsx`
@@ -401,6 +400,31 @@ Call sites: `BADGE_SIZE_MAP` in `Autocomplete/BadgeList.tsx` now maps the
 field's two smallest steps onto the same badge step, since there is no second
 20px rung to tell them apart with; the catalogue's `Sizes` story and its
 `size` control lost the rung; the LinkAI prototype moved 12 pills.
+## 192. `Badge` — a status that can explain itself, and the opt-out from the hairline
+
+`src/components/Badge/index.tsx`
+
+The hairline itself is in `upstream` since AIINS-2282, identical to ours (§33, retired). Two parts
+of that entry did not go with it.
+
+```ts
+tooltip?: ReactNode
+tooltipSide?: 'top' | 'right' | 'bottom' | 'left'   // default 'top'
+flat?: boolean                                      // default false
+```
+
+- **`tooltip`.** A badge is a status, never a control: it carries no action, and a tooltip is the
+  only behaviour it is allowed to have. Without the prop every page that wanted one wrapped the
+  badge in a `<button>` — which gives it `role="button"`, a press state and a promise of an action
+  it does not keep. Insightis's `DsLastCheck` is that wrapper. Here the trigger stays the badge,
+  made reachable with `tabIndex` and nothing else.
+- **`flat`** puts `border-transparent` back for a chip on a surface it already contrasts with —
+  the opt-out the kit's own `.badge-flat` has.
+
+**Both products.** Additive; every call site keeps the look it has.
+
+**minor.**
+
 
 ---
 
@@ -451,9 +475,36 @@ air.
 of every row in the workspaces' data trees (Data model, Permissions, Effective
 access). One to a row, beside a 14px name, it outweighed the names. Asked for
 in review of the workspaces prototype. Row actions stay `2xs`.
+## 208. `Button` — the label sat up to 1.7px above the middle
+
+`src/components/Button/ButtonLabel.tsx`, `group-text-runs.ts`, `index.tsx`
+
+Reported on LinkAI, the outline destructive "Delete User": the gap above the capitals is smaller
+than the gap under the baseline. Geometrically the label was already centred — DM Sans' ascent
+(0.992 em), descent (0.310 em) and cap height (0.700 em) leave the capitals 0.13px high at 14px.
+What the eye sees is the baseline snapped to whole device pixels, and the snap went up. Measured
+on rendered pixels (headless Chromium, `HELT`, ink edges, 4 DPRs × 5 sizes × 4 page offsets):
+
+| bottom gap − top gap | before | `text-box` | 1px nudge |
+|---|---|---|---|
+| DPR 1.25 (Windows 125%), sm / md | +0.88 avg, +1.68 worst | +0.08 | −1.12 |
+| all cases, mean / mean abs / max abs | 0.49 / 0.56 / 1.68 | 0.09 / 0.43 / 1.30 | −1.51 / 1.51 / 3.20 |
+
+- **The label box is trimmed to the capitals**: `text-box: trim-both cap alphabetic`, so the
+  flex row centres the letters, not the font's ascent and descent. The button's height does not
+  change; an icon's centre lands on the capitals' centre (0.00px at every size).
+- **A text label is now wrapped in `<span data-slot="button-label">`.** The trim does nothing on
+  a flex container or on its anonymous text item. Adjacent strings and numbers stay ONE label
+  (`{n} items`); element children, `leftSlot`, `rightSlot` and `asChild` are left as they were.
+- **`fullWidth` truncates with `overflow-x-clip` instead of `truncate`.** The trimmed box is
+  cap-high, and `overflow: hidden` cut descenders and accents; the ellipsis stays.
+- **The 1px nudge was rejected** on the numbers above: it over-corrects at every DPR.
+- Firefox has no `text-box` and keeps today's position.
+
+**patch.**
+
 
 # `Card`
-
 ## 4. `Card` / `outline` — the hover border tint is gone
 
 `src/components/Card/index.tsx`
@@ -620,9 +671,69 @@ actionsAlign?: 'title' | 'center'  // default 'title'
   a workspace's Overview — Delete workspace, Leave workspace (`center`).
 
 **minor** (`.changeset/card.md`).
+## 171. Off the device-pixel grid at 125% — `Tabs`, `CardHeader`
+
+`src/components/Tabs/TabsList.tsx` · `TabsTrigger.tsx` · `src/components/Card/CardHeader.tsx`
+
+At 125% display scaling one CSS pixel is 1.25 device pixels; only multiples of 4px land on whole device
+pixels (4px = 5). Two parts put everything under them on a fraction — on a workspace's Overview the
+separator under the card head stood at 393.25 device pixels (2026-11-03):
+
+- `Tabs`
+  - the list's bottom line was its own `border-b`, which the browser renders 0.8px there, while the
+    triggers stepped down onto it by a full 1px (`-mb-px`): the strip came out 39.8px, not 40 — a
+    quarter device pixel off for the whole page below it;
+  - the line is now a border on the list's `::before` — no height, out of the layout, painted before the
+    triggers so the active underline lies over it; the triggers lose `-mb-px`, the underline sits on
+    their own bottom edge (`after:bottom-0`). The strip is 40px; the look is unchanged.
+- `CardHeader`
+  - title to description was 6px (`space-y-1.5`) — off the 4px step, 7.5 device pixels: half a pixel
+    for everything under the head;
+  - now 4px (`space-y-1`), in the plain head and in the text column beside `actions`. Products' card
+    heads tighten by 2px.
+
+**patch** (`.changeset/device-pixel-grid.md`).
+
 
 ---
 
+
+# `ChoiceCard`
+
+## 202. `ChoiceCard` — the card handed its click to its own description
+
+`src/components/ChoiceCard/ChoiceCardLabel.tsx`
+
+A checkbox card is a `<label>`, and a label hands a click on itself to its **first labelable
+descendant**. The body was first and the checkbox after it, so on a card whose description ends
+in a `ClampedText` — whose "See more" is a `<button>` — the press went to See more. The card
+folded its own description and chose nothing.
+
+Measured in LinkAI, the Add workspaces dialog, on the one row whose description runs past three
+lines. One press on the card's TITLE raised two clicks, both `isTrusted`, both `detail: 1`, both
+at the same point: the first at `choice-card-title`, the second at `link-button`. The second is
+the label's, and it is why nothing could tell the two apart by the event alone — only by the
+point, which lies outside the box of the control it was handed to.
+
+- **The `Checkbox` is first in the DOM and last on screen.** `order-1` is already on the
+  indicator (`choiceCardIndicatorVariants`), so the trailing edge is unchanged and no card moves
+  by a pixel. What changes is which control the label activates.
+- **Nothing else in the component changes.** The radio shape is a `<button>` (`ChoiceCardButton`)
+  and never had this; a card with no control in its description already reached its checkbox.
+- **A test holds it**: the label's first `button, input, select, textarea` is the one with
+  `role="checkbox"`. That is the invariant, and it is cheaper to assert than the forwarding.
+
+**How it was found, and what it cost.** It had been reported more than once as "the card does not
+tick" and patched at the call sites — one of them with an `onClickCapture` that stopped any click
+on a control. React dispatches capture BEFORE the target, so that killed the press as well: there
+the card did nothing and See more did nothing. Two products, five call sites, two different wrong
+guards, and the fault was one line of DOM order (owner, 2026-11-30: "кожен раз говоримо про те,
+що клік на картку має її вибирати… в кількох місцях ти постійно це ламаєш").
+
+**patch.**
+
+
+---
 
 # `CodeBlock`
 
@@ -692,6 +803,136 @@ anything.
   `wrap`, `codeSyntaxVariants`). `variant="error"`: neither yet.
 
 **minor** (`.changeset/code-block-header.md`).
+## 200. `CodeBlock` — Copy stood on the code it was copying
+
+`src/components/CodeBlock/index.tsx`
+
+Found in the LinkAI prototype, in the expanded row of a query log: a one-line SQL statement in a
+block 554px wide, no header. Measured there:
+
+- `pre[data-slot="code-block-body"]` — width 554, `overflow: auto`, `padding: 16px`,
+  `scrollWidth` 1531. The line scrolls.
+- The Copy button is `position: absolute`, its box 705→729 while the `pre`'s right edge is 737. It
+  stands 32px **inside** the scrollport.
+- The only thing that tried to clear it was `[&>code]:pe-8` on the code element. That padding is at
+  the end of the code — after 1531px — so it clears the button at exactly one scroll position, the
+  last one. Everywhere else the 24px strip under the button hid whatever was there, and the reader
+  could not get it out from under: scrolling moves the text, not the control.
+
+So it was never a padding bug, and no padding could fix it: padding belongs to the content, and the
+content is what moves. A control over the viewport of a scroller has to leave the viewport.
+
+**The body holds a lane open at its end.** `border-inline-end: 2.5rem` on the `<pre>`, transparent,
+with `padding-inline-end: 0`. A border is outside the scrollport at every scroll position, so no
+character can be brought under the button; and a background paints to the border edge, so the
+`error` tint still reaches the block's own edge and the lane is not a pale strip. 40px is the
+button's 24px, the 8px it sits from the end, and 8px of air before it.
+
+Measured after, same component at 554px, one statement of `scrollWidth` 1255 in a 512px port:
+the scrollport's end is at 529.2 and the button's start at 537.2 — **8.0px clear at scrollLeft 0,
+372 and 741.6 (the end)**, and at the end the last glyph's right edge is 529.8, 7.4px before the
+button. One number answers for every scroll position, which is the point of the shape.
+
+Every way the component is used, measured in Storybook, light and dark:
+
+| Case | Lane | Clearance |
+|---|---|---|
+| `code`, no header, one long line (`sm` and `md`) | 40px | 8.0px at the start, the middle and the end |
+| `children` + `lineNumbers`, no header (the `<pre>` is `flex`) | 40px | 8.0px at all three |
+| `wrap`, no header | 40px | 7.1px — the widest wrapped line ends at 488.1, the button at 495.2 |
+| `maxHeight`, no header | 40px | the vertical scrollbar is 9px wide ending at 487.2, 8px before the button; it used to run under it |
+| `variant="error"`, no header | 40px | the tinted box still reaches 527.2 of the block's 528 — `elementFromPoint` in the lane returns `code-block-body` |
+| `header` | none | Copy is the bar's last item; nothing is beneath it |
+| `copyable={false}` | none | `border-inline-end: 0`, padding as before — nothing reserved for a control that is not there |
+
+**Copy in a bar of its own was the other shape, and it was rejected on height.** It is the cleaner
+structure — the control would not be positioned over anything at all — but the bar is `min-h-9` at
+`sm`, and the inline rung is a one-line command inside a card or a step: the `Inline` block is
+40.6px tall, so a bar would take it to 76.6px, +89%, to carry one 24px button. The library would be
+fixing a scrolling block by making every non-scrolling one twice as tall. A fade over the trailing
+edge was not considered a candidate: it makes the hidden text prettier, not readable.
+
+**Both products.** Any `CodeBlock` without a header loses 40px of code width and gains a Copy that
+can be read past. No API changed, nothing moved: the button is where it was, 8px from the top and
+the end.
+
+**patch**, in `CodeBlock`'s own entry (`.changeset/code-block-header.md`).
+## 207. New — `CopyButton`, and `CodeBlock` `copyValue` · **DRAFT**
+
+`src/components/CopyButton/index.tsx`, `write-to-clipboard.ts`,
+`src/components/CodeBlock/index.tsx`
+
+Two candidates from the LinkAI kit, both about copying. The library already had the behaviour and
+already had the control — both locked inside `CodeBlock`, where a value that is not a block of code
+cannot reach them. So the products wrote it again, three times: LinkAI's `ActivationCode`, LinkAI's
+API-key block, and Insightis's `IK.ChatCopyButton` (`insightis-kit/ChatThread/ChatThread.js:101`),
+before LinkAI folded its two into `linkai-kit/CopyButton`. Three copies of one `useState`, one
+`setTimeout` and one glyph swap.
+
+And a worse symptom than duplication: in LinkAI a workspace's API key shipped as
+`CodeBlock copyable={false}` — the key could not be copied **at all**. The reason was not the key,
+it was the component: `CodeBlock` copies the string it draws, and a masked secret has to show
+`dvk_••••••••86` while the clipboard gets the real one (`linkai-kit/CopyPlate/CopyPlate.jsx:27`,
+`_shared/principals.jsx:1082` and `:1102`).
+
+- **`CopyButton`** — `IconButton` with the answer attached: the glyph becomes a tick, the tooltip
+  becomes `Copied`, both go back after two seconds. `value`, `copyLabel` (`'Copy'`),
+  `copiedLabel` (`'Copied'`), `aria-label`, plus `IconButton`'s own props; `size` defaults to
+  `2xs` and `variant` to `tertiary`, the row-action rung `CodeBlock` was already using.
+- **The answer is in the control, never a toast.** A notice over the page, for an act the reader
+  performed on purpose and whose result they already know, is an interruption. This is not a new
+  decision — it is `CodeBlock`'s, made explicit and given a name so the third hand-written copy has
+  somewhere to go.
+- **The accessible name reports too.** While the tick is up the button is called `Copied`. The
+  kit's copy swapped only the tooltip, so a screen reader was read a button still offering to copy;
+  `CodeBlock` had it right from the start and the behaviour is taken back from there.
+- **`value` may be a function**, read at the press. Insightis's copy reads the rendered text of a
+  chat bubble, which is not known at render; a string prop would have to be recomputed on every
+  render to stay right. This is the one place the API serves the other kit rather than LinkAI's.
+- **A copy that did not happen reports nothing.** `write-to-clipboard.ts` returns whether the text
+  got there — `navigator.clipboard` where there is a secure context, the deprecated command where
+  there is not (a page opened from the filesystem), `false` on anything that throws or is refused.
+  The kit's version swallowed the failure and showed the tick anyway, which is a control claiming
+  a success it did not have.
+- **`aria-label`, not `ariaLabel`** — `IconButton`'s own name, since this extends its props. The
+  kit migration is a rename at every call site.
+- **`CodeBlock` renders `CopyButton`** instead of its own copy of the same state. Nothing moved: the
+  control is the same size, the same variant and in the same two places (the header's end, or the
+  corner over the lane of §200).
+- **`CodeBlock` `copyValue`** — what Copy puts on the clipboard when that is not what the block
+  shows. `code` still owns everything on screen: it is what is drawn, what the reader selects and
+  what the gutter counts. Documented for the masked secret and nothing else — copying a string the
+  reader cannot see is a surprise anywhere the mask is not the whole point.
+
+**What it retires.** `linkai-kit/CopyButton` and the two hand-written copies behind it;
+`IK.ChatCopyButton` in the Insightis kit, whose `getText` is this `value` as a function. Both kit
+components are marked `ds-candidate` for exactly this. `linkai-kit/CopyPlate` loses its reason to
+avoid `CodeBlock`, but not necessarily its reason to exist: the plate is `surface-card2`, 14px and
+truncating where a code block is `surface-page`, mono and scrolling. Whether it becomes a
+`CodeBlock` is the kit's call, not the library's.
+
+**From** — LinkAI, a workspace's API key and the activation code. **Used in** (2026-12-03) — the
+library itself (`CodeBlock`); neither product yet, both pending the bundle.
+
+**minor.**
+
+
+---
+
+# `ConfirmationDialog`
+
+## 157. `ConfirmationDialog` — `description` takes inline marks
+
+`src/components/ConfirmationDialog/index.tsx`
+
+`description` was typed `string`. A confirmation names what it acts on, and products bold that name —
+"Remove **Finance warehouse** from **Data Analyze**?" — so every product that had a question like that
+built the dialog again from `Modal` parts rather than lose the bold (the LinkAI prototype had
+twelve such copies). It renders inside a `<p>` already; the type is now `ReactNode` — inline content,
+one paragraph. A second block still goes in `bodySlot`.
+
+**patch** (`.changeset/confirmation-description-node.md`).
+
 
 ---
 
@@ -871,6 +1112,69 @@ onto this. Both are **minor** (`.changeset/dropdown-menu-external-and-segmented.
 
 ---
 
+# `File`
+
+## 191. `File` — the chip is a surface, and an interactive one says so
+
+`src/components/File/index.tsx`
+
+`upstream` has the component; these are the differences the audit of 2026-11-20 found, none of
+which had a number before.
+
+| | `upstream` | here |
+|---|---|---|
+| `default` fill | border only | `border-stroke bg-surface-card` — the kit's 1px `--border` on a `--card` surface |
+| inset | `px-2.5 py-1` | `px-2 py-1` — the kit's 4px / 8px |
+| a chip with `onClick` | no hover, no press | `hover:bg-state-hover`, and `State/Pressed` while held; skipped on error so the red tint is not overpainted |
+| focus | ring on the content area | ring on the whole chip, read through `:has([data-slot=file-action]:focus-visible)` — focus still lands on the content area |
+| the name | `weight="normal"` | `weight="medium"` |
+
+The press follows the content area, which is the row's action: a press on retry or dismiss is not
+a press on the row. The content area is a sibling of those controls rather than their parent — a
+button that contains buttons is unreachable for assistive technology — which is what `data-slot`
+is for here.
+
+`duration-fast` on the `tertiary` variant is held with the rest of the motion decision.
+
+**Taken from them (2026-11-20):** `dismissLabel` (AIINS-2282), the accessible name of the ✕,
+defaulting to `Dismiss`.
+
+**Both products.** Additive; a chip with no `onClick` is unchanged.
+
+**patch.**
+
+
+---
+
+# `Foundations`
+
+## 194. New — `Foundations`, the token system as pages · **DRAFT**
+
+`src/components/Foundations/` — `index.tsx`, `tokens.ts`, five `*.stories.tsx`, four `*.md`
+
+`upstream` has no documentation of its own token system: a developer reaching for a colour reads
+`globals.css`. These are the pages that answer it — Primitives, Colors, Radius, Shadows, Spacing,
+Motion — and they are generated rather than written: `tokens.ts` reads the live custom properties
+off the document (`declarationsFor(':root')` / `'.dark'`), resolves aliases, groups the ramps and
+converts triplets to hex, so a page cannot fall behind the tokens it documents.
+
+It is reachable as `@devart/ui-react/Foundations` through the package's `./*` wildcard and ships in
+`dist`, so it is public surface, not a local scratch area — `SPEC.md` calling it "docs-only" says
+what it draws, not where it lives.
+
+It goes over **after** the token sections it illustrates (§2, §5, §87, §40, §44, §48, §124, §125,
+§167, §174), and not before it is split: `index.tsx` holds thirteen components in one file, which
+is the first thing their review asks about. The split follows the pages it already has —
+`Colors.tsx`, `Radius.tsx`, `Shadows.tsx`, `Spacing.tsx`, `Motion.tsx`, `Primitives.tsx` over a
+shared `Grid` / `Group`, with `index.tsx` re-exporting.
+
+**Both products.** Documentation; nothing imports it.
+
+**minor.**
+
+
+---
+
 # `HighlightText`
 
 ## 109. `HighlightText` — what a search matched, marked · **DRAFT**
@@ -939,7 +1243,6 @@ blur and commit before the person typed anything. Built on the bare `Input` at
 # `Input`
 
 # `InputGroup`
-
 ## 7. `InputGroupAddon` resized glyphs it did not own
 
 `src/components/InputGroup/InputGroupAddon.tsx`
@@ -1027,6 +1330,261 @@ The action is `upstream`'s — a 24px box around a 16px glyph, no surface, the
 field's `pe-2` inset. It answers the pointer in the inks every docked icon here
 uses: `--ink-icon` → `--ink-icon-hover` (§5), where `upstream`'s goes
 `text-ink-secondary` → `hover:text-ink-primary`.
+## 196. `InputGroup` — the field with no line under it, and the prop that said nothing
+
+`src/components/InputGroup/index.tsx`, `InputGroupContext.ts`, `InputGroupInput.tsx`,
+`FieldMessage.tsx` (new), `get-field-message.ts` (new), `src/components/TextArea/TextAreaFooter.tsx`
+
+`TextArea` takes `hintText` — "guidance under the field, beside the counter; an error takes its
+place". `InputGroup` took `isInvalid` + `errorText` and had no hint slot at all, so the two field
+components of the same library disagreed about whether a field may explain itself. Every form built
+on `InputGroup` — which is `Select`, `PasswordInput` and `SearchInput` too — had to write the line
+itself, which is what the component doc told it to do: *"pair it with a message in `body12` at
+`textColor="secondary"`"*.
+
+**Where the sibling's slot comes from, for whoever ports this:** `TextArea`'s `hintText` is ours as
+well (§41, typed in §70) and is not in `upstream` either — on `upstream/master` (796efa7, 2026-11-10)
+neither field has a hint. So this is not "bring `InputGroup` up to `TextArea`" in their tree; it is
+both halves at once, and `FieldLabel` and `get-field-message.ts` do not exist there yet.
+
+```diff
+  isInvalid?: boolean;
+  errorText?: string;
++ /** Guidance under the field; an error takes its place. */
++ hintText?: ReactNode;
+  label?: ReactNode;
+```
+
+**The failure is that nothing failed.** LinkAI's forms wrote `hint="…"` and `error={…}` on dozens of
+`InputGroup`s and got neither line. `InputGroupProps extends ComponentProps<'div'>` and the
+component spreads the rest onto its box, so an unknown prop is not a type error and not a runtime
+warning — it lands on the `<div>` as an attribute nobody reads. The words were simply absent, and
+that was found by a person reading a finished form and asking where they had gone. A field
+component inherits the DOM's whole prop surface; it therefore cannot reject a wrong name, so the
+only protection is that the right name exists.
+
+Three parts:
+
+- **The line itself.** `getFieldMessage` resolves hint-or-error — the error wins while `isInvalid` —
+  and `FieldMessage` draws it: feedback red at medium weight for an error, secondary ink at normal
+  weight for a hint. Both are new files in `InputGroup/`, beside `FieldLabel`, which is where this
+  package already keeps the field chrome three components share. `TextArea` was drawing the same
+  decision and the same `Typography` from its own copy (`get-footer-message.ts`, now deleted); its
+  footer keeps the counter and the `min-w-0 flex-1` that lets the hint share the row, and takes the
+  line from `FieldMessage`. Pixel-identical on both sides — `textColor="destructive"` *is*
+  `text-fb-red-text` — and the two fields can no longer drift apart.
+- **It is announced.** The line carries `${fieldId}-hint` / `${fieldId}-error` and
+  `InputGroupInput` puts that id in `aria-describedby`, merged after any the caller passed. The
+  error text used to be rendered with no id and no relation to the input at all, so a screen reader
+  announced the field as invalid and never said why; that is fixed by the same wiring. `fieldId`
+  falls back to `useId()` when there is no `inputId`.
+- **Nothing else moved.** `isInvalid` + `errorText` behave exactly as before, down to the markup;
+  the hint is rendered only when there is no error to show.
+
+**Should `InputGroup` also accept `error` as an alias for `isInvalid` + `errorText`? It does not,
+and that is a decision to take rather than a thing left undone.** For: callers demonstrably write
+it — that is the second half of what LinkAI's `Field` wrapper maps, and the argument that a name
+should exist because people reach for it is exactly the argument that won for `hintText`. Against:
+`error` would have to carry both the flag and the words, so `error="…"` with `isInvalid={false}`
+has no honest answer, and a second spelling of one state is a question every reader of the props
+has to resolve. And it cannot be an `InputGroup` decision: `TextArea`, `Autocomplete` and `Select`
+all spell it `isInvalid` + `errorText`, so adding `error` to one of them trades a missing prop for
+a library that names the same state two ways. It is a rename across the field components or
+nothing, and that is the owner's call, not this entry's. Until it is taken, the wrapper's remaining
+job is one rename — `error` → `errorText` + `isInvalid` — with no behaviour behind it.
+
+**Both products.** Additive; every call site keeps the look it has. The LinkAI wrapper's hint half
+goes.
+
+**minor.**
+## 197. `InputGroup` — the asterisk on the wrong side of the info mark
+
+`src/components/InputGroup/index.tsx`, `FieldLabel.tsx`, `LabelHint.tsx` (new)
+
+LinkAI's connection form puts an `IconHint` beside a field's label — its own rule for a form where
+half the fields need a word of explanation. The library gave it no way to say so, so the product
+said it in markup: a flex row passed as `label`. `FieldLabel` draws the required asterisk *after*
+whatever the label is, so the row came out
+
+```
+Host ⓘ *        ← and with a block flex as the label, the * on a line of its own
+```
+
+instead of `Host * ⓘ`. The asterisk is the component's, the mark is the caller's, and the only
+thing deciding their order was which of them the component happened to append last.
+
+```diff
+  label?: ReactNode;
++ /**
++  * The ⓘ after the label and its asterisk. A string becomes the library's own
++  * mark with that string as its tooltip; a node is drawn as given.
++  */
++ labelHint?: ReactNode;
+```
+
+The owner's call of 2026-11-23: *«знак інфо має бути доданий в бібліотеці»* — the field owns the
+mark, not the product.
+
+- **A string is the common case.** `labelHint="The server that accepts the connection."` renders the
+  library's `IconHint` with that string as its tooltip and `About <label>` as its accessible name,
+  so the label stays a plain string. That is the whole point: every hinted field in the product had
+  markup in `label` only to get a glyph next to it, and markup in `label` is what broke the order.
+  A node is still accepted and drawn as given, at the same place in the row.
+- **The mark sits outside the `<label>`.** `FieldLabel` gained `hint`, and with one it wraps the
+  label and the mark in a row (`flex items-center gap-2`, the spacing `IconHint` already uses beside
+  a name) rather than putting the mark inside the label element. It has to: `IconHint` is a
+  `role="img"` with an `aria-label`, and inside a `<label>` that name is folded into the field's own
+  — the input would answer to "Host About Host". Outside it, the input is named `Host`, the asterisk
+  stays `aria-hidden` and the mark is a separate stop. Without a hint `FieldLabel` renders exactly
+  what it rendered before, no wrapper, so `TextArea`, `Autocomplete` and every existing field are
+  untouched down to the DOM.
+- **It composes with §196.** The mark beside the label and the line under the field are independent
+  slots: either, both or neither, and an error still replaces the line. `Guidance` and `LabelHint`
+  are the two stories.
+- **One consequence to carry.** A string `labelHint` renders a `Tooltip`, so the field now needs a
+  `TooltipProvider` above it — both products have one at the root, and the story carries a decorator
+  because Storybook does not.
+
+`FieldLabel` is shared, so `TextArea` and `Autocomplete` are one prop away from the same mark. Not
+added here: nobody has asked for it, and the three fields should gain it together with a name agreed
+once.
+
+**Both products.** Additive. Insightis gets a slot it does not use yet; LinkAI's hinted fields drop
+the markup they were passing as `label`, and the asterisk lands where it belongs.
+
+**minor.**
+
+
+---
+
+# `LinkButton`
+
+## 199. `LinkButton` — an inline link's rule was a quarter of its ink
+
+An inline link (`inline` — the one inside a sentence, where the rule is always drawn) underlined
+itself in `--link-underline`: `color-mix()` at 25% of the ink. The reasoning was in the code —
+a full-strength rule cuts the line of text in half — and on screen it did the opposite of what it
+promised. Under dark body text a pale grey line does not read as restraint, it reads as a
+rendering fault: the link looks like text with something wrong under it, and only hovering
+(`hover:decoration-current`) made the rule agree with the word above it.
+
+So the rest state was the exception and the hover state was the honest one. Now there is one:
+
+- **`inline: true` is `underline decoration-current`.** The rule takes the link's own colour, at
+  rest and on hover alike, and follows `variant` for free — `secondary`'s `hover:text-ink-highlight`
+  carries the rule with it.
+- **Nothing else changes.** The rule is still one pixel (`decoration-1`) and still sits a quarter
+  of a line below the text (`underline-offset-[25%]`) — that is what keeps it out of the way, and
+  it is a geometry argument rather than a colour one.
+- **`--link-underline` is no longer read by a component.** It survives in `src/lib/constants.ts`,
+  where the token map names it for the Foundations page; it can go when that map stops naming it.
+
+Found in LinkAI, on a name in the User management section (owner's call, 2026-11-25: «підкреслення
+в колір тексту»).
+
+**patch.**
+## 201. `LinkButton` — the quiet link had a colour of its own
+
+`src/components/LinkButton/index.tsx`
+
+`variant="secondary"` is the link for a name that is read far more often than it is followed — a
+row's name, a source in a cell, a crumb, a group under a role. It was written as two inks:
+`text-ink-body hover:text-ink-highlight`. So it painted twice, and neither paint was the text
+around it.
+
+- **`secondary` is `text-inherit`.** The link takes the colour of the line it stands in — body,
+  secondary, a heading's ink, the ink of a status — and says that it is a link with the rule
+  alone: nothing at rest, the underline on hover (`no-underline hover:underline`), or always,
+  in its own ink, with `inline` (§199).
+- **One link type now serves a highlighted line and an ordinary one.** Naming an ink cannot: a
+  link put in a line of `--ink-secondary` was `--ink-body`, a link put in a heading was
+  `--ink-body` too. That is the reason for the change, and it is a capability rather than a
+  repaint (owner's call, 2026-11-30: «ідея в тому, щоб цей тип лінка можна було використати і
+  там, де текст хайлайтний, і там, де він будь-який інший»).
+- **The disabled treatment is untouched.** `aria-disabled:text-ink-inactive` is a variant utility
+  and still outranks the inherited colour, so a refused link is grey as in every other variant.
+- **`primary`, `white` and `inline` are untouched.** `primary` is the brand ink by design — the
+  link inside prose that has to be found; `white` sits on a solid fill and has nowhere to inherit
+  from.
+
+**Why the hover colour was the louder half of the fault.** `--ink-highlight` is the brand hue in
+every palette (`#3870B8` in LinkAI's Blue), so the hover did not emphasise the link, it
+reclassified it: a column of plain-looking names turned blue one by one as the pointer crossed
+them, and the same name read as two different things a second apart. The underline already says
+everything a hover has to say here.
+
+**Measured** (LinkAI, Blue palette, the privilege matrix of the User management section, the
+`Source` column — a cell of group names inside a sentence set in `--ink-secondary`):
+
+| | Surrounding text | Link at rest | Link on hover |
+|---|---|---|---|
+| Before | `rgb(90, 106, 128)` | `rgb(51, 65, 85)` | `rgb(56, 112, 184)` + underline |
+| After | `rgb(90, 106, 128)` | `rgb(90, 106, 128)` | `rgb(90, 106, 128)` + underline |
+
+One line, three colours, became one line, one colour. The rule is 1px at a 25% offset in both
+states, as before.
+
+**Where it shows.** Every `ObjectLink` and `UsersLink` in LinkAI — the first column of each list,
+the `Source` and `Through` cells, the breadcrumb trail, the lines of a role window — and anything
+in Insightis on the same variant. A caller that wants a fixed ink passes one: `className` wins
+over the variant through `cn`.
+
+**A story for it.** `SecondaryInherits` puts the same link in four surroundings and shows it as
+four colours, with `primary` beside it as one colour in all four.
+
+**patch.**
+## 206. `LinkButton` — `tooltip`, and a refused link that can say why
+
+`src/components/LinkButton/index.tsx`
+
+```ts
+tooltip?: ReactNode | true   // true shows the aria-label
+tooltipSide?: TooltipSide    // default 'top'
+```
+
+`LinkButton` was the one control in the library that did not go through
+`disabledProps(disabled, hasTooltip)` (`src/components/Tooltip/ControlTooltip.tsx`). It had no
+`tooltip` prop at all and hardcoded the native `disabled` on the `<button>` it renders without
+`href`. `Button`, `IconButton` and `Switch` all use that helper, and its reason is written into
+its own JSDoc: a natively disabled button takes no hover and no focus, so its tooltip would never
+open.
+
+- **The prop is `Button`'s, spelled the same** — `resolveTooltip(tooltip, props['aria-label'])`,
+  the element built into a variable, the whole thing returned inside `ControlTooltip`. Nothing new
+  was invented for this: a reader who knows one control knows the other.
+- **Only the `<button>` branch takes `disabledProps`**, spread last so it can replace `onClick`.
+  With no tooltip it returns `{ disabled: true }` and nothing moves. With one it returns
+  `aria-disabled`, `data-disabled` and a swallowed click, so Tab reaches the control and the
+  reason opens.
+- **The `<a>` and `asChild` branches are untouched.** `disabled` is not an attribute an anchor
+  has, and both already carried the soft-disabled shape — `aria-disabled` plus a cancelled click —
+  so a tooltip opens on them as they were.
+- **`aria-disabled` stays on all three branches**, set as before rather than left to the helper.
+  `disabledProps` returns it only in the tooltip case, and `linkButtonVariants` paints the refused
+  state through `aria-disabled:` utilities, so taking it out would have lost the
+  `--ink-inactive` ink on every plain disabled link.
+
+**Nothing in the repository was broken when this was written.** No `LinkButton` is wrapped in a
+`Tooltip` today, and the only call site passing `disabled` is `ListSelectionBar`'s select-all
+(§204), which has no tooltip and keeps the native attribute. This closes the gap before it is
+stood on: owner's call, 2026-12-07, "колись може бути задізейблена і треба буде тултіп".
+
+**Checked against the industry, not only against the repository.** The rule the sources give is
+the same one the helper encodes — the native attribute by default, `aria-disabled` when the
+control must stay focusable or show a tooltip ([PatternFly](https://patternfly.org/components/button/accessibility),
+[James Scholes on the W3C ARIA Practices list](https://lists.w3.org/Archives/Public/public-aria-practices/2023Jul/0006.html),
+[MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-disabled)).
+The APG itself is mid-revision on whether disabled controls should be focusable at all
+([issue 2318, October 2025](https://www.w3.org/2025/10/28-aria-apg-minutes.html)), so there is no
+settled outside answer that would overrule the library's; this change does not pick a side in
+that, it only stops one control from answering differently from its three siblings.
+
+**Five tests and a `WithTooltip` story** hold both halves: soft-disabled with a tooltip
+(`aria-disabled`, no native attribute, `data-disabled`, focusable, click blocked), natively
+disabled without one, and a disabled `<a>` unchanged.
+
+**minor** (`.changeset/link-button-tooltip.md`).
+
 
 ---
 
@@ -1252,6 +1810,56 @@ its body is `px-5`: it now passes `mx-0` (it passed `mr-0`, which with the new
 20px on both sides.
 
 **patch** (`.changeset/modal.md`).
+## 198. `ModalBody` and `ScrollShadow` — a body that scrolls cut its last field in mid-air
+
+`src/components/Modal/ModalBody.tsx`, `src/hooks/use-trailing-gap/index.ts` (new),
+`src/hooks/use-scroll-shadow/index.ts`, `get-mask-image.ts`
+
+Insightis's "Create metric" is 588px tall; the cap is 80dvh (§71), so on any window under ~735px
+its body scrolls — 12px at 720. Scrolling was never the problem. What it looked like was: the last
+field, the Data Source picker, ended with no bottom border, dissolving into an empty band, and the
+footer's divider ran 16px below that band. The dialog read as cut off, not as a body that scrolls.
+Two things did it:
+
+- **The body ended a gap above the divider.** `ModalFooter`'s `mt-4` is a margin *outside* the
+  scrolling body, so the scroll edge — where content is cut — sat 16px above the footer's line, in
+  mid-air, with nothing there to pass under.
+- **The fade was 40px whatever was hidden.** `useScrollShadow` knew only *whether* there was more
+  to scroll, so 12px out of sight got the same 40px fade as 400 — over a field that was almost
+  entirely in view.
+
+The owner's call of 2026-11-24: *«Воно може скролитись. Питання в тому, щоб воно не обрізалося, і
+тінь не обрізала попап.»*
+
+**`ModalBody` takes the footer's gap inside.** `useTrailingGap` measures the next element's top
+margin (the footer's `mt-4`), adds it to the body's bottom padding and pulls the body's margin back
+by as much. At rest nothing moves — the content, the divider and the dialog's height are where they
+were, in every dialog. But the scroll edge is the divider now: what scrolls passes under the
+footer's line. And a body that overflows by less than the gap shows all of its content — at 720
+the picker sits whole, 4px above the line, only part of the padding out of sight.
+
+Measured rather than a class (`-mb-4 pb-4`), because callers change both sides:
+`ConfirmationDialog`'s footer is `mt-0` (nothing to move, so nothing set), its body `pb-5`; Insightis's
+account modal gives its body `p-5` and no footer. The move adds to whatever the body's own padding
+is; with no gap, or nothing after the body, no style is set. A caller's own inline bottom padding
+or margin turns it off. The header's `mb-3` stays outside: it has no divider to pass under.
+
+**The fade is what is hidden.** Per end: the scroll left that way less the area's own padding on
+that end — padding under the fold is empty space and earns no fade — capped at `size`. So the fade
+grows in from nothing as content passes under the edge instead of popping in at full length after
+one pixel, and it never dims content that is in view. `getMaskImage` takes a length per end
+alongside the old `true`/`false`. The area's own `style` and `class` are watched as well: a padding
+change need not resize the content box (the move above leaves it as it was), so the
+`ResizeObserver` would not have seen it.
+
+`onVisibilityChange` still fires only when an end starts or stops fading, not on every length.
+
+**Both products.** Every `ModalBody` followed by a `ModalFooter` now scrolls under its divider;
+every `ScrollShadow` (`ActivityTray`, `FilterChips`, lists) fades by what is hidden — the same at
+rest and at full length, gentler at the ends. No API removed.
+
+**patch.**
+
 
 ---
 
@@ -1755,6 +2363,106 @@ The row layout takes `menu` (`DropdownMenuItem`s) and `menuLabel` (default
 so a row with a menu stays 44px. The card layout puts one in `rightSlot`.
 `aria-selected` means something to assistive tech only under a list or grid
 role, which the caller gives. **minor** (`.changeset/list-row-actions.md`).
+## 190. `SelectableListCard` — the checkbox of a row whose content is two lines
+
+`src/components/SelectableListCard/index.tsx`
+
+From — LinkAI, both lists' cards below `md` (DBM-25175).
+
+In `layout="row"` the checkbox span is a flex child of the `Card`, and the
+card's own `align-items` decides where it lands. On a one-line row that is
+the title's line and it is right. On a card of two or three lines it is the
+middle of the whole card — measured on the connections card at 390px, the
+checkbox's centre sat **16px below** the switch's and the name's. Passing
+`items-start` to move it up overshoots the other way: the checkbox is 18px
+and the title's line is 20px, so it then sat **3px above** them.
+
+A caller cannot reach that span, so the slot carries the line itself:
+`h-5 self-start`, and its own `items-center` lands the checkbox on the title
+whatever the caller aligns the card to. The bridge LinkAI held meanwhile
+(`_shared/pages.css`, `.lk-card`) goes with this bundle.
+
+Which line the checkbox belongs to is the caller’s to say, though: not
+every multi-line row reads as a title over a description, and one that
+reads as a single block wants its checkbox in the middle. `checkboxAlign`
+carries the two — `first-line`, the default and the measurement above, and
+`center`.
+
+- **The `menu` slot still centres against the whole card** (`-my-0.5
+  ms-auto`), so a multi-line row that wants its ⋮ level with the title still
+  has to draw its own — LinkAI does, which is a component being worked
+  around rather than used. Not fixed here; it is the same defect one slot
+  along.
+- **The 18px checkbox** is itself off the 4px step, and it is what makes
+  "align to the top" land 1px out even where the card is one line.
+
+
+---
+
+# `Separator`
+
+## 170. `Separator` — a border, not a filled pixel
+
+`src/components/Separator/index.tsx`
+
+The line was a 1px box filled with the colour (`h-px bg-stroke`). A browser snaps a border to whole
+device pixels and leaves a fill where the layout puts it: at 125% display scaling — common on Windows
+laptops — the fill is 1.25 device pixels, and wherever the content above lands it on a fraction it is
+smeared over two rows and reads twice as thick as the card's own 1px border beside it (2026-11-03). What
+put it on a fraction is §171 — the Tabs strip and `CardHeader`'s 6px; this makes the line crisp wherever
+it lands.
+
+The line is now a border on a box of no size: `h-0 w-full border-t` horizontal, `h-full w-0 border-s`
+vertical, the variants' colours as `border-*`. Same 1px, same colours, crisp at every scale and position.
+A caller that repainted it with a `bg-*` class has nothing to paint now — none in this package.
+
+- `Separator`
+  - horizontal: `h-px bg-stroke` → `h-0 border-t border-stroke`
+  - vertical: `w-px` → `w-0 border-s`
+  - `primary` / `secondary`: `bg-brand-*` → `border-brand-*`
+
+**patch** (`.changeset/separator-border.md`).
+
+
+---
+
+# `Sheet`
+
+## 156. `Sheet` — the edge in the system's line
+
+`src/components/Sheet/index.tsx`
+
+The sides draw an edge — `border-r` on the left sheet, `border-t` / `border-b` on the bottom and
+top ones — with no colour, so it took Tailwind's default (`#E5E7EB`): a white stripe down a dark
+sheet. The sidebar's phone drawer is a left `Sheet`, so it was the first place anyone saw it. The
+base now names `border-stroke`, the line every other edge in the system uses.
+
+**patch** (`.changeset/sheet.md`).
+## 178. `SheetBody` — the scrollbar against the sheet's edge, the content inset alike
+
+`src/components/Sheet/index.tsx`, `src/hooks/use-gutter-inset`, `src/components/Modal/ModalBody.tsx`
+
+**From** Insightis (details panels, designer 2026-11-09, after §176: the same in the panels). **Used
+in** every sheet whose middle scrolls.
+
+`SheetBody` was a bare `overflow-y-auto`: the platform's bar (16px with arrows on Windows), inside
+`SheetContent`'s `p-6`, and the content lost the bar's width on the right only — in the Insightis
+details panel 24px on the left, 34px on the right while it scrolled, 24px when it did not, so the
+content changed width as it began to scroll.
+
+Now it is §176's `ModalBody` for a sheet: `scrollbar-thin`, it spans the sheet's width (`-mx-6
+px-6`, out over `p-6`), and the gutter and the right padding come from **`useGutterInset`** — the
+gutter reserved, the right padding the measured left padding less the bar. The bar sits against the
+sheet's edge; the content is inset alike on both sides, with a bar or without one. A sheet with no
+padding of its own (`p-0`) passes `mx-0`. `ModalBody` now takes the same hook instead of its own copy.
+
+Tests: `use-gutter-inset.test.tsx` (the padding arithmetic: 16 and 20px, a 0px overlay bar, never
+below zero), `modal-body.test.tsx` (each body reaches over its surface's padding only by default,
+`mx-0` replaces it), and `ConfirmationDialog` keeps `mx-0` — it fails on the `mr-0` that §176 first
+left beside the new `-mx-4`.
+
+**patch** (`.changeset/sheet.md`).
+
 
 ---
 
@@ -2111,6 +2819,42 @@ The layer fades in and the ring breathes every 2.2s; all of it stops under
 `prefers-reduced-motion`.
 
 **Both products.** New component, no call sites in the package.
+
+---
+
+# `StatusMark`
+
+## 188. New — `StatusMark` · **DRAFT**
+
+`src/components/StatusMark/index.tsx`
+
+The glyph that says a state and nothing else: the triangle for a warning, the
+cross in a circle for an error, the tick for success, the ⓘ for a note.
+
+- Decoration, always — `aria-hidden`, no focus, no words of its own. The words
+  beside it carry the meaning: a status line's mark, the mark on a row.
+- `variant` — `neutral` (the note and the description) · `warning` · `error`.
+  `Alert`'s glyph tones, so a state reads the same in a banner and beside a
+  name.
+- `size` — `sm` 14px beside a 14px name, `md` 16px beside a 16px title.
+- `interactive` — inside a control that can be hovered or focused, which
+  today is `IconHint`'s button (`group/icon-hint`). Only the neutral note has
+  a step to take: a state's colour **is** the state, and brightening it would
+  read as the state changing.
+
+It was the `tooltip`-less half of `IconHint` (§152), where one prop swapped the
+whole render — a focusable `role="img"` with it, an `aria-hidden` span without.
+Two renders and two accessibility contracts behind one prop is the thing
+`COMPONENT-RULES.md` › "One component, one job" names, and `IconHint` now
+renders this inside its button rather than repainting the glyph itself.
+
+- **From** — the review of the Connections work on a phone (2026-11-19).
+- **Used in** — LinkAI: `RowMark`, `StatusLine` (the two call sites that
+  passed no `tooltip`). Insightis: no call sites.
+
+**minor**, in `IconHint`'s own entry (`.changeset/hint-and-clamp.md`): the
+component has never been in a release, so the split is part of how it arrives.
+
 
 ---
 
@@ -2543,6 +3287,37 @@ so it inherits, and the row is the thing being described.
 
 ---
 
+## 195. `TableActionsCell` — a refused action lights up under the pointer
+
+`src/components/Table/TableActionsCell.tsx`
+
+The cell lifts an action’s hover one rung so it clears the fill the hovered row is already
+painting (§ the comment above the rule). The lift is written as two `group-hover/row` selectors on
+the cell, and neither of them excludes a control that cannot be pressed — so a **disabled** Remove
+in a row takes the destructive press fill the moment the pointer crosses it:
+
+```diff
+- 'group-hover/row:[&>[data-variant=tertiary]:hover]:bg-state-pressed',
+- 'group-hover/row:[&>[data-variant=destructiveTertiary]:hover]:bg-destructiveTertiary-bg-press',
++ 'group-hover/row:[&>[data-variant=tertiary]:not(:disabled):not([aria-disabled=true]):hover]:bg-state-pressed',
++ 'group-hover/row:[&>[data-variant=destructiveTertiary]:not(:disabled):not([aria-disabled=true]):hover]:bg-destructiveTertiary-bg-press',
+```
+
+The button’s own recipe already clears its hover when disabled (`disabled:hover:bg-transparent`,
+and the same for `aria-disabled`). This rule sits OUTSIDE that recipe, on the cell, so it paints
+over it — which is why the fault survives however carefully the button is written. Both forms of
+the state are excluded, since a Button rendered `asChild` carries `aria-disabled` rather than the
+attribute.
+
+Found in LinkAI, on a list where Remove stays in the row and is refused for rows that cannot be
+removed — the Internal authentication source, a built-in role. A greyed control that answers the
+pointer with the press fill of a destructive act is the one hover in the system that says the
+opposite of what is true.
+
+**Both products.** Every table with row actions.
+
+**patch.**
+
 ## 218. `Table` — the frame counts its own columns, so a row can span them
 
 `src/components/Table/index.tsx`, `TableContext.ts`, `TableCell.tsx`
@@ -2683,6 +3458,43 @@ reader the full text, which a hover tooltip cannot give on a touch screen
 rarely three; the body scrolls, so the height is not the title's to save.
 
 **patch** (`.changeset/modal.md`).
+## 189. `Tooltip` — a long press where there is no hover · **DRAFT**
+
+`src/components/Tooltip/TooltipTrigger.tsx`, `TooltipRoot.tsx`, `context.ts`
+
+Radix's trigger ignores a `touch` pointer in its own `onPointerMove` by
+design, so every tooltip in this kit was silent on a phone — all fourteen
+components that carry one. A LONG PRESS opens it; the tap is left alone.
+
+- **Why a press and not a tap.** The tap already belongs to the trigger: a
+  `Badge` that opens its log, a `Button` that runs its action, a row's ⋮ that
+  opens its menu. Opening on tap would race every one of them — which is why
+  a per-component fix could never reach the control tooltips on `Button`,
+  `IconButton` and `Switch`. A long press collides with nothing.
+- **The delays are MUI's** — 700ms to open (`enterTouchDelay`), 1500ms after
+  the finger lifts before it closes (`leaveTouchDelay`). Angular Material's
+  `matTooltip` settled on the same gesture (`touchGestures`,
+  `touchLongPressShowDelay`). We follow them rather than invent.
+- **`touchGestures`** — `auto` (default) or `off`, for a trigger whose own
+  long press means something: a text selection, a drag. Angular Material's
+  axis and its name.
+- **It lives in the primitive**, as it does in both of those systems, so a
+  consumer never writes a rule about the pointer. `Tooltip` keeps the open
+  state and shares it through `TooltipContext` (`null` under a bare Radix
+  root); a consumer's own `open` / `onOpenChange` still win.
+
+Known limit, MUI's too: on iOS a long press over text can still start a
+selection. The native context menu is suppressed once our press has fired.
+Discoverability is the trade — a press is quieter than a tap, and both of
+those systems accept that.
+
+- **From** — the review of the Connections work on a phone (2026-11-19).
+- **Used in** — every tooltip in the kit: Badge, CodeBlock, DropdownMenu,
+  IconHint, ListSelectionBar, MetaRow, Modal, PinToggle, RowMenuButton,
+  SearchInput, Sidebar, StepProgress, StepSlider, TruncatedTitleTooltip.
+
+**minor** (`.changeset/tooltip.md`).
+
 
 ---
 
@@ -2772,6 +3584,25 @@ added evenly above and below. Thickness `max(1px, 0.075em)` — 1px at 14, 2px
 at 30, about what the browser drew.
 
 Tied to DM Sans: another face would need its own offset.
+## 193. `Typography` — `h3` has no size below `md`
+
+`src/components/Typography/index.tsx`
+
+A typo in `upstream`, found by the audit of 2026-11-20 and already fixed here:
+
+```diff
+- h3: 'texl-xl scroll-m-20 font-medium md:text-2xl',
++ h3: 'scroll-m-20 font-medium text-xl md:text-2xl',
+```
+
+`texl-xl` compiles to nothing, so below `md` an `h3` falls back to the inherited size — on their
+Storybook it renders at the body's 14px while `h2` and `h4` step correctly. It is the failure
+`pnpm lint:tokens` is blind to, since the class names no token family.
+
+One character, and the smallest thing we have to hand over.
+
+**patch.**
+
 
 ---
 
@@ -3037,6 +3868,74 @@ and `Switch` does since MR !26 — its track and its `tertiary` row both key on
 `data-disabled` there (`e88067c`).
 Raised by the workspaces prototype: a Permissions row out of the data model
 scope, whose Allow / Deny is switched off.
+## 155. `pressed:` — an open disclosure is not a held press
+
+`src/tailwind-preset.ts` · `Tree`, `SidebarMenuButton`
+
+The `pressed:` variant matched `:active` and every `aria-expanded="true"`. The second half is for
+a trigger held open while the popup it opens is open — a menu, a popover, a dialog, a select — and
+there it is right: the button that opened the menu stays down until the menu goes. But a
+disclosure carries `aria-expanded` too — an open section, a tree branch, "Show less" — and every
+one built on `Button` / `IconButton` sat pressed for as long as it was open: a column of pressed
+−'s down an opened tree; `AlertStack`'s "Show less"; an expandable `ChoiceCard` once chosen, whose
+pressed fill out-ranked the chosen wash. `SidebarMenuButton` had already stepped round it with
+`active:` for the same reason.
+
+What trees and disclosures do (WAI-ARIA APG *Tree View* and *Disclosure*, Carbon *Tree view*):
+the glyph says the state — +/−, a caret turned right or down; pressed is only the moment of the
+press. So the variant now holds a button pressed only while it is a popup trigger:
+
+| | matches |
+|---|---|
+| the press | `&:active` |
+| a menu, popover or dialog trigger, open | `&[aria-expanded="true"][aria-haspopup]:not([aria-haspopup="false"])` (+ `:hover`) |
+| a select, open | `&[aria-expanded="true"][role="combobox"]` (+ `:hover`) |
+
+Radix stamps `aria-haspopup` on `DropdownMenu`, `Popover` and `Dialog` triggers and
+`role="combobox"` on `Select`'s, so every trigger that showed pressed while open still does.
+
+- `Tree` — the toggle keeps `aria-expanded` (it is a disclosure), and no longer looks pressed.
+- `SidebarMenuButton` — keeps `active:`; its note no longer blames the variant.
+
+**patch** (`.changeset/pressed-popup-only.md`).
+## 186. A field's label — one owner, so the three fields step together
+
+`src/components/InputGroup/FieldLabel.tsx` **new**, `src/components/InputGroup/index.tsx`,
+`src/components/TextArea/index.tsx`, `src/components/Autocomplete/index.tsx`
+
+- **`FieldLabel`** (internal) — the label above a field: the size rung, the asterisk and the
+  `<label>` itself, in one place. `InputGroup`, `TextArea` and `Autocomplete` render it.
+- **`RequiredMark`** — the asterisk itself is the developers' own component (2026-11-16, their
+  `design/text-area`), taken here and rendered by `FieldLabel`: one red ` *`, `aria-hidden`,
+  at the label's own size. They wrote it because `InputGroup` and `TextArea` spelled the span
+  out twice; here the one owner of the label is the one caller.
+- **`Autocomplete`** — new `required`, as `InputGroup`'s: the asterisk on the label and
+  `aria-required` on the input, off unless a form asks for it.
+
+**Three components drew this label and each drew it differently.** `InputGroup`'s stepped with
+the field — 12 at `xs` and `sm`, 14 from `md` — while `TextArea` and `Autocomplete` hardcoded
+14 and both accept the same five sizes. So an `Autocomplete` beside an `Input` at `sm` carried a
+label two pixels larger than its neighbour's, in the same form, on the same row. The ladder was
+never the question: `label12` and `label14` are both on the type scale. The question was that the
+label was written three times, and only one copy knew about the ladder.
+
+The rung is unchanged — it is the package's own (`f69ebc9`), and it stops at 14 while the field's
+text goes on to 16 at `lg` and `xl` (2026-11-17: leave it there). `required` was missing from
+`Autocomplete` outright: §175 added the asterisk to `InputGroup` and `TextArea` has it, so the
+one field that cannot be marked was the one a form reaches for when the value comes from a list.
+`InputGroupInput` already reads `required` off the context, so `Autocomplete` passing it to the
+`InputGroup` it wraps is the whole of the `aria-required` half.
+
+**No visual change where the products stand**: every `TextArea` in LinkAI and Insightis is `md`,
+the one `Autocomplete` (Insightis, the metric dialog) is `lg`, and both rungs are 14 either way.
+`xs` and `sm` are where the labels now agree, and nothing uses them today.
+
+**Still different, not changed here**: `TextArea` puts native `required` on its `<textarea>`,
+which `InputGroup` deliberately does not (§175 — the browser's own validation bubble stays out of
+a form that validates itself). Behaviour, not type; left for its own decision.
+
+**minor** (`.changeset/field-label-one-owner.md`).
+
 
 ---
 
@@ -3132,7 +4031,6 @@ caller's.
 # `IconButton`, `Button`, `Switch` tooltip
 
 # `IconHint`
-
 ## 152. New — `IconHint` · **DRAFT**
 
 `src/components/IconHint/index.tsx`
@@ -3677,889 +4575,20 @@ package source side by side.
 
 ---
 
-## 155. `pressed:` — an open disclosure is not a held press
-
-`src/tailwind-preset.ts` · `Tree`, `SidebarMenuButton`
-
-The `pressed:` variant matched `:active` and every `aria-expanded="true"`. The second half is for
-a trigger held open while the popup it opens is open — a menu, a popover, a dialog, a select — and
-there it is right: the button that opened the menu stays down until the menu goes. But a
-disclosure carries `aria-expanded` too — an open section, a tree branch, "Show less" — and every
-one built on `Button` / `IconButton` sat pressed for as long as it was open: a column of pressed
-−'s down an opened tree; `AlertStack`'s "Show less"; an expandable `ChoiceCard` once chosen, whose
-pressed fill out-ranked the chosen wash. `SidebarMenuButton` had already stepped round it with
-`active:` for the same reason.
-
-What trees and disclosures do (WAI-ARIA APG *Tree View* and *Disclosure*, Carbon *Tree view*):
-the glyph says the state — +/−, a caret turned right or down; pressed is only the moment of the
-press. So the variant now holds a button pressed only while it is a popup trigger:
-
-| | matches |
-|---|---|
-| the press | `&:active` |
-| a menu, popover or dialog trigger, open | `&[aria-expanded="true"][aria-haspopup]:not([aria-haspopup="false"])` (+ `:hover`) |
-| a select, open | `&[aria-expanded="true"][role="combobox"]` (+ `:hover`) |
-
-Radix stamps `aria-haspopup` on `DropdownMenu`, `Popover` and `Dialog` triggers and
-`role="combobox"` on `Select`'s, so every trigger that showed pressed while open still does.
-
-- `Tree` — the toggle keeps `aria-expanded` (it is a disclosure), and no longer looks pressed.
-- `SidebarMenuButton` — keeps `active:`; its note no longer blames the variant.
-
-**patch** (`.changeset/pressed-popup-only.md`).
-
 ---
 
-## 186. A field's label — one owner, so the three fields step together
-
-`src/components/InputGroup/FieldLabel.tsx` **new**, `src/components/InputGroup/index.tsx`,
-`src/components/TextArea/index.tsx`, `src/components/Autocomplete/index.tsx`
-
-- **`FieldLabel`** (internal) — the label above a field: the size rung, the asterisk and the
-  `<label>` itself, in one place. `InputGroup`, `TextArea` and `Autocomplete` render it.
-- **`RequiredMark`** — the asterisk itself is the developers' own component (2026-11-16, their
-  `design/text-area`), taken here and rendered by `FieldLabel`: one red ` *`, `aria-hidden`,
-  at the label's own size. They wrote it because `InputGroup` and `TextArea` spelled the span
-  out twice; here the one owner of the label is the one caller.
-- **`Autocomplete`** — new `required`, as `InputGroup`'s: the asterisk on the label and
-  `aria-required` on the input, off unless a form asks for it.
-
-**Three components drew this label and each drew it differently.** `InputGroup`'s stepped with
-the field — 12 at `xs` and `sm`, 14 from `md` — while `TextArea` and `Autocomplete` hardcoded
-14 and both accept the same five sizes. So an `Autocomplete` beside an `Input` at `sm` carried a
-label two pixels larger than its neighbour's, in the same form, on the same row. The ladder was
-never the question: `label12` and `label14` are both on the type scale. The question was that the
-label was written three times, and only one copy knew about the ladder.
-
-The rung is unchanged — it is the package's own (`f69ebc9`), and it stops at 14 while the field's
-text goes on to 16 at `lg` and `xl` (2026-11-17: leave it there). `required` was missing from
-`Autocomplete` outright: §175 added the asterisk to `InputGroup` and `TextArea` has it, so the
-one field that cannot be marked was the one a form reaches for when the value comes from a list.
-`InputGroupInput` already reads `required` off the context, so `Autocomplete` passing it to the
-`InputGroup` it wraps is the whole of the `aria-required` half.
-
-**No visual change where the products stand**: every `TextArea` in LinkAI and Insightis is `md`,
-the one `Autocomplete` (Insightis, the metric dialog) is `lg`, and both rungs are 14 either way.
-`xs` and `sm` are where the labels now agree, and nothing uses them today.
-
-**Still different, not changed here**: `TextArea` puts native `required` on its `<textarea>`,
-which `InputGroup` deliberately does not (§175 — the browser's own validation bubble stays out of
-a form that validates itself). Behaviour, not type; left for its own decision.
-
-**minor** (`.changeset/field-label-one-owner.md`).
-
 ---
-
-## 156. `Sheet` — the edge in the system's line
-
-`src/components/Sheet/index.tsx`
-
-The sides draw an edge — `border-r` on the left sheet, `border-t` / `border-b` on the bottom and
-top ones — with no colour, so it took Tailwind's default (`#E5E7EB`): a white stripe down a dark
-sheet. The sidebar's phone drawer is a left `Sheet`, so it was the first place anyone saw it. The
-base now names `border-stroke`, the line every other edge in the system uses.
-
-**patch** (`.changeset/sheet.md`).
-
----
-
-## 178. `SheetBody` — the scrollbar against the sheet's edge, the content inset alike
-
-`src/components/Sheet/index.tsx`, `src/hooks/use-gutter-inset`, `src/components/Modal/ModalBody.tsx`
-
-**From** Insightis (details panels, designer 2026-11-09, after §176: the same in the panels). **Used
-in** every sheet whose middle scrolls.
-
-`SheetBody` was a bare `overflow-y-auto`: the platform's bar (16px with arrows on Windows), inside
-`SheetContent`'s `p-6`, and the content lost the bar's width on the right only — in the Insightis
-details panel 24px on the left, 34px on the right while it scrolled, 24px when it did not, so the
-content changed width as it began to scroll.
-
-Now it is §176's `ModalBody` for a sheet: `scrollbar-thin`, it spans the sheet's width (`-mx-6
-px-6`, out over `p-6`), and the gutter and the right padding come from **`useGutterInset`** — the
-gutter reserved, the right padding the measured left padding less the bar. The bar sits against the
-sheet's edge; the content is inset alike on both sides, with a bar or without one. A sheet with no
-padding of its own (`p-0`) passes `mx-0`. `ModalBody` now takes the same hook instead of its own copy.
-
-Tests: `use-gutter-inset.test.tsx` (the padding arithmetic: 16 and 20px, a 0px overlay bar, never
-below zero), `modal-body.test.tsx` (each body reaches over its surface's padding only by default,
-`mx-0` replaces it), and `ConfirmationDialog` keeps `mx-0` — it fails on the `mr-0` that §176 first
-left beside the new `-mx-4`.
-
-**patch** (`.changeset/sheet.md`).
-
----
-
-## 157. `ConfirmationDialog` — `description` takes inline marks
-
-`src/components/ConfirmationDialog/index.tsx`
-
-`description` was typed `string`. A confirmation names what it acts on, and products bold that name —
-"Remove **Finance warehouse** from **Data Analyze**?" — so every product that had a question like that
-built the dialog again from `Modal` parts rather than lose the bold (the LinkAI prototype had
-twelve such copies). It renders inside a `<p>` already; the type is now `ReactNode` — inline content,
-one paragraph. A second block still goes in `bodySlot`.
-
-**patch** (`.changeset/confirmation-description-node.md`).
-
----
-
-## 170. `Separator` — a border, not a filled pixel
-
-`src/components/Separator/index.tsx`
-
-The line was a 1px box filled with the colour (`h-px bg-stroke`). A browser snaps a border to whole
-device pixels and leaves a fill where the layout puts it: at 125% display scaling — common on Windows
-laptops — the fill is 1.25 device pixels, and wherever the content above lands it on a fraction it is
-smeared over two rows and reads twice as thick as the card's own 1px border beside it (2026-11-03). What
-put it on a fraction is §171 — the Tabs strip and `CardHeader`'s 6px; this makes the line crisp wherever
-it lands.
-
-The line is now a border on a box of no size: `h-0 w-full border-t` horizontal, `h-full w-0 border-s`
-vertical, the variants' colours as `border-*`. Same 1px, same colours, crisp at every scale and position.
-A caller that repainted it with a `bg-*` class has nothing to paint now — none in this package.
-
-- `Separator`
-  - horizontal: `h-px bg-stroke` → `h-0 border-t border-stroke`
-  - vertical: `w-px` → `w-0 border-s`
-  - `primary` / `secondary`: `bg-brand-*` → `border-brand-*`
-
-**patch** (`.changeset/separator-border.md`).
-
----
-
-## 171. Off the device-pixel grid at 125% — `Tabs`, `CardHeader`
-
-`src/components/Tabs/TabsList.tsx` · `TabsTrigger.tsx` · `src/components/Card/CardHeader.tsx`
-
-At 125% display scaling one CSS pixel is 1.25 device pixels; only multiples of 4px land on whole device
-pixels (4px = 5). Two parts put everything under them on a fraction — on a workspace's Overview the
-separator under the card head stood at 393.25 device pixels (2026-11-03):
-
-- `Tabs`
-  - the list's bottom line was its own `border-b`, which the browser renders 0.8px there, while the
-    triggers stepped down onto it by a full 1px (`-mb-px`): the strip came out 39.8px, not 40 — a
-    quarter device pixel off for the whole page below it;
-  - the line is now a border on the list's `::before` — no height, out of the layout, painted before the
-    triggers so the active underline lies over it; the triggers lose `-mb-px`, the underline sits on
-    their own bottom edge (`after:bottom-0`). The strip is 40px; the look is unchanged.
-- `CardHeader`
-  - title to description was 6px (`space-y-1.5`) — off the 4px step, 7.5 device pixels: half a pixel
-    for everything under the head;
-  - now 4px (`space-y-1`), in the plain head and in the text column beside `actions`. Products' card
-    heads tighten by 2px.
-
-**patch** (`.changeset/device-pixel-grid.md`).
-
-## 188. New — `StatusMark` · **DRAFT**
-
-`src/components/StatusMark/index.tsx`
-
-The glyph that says a state and nothing else: the triangle for a warning, the
-cross in a circle for an error, the tick for success, the ⓘ for a note.
-
-- Decoration, always — `aria-hidden`, no focus, no words of its own. The words
-  beside it carry the meaning: a status line's mark, the mark on a row.
-- `variant` — `neutral` (the note and the description) · `warning` · `error`.
-  `Alert`'s glyph tones, so a state reads the same in a banner and beside a
-  name.
-- `size` — `sm` 14px beside a 14px name, `md` 16px beside a 16px title.
-- `interactive` — inside a control that can be hovered or focused, which
-  today is `IconHint`'s button (`group/icon-hint`). Only the neutral note has
-  a step to take: a state's colour **is** the state, and brightening it would
-  read as the state changing.
-
-It was the `tooltip`-less half of `IconHint` (§152), where one prop swapped the
-whole render — a focusable `role="img"` with it, an `aria-hidden` span without.
-Two renders and two accessibility contracts behind one prop is the thing
-`COMPONENT-RULES.md` › "One component, one job" names, and `IconHint` now
-renders this inside its button rather than repainting the glyph itself.
-
-- **From** — the review of the Connections work on a phone (2026-11-19).
-- **Used in** — LinkAI: `RowMark`, `StatusLine` (the two call sites that
-  passed no `tooltip`). Insightis: no call sites.
-
-**minor**, in `IconHint`'s own entry (`.changeset/hint-and-clamp.md`): the
-component has never been in a release, so the split is part of how it arrives.
-
----
-
-## 189. `Tooltip` — a long press where there is no hover · **DRAFT**
-
-`src/components/Tooltip/TooltipTrigger.tsx`, `TooltipRoot.tsx`, `context.ts`
-
-Radix's trigger ignores a `touch` pointer in its own `onPointerMove` by
-design, so every tooltip in this kit was silent on a phone — all fourteen
-components that carry one. A LONG PRESS opens it; the tap is left alone.
-
-- **Why a press and not a tap.** The tap already belongs to the trigger: a
-  `Badge` that opens its log, a `Button` that runs its action, a row's ⋮ that
-  opens its menu. Opening on tap would race every one of them — which is why
-  a per-component fix could never reach the control tooltips on `Button`,
-  `IconButton` and `Switch`. A long press collides with nothing.
-- **The delays are MUI's** — 700ms to open (`enterTouchDelay`), 1500ms after
-  the finger lifts before it closes (`leaveTouchDelay`). Angular Material's
-  `matTooltip` settled on the same gesture (`touchGestures`,
-  `touchLongPressShowDelay`). We follow them rather than invent.
-- **`touchGestures`** — `auto` (default) or `off`, for a trigger whose own
-  long press means something: a text selection, a drag. Angular Material's
-  axis and its name.
-- **It lives in the primitive**, as it does in both of those systems, so a
-  consumer never writes a rule about the pointer. `Tooltip` keeps the open
-  state and shares it through `TooltipContext` (`null` under a bare Radix
-  root); a consumer's own `open` / `onOpenChange` still win.
-
-Known limit, MUI's too: on iOS a long press over text can still start a
-selection. The native context menu is suppressed once our press has fired.
-Discoverability is the trade — a press is quieter than a tap, and both of
-those systems accept that.
-
-- **From** — the review of the Connections work on a phone (2026-11-19).
-- **Used in** — every tooltip in the kit: Badge, CodeBlock, DropdownMenu,
-  IconHint, ListSelectionBar, MetaRow, Modal, PinToggle, RowMenuButton,
-  SearchInput, Sidebar, StepProgress, StepSlider, TruncatedTitleTooltip.
-
-**minor** (`.changeset/tooltip.md`).
 
 ---
 
 ---
 
-## 190. `SelectableListCard` — the checkbox of a row whose content is two lines
+---
 
-`src/components/SelectableListCard/index.tsx`
+---
 
-From — LinkAI, both lists' cards below `md` (DBM-25175).
+---
 
-In `layout="row"` the checkbox span is a flex child of the `Card`, and the
-card's own `align-items` decides where it lands. On a one-line row that is
-the title's line and it is right. On a card of two or three lines it is the
-middle of the whole card — measured on the connections card at 390px, the
-checkbox's centre sat **16px below** the switch's and the name's. Passing
-`items-start` to move it up overshoots the other way: the checkbox is 18px
-and the title's line is 20px, so it then sat **3px above** them.
+---
 
-A caller cannot reach that span, so the slot carries the line itself:
-`h-5 self-start`, and its own `items-center` lands the checkbox on the title
-whatever the caller aligns the card to. The bridge LinkAI held meanwhile
-(`_shared/pages.css`, `.lk-card`) goes with this bundle.
-
-Which line the checkbox belongs to is the caller’s to say, though: not
-every multi-line row reads as a title over a description, and one that
-reads as a single block wants its checkbox in the middle. `checkboxAlign`
-carries the two — `first-line`, the default and the measurement above, and
-`center`.
-
-- **The `menu` slot still centres against the whole card** (`-my-0.5
-  ms-auto`), so a multi-line row that wants its ⋮ level with the title still
-  has to draw its own — LinkAI does, which is a component being worked
-  around rather than used. Not fixed here; it is the same defect one slot
-  along.
-- **The 18px checkbox** is itself off the 4px step, and it is what makes
-  "align to the top" land 1px out even where the card is one line.
-
-## 191. `File` — the chip is a surface, and an interactive one says so
-
-`src/components/File/index.tsx`
-
-`upstream` has the component; these are the differences the audit of 2026-11-20 found, none of
-which had a number before.
-
-| | `upstream` | here |
-|---|---|---|
-| `default` fill | border only | `border-stroke bg-surface-card` — the kit's 1px `--border` on a `--card` surface |
-| inset | `px-2.5 py-1` | `px-2 py-1` — the kit's 4px / 8px |
-| a chip with `onClick` | no hover, no press | `hover:bg-state-hover`, and `State/Pressed` while held; skipped on error so the red tint is not overpainted |
-| focus | ring on the content area | ring on the whole chip, read through `:has([data-slot=file-action]:focus-visible)` — focus still lands on the content area |
-| the name | `weight="normal"` | `weight="medium"` |
-
-The press follows the content area, which is the row's action: a press on retry or dismiss is not
-a press on the row. The content area is a sibling of those controls rather than their parent — a
-button that contains buttons is unreachable for assistive technology — which is what `data-slot`
-is for here.
-
-`duration-fast` on the `tertiary` variant is held with the rest of the motion decision.
-
-**Taken from them (2026-11-20):** `dismissLabel` (AIINS-2282), the accessible name of the ✕,
-defaulting to `Dismiss`.
-
-**Both products.** Additive; a chip with no `onClick` is unchanged.
-
-**patch.**
-
-## 192. `Badge` — a status that can explain itself, and the opt-out from the hairline
-
-`src/components/Badge/index.tsx`
-
-The hairline itself is in `upstream` since AIINS-2282, identical to ours (§33, retired). Two parts
-of that entry did not go with it.
-
-```ts
-tooltip?: ReactNode
-tooltipSide?: 'top' | 'right' | 'bottom' | 'left'   // default 'top'
-flat?: boolean                                      // default false
-```
-
-- **`tooltip`.** A badge is a status, never a control: it carries no action, and a tooltip is the
-  only behaviour it is allowed to have. Without the prop every page that wanted one wrapped the
-  badge in a `<button>` — which gives it `role="button"`, a press state and a promise of an action
-  it does not keep. Insightis's `DsLastCheck` is that wrapper. Here the trigger stays the badge,
-  made reachable with `tabIndex` and nothing else.
-- **`flat`** puts `border-transparent` back for a chip on a surface it already contrasts with —
-  the opt-out the kit's own `.badge-flat` has.
-
-**Both products.** Additive; every call site keeps the look it has.
-
-**minor.**
-
-## 193. `Typography` — `h3` has no size below `md`
-
-`src/components/Typography/index.tsx`
-
-A typo in `upstream`, found by the audit of 2026-11-20 and already fixed here:
-
-```diff
-- h3: 'texl-xl scroll-m-20 font-medium md:text-2xl',
-+ h3: 'scroll-m-20 font-medium text-xl md:text-2xl',
-```
-
-`texl-xl` compiles to nothing, so below `md` an `h3` falls back to the inherited size — on their
-Storybook it renders at the body's 14px while `h2` and `h4` step correctly. It is the failure
-`pnpm lint:tokens` is blind to, since the class names no token family.
-
-One character, and the smallest thing we have to hand over.
-
-**patch.**
-
-## 194. New — `Foundations`, the token system as pages · **DRAFT**
-
-`src/components/Foundations/` — `index.tsx`, `tokens.ts`, five `*.stories.tsx`, four `*.md`
-
-`upstream` has no documentation of its own token system: a developer reaching for a colour reads
-`globals.css`. These are the pages that answer it — Primitives, Colors, Radius, Shadows, Spacing,
-Motion — and they are generated rather than written: `tokens.ts` reads the live custom properties
-off the document (`declarationsFor(':root')` / `'.dark'`), resolves aliases, groups the ramps and
-converts triplets to hex, so a page cannot fall behind the tokens it documents.
-
-It is reachable as `@devart/ui-react/Foundations` through the package's `./*` wildcard and ships in
-`dist`, so it is public surface, not a local scratch area — `SPEC.md` calling it "docs-only" says
-what it draws, not where it lives.
-
-It goes over **after** the token sections it illustrates (§2, §5, §87, §40, §44, §48, §124, §125,
-§167, §174), and not before it is split: `index.tsx` holds thirteen components in one file, which
-is the first thing their review asks about. The split follows the pages it already has —
-`Colors.tsx`, `Radius.tsx`, `Shadows.tsx`, `Spacing.tsx`, `Motion.tsx`, `Primitives.tsx` over a
-shared `Grid` / `Group`, with `index.tsx` re-exporting.
-
-**Both products.** Documentation; nothing imports it.
-
-**minor.**
-
-## 195. `TableActionsCell` — a refused action lights up under the pointer
-
-`src/components/Table/TableActionsCell.tsx`
-
-The cell lifts an action’s hover one rung so it clears the fill the hovered row is already
-painting (§ the comment above the rule). The lift is written as two `group-hover/row` selectors on
-the cell, and neither of them excludes a control that cannot be pressed — so a **disabled** Remove
-in a row takes the destructive press fill the moment the pointer crosses it:
-
-```diff
-- 'group-hover/row:[&>[data-variant=tertiary]:hover]:bg-state-pressed',
-- 'group-hover/row:[&>[data-variant=destructiveTertiary]:hover]:bg-destructiveTertiary-bg-press',
-+ 'group-hover/row:[&>[data-variant=tertiary]:not(:disabled):not([aria-disabled=true]):hover]:bg-state-pressed',
-+ 'group-hover/row:[&>[data-variant=destructiveTertiary]:not(:disabled):not([aria-disabled=true]):hover]:bg-destructiveTertiary-bg-press',
-```
-
-The button’s own recipe already clears its hover when disabled (`disabled:hover:bg-transparent`,
-and the same for `aria-disabled`). This rule sits OUTSIDE that recipe, on the cell, so it paints
-over it — which is why the fault survives however carefully the button is written. Both forms of
-the state are excluded, since a Button rendered `asChild` carries `aria-disabled` rather than the
-attribute.
-
-Found in LinkAI, on a list where Remove stays in the row and is refused for rows that cannot be
-removed — the Internal authentication source, a built-in role. A greyed control that answers the
-pointer with the press fill of a destructive act is the one hover in the system that says the
-opposite of what is true.
-
-**Both products.** Every table with row actions.
-
-**patch.**
-
-## 196. `InputGroup` — the field with no line under it, and the prop that said nothing
-
-`src/components/InputGroup/index.tsx`, `InputGroupContext.ts`, `InputGroupInput.tsx`,
-`FieldMessage.tsx` (new), `get-field-message.ts` (new), `src/components/TextArea/TextAreaFooter.tsx`
-
-`TextArea` takes `hintText` — "guidance under the field, beside the counter; an error takes its
-place". `InputGroup` took `isInvalid` + `errorText` and had no hint slot at all, so the two field
-components of the same library disagreed about whether a field may explain itself. Every form built
-on `InputGroup` — which is `Select`, `PasswordInput` and `SearchInput` too — had to write the line
-itself, which is what the component doc told it to do: *"pair it with a message in `body12` at
-`textColor="secondary"`"*.
-
-**Where the sibling's slot comes from, for whoever ports this:** `TextArea`'s `hintText` is ours as
-well (§41, typed in §70) and is not in `upstream` either — on `upstream/master` (796efa7, 2026-11-10)
-neither field has a hint. So this is not "bring `InputGroup` up to `TextArea`" in their tree; it is
-both halves at once, and `FieldLabel` and `get-field-message.ts` do not exist there yet.
-
-```diff
-  isInvalid?: boolean;
-  errorText?: string;
-+ /** Guidance under the field; an error takes its place. */
-+ hintText?: ReactNode;
-  label?: ReactNode;
-```
-
-**The failure is that nothing failed.** LinkAI's forms wrote `hint="…"` and `error={…}` on dozens of
-`InputGroup`s and got neither line. `InputGroupProps extends ComponentProps<'div'>` and the
-component spreads the rest onto its box, so an unknown prop is not a type error and not a runtime
-warning — it lands on the `<div>` as an attribute nobody reads. The words were simply absent, and
-that was found by a person reading a finished form and asking where they had gone. A field
-component inherits the DOM's whole prop surface; it therefore cannot reject a wrong name, so the
-only protection is that the right name exists.
-
-Three parts:
-
-- **The line itself.** `getFieldMessage` resolves hint-or-error — the error wins while `isInvalid` —
-  and `FieldMessage` draws it: feedback red at medium weight for an error, secondary ink at normal
-  weight for a hint. Both are new files in `InputGroup/`, beside `FieldLabel`, which is where this
-  package already keeps the field chrome three components share. `TextArea` was drawing the same
-  decision and the same `Typography` from its own copy (`get-footer-message.ts`, now deleted); its
-  footer keeps the counter and the `min-w-0 flex-1` that lets the hint share the row, and takes the
-  line from `FieldMessage`. Pixel-identical on both sides — `textColor="destructive"` *is*
-  `text-fb-red-text` — and the two fields can no longer drift apart.
-- **It is announced.** The line carries `${fieldId}-hint` / `${fieldId}-error` and
-  `InputGroupInput` puts that id in `aria-describedby`, merged after any the caller passed. The
-  error text used to be rendered with no id and no relation to the input at all, so a screen reader
-  announced the field as invalid and never said why; that is fixed by the same wiring. `fieldId`
-  falls back to `useId()` when there is no `inputId`.
-- **Nothing else moved.** `isInvalid` + `errorText` behave exactly as before, down to the markup;
-  the hint is rendered only when there is no error to show.
-
-**Should `InputGroup` also accept `error` as an alias for `isInvalid` + `errorText`? It does not,
-and that is a decision to take rather than a thing left undone.** For: callers demonstrably write
-it — that is the second half of what LinkAI's `Field` wrapper maps, and the argument that a name
-should exist because people reach for it is exactly the argument that won for `hintText`. Against:
-`error` would have to carry both the flag and the words, so `error="…"` with `isInvalid={false}`
-has no honest answer, and a second spelling of one state is a question every reader of the props
-has to resolve. And it cannot be an `InputGroup` decision: `TextArea`, `Autocomplete` and `Select`
-all spell it `isInvalid` + `errorText`, so adding `error` to one of them trades a missing prop for
-a library that names the same state two ways. It is a rename across the field components or
-nothing, and that is the owner's call, not this entry's. Until it is taken, the wrapper's remaining
-job is one rename — `error` → `errorText` + `isInvalid` — with no behaviour behind it.
-
-**Both products.** Additive; every call site keeps the look it has. The LinkAI wrapper's hint half
-goes.
-
-**minor.**
-
-
-## 197. `InputGroup` — the asterisk on the wrong side of the info mark
-
-`src/components/InputGroup/index.tsx`, `FieldLabel.tsx`, `LabelHint.tsx` (new)
-
-LinkAI's connection form puts an `IconHint` beside a field's label — its own rule for a form where
-half the fields need a word of explanation. The library gave it no way to say so, so the product
-said it in markup: a flex row passed as `label`. `FieldLabel` draws the required asterisk *after*
-whatever the label is, so the row came out
-
-```
-Host ⓘ *        ← and with a block flex as the label, the * on a line of its own
-```
-
-instead of `Host * ⓘ`. The asterisk is the component's, the mark is the caller's, and the only
-thing deciding their order was which of them the component happened to append last.
-
-```diff
-  label?: ReactNode;
-+ /**
-+  * The ⓘ after the label and its asterisk. A string becomes the library's own
-+  * mark with that string as its tooltip; a node is drawn as given.
-+  */
-+ labelHint?: ReactNode;
-```
-
-The owner's call of 2026-11-23: *«знак інфо має бути доданий в бібліотеці»* — the field owns the
-mark, not the product.
-
-- **A string is the common case.** `labelHint="The server that accepts the connection."` renders the
-  library's `IconHint` with that string as its tooltip and `About <label>` as its accessible name,
-  so the label stays a plain string. That is the whole point: every hinted field in the product had
-  markup in `label` only to get a glyph next to it, and markup in `label` is what broke the order.
-  A node is still accepted and drawn as given, at the same place in the row.
-- **The mark sits outside the `<label>`.** `FieldLabel` gained `hint`, and with one it wraps the
-  label and the mark in a row (`flex items-center gap-2`, the spacing `IconHint` already uses beside
-  a name) rather than putting the mark inside the label element. It has to: `IconHint` is a
-  `role="img"` with an `aria-label`, and inside a `<label>` that name is folded into the field's own
-  — the input would answer to "Host About Host". Outside it, the input is named `Host`, the asterisk
-  stays `aria-hidden` and the mark is a separate stop. Without a hint `FieldLabel` renders exactly
-  what it rendered before, no wrapper, so `TextArea`, `Autocomplete` and every existing field are
-  untouched down to the DOM.
-- **It composes with §196.** The mark beside the label and the line under the field are independent
-  slots: either, both or neither, and an error still replaces the line. `Guidance` and `LabelHint`
-  are the two stories.
-- **One consequence to carry.** A string `labelHint` renders a `Tooltip`, so the field now needs a
-  `TooltipProvider` above it — both products have one at the root, and the story carries a decorator
-  because Storybook does not.
-
-`FieldLabel` is shared, so `TextArea` and `Autocomplete` are one prop away from the same mark. Not
-added here: nobody has asked for it, and the three fields should gain it together with a name agreed
-once.
-
-**Both products.** Additive. Insightis gets a slot it does not use yet; LinkAI's hinted fields drop
-the markup they were passing as `label`, and the asterisk lands where it belongs.
-
-**minor.**
-
-## 198. `ModalBody` and `ScrollShadow` — a body that scrolls cut its last field in mid-air
-
-`src/components/Modal/ModalBody.tsx`, `src/hooks/use-trailing-gap/index.ts` (new),
-`src/hooks/use-scroll-shadow/index.ts`, `get-mask-image.ts`
-
-Insightis's "Create metric" is 588px tall; the cap is 80dvh (§71), so on any window under ~735px
-its body scrolls — 12px at 720. Scrolling was never the problem. What it looked like was: the last
-field, the Data Source picker, ended with no bottom border, dissolving into an empty band, and the
-footer's divider ran 16px below that band. The dialog read as cut off, not as a body that scrolls.
-Two things did it:
-
-- **The body ended a gap above the divider.** `ModalFooter`'s `mt-4` is a margin *outside* the
-  scrolling body, so the scroll edge — where content is cut — sat 16px above the footer's line, in
-  mid-air, with nothing there to pass under.
-- **The fade was 40px whatever was hidden.** `useScrollShadow` knew only *whether* there was more
-  to scroll, so 12px out of sight got the same 40px fade as 400 — over a field that was almost
-  entirely in view.
-
-The owner's call of 2026-11-24: *«Воно може скролитись. Питання в тому, щоб воно не обрізалося, і
-тінь не обрізала попап.»*
-
-**`ModalBody` takes the footer's gap inside.** `useTrailingGap` measures the next element's top
-margin (the footer's `mt-4`), adds it to the body's bottom padding and pulls the body's margin back
-by as much. At rest nothing moves — the content, the divider and the dialog's height are where they
-were, in every dialog. But the scroll edge is the divider now: what scrolls passes under the
-footer's line. And a body that overflows by less than the gap shows all of its content — at 720
-the picker sits whole, 4px above the line, only part of the padding out of sight.
-
-Measured rather than a class (`-mb-4 pb-4`), because callers change both sides:
-`ConfirmationDialog`'s footer is `mt-0` (nothing to move, so nothing set), its body `pb-5`; Insightis's
-account modal gives its body `p-5` and no footer. The move adds to whatever the body's own padding
-is; with no gap, or nothing after the body, no style is set. A caller's own inline bottom padding
-or margin turns it off. The header's `mb-3` stays outside: it has no divider to pass under.
-
-**The fade is what is hidden.** Per end: the scroll left that way less the area's own padding on
-that end — padding under the fold is empty space and earns no fade — capped at `size`. So the fade
-grows in from nothing as content passes under the edge instead of popping in at full length after
-one pixel, and it never dims content that is in view. `getMaskImage` takes a length per end
-alongside the old `true`/`false`. The area's own `style` and `class` are watched as well: a padding
-change need not resize the content box (the move above leaves it as it was), so the
-`ResizeObserver` would not have seen it.
-
-`onVisibilityChange` still fires only when an end starts or stops fading, not on every length.
-
-**Both products.** Every `ModalBody` followed by a `ModalFooter` now scrolls under its divider;
-every `ScrollShadow` (`ActivityTray`, `FilterChips`, lists) fades by what is hidden — the same at
-rest and at full length, gentler at the ends. No API removed.
-
-**patch.**
-
-## 199. `LinkButton` — an inline link's rule was a quarter of its ink
-
-An inline link (`inline` — the one inside a sentence, where the rule is always drawn) underlined
-itself in `--link-underline`: `color-mix()` at 25% of the ink. The reasoning was in the code —
-a full-strength rule cuts the line of text in half — and on screen it did the opposite of what it
-promised. Under dark body text a pale grey line does not read as restraint, it reads as a
-rendering fault: the link looks like text with something wrong under it, and only hovering
-(`hover:decoration-current`) made the rule agree with the word above it.
-
-So the rest state was the exception and the hover state was the honest one. Now there is one:
-
-- **`inline: true` is `underline decoration-current`.** The rule takes the link's own colour, at
-  rest and on hover alike, and follows `variant` for free — `secondary`'s `hover:text-ink-highlight`
-  carries the rule with it.
-- **Nothing else changes.** The rule is still one pixel (`decoration-1`) and still sits a quarter
-  of a line below the text (`underline-offset-[25%]`) — that is what keeps it out of the way, and
-  it is a geometry argument rather than a colour one.
-- **`--link-underline` is no longer read by a component.** It survives in `src/lib/constants.ts`,
-  where the token map names it for the Foundations page; it can go when that map stops naming it.
-
-Found in LinkAI, on a name in the User management section (owner's call, 2026-11-25: «підкреслення
-в колір тексту»).
-
-**patch.**
-
-## 200. `CodeBlock` — Copy stood on the code it was copying
-
-`src/components/CodeBlock/index.tsx`
-
-Found in the LinkAI prototype, in the expanded row of a query log: a one-line SQL statement in a
-block 554px wide, no header. Measured there:
-
-- `pre[data-slot="code-block-body"]` — width 554, `overflow: auto`, `padding: 16px`,
-  `scrollWidth` 1531. The line scrolls.
-- The Copy button is `position: absolute`, its box 705→729 while the `pre`'s right edge is 737. It
-  stands 32px **inside** the scrollport.
-- The only thing that tried to clear it was `[&>code]:pe-8` on the code element. That padding is at
-  the end of the code — after 1531px — so it clears the button at exactly one scroll position, the
-  last one. Everywhere else the 24px strip under the button hid whatever was there, and the reader
-  could not get it out from under: scrolling moves the text, not the control.
-
-So it was never a padding bug, and no padding could fix it: padding belongs to the content, and the
-content is what moves. A control over the viewport of a scroller has to leave the viewport.
-
-**The body holds a lane open at its end.** `border-inline-end: 2.5rem` on the `<pre>`, transparent,
-with `padding-inline-end: 0`. A border is outside the scrollport at every scroll position, so no
-character can be brought under the button; and a background paints to the border edge, so the
-`error` tint still reaches the block's own edge and the lane is not a pale strip. 40px is the
-button's 24px, the 8px it sits from the end, and 8px of air before it.
-
-Measured after, same component at 554px, one statement of `scrollWidth` 1255 in a 512px port:
-the scrollport's end is at 529.2 and the button's start at 537.2 — **8.0px clear at scrollLeft 0,
-372 and 741.6 (the end)**, and at the end the last glyph's right edge is 529.8, 7.4px before the
-button. One number answers for every scroll position, which is the point of the shape.
-
-Every way the component is used, measured in Storybook, light and dark:
-
-| Case | Lane | Clearance |
-|---|---|---|
-| `code`, no header, one long line (`sm` and `md`) | 40px | 8.0px at the start, the middle and the end |
-| `children` + `lineNumbers`, no header (the `<pre>` is `flex`) | 40px | 8.0px at all three |
-| `wrap`, no header | 40px | 7.1px — the widest wrapped line ends at 488.1, the button at 495.2 |
-| `maxHeight`, no header | 40px | the vertical scrollbar is 9px wide ending at 487.2, 8px before the button; it used to run under it |
-| `variant="error"`, no header | 40px | the tinted box still reaches 527.2 of the block's 528 — `elementFromPoint` in the lane returns `code-block-body` |
-| `header` | none | Copy is the bar's last item; nothing is beneath it |
-| `copyable={false}` | none | `border-inline-end: 0`, padding as before — nothing reserved for a control that is not there |
-
-**Copy in a bar of its own was the other shape, and it was rejected on height.** It is the cleaner
-structure — the control would not be positioned over anything at all — but the bar is `min-h-9` at
-`sm`, and the inline rung is a one-line command inside a card or a step: the `Inline` block is
-40.6px tall, so a bar would take it to 76.6px, +89%, to carry one 24px button. The library would be
-fixing a scrolling block by making every non-scrolling one twice as tall. A fade over the trailing
-edge was not considered a candidate: it makes the hidden text prettier, not readable.
-
-**Both products.** Any `CodeBlock` without a header loses 40px of code width and gains a Copy that
-can be read past. No API changed, nothing moved: the button is where it was, 8px from the top and
-the end.
-
-**patch**, in `CodeBlock`'s own entry (`.changeset/code-block-header.md`).
-
-## 201. `LinkButton` — the quiet link had a colour of its own
-
-`src/components/LinkButton/index.tsx`
-
-`variant="secondary"` is the link for a name that is read far more often than it is followed — a
-row's name, a source in a cell, a crumb, a group under a role. It was written as two inks:
-`text-ink-body hover:text-ink-highlight`. So it painted twice, and neither paint was the text
-around it.
-
-- **`secondary` is `text-inherit`.** The link takes the colour of the line it stands in — body,
-  secondary, a heading's ink, the ink of a status — and says that it is a link with the rule
-  alone: nothing at rest, the underline on hover (`no-underline hover:underline`), or always,
-  in its own ink, with `inline` (§199).
-- **One link type now serves a highlighted line and an ordinary one.** Naming an ink cannot: a
-  link put in a line of `--ink-secondary` was `--ink-body`, a link put in a heading was
-  `--ink-body` too. That is the reason for the change, and it is a capability rather than a
-  repaint (owner's call, 2026-11-30: «ідея в тому, щоб цей тип лінка можна було використати і
-  там, де текст хайлайтний, і там, де він будь-який інший»).
-- **The disabled treatment is untouched.** `aria-disabled:text-ink-inactive` is a variant utility
-  and still outranks the inherited colour, so a refused link is grey as in every other variant.
-- **`primary`, `white` and `inline` are untouched.** `primary` is the brand ink by design — the
-  link inside prose that has to be found; `white` sits on a solid fill and has nowhere to inherit
-  from.
-
-**Why the hover colour was the louder half of the fault.** `--ink-highlight` is the brand hue in
-every palette (`#3870B8` in LinkAI's Blue), so the hover did not emphasise the link, it
-reclassified it: a column of plain-looking names turned blue one by one as the pointer crossed
-them, and the same name read as two different things a second apart. The underline already says
-everything a hover has to say here.
-
-**Measured** (LinkAI, Blue palette, the privilege matrix of the User management section, the
-`Source` column — a cell of group names inside a sentence set in `--ink-secondary`):
-
-| | Surrounding text | Link at rest | Link on hover |
-|---|---|---|---|
-| Before | `rgb(90, 106, 128)` | `rgb(51, 65, 85)` | `rgb(56, 112, 184)` + underline |
-| After | `rgb(90, 106, 128)` | `rgb(90, 106, 128)` | `rgb(90, 106, 128)` + underline |
-
-One line, three colours, became one line, one colour. The rule is 1px at a 25% offset in both
-states, as before.
-
-**Where it shows.** Every `ObjectLink` and `UsersLink` in LinkAI — the first column of each list,
-the `Source` and `Through` cells, the breadcrumb trail, the lines of a role window — and anything
-in Insightis on the same variant. A caller that wants a fixed ink passes one: `className` wins
-over the variant through `cn`.
-
-**A story for it.** `SecondaryInherits` puts the same link in four surroundings and shows it as
-four colours, with `primary` beside it as one colour in all four.
-
-**patch.**
-
-## 206. `LinkButton` — `tooltip`, and a refused link that can say why
-
-`src/components/LinkButton/index.tsx`
-
-```ts
-tooltip?: ReactNode | true   // true shows the aria-label
-tooltipSide?: TooltipSide    // default 'top'
-```
-
-`LinkButton` was the one control in the library that did not go through
-`disabledProps(disabled, hasTooltip)` (`src/components/Tooltip/ControlTooltip.tsx`). It had no
-`tooltip` prop at all and hardcoded the native `disabled` on the `<button>` it renders without
-`href`. `Button`, `IconButton` and `Switch` all use that helper, and its reason is written into
-its own JSDoc: a natively disabled button takes no hover and no focus, so its tooltip would never
-open.
-
-- **The prop is `Button`'s, spelled the same** — `resolveTooltip(tooltip, props['aria-label'])`,
-  the element built into a variable, the whole thing returned inside `ControlTooltip`. Nothing new
-  was invented for this: a reader who knows one control knows the other.
-- **Only the `<button>` branch takes `disabledProps`**, spread last so it can replace `onClick`.
-  With no tooltip it returns `{ disabled: true }` and nothing moves. With one it returns
-  `aria-disabled`, `data-disabled` and a swallowed click, so Tab reaches the control and the
-  reason opens.
-- **The `<a>` and `asChild` branches are untouched.** `disabled` is not an attribute an anchor
-  has, and both already carried the soft-disabled shape — `aria-disabled` plus a cancelled click —
-  so a tooltip opens on them as they were.
-- **`aria-disabled` stays on all three branches**, set as before rather than left to the helper.
-  `disabledProps` returns it only in the tooltip case, and `linkButtonVariants` paints the refused
-  state through `aria-disabled:` utilities, so taking it out would have lost the
-  `--ink-inactive` ink on every plain disabled link.
-
-**Nothing in the repository was broken when this was written.** No `LinkButton` is wrapped in a
-`Tooltip` today, and the only call site passing `disabled` is `ListSelectionBar`'s select-all
-(§204), which has no tooltip and keeps the native attribute. This closes the gap before it is
-stood on: owner's call, 2026-12-07, "колись може бути задізейблена і треба буде тултіп".
-
-**Checked against the industry, not only against the repository.** The rule the sources give is
-the same one the helper encodes — the native attribute by default, `aria-disabled` when the
-control must stay focusable or show a tooltip ([PatternFly](https://patternfly.org/components/button/accessibility),
-[James Scholes on the W3C ARIA Practices list](https://lists.w3.org/Archives/Public/public-aria-practices/2023Jul/0006.html),
-[MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-disabled)).
-The APG itself is mid-revision on whether disabled controls should be focusable at all
-([issue 2318, October 2025](https://www.w3.org/2025/10/28-aria-apg-minutes.html)), so there is no
-settled outside answer that would overrule the library's; this change does not pick a side in
-that, it only stops one control from answering differently from its three siblings.
-
-**Five tests and a `WithTooltip` story** hold both halves: soft-disabled with a tooltip
-(`aria-disabled`, no native attribute, `data-disabled`, focusable, click blocked), natively
-disabled without one, and a disabled `<a>` unchanged.
-
-**minor** (`.changeset/link-button-tooltip.md`).
-
-## 202. `ChoiceCard` — the card handed its click to its own description
-
-`src/components/ChoiceCard/ChoiceCardLabel.tsx`
-
-A checkbox card is a `<label>`, and a label hands a click on itself to its **first labelable
-descendant**. The body was first and the checkbox after it, so on a card whose description ends
-in a `ClampedText` — whose "See more" is a `<button>` — the press went to See more. The card
-folded its own description and chose nothing.
-
-Measured in LinkAI, the Add workspaces dialog, on the one row whose description runs past three
-lines. One press on the card's TITLE raised two clicks, both `isTrusted`, both `detail: 1`, both
-at the same point: the first at `choice-card-title`, the second at `link-button`. The second is
-the label's, and it is why nothing could tell the two apart by the event alone — only by the
-point, which lies outside the box of the control it was handed to.
-
-- **The `Checkbox` is first in the DOM and last on screen.** `order-1` is already on the
-  indicator (`choiceCardIndicatorVariants`), so the trailing edge is unchanged and no card moves
-  by a pixel. What changes is which control the label activates.
-- **Nothing else in the component changes.** The radio shape is a `<button>` (`ChoiceCardButton`)
-  and never had this; a card with no control in its description already reached its checkbox.
-- **A test holds it**: the label's first `button, input, select, textarea` is the one with
-  `role="checkbox"`. That is the invariant, and it is cheaper to assert than the forwarding.
-
-**How it was found, and what it cost.** It had been reported more than once as "the card does not
-tick" and patched at the call sites — one of them with an `onClickCapture` that stopped any click
-on a control. React dispatches capture BEFORE the target, so that killed the press as well: there
-the card did nothing and See more did nothing. Two products, five call sites, two different wrong
-guards, and the fault was one line of DOM order (owner, 2026-11-30: "кожен раз говоримо про те,
-що клік на картку має її вибирати… в кількох місцях ти постійно це ламаєш").
-
-**patch.**
-
-## 207. New — `CopyButton`, and `CodeBlock` `copyValue` · **DRAFT**
-
-`src/components/CopyButton/index.tsx`, `write-to-clipboard.ts`,
-`src/components/CodeBlock/index.tsx`
-
-Two candidates from the LinkAI kit, both about copying. The library already had the behaviour and
-already had the control — both locked inside `CodeBlock`, where a value that is not a block of code
-cannot reach them. So the products wrote it again, three times: LinkAI's `ActivationCode`, LinkAI's
-API-key block, and Insightis's `IK.ChatCopyButton` (`insightis-kit/ChatThread/ChatThread.js:101`),
-before LinkAI folded its two into `linkai-kit/CopyButton`. Three copies of one `useState`, one
-`setTimeout` and one glyph swap.
-
-And a worse symptom than duplication: in LinkAI a workspace's API key shipped as
-`CodeBlock copyable={false}` — the key could not be copied **at all**. The reason was not the key,
-it was the component: `CodeBlock` copies the string it draws, and a masked secret has to show
-`dvk_••••••••86` while the clipboard gets the real one (`linkai-kit/CopyPlate/CopyPlate.jsx:27`,
-`_shared/principals.jsx:1082` and `:1102`).
-
-- **`CopyButton`** — `IconButton` with the answer attached: the glyph becomes a tick, the tooltip
-  becomes `Copied`, both go back after two seconds. `value`, `copyLabel` (`'Copy'`),
-  `copiedLabel` (`'Copied'`), `aria-label`, plus `IconButton`'s own props; `size` defaults to
-  `2xs` and `variant` to `tertiary`, the row-action rung `CodeBlock` was already using.
-- **The answer is in the control, never a toast.** A notice over the page, for an act the reader
-  performed on purpose and whose result they already know, is an interruption. This is not a new
-  decision — it is `CodeBlock`'s, made explicit and given a name so the third hand-written copy has
-  somewhere to go.
-- **The accessible name reports too.** While the tick is up the button is called `Copied`. The
-  kit's copy swapped only the tooltip, so a screen reader was read a button still offering to copy;
-  `CodeBlock` had it right from the start and the behaviour is taken back from there.
-- **`value` may be a function**, read at the press. Insightis's copy reads the rendered text of a
-  chat bubble, which is not known at render; a string prop would have to be recomputed on every
-  render to stay right. This is the one place the API serves the other kit rather than LinkAI's.
-- **A copy that did not happen reports nothing.** `write-to-clipboard.ts` returns whether the text
-  got there — `navigator.clipboard` where there is a secure context, the deprecated command where
-  there is not (a page opened from the filesystem), `false` on anything that throws or is refused.
-  The kit's version swallowed the failure and showed the tick anyway, which is a control claiming
-  a success it did not have.
-- **`aria-label`, not `ariaLabel`** — `IconButton`'s own name, since this extends its props. The
-  kit migration is a rename at every call site.
-- **`CodeBlock` renders `CopyButton`** instead of its own copy of the same state. Nothing moved: the
-  control is the same size, the same variant and in the same two places (the header's end, or the
-  corner over the lane of §200).
-- **`CodeBlock` `copyValue`** — what Copy puts on the clipboard when that is not what the block
-  shows. `code` still owns everything on screen: it is what is drawn, what the reader selects and
-  what the gutter counts. Documented for the masked secret and nothing else — copying a string the
-  reader cannot see is a surprise anywhere the mask is not the whole point.
-
-**What it retires.** `linkai-kit/CopyButton` and the two hand-written copies behind it;
-`IK.ChatCopyButton` in the Insightis kit, whose `getText` is this `value` as a function. Both kit
-components are marked `ds-candidate` for exactly this. `linkai-kit/CopyPlate` loses its reason to
-avoid `CodeBlock`, but not necessarily its reason to exist: the plate is `surface-card2`, 14px and
-truncating where a code block is `surface-page`, mono and scrolling. Whether it becomes a
-`CodeBlock` is the kit's call, not the library's.
-
-**From** — LinkAI, a workspace's API key and the activation code. **Used in** (2026-12-03) — the
-library itself (`CodeBlock`); neither product yet, both pending the bundle.
-
-**minor.**
-
-## 208. `Button` — the label sat up to 1.7px above the middle
-
-`src/components/Button/ButtonLabel.tsx`, `group-text-runs.ts`, `index.tsx`
-
-Reported on LinkAI, the outline destructive "Delete User": the gap above the capitals is smaller
-than the gap under the baseline. Geometrically the label was already centred — DM Sans' ascent
-(0.992 em), descent (0.310 em) and cap height (0.700 em) leave the capitals 0.13px high at 14px.
-What the eye sees is the baseline snapped to whole device pixels, and the snap went up. Measured
-on rendered pixels (headless Chromium, `HELT`, ink edges, 4 DPRs × 5 sizes × 4 page offsets):
-
-| bottom gap − top gap | before | `text-box` | 1px nudge |
-|---|---|---|---|
-| DPR 1.25 (Windows 125%), sm / md | +0.88 avg, +1.68 worst | +0.08 | −1.12 |
-| all cases, mean / mean abs / max abs | 0.49 / 0.56 / 1.68 | 0.09 / 0.43 / 1.30 | −1.51 / 1.51 / 3.20 |
-
-- **The label box is trimmed to the capitals**: `text-box: trim-both cap alphabetic`, so the
-  flex row centres the letters, not the font's ascent and descent. The button's height does not
-  change; an icon's centre lands on the capitals' centre (0.00px at every size).
-- **A text label is now wrapped in `<span data-slot="button-label">`.** The trim does nothing on
-  a flex container or on its anonymous text item. Adjacent strings and numbers stay ONE label
-  (`{n} items`); element children, `leftSlot`, `rightSlot` and `asChild` are left as they were.
-- **`fullWidth` truncates with `overflow-x-clip` instead of `truncate`.** The trimmed box is
-  cap-high, and `overflow: hidden` cut descenders and accents; the ellipsis stays.
-- **The 1px nudge was rejected** on the numbers above: it over-corrects at every DPR.
-- Firefox has no `text-box` and keeps today's position.
-
-**patch.**
+---
