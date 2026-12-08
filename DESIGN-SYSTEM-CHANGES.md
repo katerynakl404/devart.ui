@@ -106,7 +106,7 @@ rewrites that entry; it does not add a section beside it.
 | `Stepper` | §36 `StepperIndicator` — the numbered rail the headless Stepper never shipped · draft |
 | `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer <br>§218 the frame counts its own columns; `TableCell spanAll` |
 | `Tabs` | §8 `TabsContent` — the inactive panel came back as an empty box<br>§171 the list's line out of the layout — the strip was 39.8px at 125% scaling<br>§214 `count` on a trigger, and the label that says what it means |
-| `Toast` | §75 a stack of toasts, each a different width |
+| `Toast` | §75 a stack of toasts, each a different width; on a phone it ran off the screen |
 | `Tooltip` |§189 a long press where there is no hover · draft |
 | `Tour` | §122 **new** — a guided walk: Spotlight, their `GuideCard`, annotations; the card's placement, sheet, role and focus · draft |
 | `Tree` | §150 **new** — a hierarchy row by row: one step a level, an icon on every level · draft |
@@ -3422,6 +3422,29 @@ built, because the body is our own `ToastMessage` — is `data-styled="false"`,
 so it fell through to fitting its content. `createToast` now passes
 `style: { width: var(--width) }`, so the Toaster keeps ownership of the number
 and an explicit `width` option still overrides it.
+
+**On a phone it ran off the screen** (LinkAI, DBM-25475, 2026-12-07; the owner
+asked for it as its own MR in the review of katerynak/linkai!5, 2026-12-04). An inline
+width outranks sonner's own rule below 600px — a toast is the window less
+`--mobile-offset-left` and `-right` (16px each). With a bare `var(--width)`
+every toast stayed 356px: on a 320px screen it started at 16 and ended at 372,
+52px past the edge, its message cut mid-word.
+
+- `createToast`'s fallback is now `TOAST_FITTED_WIDTH` —
+  `min(var(--width), calc(100vw - var(--mobile-offset-left, 16px) - var(--mobile-offset-right, 16px)))`.
+  The Toaster still owns both numbers. 320 → 288px, 360 → 328px, 375 → 343px.
+  The 16px fallbacks are sonner's own default: without them a missing
+  variable would void the whole `min()` and undo the one width on desktop too.
+- From 600px up the window less 32px is at least 568, so the `min()` always
+  picks `--width`: desktop is 356px as before, to the pixel.
+- An explicit `width` still wins, unclamped — whoever sets it owns the narrow case.
+- **From** LinkAI DBM-25475 (katerynak/linkai!5).
+- **Used in** (2026-12-08): LinkAI mounts `Toaster` with no props in
+  `pages/users/page.jsx`, `pages/workspaces/page.jsx` and
+  `_shared/connections.jsx`; no caller passes `width` or `mobileOffset`.
+  Insightis shows no toasts (searched `Insightis/`, outside `ds-bundle`).
+- **Held by** `toast.test.tsx` (the fitted width is the fallback) and the
+  `OnAPhone` story (a toast at 320 ends inside the window).
 
 ---
 

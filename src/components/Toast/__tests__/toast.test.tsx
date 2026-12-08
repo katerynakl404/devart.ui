@@ -74,14 +74,18 @@ describe('toast', () => {
   /**
    * Every toast takes one width — the Toaster's own `--width` — so a stack of
    * custom toasts does not size each box to its content. An explicit `width`
-   * still wins.
+   * still wins. The fallback never passes the window less the mobile offsets,
+   * so a phone narrower than 356px + 32px keeps the toast on screen.
    */
   it('turns a width into a style, and falls back to the Toaster width otherwise', () => {
     toast.info('Wide', { width: 420 });
     expect(scheduledWith()).toHaveProperty('style', { width: 420 });
 
     toast.info('Plain');
-    expect(scheduledWith()).toHaveProperty('style', { width: 'var(--width)' });
+    expect(scheduledWith()).toHaveProperty('style', {
+      width:
+        'min(var(--width), calc(100vw - var(--mobile-offset-left, 16px) - var(--mobile-offset-right, 16px)))',
+    });
   });
 
   it('passes description, icon and action to the message', () => {

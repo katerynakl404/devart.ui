@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Button } from '../Button';
 import { Toaster, ToastMessage, toast } from './index';
 
@@ -183,4 +184,35 @@ export const WithAction: Story = {
       Show toast with action
     </Button>
   ),
+};
+
+/**
+ * On a phone a toast is never wider than the window: the Toaster's 356px is
+ * capped by the window less sonner's 16px a side (§75).
+ */
+export const OnAPhone: Story = {
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+  render: () => (
+    <Button
+      variant="outline"
+      onClick={() =>
+        toast.success('Connection saved', {
+          description: 'PostgreSQL production is ready to use in a workspace.',
+        })
+      }
+    >
+      Show toast
+    </Button>
+  ),
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Show toast' }));
+    const body = within(document.body);
+    const message = await body.findByText('Connection saved');
+    const toastEl = message.closest('[data-sonner-toast]') as HTMLElement;
+    await waitFor(() =>
+      expect(toastEl.getBoundingClientRect().right).toBeLessThanOrEqual(
+        window.innerWidth
+      )
+    );
+  },
 };
