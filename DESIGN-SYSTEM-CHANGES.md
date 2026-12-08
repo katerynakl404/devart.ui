@@ -1827,8 +1827,11 @@ variant?: 'tertiary' | 'destructiveTertiary'    // default 'tertiary'
   row; nothing folds actions away yet, and that is an open question, not a
   rule (`MetaRow.md` › How many fit on one line).
 
-**Used in** — nowhere yet. LinkAI's Connections selection row takes it once
-the bundle carries it; Insightis's chat library is the other candidate.
+**Used in** — nowhere yet. LinkAI's Connections and Workspaces selection rows
+are built by hand today from `MetaRow`, `MetaRowCount`, `LinkButton` and
+`MetaRowActions` with buttons of their own (`_shared/connections.jsx`,
+`_shared/workspaces.jsx`); they take this part once the bundle carries it
+(DBM-25175). Insightis's chat library is the other candidate.
 
 **Both products.** Additive; a part of our own beside `upstream`'s `MetaRow`.
 
