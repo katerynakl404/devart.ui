@@ -43,4 +43,30 @@ describe('Counter', () => {
     rerender(<Counter active>1</Counter>);
     expect(screen.getByText('1')).toHaveClass('bg-btn-primary-bg');
   });
+
+  /**
+   * The quiet fill is `--surface-card2`, and a count sits on the page, on a
+   * card, on a hovered row — surfaces it can land on exactly. The hairline is
+   * what keeps it a chip there, and it is `Badge`'s own, mixed from
+   * `currentColor`, so it is the chip's ink at 25% on every variant.
+   */
+  it('carries the hairline that keeps it off its own background', () => {
+    const { rerender } = render(<Counter>6</Counter>);
+    expect(screen.getByText('6')).toHaveClass(
+      'border',
+      'border-counter-border'
+    );
+
+    rerender(<Counter active>6</Counter>);
+    expect(screen.getByText('6')).toHaveClass(
+      'border',
+      'border-counter-border'
+    );
+  });
+
+  /** `box-border`: the rule is drawn inside, so no box moved. */
+  it('keeps the box on its rung with the border inside it', () => {
+    render(<Counter>6</Counter>);
+    expect(screen.getByText('6')).toHaveClass('box-border', 'h-5', 'min-w-5');
+  });
 });

@@ -32,7 +32,24 @@ import { cn } from '../../lib/utils';
 const counterVariants = cva(
   cn(
     'inline-flex shrink-0 items-center justify-center',
+    // The hairline is the BASE, as it is on `Badge`, and for the reason that
+    // one is written down: `--badge-border` mixes from `currentColor`, so the
+    // rule is the chip's own ink at 14% and the chip stays defined on a surface
+    // its fill happens to match. A count is exactly that case — the quiet fill
+    // is `--surface-card2`, and a count sits on the page (`--surface-page`),
+    // on a card, on a hovered row. Measured on a tab strip before this:
+    // rgb(241,245,249) on rgb(248,250,252), about 1.06:1, which is no edge at
+    // all. `box-border` keeps the outer box at its rung, so nothing moves.
+    // Lighter than `Badge`'s 25%: the same rule on a 20px disc reads as a drawn
+    // ring rather than as an edge, so the counter has its own strength.
+
+    'border border-counter-border',
     'box-border rounded-full',
+    // The digit is centred on its capitals, not on the font's ascent and
+    // descent — the same trim §208 put on `Button`'s label, and the same reason:
+    // DM Sans leaves the figures sitting high in a box centred on the em.
+    // Where `text-box` is unsupported the digit keeps its full line box.
+    '[text-box:trim-both_cap_alphabetic]',
     'font-medium tabular-nums leading-none'
   ),
   {

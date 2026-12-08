@@ -118,6 +118,9 @@ export const THEME_COLORS = {
     'bg-hover': 'var(--btn-outline-destructive-bg-hover)',
     'bg-press': 'var(--btn-outline-destructive-bg-press)',
   },
+  counter: {
+    border: 'var(--counter-border)',
+  },
   badge: {
     'primary-bg': 'hsl(var(--badge-primary-bg) / <alpha-value>)',
     'primary-text': 'hsl(var(--badge-primary-text) / <alpha-value>)',

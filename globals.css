@@ -426,6 +426,10 @@
      badge is filled with --surface-card2, which is also what a hovered or a
      selected table row lands on, and the chip dissolves into the row. */
   --badge-border: color-mix(in srgb, currentColor 25%, transparent);
+  /* The counter wears the same hairline, lighter: 25% on a 28px badge is an
+     edge, and on a 20px disc the identical rule reads as a drawn ring. The
+     mix is `Badge`'s, so the rule is still the chip's own ink. */
+  --counter-border: color-mix(in srgb, currentColor 14%, transparent);
   /* Opaque tints — these badges overlap a card border, so an alpha fill
      would let the border show through */
   --badge-brand-bg: color-mix(
