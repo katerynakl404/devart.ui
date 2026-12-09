@@ -430,6 +430,18 @@
      edge, and on a 20px disc the identical rule reads as a drawn ring. The
      mix is `Badge`'s, so the rule is still the chip's own ink. */
   --counter-border: color-mix(in srgb, currentColor 14%, transparent);
+  /* The quiet fill is a WASH over whatever is behind it, not a colour of its
+     own. `--surface-card2` is a fixed value, and a count lands on the page, on
+     a card, on a chip band — measured, it gave 1.047 against the page and the
+     chips, and 1.096 against a card, so the chip both vanished and changed
+     depending on where it was put. A tint gives the same step everywhere:
+     1.14 on all three. `--state-overlay` is `--brand-300` on light and
+     `--slate-400` on dark, so one strength serves both themes. */
+  --counter-bg: color-mix(
+    in srgb,
+    hsl(var(--state-overlay)) var(--tint-6),
+    transparent
+  );
   /* Opaque tints — these badges overlap a card border, so an alpha fill
      would let the border show through */
   --badge-brand-bg: color-mix(

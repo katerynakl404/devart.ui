@@ -55,7 +55,7 @@ const counterVariants = cva(
   {
     variants: {
       active: {
-        false: 'bg-surface-card2 text-ink-body',
+        false: 'bg-counter-bg text-ink-body',
         true: 'bg-btn-primary-bg text-btn-primary-text',
       },
       /* Two steps, because the same count sits beside two different line heights.

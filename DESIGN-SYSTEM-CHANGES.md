@@ -71,7 +71,7 @@ rewrites that entry; it does not add a section beside it.
 | `CodeBlock` | §48 a snippet and the control that copies it — a header, line numbers, a height, wrapping, an error tint, syntax colours, the kit's scrollbar · draft<br>§200 Copy stood on the scrolling code — the body holds a lane open at its end<br>§207 `copyValue` — show one string, copy another; the control is `CopyButton` now |
 | `ConfirmationDialog` | §157 `description` — a paragraph that may name its subject in bold |
 | `ConnectorLogo` | §16 connector marks as data-URIs, a monogram for the rest; DB2 and SQLite · draft |
-| `Counter` | §213 a circle at one digit, widening sideways from there <br>§220 it dissolved into the surface, and its digit sat high |
+| `Counter` | §213 a circle at one digit, widening sideways from there <br>§220 it dissolved into the surface, and its digit sat high <br>§221 the quiet fill is a wash over the surface, not a colour |
 | `CopyButton` | §207 **new** — copy a value and say so in the control that was pressed · draft |
 | `DropdownMenu` | §43 two rows it could not draw — `accent`, `DropdownMenuRow` · draft<br>§55 a link may open a menu · draft<br>§130 `DropdownMenuItem` `isExternal`<br>§131 **new** — `DropdownMenuSegmentedItem`, a choice that keeps the menu open · draft |
 | `FilterMenu` | §148 the hierarchy — a source, its mark, its connections under it; the pill itself is theirs now · draft |
@@ -1060,6 +1060,44 @@ keeps its full line box, as the label does.
 moved: every rung measures what it measured before.
 
 **patch** (`.changeset/counter-hairline.md`).
+
+---
+
+## 221. `Counter` — the quiet fill is a wash over the surface, not a colour
+
+`globals.css`, `src/lib/constants.ts`, `src/components/Counter/index.tsx`
+
+§220 gave the count an edge. It did not fix why the count needed one: the quiet
+fill was `--surface-card2`, a **fixed value**, and a count lands wherever it is
+put — on the page, on a card, on a chip band.
+
+Measured, that is both halves of the fault at once:
+
+| the chip against | `--surface-card2` | a 6% wash |
+|---|---|---|
+| `--surface-page` | **1.047** | 1.14 |
+| `--surface-card` | 1.096 | 1.14 |
+| `--surface-chips` | **1.047** | 1.14 |
+
+So the chip all but vanished on two of the three, **and** it was a different
+thing on each — which is what a reader sees as "it works on the card and not in
+the tabs".
+
+`--counter-bg` is a wash instead: `color-mix` of `--state-overlay` at
+`--tint-6`, the same shape the interaction states use. It gives the same step on
+every surface, to three decimals. `--state-overlay` is `--brand-300` on light and
+`--slate-400` on dark, so one strength serves both themes and the token needs no
+`.dark` line — verified: light resolves to `#46A6B9` at 6%, dark to `#94A3B8` at
+6%, with nothing declared twice.
+
+**6% is the owner's pick** (2026-12-08), from a ladder measured at 6 · 8 · 10 ·
+12 · 15. The hairline stays: the two do different work, the wash giving the chip
+presence and the rule giving it an edge where the surface happens to match.
+
+`active` is untouched — it is an opaque brand fill, and a state that paints
+itself has no surface to follow.
+
+**patch** (`.changeset/counter-tint.md`).
 
 ---
 
