@@ -149,7 +149,7 @@ const FilterMenu = (props: FilterMenuProps) => {
         <FilterMenuOptions
           multiple={props.multiple ?? false}
           isOn={isOn}
-          hasSelection={isSet}
+          selectedCount={props.multiple ? props.values.length : 0}
           options={options}
           base={base}
           tree={tree}

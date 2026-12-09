@@ -49,8 +49,18 @@ const filterMenuSearchVariants = cva(
 // A quiet line on the rows' own inset.
 const filterMenuEmptyVariants = cva('px-3 py-1.5');
 
-// Title Case: a menu item's own words.
-const CLEAR_SELECTION = 'Clear Selection';
+// Title Case: the act the row performs.
+const CLEAR = 'Clear';
+
+const selectedLabel = (count: number) =>
+  `${count.toLocaleString('en-US')} selected`;
+
+// The clear row: how many are chosen on the left, the act on the right.
+const filterMenuSelectedCountVariants = cva(
+  'min-w-0 flex-1 truncate text-ink-secondary'
+);
+
+const filterMenuClearVariants = cva('shrink-0 font-medium text-ink-highlight');
 
 const ITEM_SELECTOR = '[role^="menuitem"]:not([data-disabled])';
 
@@ -64,8 +74,8 @@ interface FilterMenuOptionsProps {
   searchable: boolean;
   searchPlaceholder: string;
   isOn: (value: string) => boolean;
-  /** Something is chosen in a multiple filter: the menu offers to clear it. */
-  hasSelection: boolean;
+  /** How many are chosen in a multiple filter; above 0 the menu offers to clear them. */
+  selectedCount: number;
   onPick: (value: string) => void;
   onClearSelection: () => void;
 }
@@ -82,13 +92,13 @@ const FilterMenuOptions = ({
   searchable,
   searchPlaceholder,
   isOn,
-  hasSelection,
+  selectedCount,
   onPick,
   onClearSelection,
 }: FilterMenuOptionsProps) => {
   const [query, setQuery] = useState('');
   // A multiple filter does not list its "no filter" option: nothing chosen is
-  // all, and "Clear Selection" below the rows is how back to it.
+  // all, and the clear row below the rows is the way back to it.
   const listed = multiple ? options.filter((o) => o.value !== base) : options;
   const shown = searchable ? filterOptions(listed, query, base) : listed;
   const empty = query.trim() !== '' && shown.every((o) => o.value === base);
@@ -193,11 +203,11 @@ const FilterMenuOptions = ({
     : shown.map((o) => item(o, false));
 
   const clear =
-    multiple && hasSelection ? (
+    multiple && selectedCount > 0 ? (
       <>
         <DropdownMenuSeparator />
         <DropdownMenuItem
-          variant="accent"
+          aria-label={`Clear selection, ${selectedLabel(selectedCount)}`}
           onSelect={(e) => {
             // The menu stays open. The row goes once the set is empty, so the
             // focus moves to the menu first rather than falling to the page.
@@ -208,7 +218,10 @@ const FilterMenuOptions = ({
             onClearSelection();
           }}
         >
-          {CLEAR_SELECTION}
+          <span className={filterMenuSelectedCountVariants()}>
+            {selectedLabel(selectedCount)}
+          </span>
+          <span className={filterMenuClearVariants()}>{CLEAR}</span>
         </DropdownMenuItem>
       </>
     ) : null;
@@ -256,7 +269,9 @@ export {
   filterMenuBoxCheckVariants,
   filterMenuBoxVariants,
   filterMenuCheckVariants,
+  filterMenuClearVariants,
   filterMenuEmptyVariants,
   filterMenuOptionLabelVariants,
   filterMenuSearchVariants,
+  filterMenuSelectedCountVariants,
 };

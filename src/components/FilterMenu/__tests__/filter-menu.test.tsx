@@ -223,16 +223,18 @@ describe('FilterMenu multiple', () => {
     ]);
   });
 
-  it('offers Clear Selection only while something is chosen', async () => {
+  it('offers to clear, with the count, only while something is chosen', async () => {
     render(<Multi />);
     await open();
     expect(
-      screen.queryByRole('menuitem', { name: 'Clear Selection' })
+      screen.queryByRole('menuitem', { name: /^Clear selection, / })
     ).toBeNull();
     fireEvent.click(box(/Finance/));
-    expect(
-      screen.getByRole('menuitem', { name: 'Clear Selection' })
-    ).toBeInTheDocument();
+    fireEvent.click(box(/Sales/));
+    const clear = screen.getByRole('menuitem', {
+      name: 'Clear selection, 2 selected',
+    });
+    expect(clear).toHaveTextContent(/^2 selected\s*Clear$/);
   });
 
   it('toggles a row and stays open', async () => {
@@ -248,18 +250,20 @@ describe('FilterMenu multiple', () => {
     expect(onValuesChange).toHaveBeenLastCalledWith(['sales']);
   });
 
-  it('empties the set with Clear Selection and stays open', async () => {
+  it('empties the set with the clear row and stays open', async () => {
     const onValuesChange = vi.fn();
     render(
       <Multi initial={['finance', 'sales']} onValuesChange={onValuesChange} />
     );
     await open();
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Clear Selection' }));
+    fireEvent.click(
+      screen.getByRole('menuitem', { name: /^Clear selection, / })
+    );
     expect(onValuesChange).toHaveBeenLastCalledWith([]);
     expect(screen.getByRole('menu')).toBeInTheDocument();
     expect(box(/Finance/)).toHaveAttribute('aria-checked', 'false');
     expect(
-      screen.queryByRole('menuitem', { name: 'Clear Selection' })
+      screen.queryByRole('menuitem', { name: /^Clear selection, / })
     ).toBeNull();
     expect(pill()).toHaveTextContent('Category: All');
   });
@@ -310,13 +314,13 @@ describe('FilterMenu multiple', () => {
     expect(pill()).toHaveTextContent('Category: Finance +1');
   });
 
-  it('keeps Clear Selection below No matches', async () => {
+  it('keeps the clear row below No matches', async () => {
     render(<Multi initial={['finance']} searchable />);
     await open();
     type(screen.getByRole('searchbox'), 'zzz');
     expect(screen.queryAllByRole('menuitemcheckbox')).toHaveLength(0);
     const status = screen.getByRole('status');
-    const clear = screen.getByRole('menuitem', { name: 'Clear Selection' });
+    const clear = screen.getByRole('menuitem', { name: /^Clear selection, / });
     expect(
       status.compareDocumentPosition(clear) & Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy();
