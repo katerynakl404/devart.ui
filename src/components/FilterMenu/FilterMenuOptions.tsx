@@ -49,6 +49,9 @@ const filterMenuSearchVariants = cva(
 // A quiet line on the rows' own inset.
 const filterMenuEmptyVariants = cva('px-3 py-1.5');
 
+// Title Case: a menu item's own words.
+const CLEAR_SELECTION = 'Clear Selection';
+
 const ITEM_SELECTOR = '[role^="menuitem"]:not([data-disabled])';
 
 interface FilterMenuOptionsProps {
@@ -61,7 +64,10 @@ interface FilterMenuOptionsProps {
   searchable: boolean;
   searchPlaceholder: string;
   isOn: (value: string) => boolean;
+  /** Something is chosen in a multiple filter: the menu offers to clear it. */
+  hasSelection: boolean;
   onPick: (value: string) => void;
+  onClearSelection: () => void;
 }
 
 /**
@@ -76,10 +82,15 @@ const FilterMenuOptions = ({
   searchable,
   searchPlaceholder,
   isOn,
+  hasSelection,
   onPick,
+  onClearSelection,
 }: FilterMenuOptionsProps) => {
   const [query, setQuery] = useState('');
-  const shown = searchable ? filterOptions(options, query, base) : options;
+  // A multiple filter does not list its "no filter" option: nothing chosen is
+  // all, and "Clear Selection" below the rows is how back to it.
+  const listed = multiple ? options.filter((o) => o.value !== base) : options;
+  const shown = searchable ? filterOptions(listed, query, base) : listed;
   const empty = query.trim() !== '' && shown.every((o) => o.value === base);
 
   // From the field: the arrows step into the list; every other key stays in
@@ -181,7 +192,35 @@ const FilterMenuOptions = ({
       ))
     : shown.map((o) => item(o, false));
 
-  if (!searchable) return rows;
+  const clear =
+    multiple && hasSelection ? (
+      <>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          variant="accent"
+          onSelect={(e) => {
+            // The menu stays open. The row goes once the set is empty, so the
+            // focus moves to the menu first rather than falling to the page.
+            e.preventDefault();
+            (e.currentTarget as HTMLElement)
+              .closest<HTMLElement>('[role="menu"]')
+              ?.focus();
+            onClearSelection();
+          }}
+        >
+          {CLEAR_SELECTION}
+        </DropdownMenuItem>
+      </>
+    ) : null;
+
+  if (!searchable) {
+    return (
+      <>
+        {rows}
+        {clear}
+      </>
+    );
+  }
 
   return (
     <div onKeyDown={onListKeyDown}>
@@ -207,6 +246,7 @@ const FilterMenuOptions = ({
           No matches
         </Typography>
       ) : null}
+      {clear}
     </div>
   );
 };
