@@ -848,6 +848,55 @@ rounded=full
 compound[0] interactive=true, isError=false
   flex min-w-0 items-center justify-between gap-2 border border-stroke bg-surface-card min-h-9 px-2 py-1 text-sm has-[[data-slot=file-action]:focus-visible]:ring-2 has-[[data-slot=file-action]:focus-visible]:ring-focus-ring-brand has-[[data-slot=file-action]:focus-visible]:ring-offset-2 rounded-sm transition-colors duration-fast hover:bg-state-hover has-[[data-slot=file-action]:active]:bg-state-pressed
 
+## components/FilterMenu/FilterMenu.tsx — filterMenuContentVariants
+
+defaultVariants: tree=false, searchable=false
+
+(defaults)
+  max-h-80 overflow-y-auto
+tree=true
+  max-h-80 overflow-y-auto w-72
+tree=false
+  max-h-80 overflow-y-auto
+searchable=true
+  max-h-80 overflow-y-auto
+searchable=false
+  max-h-80 overflow-y-auto
+compound[0] tree=false, searchable=true
+  max-h-80 overflow-y-auto w-64
+
+## components/FilterMenu/FilterMenuOptions.tsx — filterMenuCheckVariants
+
+defaultVariants: on=false
+
+(defaults)
+  size-4 shrink-0 text-ink-highlight opacity-0
+on=true
+  size-4 shrink-0 text-ink-highlight
+on=false
+  size-4 shrink-0 text-ink-highlight opacity-0
+
+## components/FilterMenu/FilterMenuOptions.tsx — filterMenuEmptyVariants
+
+(defaults)
+  px-3 py-1.5
+
+## components/FilterMenu/FilterMenuOptions.tsx — filterMenuOptionLabelVariants
+
+defaultVariants: nested=false
+
+(defaults)
+  min-w-0 flex-1 truncate font-medium text-ink-primary
+nested=true
+  min-w-0 flex-1 truncate text-ink-body
+nested=false
+  min-w-0 flex-1 truncate font-medium text-ink-primary
+
+## components/FilterMenu/FilterMenuOptions.tsx — filterMenuSearchVariants
+
+(defaults)
+  sticky -top-1 z-10 -mx-1 -mt-1 bg-surface-card p-1
+
 ## components/GuideCard/GuideCard.tsx — guideCardVariants
 
 defaultVariants: width=md, motion=in
