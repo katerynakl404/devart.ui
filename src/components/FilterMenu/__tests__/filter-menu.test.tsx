@@ -209,6 +209,7 @@ const boxes = () => screen.getAllByRole('menuitemcheckbox');
 const box = (name: RegExp) => screen.getByRole('menuitemcheckbox', { name });
 const pill = () =>
   screen.getByRole('button', { name: /^Category:/, hidden: true });
+const clearButton = () => screen.queryByRole('button', { name: 'Clear' });
 
 describe('FilterMenu multiple', () => {
   it('draws checkbox rows and no All row', async () => {
@@ -223,18 +224,34 @@ describe('FilterMenu multiple', () => {
     ]);
   });
 
-  it('offers to clear, with the count, only while something is chosen', async () => {
+  it('shows the count and a Clear button only while something is chosen', async () => {
     render(<Multi />);
     await open();
-    expect(
-      screen.queryByRole('menuitem', { name: /^Clear selection, / })
-    ).toBeNull();
+    expect(clearButton()).toBeNull();
     fireEvent.click(box(/Finance/));
     fireEvent.click(box(/Sales/));
-    const clear = screen.getByRole('menuitem', {
-      name: 'Clear selection, 2 selected',
-    });
-    expect(clear).toHaveTextContent(/^2 selected\s*Clear$/);
+    expect(screen.getByRole('status')).toHaveTextContent(/^2 selected$/);
+    expect(clearButton()).toBeInTheDocument();
+  });
+
+  it('does not make the foot a menu row', async () => {
+    render(<Multi initial={['finance']} />);
+    await open();
+    const row = screen.getByRole('status').parentElement as HTMLElement;
+    expect(row).not.toHaveAttribute('role');
+    expect(row.closest('[role^="menuitem"]')).toBeNull();
+    expect(screen.queryAllByRole('menuitem')).toHaveLength(0);
+  });
+
+  it('steps from the last row to Clear with ↓, and back with ↑', async () => {
+    render(<Multi initial={['finance']} />);
+    await open();
+    const last = box(/Support/);
+    last.focus();
+    key('ArrowDown');
+    expect(clearButton()).toHaveFocus();
+    key('ArrowUp');
+    expect(last).toHaveFocus();
   });
 
   it('toggles a row and stays open', async () => {
@@ -250,21 +267,17 @@ describe('FilterMenu multiple', () => {
     expect(onValuesChange).toHaveBeenLastCalledWith(['sales']);
   });
 
-  it('empties the set with the clear row and stays open', async () => {
+  it('empties the set with the Clear button and stays open', async () => {
     const onValuesChange = vi.fn();
     render(
       <Multi initial={['finance', 'sales']} onValuesChange={onValuesChange} />
     );
     await open();
-    fireEvent.click(
-      screen.getByRole('menuitem', { name: /^Clear selection, / })
-    );
+    fireEvent.click(clearButton() as HTMLElement);
     expect(onValuesChange).toHaveBeenLastCalledWith([]);
     expect(screen.getByRole('menu')).toBeInTheDocument();
     expect(box(/Finance/)).toHaveAttribute('aria-checked', 'false');
-    expect(
-      screen.queryByRole('menuitem', { name: /^Clear selection, / })
-    ).toBeNull();
+    expect(clearButton()).toBeNull();
     expect(pill()).toHaveTextContent('Category: All');
   });
 
@@ -319,8 +332,8 @@ describe('FilterMenu multiple', () => {
     await open();
     type(screen.getByRole('searchbox'), 'zzz');
     expect(screen.queryAllByRole('menuitemcheckbox')).toHaveLength(0);
-    const status = screen.getByRole('status');
-    const clear = screen.getByRole('menuitem', { name: /^Clear selection, / });
+    const status = screen.getByText('No matches');
+    const clear = clearButton() as HTMLElement;
     expect(
       status.compareDocumentPosition(clear) & Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy();

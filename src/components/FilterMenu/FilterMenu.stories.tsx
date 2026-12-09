@@ -175,8 +175,8 @@ const MultipleRender = (args: FilterMenuProps) => {
 
 /**
  * `multiple`: each row has a checkbox and toggles; the menu stays open. There
- * is no "All" row — nothing chosen is all; once something is, a row under the
- * list says how many and clears them. The pill names the first choice and how many
+ * is no "All" row — nothing chosen is all; once something is, a foot under the
+ * list says how many, beside a Clear button. The pill names the first choice and how many
  * more; ✕ clears them all too.
  */
 export const Multiple: Story = {

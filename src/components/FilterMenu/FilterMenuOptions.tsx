@@ -8,6 +8,7 @@ import { checkboxVariants } from '../Checkbox/Checkbox';
 import { DropdownMenuItem, DropdownMenuSeparator } from '../DropdownMenu';
 import { SearchInput } from '../SearchInput';
 import { Typography } from '../Typography';
+import { FilterMenuClearRow } from './FilterMenuClearRow';
 import { filterOptions } from './filter-options';
 import type { FilterMenuOption } from './types';
 
@@ -48,19 +49,6 @@ const filterMenuSearchVariants = cva(
 
 // A quiet line on the rows' own inset.
 const filterMenuEmptyVariants = cva('px-3 py-1.5');
-
-// Title Case: the act the row performs.
-const CLEAR = 'Clear';
-
-const selectedLabel = (count: number) =>
-  `${count.toLocaleString('en-US')} selected`;
-
-// The clear row: how many are chosen on the left, the act on the right.
-const filterMenuSelectedCountVariants = cva(
-  'min-w-0 flex-1 truncate text-ink-secondary'
-);
-
-const filterMenuClearVariants = cva('shrink-0 font-medium text-ink-highlight');
 
 const ITEM_SELECTOR = '[role^="menuitem"]:not([data-disabled])';
 
@@ -118,10 +106,22 @@ const FilterMenuOptions = ({
     (e.key === 'ArrowDown' ? items[0] : items.at(-1))?.focus();
   };
 
-  // From the rows: a typed character goes on into the field (a hover moves
-  // the focus onto the rows), and ↑ on the first row goes back up to it.
+  // From the rows: ↓ on the last row goes on to the clear button; a typed
+  // character goes on into the field (a hover moves the focus onto the rows),
+  // and ↑ on the first row goes back up to it.
   const onListKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.target instanceof HTMLInputElement) return;
+    const items = e.currentTarget.querySelectorAll(ITEM_SELECTOR);
+    if (e.key === 'ArrowDown' && e.target === items[items.length - 1]) {
+      const button = e.currentTarget.querySelector<HTMLElement>(
+        '[data-slot="filter-menu-clear-row"] button'
+      );
+      if (button) {
+        e.preventDefault();
+        button.focus();
+      }
+      return;
+    }
     const input = e.currentTarget.querySelector('input');
     if (!input) return;
     if (e.key === 'ArrowUp') {
@@ -204,49 +204,25 @@ const FilterMenuOptions = ({
 
   const clear =
     multiple && selectedCount > 0 ? (
-      <>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem
-          aria-label={`Clear selection, ${selectedLabel(selectedCount)}`}
-          onSelect={(e) => {
-            // The menu stays open. The row goes once the set is empty, so the
-            // focus moves to the menu first rather than falling to the page.
-            e.preventDefault();
-            (e.currentTarget as HTMLElement)
-              .closest<HTMLElement>('[role="menu"]')
-              ?.focus();
-            onClearSelection();
-          }}
-        >
-          <span className={filterMenuSelectedCountVariants()}>
-            {selectedLabel(selectedCount)}
-          </span>
-          <span className={filterMenuClearVariants()}>{CLEAR}</span>
-        </DropdownMenuItem>
-      </>
+      <FilterMenuClearRow count={selectedCount} onClear={onClearSelection} />
     ) : null;
 
-  if (!searchable) {
-    return (
-      <>
-        {rows}
-        {clear}
-      </>
-    );
-  }
+  if (!searchable && !multiple) return rows;
 
   return (
     <div onKeyDown={onListKeyDown}>
-      <div className={filterMenuSearchVariants()} onKeyDown={onSearchKeyDown}>
-        <SearchInput
-          autoFocus
-          size="sm"
-          value={query}
-          placeholder={searchPlaceholder}
-          aria-label={searchPlaceholder.replace(/…$/, '')}
-          onValueChange={setQuery}
-        />
-      </div>
+      {searchable ? (
+        <div className={filterMenuSearchVariants()} onKeyDown={onSearchKeyDown}>
+          <SearchInput
+            autoFocus
+            size="sm"
+            value={query}
+            placeholder={searchPlaceholder}
+            aria-label={searchPlaceholder.replace(/…$/, '')}
+            onValueChange={setQuery}
+          />
+        </div>
+      ) : null}
       {rows}
       {empty ? (
         <Typography
@@ -269,9 +245,7 @@ export {
   filterMenuBoxCheckVariants,
   filterMenuBoxVariants,
   filterMenuCheckVariants,
-  filterMenuClearVariants,
   filterMenuEmptyVariants,
   filterMenuOptionLabelVariants,
   filterMenuSearchVariants,
-  filterMenuSelectedCountVariants,
 };

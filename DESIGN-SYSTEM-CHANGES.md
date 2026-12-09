@@ -4109,10 +4109,12 @@ a multiple one `values` and `onValuesChange` (`filter-menu-props.test.ts`). In m
 - The "no filter" option (`defaultValue`, else the first) is not listed: nothing chosen is all.
   A checked "All" above unchecked choices said the opposite of what the rows said (designer
   2026-12-09: «алл не може бути з усіма»).
-- Once something is chosen, a rule and one clear row close the list: `N selected` on the left in
-  secondary ink, `Clear` on the right in link ink (designer 2026-12-09: «можна показувати скільки
-  вибрано і кнопку клеар»). Its accessible name is `Clear selection, N selected`. It empties the
-  set and the menu stays open. With a search it sits below the rows and below `No matches`.
+- Once something is chosen, a rule and a foot close the list: `N selected` on the left in
+  secondary ink (`role="status"`), and a `Button` `primaryTertiary` `xs` with ✕ and `Clear` on the
+  right (designer 2026-12-09: «можна показувати скільки вибрано і кнопку клеар»). The foot is not
+  a menu row and has no hover; only the button acts («не мав бути весь футер клікабельним, тут
+  тільки clear – це кнопка»). It empties the set and the menu stays open. ↓ on the last row reaches
+  the button, ↑ goes back. With a search the foot sits below the rows and below `No matches`.
 - In a hierarchy a group toggles its own value, as in single mode; nothing cascades to its children.
 - The pill names the "no filter" option while nothing is chosen, the choice when there is one, and
   the first choice and how many more otherwise: `Category: Finance +2`. ✕ clears the set.

@@ -865,6 +865,16 @@ searchable=false
 compound[0] tree=false, searchable=true
   max-h-80 overflow-y-auto w-64
 
+## components/FilterMenu/FilterMenuClearRow.tsx — filterMenuClearRowVariants
+
+(defaults)
+  flex items-center gap-2 py-0.5 pr-0.5 pl-3
+
+## components/FilterMenu/FilterMenuClearRow.tsx — filterMenuSelectedCountVariants
+
+(defaults)
+  min-w-0 flex-1 truncate
+
 ## components/FilterMenu/FilterMenuOptions.tsx — filterMenuBoxCheckVariants
 
 defaultVariants: on=false
@@ -892,11 +902,6 @@ on=true
 on=false
   size-4 shrink-0 text-ink-highlight opacity-0
 
-## components/FilterMenu/FilterMenuOptions.tsx — filterMenuClearVariants
-
-(defaults)
-  shrink-0 font-medium text-ink-highlight
-
 ## components/FilterMenu/FilterMenuOptions.tsx — filterMenuEmptyVariants
 
 (defaults)
@@ -917,11 +922,6 @@ nested=false
 
 (defaults)
   sticky -top-1 z-10 -mx-1 -mt-1 mb-1 border-stroke border-b bg-surface-card p-2
-
-## components/FilterMenu/FilterMenuOptions.tsx — filterMenuSelectedCountVariants
-
-(defaults)
-  min-w-0 flex-1 truncate text-ink-secondary
 
 ## components/GuideCard/GuideCard.tsx — guideCardVariants
 
