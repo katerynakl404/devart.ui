@@ -288,10 +288,32 @@ describe('TabsList overflow="scroll"', () => {
 });
 
 describe('TabsList by default', () => {
+  it('scrolls: the scroller is there and no tab is taken off the strip', () => {
+    room = 100;
+    const { container } = render(
+      <Tabs defaultValue="overview">
+        <TabsList>
+          <TabsTrigger value="overview">Overview</TabsTrigger>
+          <TabsTrigger value="model">Data model</TabsTrigger>
+          <TabsTrigger value="permissions">Permissions</TabsTrigger>
+          <TabsTrigger value="access">Effective access</TabsTrigger>
+        </TabsList>
+      </Tabs>
+    );
+    expect(
+      container.querySelector('[data-slot="tabs-scroller"]')
+    ).not.toBeNull();
+    expect(screen.getAllByRole('tab')).toHaveLength(4);
+    expect(more()).toBeNull();
+  });
+});
+
+describe('TabsList overflow="none"', () => {
   it('draws the strip as it is at any width', () => {
     room = 100;
-    render(strip(undefined, 'none'));
+    const { container } = render(strip(undefined, 'none'));
     expect(screen.getAllByRole('tablist')).toHaveLength(1);
+    expect(container.querySelector('[data-slot="tabs-scroller"]')).toBeNull();
     expect(more()).toBeNull();
   });
 });

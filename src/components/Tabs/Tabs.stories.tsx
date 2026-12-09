@@ -349,12 +349,12 @@ export const DisabledWithReason: Story = {
   ),
 };
 
-export const AsDrawnByDefault: Story = {
+export const DrawnAsItIs: Story = {
   parameters: {
     docs: {
       description: {
         story:
-          'Without `overflow` a list is drawn as it is at any width, as it always was — here clipped by its container.',
+          '`overflow="none"` leaves a list exactly as it was before the prop: drawn at its own width whatever the room — here clipped by its container.',
       },
     },
   },
@@ -362,7 +362,7 @@ export const AsDrawnByDefault: Story = {
     <Column width={286}>
       <div className="overflow-hidden">
         <Tabs {...args} defaultValue="overview">
-          <TabsList>{sections}</TabsList>
+          <TabsList overflow="none">{sections}</TabsList>
         </Tabs>
       </div>
     </Column>

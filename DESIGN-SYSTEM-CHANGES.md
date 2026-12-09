@@ -105,7 +105,7 @@ rewrites that entry; it does not add a section beside it.
 | `StepProgress` | §117 `size="sm"`, a state on each bar, no tooltip without a title · draft |
 | `Stepper` | §36 `StepperIndicator` — the numbered rail the headless Stepper never shipped · draft |
 | `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer <br>§218 the frame counts its own columns; `TableCell spanAll` |
-| `Tabs` | §8 `TabsContent` — the inactive panel came back as an empty box<br>§171 the list's line out of the layout — the strip was 39.8px at 125% scaling<br>§214 `count` on a trigger, and the label that says what it means<br>§220 `TabsList overflow` — a strip that does not fit: equal parts and a More tab, or a scroll (opt-in, one to be chosen); `TabsTrigger disabledReason`, `current` · draft |
+| `Tabs` | §8 `TabsContent` — the inactive panel came back as an empty box<br>§171 the list's line out of the layout — the strip was 39.8px at 125% scaling<br>§214 `count` on a trigger, and the label that says what it means<br>§220 `TabsList overflow` — a strip that does not fit: a scroll unasked, or equal parts and a More tab; `TabsTrigger disabledReason`, `current` · draft |
 | `Toast` | §75 a stack of toasts, each a different width |
 | `Tooltip` |§189 a long press where there is no hover · draft |
 | `Tour` | §122 **new** — a guided walk: Spotlight, their `GuideCard`, annotations; the card's placement, sheet, role and focus · draft |
@@ -3412,22 +3412,27 @@ badge", which was agreed to be needed and never specified.
 
 **From** LinkAI — the kit's `TabStrip` (katerynak/linkai!11, DBM-25472), agreed with the owner on
 2026-12-03 («це треба зробити не в рамках сторінки а в рамках компоненту табів»). **Used in**
-(2026-12-03): nothing yet — opt-in. LinkAI turns it on in the MR that moves its kit off `TabStrip`
-(ListPage's top strip, SidePanel, the connection page's steps, Users' sections, Add to Permissions'
-Groups / Users). Insightis: not searched — no clone on this machine.
+(2026-12-09): every horizontal `TabsList` in both products, since `scroll` is what a list does
+unasked. LinkAI still moves its kit off `TabStrip` in its own MR (ListPage's top strip, SidePanel,
+the connection page's steps, Users' sections, Add to Permissions' Groups / Users), and that MR is
+where `more` is asked for where it is wanted. Insightis: not searched — no clone on this machine.
 
 Tabs.md forbade a strip that scrolls and had no answer for the one that does not fit. In LinkAI on a
 phone a workspace's four sections needed 445px in a 286px column (Effective access past the
 window's edge) and the MCP panel's four clients cut ChatGPT in half.
 
-**Two answers, and both are kept** (owner's call, 2026-12-09): `more` and `scroll` ship beside each
-other and stand side by side for comparison (`Components/Tabs › More or scroll — side by side`).
-Which of the two a screen takes is the screen's decision; neither is taken by default, and a list
-that asks for neither is drawn exactly as before. Which one a product settles on is left open.
+**Two answers, and `scroll` is the one taken unasked** (owner's call, 2026-12-09): both ship, and
+they stand side by side for comparison (`Components/Tabs › More or scroll — side by side`). A list
+that says nothing scrolls; `more` is asked for where the set is worth seeing whole; `none` leaves a
+strip exactly as it was before the prop. So this is not an opt-in: every horizontal strip in both
+products answers for its width from now on, which is what the owner asked for («всюди»).
 
-- **`TabsList overflow`** — `'none'` (default) · `'more'` · `'scroll'`.
-  - **Opt-in**, as `StatusView actionsFill` and `ConfirmationDialog fill` are: a list that does not
-    ask is drawn exactly as before, in both products.
+- **`TabsList overflow`** — `'scroll'` (default) · `'more'` · `'none'`.
+  - **Not an opt-in**, unlike `StatusView actionsFill` and `ConfirmationDialog fill`: a list that
+    says nothing scrolls. What that changes for a strip that FITS is its line — the list is
+    `w-max min-w-full` inside the scroller, so the rule under the tabs runs the container's width
+    instead of ending at the last tab — and 4px of room above and below for the focus ring. A
+    strip that must be left exactly as it was says `overflow="none"`.
   - **With `more` the list takes its container's width** (`w-full`) — the room it is measured
     against. A strip that fits keeps its triggers at their own widths; only its line now runs the
     whole width.
@@ -3462,7 +3467,7 @@ that asks for neither is drawn exactly as before. Which one a product settles on
     with the arrows is focused, and the browser brings it into view itself.
   - **Not a Tab stop of its own** (`focusable={false}`): the tabs are.
   - Tabs.md's old rule («a strip never scrolls») is gone with it: the page now says that a strip
-    keeps to one line in one of two ways, and what each costs.
+    keeps to one line in one of two ways, what each costs, and which it takes unasked.
 - **More is a menu button drawn as a tab**, and it is the menu's trigger itself, so the menu hands
   the focus back to it on close. Radix spends its `data-state` on open / closed, so it is lit by a
   new axis of the trigger recipe, **`tabsTriggerVariants current`** (`true` — the active ink and
@@ -3485,7 +3490,7 @@ that asks for neither is drawn exactly as before. Which one a product settles on
   (`layout` gains `scroll`).
 
 Measured in Storybook (`Components/Tabs › OverflowIntoMore`, `AllInEqualParts`,
-`OpenTabInTheMenu`, `DisabledWithReason`, `OverflowScrolls`, `More or scroll`, `AsDrawnByDefault`): 560 → 85/100/103/132, gap 8, as
+`OpenTabInTheMenu`, `DisabledWithReason`, `OverflowScrolls`, `More or scroll`, `DrawnAsItIs`): 560 → 85/100/103/132, gap 8, as
 before; 400 → 4 × 100 with More; 286 → 3 × 95 with More; the four clients 4 × 71. `OpenTabInTheMenu`
 plays it: More lit, Effective access chosen from the menu, Overview · Data model unmoved, Esc gives
 the focus back to More. Scroll: 560 → no fade; 400 and 286 → the strip 445 wide scrolls, the right

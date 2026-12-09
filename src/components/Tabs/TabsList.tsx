@@ -99,14 +99,15 @@ export interface TabsListProps
   extends ComponentProps<typeof TabsPrimitive.List> {
   /**
    * What a strip that does not fit its width does.
-   * - `none` (default): drawn as it is, whatever the width.
+   * - `scroll` (default): the strip keeps every trigger at its own width
+   *   and scrolls sideways, its edges fading where there is more; the open
+   *   tab is brought into view. Horizontal lists only.
    * - `more`: the list takes its container's width; where its triggers do
    *   not fit they share it in equal parts — all of them where each label
    *   fits its part, else the first ones and a More tab holding the rest.
    *   A strip that fits is drawn as before. Horizontal lists only.
-   * - `scroll`: the strip keeps every trigger at its own width and scrolls
-   *   sideways, its edges fading where there is more; the open tab is
-   *   brought into view. Horizontal lists only.
+   * - `none`: drawn as it is, whatever the width — a strip that must be
+   *   left exactly as it was.
    */
   overflow?: 'none' | 'more' | 'scroll';
   /** The More tab's name. */
@@ -147,7 +148,7 @@ const TabsList = ({
   className,
   ref,
   children,
-  overflow = 'none',
+  overflow = 'scroll',
   moreLabel = 'More',
   ...props
 }: TabsListProps) => {
