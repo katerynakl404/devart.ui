@@ -3420,9 +3420,10 @@ Tabs.md forbade a strip that scrolls and had no answer for the one that does not
 phone a workspace's four sections needed 445px in a 286px column (Effective access past the
 window's edge) and the MCP panel's four clients cut ChatGPT in half.
 
-**Two answers, for the owner to choose one** (2026-12-03): `more` and `scroll` are both built so they
-can be compared side by side (`Components/Tabs › More or scroll — side by side`); the one not
-chosen is removed before this merges.
+**Two answers, and both are kept** (owner's call, 2026-12-09): `more` and `scroll` ship beside each
+other and stand side by side for comparison (`Components/Tabs › More or scroll — side by side`).
+Which of the two a screen takes is the screen's decision; neither is taken by default, and a list
+that asks for neither is drawn exactly as before. Which one a product settles on is left open.
 
 - **`TabsList overflow`** — `'none'` (default) · `'more'` · `'scroll'`.
   - **Opt-in**, as `StatusView actionsFill` and `ConfirmationDialog fill` are: a list that does not
@@ -3460,7 +3461,8 @@ chosen is removed before this merges.
     page does not move) — on opening, on choosing, and when the strip's width changes. A tab reached
     with the arrows is focused, and the browser brings it into view itself.
   - **Not a Tab stop of its own** (`focusable={false}`): the tabs are.
-  - Against Tabs.md's old rule («a strip never scrolls»); if it is chosen, Tabs.md says so instead.
+  - Tabs.md's old rule («a strip never scrolls») is gone with it: the page now says that a strip
+    keeps to one line in one of two ways, and what each costs.
 - **More is a menu button drawn as a tab**, and it is the menu's trigger itself, so the menu hands
   the focus back to it on close. Radix spends its `data-state` on open / closed, so it is lit by a
   new axis of the trigger recipe, **`tabsTriggerVariants current`** (`true` — the active ink and
