@@ -848,6 +848,71 @@ rounded=full
 compound[0] interactive=true, isError=false
   flex min-w-0 items-center justify-between gap-2 border border-stroke bg-surface-card min-h-9 px-2 py-1 text-sm has-[[data-slot=file-action]:focus-visible]:ring-2 has-[[data-slot=file-action]:focus-visible]:ring-focus-ring-brand has-[[data-slot=file-action]:focus-visible]:ring-offset-2 rounded-sm transition-colors duration-fast hover:bg-state-hover has-[[data-slot=file-action]:active]:bg-state-pressed
 
+## components/FilterMenu/FilterMenu.tsx — filterMenuContentVariants
+
+defaultVariants: tree=false, searchable=false
+
+(defaults)
+  max-h-80 overflow-y-auto
+tree=true
+  max-h-80 overflow-y-auto w-72
+tree=false
+  max-h-80 overflow-y-auto
+searchable=true
+  max-h-80 overflow-y-auto
+searchable=false
+  max-h-80 overflow-y-auto
+compound[0] tree=false, searchable=true
+  max-h-80 overflow-y-auto w-64
+
+## components/FilterMenu/FilterMenuOptions.tsx — filterMenuBoxCheckVariants
+
+defaultVariants: on=false
+
+(defaults)
+  [stroke-width:3.6] opacity-0
+on=true
+  [stroke-width:3.6]
+on=false
+  [stroke-width:3.6] opacity-0
+
+## components/FilterMenu/FilterMenuOptions.tsx — filterMenuBoxVariants
+
+(defaults)
+  peer grid shrink-0 place-content-center border-[1.5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card focus-visible:ring-focus-ring-brand disabled:cursor-not-allowed disabled:opacity-disabled transition-colors duration-fast ease-in-out border-stroke-field-hover bg-surface-card enabled:hover:border-ink-secondary data-[state=checked]:border-brand-primary data-[state=checked]:bg-brand-primary data-[state=checked]:text-content-on-solid enabled:data-[state=checked]:hover:border-brand-hover enabled:data-[state=checked]:hover:bg-brand-hover data-[state=indeterminate]:border-brand-primary data-[state=indeterminate]:bg-brand-primary data-[state=indeterminate]:text-content-on-solid enabled:data-[state=indeterminate]:hover:border-brand-hover enabled:data-[state=indeterminate]:hover:bg-brand-hover aria-invalid:border-input-error enabled:aria-invalid:hover:border-input-error aria-invalid:data-[state=checked]:border-input-error aria-invalid:data-[state=checked]:bg-input-error enabled:aria-invalid:data-[state=checked]:hover:border-input-error enabled:aria-invalid:data-[state=checked]:hover:bg-input-error aria-invalid:data-[state=indeterminate]:border-input-error aria-invalid:data-[state=indeterminate]:bg-input-error enabled:aria-invalid:data-[state=indeterminate]:hover:border-input-error enabled:aria-invalid:data-[state=indeterminate]:hover:bg-input-error size-[18px] rounded [&>svg]:!size-2.5
+
+## components/FilterMenu/FilterMenuOptions.tsx — filterMenuCheckVariants
+
+defaultVariants: on=false
+
+(defaults)
+  size-4 shrink-0 text-ink-highlight opacity-0
+on=true
+  size-4 shrink-0 text-ink-highlight
+on=false
+  size-4 shrink-0 text-ink-highlight opacity-0
+
+## components/FilterMenu/FilterMenuOptions.tsx — filterMenuEmptyVariants
+
+(defaults)
+  px-3 py-1.5
+
+## components/FilterMenu/FilterMenuOptions.tsx — filterMenuOptionLabelVariants
+
+defaultVariants: nested=false
+
+(defaults)
+  min-w-0 flex-1 truncate font-medium text-ink-primary
+nested=true
+  min-w-0 flex-1 truncate text-ink-body
+nested=false
+  min-w-0 flex-1 truncate font-medium text-ink-primary
+
+## components/FilterMenu/FilterMenuOptions.tsx — filterMenuSearchVariants
+
+(defaults)
+  sticky -top-1 z-10 -mx-1 -mt-1 mb-1 border-stroke border-b bg-surface-card p-2
+
 ## components/GuideCard/GuideCard.tsx — guideCardVariants
 
 defaultVariants: width=md, motion=in

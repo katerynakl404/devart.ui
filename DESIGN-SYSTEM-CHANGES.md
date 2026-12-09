@@ -74,7 +74,7 @@ rewrites that entry; it does not add a section beside it.
 | `Counter` | §213 a circle at one digit, widening sideways from there <br>§220 it dissolved into the surface, and its digit sat high <br>§221 the quiet fill is a wash over the surface, not a colour |
 | `CopyButton` | §207 **new** — copy a value and say so in the control that was pressed · draft |
 | `DropdownMenu` | §43 two rows it could not draw — `accent`, `DropdownMenuRow` · draft<br>§55 a link may open a menu · draft<br>§130 `DropdownMenuItem` `isExternal`<br>§131 **new** — `DropdownMenuSegmentedItem`, a choice that keeps the menu open · draft |
-| `FilterMenu` | §148 the hierarchy — a source, its mark, its connections under it; the pill itself is theirs now · draft |
+| `FilterMenu` | §148 the hierarchy — a source, its mark, its connections under it; the pill itself is theirs now · draft<br>§224 `searchable` — a field over a long list, narrowing it as you type · draft<br>§225 `multiple` — several choices at once, a checkbox on each row · draft |
 | `HighlightText` | §109 **new** — what a search matched, marked in the name · draft |
 | `IconHint` | §152 **new** — a glyph beside a name that says one thing on hover · draft |
 | `InlineRename` | §132 **new** — a row title edited in place · draft |
@@ -4017,7 +4017,7 @@ a form that validates itself). Behaviour, not type; left for its own decision.
 
 ## 148. `FilterMenu` — a hierarchy of sources and their connections · **DRAFT**
 
-`src/components/FilterMenu/index.tsx`
+`src/components/FilterMenu/FilterMenuOptions.tsx`
 
 **The pill itself is in `upstream`** (AIINS-2178, 2026-11-17), ported from here: the plain list of
 choices, the counts, the check on the chosen one, the ✕ that puts the filter back. What is left
@@ -4052,6 +4052,73 @@ that filter.
 React's meaning, and this one is the value the ✕ returns to, not an initial value.
 
 **minor** (`.changeset/filter-menu-alert-stack.md`).
+
+## 224. `FilterMenu` — `searchable`, a field over a long list · **DRAFT**
+
+`src/components/FilterMenu/FilterMenuOptions.tsx`, `filter-options.ts`
+
+```ts
+searchable?: boolean        // default false
+searchPlaceholder?: string  // default 'Search…'
+```
+
+A filter can hold more choices than a menu shows at once: Insightis's Category filter on the
+metrics Library holds every category a workspace has. `searchable` puts `SearchInput` `sm` at the
+top of the menu, with the caret in it when the menu opens.
+
+- Typing narrows the options by label, case-insensitive. A group stays while it or one of its
+  children matches — whole when the group matches, with only the matching children otherwise.
+- The "no filter" option (`defaultValue`, else the first) stays whatever is typed. When nothing else
+  matches, a quiet `No matches` line says so.
+- ↓ / ↑ from the field step into the list; ↑ on the first row goes back to the field. A character
+  typed while a row has the focus goes on into the field, because a hover moves the focus onto the
+  rows. Escape closes the menu.
+- What is typed lives inside the menu's content, so it goes when the menu closes — after its exit
+  animation, not during it.
+- The field sticks at the top while the list scrolls under it. It sits 8px from the menu's inner
+  edges, over a 1px `stroke-border` rule that spans the menu; the first row starts 4px below the
+  rule (measured in Storybook, light and dark). A flat
+  searchable menu is 256px wide, a hierarchy keeps its 288px.
+
+Without `searchable` the menu renders as before. The component moved from `index.tsx` into
+`FilterMenu.tsx` + `FilterMenuOptions.tsx`, with `index.tsx` re-exporting; the public names are
+the same.
+
+**From** Insightis (metrics Library, Category filter, designer 2026-12-09). **Used in**
+(2026-12-09) — not yet: Insightis bridges it in its own kit until its bundle is rebuilt.
+
+**minor** (`.changeset/filter-menu-searchable.md`).
+
+## 225. `FilterMenu` — `multiple`, several choices at once · **DRAFT**
+
+`src/components/FilterMenu/FilterMenu.tsx`, `FilterMenuOptions.tsx`, `selection.ts`
+
+```ts
+multiple?: boolean                        // default false
+values?: string[]
+onValuesChange?: (values: string[]) => void
+```
+
+The two modes are a union in `FilterMenuProps`: a single filter needs `value` and `onValueChange`,
+a multiple one `values` and `onValuesChange` (`filter-menu-props.test.ts`). In multiple mode
+`value` and `onValueChange` are not read.
+
+- Each row is a `menuitemcheckbox` and leads with the checkbox `Checkbox` draws (18px, its own
+  checked fill), as a mark: the row is the control. The trailing check of single mode is not drawn.
+- Choosing a row toggles it, and the menu stays open.
+- The "no filter" option (`defaultValue`, else the first) stands for the empty set: it is checked
+  while nothing is chosen, and choosing it empties the set.
+- In a hierarchy a group toggles its own value, as in single mode; nothing cascades to its children.
+- The pill names the "no filter" option while nothing is chosen, the choice when there is one, and
+  the first choice and how many more otherwise: `Category: Finance +2`. ✕ clears the set.
+- With `searchable` a search hides rows, never what is chosen.
+
+Without `multiple` nothing changes.
+
+**From** Insightis (metrics Library filters, designer 2026-12-09: «зроби мультиселектами фільтри»).
+**Used in** (2026-12-09) — not yet: Insightis bridges it in its own kit until its bundle is rebuilt.
+
+**minor** (`.changeset/filter-menu-multiple.md`).
 
 # `Tree`
 

@@ -1,8 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { useArgs } from 'storybook/preview-api';
 import { fn } from 'storybook/test';
 import { ConnectorLogo } from '../ConnectorLogo';
-import { FilterMenu, type FilterMenuOption } from './index';
+import {
+  FilterMenu,
+  type FilterMenuOption,
+  type FilterMenuProps,
+} from './index';
 
 const TYPES: FilterMenuOption[] = [
   { value: 'all', label: 'All', count: 45 },
@@ -90,4 +95,114 @@ export const Interactive: Story = {
       </div>
     );
   },
+};
+
+const CATEGORIES: FilterMenuOption[] = [
+  { value: 'all', label: 'All', count: 312 },
+  ...[
+    ['Finance', 24],
+    ['Marketing', 31],
+    ['Sales', 42],
+    ['Support', 18],
+    ['Product', 27],
+    ['Operations', 15],
+    ['HR', 9],
+    ['Legal', 4],
+    ['Engineering', 22],
+    ['Customer success', 13],
+    ['Procurement', 6],
+    ['Supply chain', 11],
+    ['Logistics', 8],
+    ['Inventory', 7],
+    ['Revenue', 19],
+    ['Billing', 5],
+    ['Subscriptions', 10],
+    ['Retention', 6],
+    ['Growth', 12],
+    ['Partnerships', 3],
+    ['Security', 4],
+    ['Compliance', 3],
+    ['Data quality', 5],
+    ['Web analytics', 9],
+  ].map(([label, count]) => ({
+    value: String(label).toLowerCase().replace(/ /g, '-'),
+    label: String(label),
+    count: Number(count),
+  })),
+];
+
+/**
+ * A long list: `searchable` puts a field at the top of the menu. Typing narrows
+ * the options by label; "All" stays, and "No matches" says when nothing else does.
+ * The field empties when the menu closes.
+ */
+export const Searchable: Story = {
+  args: {
+    label: 'Category',
+    options: CATEGORIES,
+    searchable: true,
+    searchPlaceholder: 'Search categories…',
+    defaultOpen: true,
+  },
+};
+
+/** In a hierarchy a source stays while one of its connections matches, with only those under it. */
+export const SearchableTree: Story = {
+  args: {
+    label: 'Provider',
+    options: PROVIDERS,
+    searchable: true,
+    searchPlaceholder: 'Search providers…',
+    defaultOpen: true,
+  },
+};
+
+/** A multiple filter keeps its set in args, so a toggle shows on the pill at once. */
+const MultipleRender = (args: FilterMenuProps) => {
+  const [, updateArgs] = useArgs<FilterMenuProps>();
+  return args.multiple ? (
+    <FilterMenu
+      {...args}
+      onValuesChange={(values: string[]) => {
+        args.onValuesChange(values);
+        updateArgs({ values });
+      }}
+    />
+  ) : (
+    <FilterMenu {...args} />
+  );
+};
+
+/**
+ * `multiple`: each row has a checkbox and toggles; the menu stays open. "All"
+ * stands for the empty set — on while nothing is chosen, and choosing it clears
+ * the rest. The pill names the first choice and how many more; ✕ clears them all.
+ */
+export const Multiple: Story = {
+  args: {
+    label: 'Type',
+    options: TYPES,
+    multiple: true,
+    values: ['builtin'],
+    onValuesChange: fn(),
+    defaultOpen: true,
+  },
+  argTypes: { onValuesChange: { control: false } },
+  render: MultipleRender,
+};
+
+/** `multiple` with `searchable`: a search hides rows, never what is chosen. */
+export const MultipleSearchable: Story = {
+  args: {
+    label: 'Category',
+    options: CATEGORIES,
+    multiple: true,
+    values: ['finance', 'sales'],
+    onValuesChange: fn(),
+    searchable: true,
+    searchPlaceholder: 'Search categories…',
+    defaultOpen: true,
+  },
+  argTypes: { onValuesChange: { control: false } },
+  render: MultipleRender,
 };
