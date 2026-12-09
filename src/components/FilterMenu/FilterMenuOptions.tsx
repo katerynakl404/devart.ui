@@ -3,6 +3,8 @@
 import { Check } from 'lucide-react';
 import { Fragment, type KeyboardEvent, useState } from 'react';
 import { cva } from '../../lib/cva';
+import { cn } from '../../lib/utils';
+import { checkboxVariants } from '../Checkbox/Checkbox';
 import { DropdownMenuItem, DropdownMenuSeparator } from '../DropdownMenu';
 import { SearchInput } from '../SearchInput';
 import { Typography } from '../Typography';
@@ -28,27 +30,38 @@ const filterMenuCheckVariants = cva('size-4 shrink-0 text-ink-highlight', {
   defaultVariants: { on: false },
 });
 
+// A multiple filter's row leads with the checkbox `Checkbox` draws, as a mark:
+// the row is the control. Its glyph wins over the row's own 16px `svg` size.
+const filterMenuBoxVariants = cva(cn(checkboxVariants(), '[&>svg]:!size-2.5'));
+
+const filterMenuBoxCheckVariants = cva('[stroke-width:3.6]', {
+  variants: { on: { true: '', false: 'opacity-0' } },
+  defaultVariants: { on: false },
+});
+
 // The field stays at the top while the list scrolls under it. It reaches the
-// menu's edges and gives the 4px back as padding, so it lines up with the rows;
+// menu's edges, 8px clear of them, with a rule under it across the whole menu;
 // it sticks at the scroller's padding edge, hence -top-1.
 const filterMenuSearchVariants = cva(
-  'sticky -top-1 z-10 -mx-1 -mt-1 bg-surface-card p-1'
+  'sticky -top-1 z-10 -mx-1 -mt-1 mb-1 border-stroke border-b bg-surface-card p-2'
 );
 
 // A quiet line on the rows' own inset.
 const filterMenuEmptyVariants = cva('px-3 py-1.5');
 
-const ITEM_SELECTOR = '[role="menuitemradio"]:not([data-disabled])';
+const ITEM_SELECTOR = '[role^="menuitem"]:not([data-disabled])';
 
 interface FilterMenuOptionsProps {
-  value: string;
+  /** Rows toggle and keep the menu open, each with a checkbox. */
+  multiple: boolean;
   options: FilterMenuOption[];
   /** The "no filter" value; its option stays whatever is typed. */
   base?: string;
   tree: boolean;
   searchable: boolean;
   searchPlaceholder: string;
-  onValueChange: (value: string) => void;
+  isOn: (value: string) => boolean;
+  onPick: (value: string) => void;
 }
 
 /**
@@ -56,13 +69,14 @@ interface FilterMenuOptionsProps {
  * menu's content, so what is typed goes when the menu closes.
  */
 const FilterMenuOptions = ({
-  value,
+  multiple,
   options,
   base,
   tree,
   searchable,
   searchPlaceholder,
-  onValueChange,
+  isOn,
+  onPick,
 }: FilterMenuOptionsProps) => {
   const [query, setQuery] = useState('');
   const shown = searchable ? filterOptions(options, query, base) : options;
@@ -104,14 +118,27 @@ const FilterMenuOptions = ({
   };
 
   const item = (o: FilterMenuOption, nested: boolean) => {
-    const on = o.value === value;
+    const on = isOn(o.value);
     return (
       <DropdownMenuItem
         key={o.value}
-        role="menuitemradio"
+        role={multiple ? 'menuitemcheckbox' : 'menuitemradio'}
         aria-checked={on}
-        onSelect={() => onValueChange(o.value)}
+        onSelect={(e) => {
+          // A multiple filter stays open, so several rows can be toggled.
+          if (multiple) e.preventDefault();
+          onPick(o.value);
+        }}
       >
+        {multiple ? (
+          <span
+            data-state={on ? 'checked' : 'unchecked'}
+            className={filterMenuBoxVariants()}
+            aria-hidden="true"
+          >
+            <Check className={filterMenuBoxCheckVariants({ on })} />
+          </span>
+        ) : null}
         {/* one 20px slot for a mark on every row of a tree: a nested label starts exactly under its group's */}
         {tree && (o.icon || nested) ? (
           <span
@@ -130,7 +157,12 @@ const FilterMenuOptions = ({
             </span>
           ) : null}
         </span>
-        <Check className={filterMenuCheckVariants({ on })} aria-hidden="true" />
+        {multiple ? null : (
+          <Check
+            className={filterMenuCheckVariants({ on })}
+            aria-hidden="true"
+          />
+        )}
       </DropdownMenuItem>
     );
   };
@@ -181,6 +213,8 @@ const FilterMenuOptions = ({
 
 export {
   FilterMenuOptions,
+  filterMenuBoxCheckVariants,
+  filterMenuBoxVariants,
   filterMenuCheckVariants,
   filterMenuEmptyVariants,
   filterMenuOptionLabelVariants,

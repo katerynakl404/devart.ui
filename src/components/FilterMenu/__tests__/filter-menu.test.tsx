@@ -1,4 +1,11 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react';
+import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { filterOptions } from '../filter-options';
 import {
@@ -34,7 +41,9 @@ const SOURCES: FilterMenuOption[] = [
   },
 ];
 
-const renderMenu = (props: Partial<FilterMenuProps> = {}) =>
+type SingleProps = Extract<FilterMenuProps, { multiple?: false }>;
+
+const renderMenu = (props: Partial<SingleProps> = {}) =>
   render(
     <FilterMenu
       label="Category"
@@ -165,5 +174,122 @@ describe('FilterMenu', () => {
     type(screen.getByRole('searchbox'), 'mark');
     fireEvent.click(screen.getByRole('menuitemradio', { name: /Marketing/ }));
     expect(onValueChange).toHaveBeenCalledWith('marketing');
+  });
+});
+
+/** A multiple filter that keeps its own set, as a page would. */
+const Multi = ({
+  initial = [],
+  options = CATEGORIES,
+  searchable = false,
+  onValuesChange,
+}: {
+  initial?: string[];
+  options?: FilterMenuOption[];
+  searchable?: boolean;
+  onValuesChange?: (values: string[]) => void;
+}) => {
+  const [values, setValues] = useState(initial);
+  return (
+    <FilterMenu
+      label="Category"
+      multiple
+      values={values}
+      options={options}
+      searchable={searchable}
+      onValuesChange={(v) => {
+        setValues(v);
+        onValuesChange?.(v);
+      }}
+    />
+  );
+};
+
+const boxes = () => screen.getAllByRole('menuitemcheckbox');
+const box = (name: RegExp) => screen.getByRole('menuitemcheckbox', { name });
+const pill = () =>
+  screen.getByRole('button', { name: /^Category:/, hidden: true });
+
+describe('FilterMenu multiple', () => {
+  it('draws checkbox rows, with All on while nothing is chosen', async () => {
+    render(<Multi />);
+    await open();
+    expect(screen.queryAllByRole('menuitemradio')).toHaveLength(0);
+    expect(boxes()).toHaveLength(CATEGORIES.length);
+    expect(box(/^All/)).toHaveAttribute('aria-checked', 'true');
+  });
+
+  it('toggles a row and stays open', async () => {
+    const onValuesChange = vi.fn();
+    render(<Multi onValuesChange={onValuesChange} />);
+    await open();
+    fireEvent.click(box(/Finance/));
+    fireEvent.click(box(/Sales/));
+    expect(onValuesChange).toHaveBeenLastCalledWith(['finance', 'sales']);
+    expect(screen.getByRole('menu')).toBeInTheDocument();
+    expect(box(/Finance/)).toHaveAttribute('aria-checked', 'true');
+    expect(box(/^All/)).toHaveAttribute('aria-checked', 'false');
+    fireEvent.click(box(/Finance/));
+    expect(onValuesChange).toHaveBeenLastCalledWith(['sales']);
+  });
+
+  it('empties the set when All is chosen', async () => {
+    const onValuesChange = vi.fn();
+    render(
+      <Multi initial={['finance', 'sales']} onValuesChange={onValuesChange} />
+    );
+    await open();
+    fireEvent.click(box(/^All/));
+    expect(onValuesChange).toHaveBeenLastCalledWith([]);
+    expect(box(/^All/)).toHaveAttribute('aria-checked', 'true');
+  });
+
+  it('toggles a group itself, not its children', async () => {
+    const onValuesChange = vi.fn();
+    render(<Multi options={SOURCES} onValuesChange={onValuesChange} />);
+    await open();
+    fireEvent.click(box(/^Jira/));
+    expect(onValuesChange).toHaveBeenLastCalledWith(['g:jira']);
+    expect(box(/Campaign tasks/)).toHaveAttribute('aria-checked', 'false');
+  });
+
+  it('names none, one, or the first and how many more', () => {
+    const { unmount } = render(<Multi />);
+    expect(pill()).toHaveTextContent('Category: All');
+    unmount();
+    const one = render(<Multi initial={['sales']} />);
+    expect(pill()).toHaveTextContent('Category: Sales');
+    one.unmount();
+    render(<Multi initial={['sales', 'finance', 'hr-missing']} />);
+    expect(pill()).toHaveTextContent('Category: Sales +2');
+  });
+
+  it('clears the whole set with ✕', () => {
+    const onValuesChange = vi.fn();
+    render(
+      <Multi initial={['sales', 'finance']} onValuesChange={onValuesChange} />
+    );
+    act(() => {
+      fireEvent.click(screen.getByRole('button', { name: 'Clear Category' }));
+    });
+    expect(onValuesChange).toHaveBeenLastCalledWith([]);
+    expect(pill()).toHaveTextContent('Category: All');
+    expect(screen.queryByRole('menu')).toBeNull();
+  });
+
+  it('keeps what is chosen while a search hides it', async () => {
+    const onValuesChange = vi.fn();
+    render(
+      <Multi initial={['finance']} searchable onValuesChange={onValuesChange} />
+    );
+    await open();
+    type(screen.getByRole('searchbox'), 'sal');
+    expect(boxes().map((r) => r.textContent?.trim())).toEqual([
+      'All (40)',
+      'Sales (12)',
+    ]);
+    fireEvent.click(box(/Sales/));
+    expect(onValuesChange).toHaveBeenLastCalledWith(['finance', 'sales']);
+    expect(pill()).toHaveTextContent('Category: Finance +1');
   });
 });

@@ -11,19 +11,8 @@ import {
   DropdownMenuTrigger,
 } from '../DropdownMenu';
 import { FilterMenuOptions } from './FilterMenuOptions';
-import type { FilterMenuOption, FilterMenuProps } from './types';
-
-function find(
-  options: FilterMenuOption[],
-  value: string
-): FilterMenuOption | undefined {
-  for (const o of options) {
-    if (o.value === value) return o;
-    const c = o.children ? find(o.children, value) : undefined;
-    if (c) return c;
-  }
-  return undefined;
-}
+import { findOption, selectionText, toggleValue } from './selection';
+import type { FilterMenuProps } from './types';
 
 const filterMenuContentVariants = cva('max-h-80 overflow-y-auto', {
   variants: {
@@ -47,34 +36,49 @@ const filterMenuContentVariants = cva('max-h-80 overflow-y-auto', {
  * on the ✕ never opens the menu.
  *
  * A long list takes `searchable`: a field at the top of the menu narrows the
- * options as you type, and empties when the menu closes.
+ * options as you type, and empties when the menu closes. `multiple` takes a
+ * set: each row toggles under a checkbox, and the menu stays open.
  *
  * The pill is `Button` `secondary` `xs` `rounded="full"`, the size of the
  * `FilterChips` chip it stands beside; the menu is `DropdownMenu`'s.
  */
-const FilterMenu = ({
-  label,
-  value,
-  options,
-  defaultValue,
-  clearLabel,
-  defaultOpen = false,
-  searchable = false,
-  searchPlaceholder = 'Search…',
-  align = 'start',
-  className,
-  onValueChange,
-}: FilterMenuProps) => {
+const FilterMenu = (props: FilterMenuProps) => {
+  const {
+    label,
+    options,
+    defaultValue,
+    clearLabel,
+    defaultOpen = false,
+    searchable = false,
+    searchPlaceholder = 'Search…',
+    align = 'start',
+    className,
+  } = props;
   const [open, setOpen] = useState(defaultOpen);
   /* a press on ✕ marks this first, so the trigger it sits in does not open the menu */
   const skip = useRef(false);
   const base = defaultValue ?? options[0]?.value;
-  const current = find(options, value) ?? options[0];
-  const isSet = value !== base;
   const tree = options.some((o) => o.icon || o.children?.length);
 
+  const isSet = props.multiple ? props.values.length > 0 : props.value !== base;
+  const text = props.multiple
+    ? selectionText(options, props.values, base)
+    : (findOption(options, props.value) ?? options[0])?.label;
+  const isOn = (v: string) =>
+    props.multiple
+      ? v === base
+        ? props.values.length === 0
+        : props.values.includes(v)
+      : v === props.value;
+  const pick = (v: string) => {
+    if (props.multiple)
+      props.onValuesChange(toggleValue(props.values, v, base));
+    else props.onValueChange(v);
+  };
+
   const clear = () => {
-    if (base !== undefined) onValueChange(base);
+    if (props.multiple) props.onValuesChange([]);
+    else if (base !== undefined) props.onValueChange(base);
   };
   const onClearKey = (e: KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -134,7 +138,7 @@ const FilterMenu = ({
           }
         >
           <span className="min-w-0 truncate">
-            {label}: {current?.label}
+            {label}: {text}
           </span>
         </Button>
       </DropdownMenuTrigger>
@@ -143,13 +147,14 @@ const FilterMenu = ({
         className={filterMenuContentVariants({ tree, searchable })}
       >
         <FilterMenuOptions
-          value={value}
+          multiple={props.multiple ?? false}
+          isOn={isOn}
           options={options}
           base={base}
           tree={tree}
           searchable={searchable}
           searchPlaceholder={searchPlaceholder}
-          onValueChange={onValueChange}
+          onPick={pick}
         />
       </DropdownMenuContent>
     </DropdownMenu>

@@ -11,10 +11,9 @@ export interface FilterMenuOption {
   children?: FilterMenuOption[];
 }
 
-export interface FilterMenuProps {
+interface FilterMenuBaseProps {
   /** What the filter is about — the pill reads "Label: Value". */
   label: string;
-  value: string;
   options: FilterMenuOption[];
   /**
    * The value that means "no filter". While another is chosen, the pill carries
@@ -35,5 +34,31 @@ export interface FilterMenuProps {
   searchPlaceholder?: string;
   align?: 'start' | 'end';
   className?: string;
-  onValueChange: (value: string) => void;
 }
+
+/** One choice at a time; picking a row closes the menu. */
+interface FilterMenuSingleProps {
+  multiple?: false;
+  value: string;
+  values?: never;
+  onValueChange: (value: string) => void;
+  onValuesChange?: never;
+}
+
+/**
+ * Any number of choices; a row toggles and the menu stays open. The "no
+ * filter" option stands for the empty set: it is on while nothing is chosen,
+ * and choosing it empties the set.
+ */
+interface FilterMenuMultipleProps {
+  multiple: true;
+  values: string[];
+  /** Not read in this mode. */
+  value?: string;
+  onValuesChange: (values: string[]) => void;
+  /** Not called in this mode. */
+  onValueChange?: (value: string) => void;
+}
+
+export type FilterMenuProps = FilterMenuBaseProps &
+  (FilterMenuSingleProps | FilterMenuMultipleProps);

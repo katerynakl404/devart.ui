@@ -1,8 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { useArgs } from 'storybook/preview-api';
 import { fn } from 'storybook/test';
 import { ConnectorLogo } from '../ConnectorLogo';
-import { FilterMenu, type FilterMenuOption } from './index';
+import {
+  FilterMenu,
+  type FilterMenuOption,
+  type FilterMenuProps,
+} from './index';
 
 const TYPES: FilterMenuOption[] = [
   { value: 'all', label: 'All', count: 45 },
@@ -150,4 +155,54 @@ export const SearchableTree: Story = {
     searchPlaceholder: 'Search providers…',
     defaultOpen: true,
   },
+};
+
+/** A multiple filter keeps its set in args, so a toggle shows on the pill at once. */
+const MultipleRender = (args: FilterMenuProps) => {
+  const [, updateArgs] = useArgs<FilterMenuProps>();
+  return args.multiple ? (
+    <FilterMenu
+      {...args}
+      onValuesChange={(values: string[]) => {
+        args.onValuesChange(values);
+        updateArgs({ values });
+      }}
+    />
+  ) : (
+    <FilterMenu {...args} />
+  );
+};
+
+/**
+ * `multiple`: each row has a checkbox and toggles; the menu stays open. "All"
+ * stands for the empty set — on while nothing is chosen, and choosing it clears
+ * the rest. The pill names the first choice and how many more; ✕ clears them all.
+ */
+export const Multiple: Story = {
+  args: {
+    label: 'Type',
+    options: TYPES,
+    multiple: true,
+    values: ['builtin'],
+    onValuesChange: fn(),
+    defaultOpen: true,
+  },
+  argTypes: { onValuesChange: { control: false } },
+  render: MultipleRender,
+};
+
+/** `multiple` with `searchable`: a search hides rows, never what is chosen. */
+export const MultipleSearchable: Story = {
+  args: {
+    label: 'Category',
+    options: CATEGORIES,
+    multiple: true,
+    values: ['finance', 'sales'],
+    onValuesChange: fn(),
+    searchable: true,
+    searchPlaceholder: 'Search categories…',
+    defaultOpen: true,
+  },
+  argTypes: { onValuesChange: { control: false } },
+  render: MultipleRender,
 };
