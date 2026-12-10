@@ -8,6 +8,7 @@ import {
   TriangleAlert,
 } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
+import { expect } from 'storybook/test';
 import { Badge } from '../Badge';
 import { Card } from '../Card';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '../InputGroup';
@@ -23,7 +24,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A hierarchy read row by row — a data source’s catalogs, schemas, tables and columns. Every row has the same height, the same toggle column and the same right edge at every level; depth changes the indent only, one toggle and its gap (`TREE_INDENT`, 28px) a level, so a level’s +/− starts under the icon above it. Every level carries its icon, and every row keeps the toggle’s slot — empty where it cannot open, a column — so each level’s icon stands one full step in from its parent’s. The whole row opens; `actions` at the right edge never fold it. `query` marks what a search matched (`HighlightText`), `struck` is a node gone from the source, `loading` a name being read again. The tree holds no data: which rows exist and which are open is the caller’s.',
+          'A hierarchy read row by row — a data source’s catalogs, schemas, tables and columns. Every row has the same height, the same toggle column and the same right edge at every level; depth changes the indent only, one toggle and its gap (`TREE_INDENT`, 28px) a level, so a level’s toggle starts under the icon above it; below `sm` a level is 12px (`--tree-indent`). The toggle is a +/− in a box at every width. A long name truncates on the desktop and wraps whole below `sm`, breaking after `_` and `.` first, with the row standing on its first line. Every level carries its icon, and every row keeps the toggle’s slot — empty where it cannot open, a column — so each level’s icon stands one full step in from its parent’s. The whole row opens; `actions` at the right edge never fold it. `query` marks what a search matched (`HighlightText`), `struck` is a node gone from the source, `loading` a name being read again. The tree holds no data: which rows exist and which are open is the caller’s.',
       },
     },
   },
@@ -312,3 +313,84 @@ export const Loading: Story = {
     </Card>
   ),
 };
+
+const LONG: Node[] = [
+  {
+    id: 'erp',
+    kind: 'catalog',
+    name: 'erp_production_replica_eu',
+    children: [
+      {
+        id: 'sales',
+        kind: 'schema',
+        name: 'sales_and_distribution',
+        children: [
+          {
+            id: 'lines',
+            kind: 'table',
+            name: 'customer_order_line_items_archive_2023',
+            children: [
+              {
+                id: 'lines.discount',
+                kind: 'column',
+                name: 'applied_promotional_discount_amount',
+              },
+              { id: 'lines.id', kind: 'column', name: 'line_id' },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+];
+
+const NarrowTree = () => {
+  const { open, set } = useOpen(['erp', 'sales', 'lines']);
+  return (
+    <Card variant="outline" className="w-full overflow-clip p-0">
+      <Tree inset={16}>
+        <Rows
+          nodes={LONG}
+          level={0}
+          open={open}
+          set={set}
+          actions={(n) => (
+            <Switch defaultChecked aria-label={`Include ${n.name}`} />
+          )}
+        />
+      </Tree>
+    </Card>
+  );
+};
+
+/** A phone: a long name wraps whole, breaking after `_` first; the toggle, the icon and the switch stay on its first line. */
+export const NarrowScreen: Story = {
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+  render: () => <NarrowTree />,
+  play: async ({ canvas }) => {
+    const name = canvas.getByText('applied_promotional_discount_amount');
+    await expect(
+      getComputedStyle(name.closest('span') ?? name).whiteSpace
+    ).not.toBe('nowrap');
+  },
+};
+
+/** A phone: one level is 12px. */
+export const NarrowIndent: Story = {
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+  render: () => <NarrowTree />,
+  play: async ({ canvas }) => {
+    const rows = canvasRows(canvas.getByText('erp_production_replica_eu'));
+    const [first, second] = rows.map((r) =>
+      Number.parseFloat(getComputedStyle(r).paddingInlineStart)
+    );
+    await expect((second ?? 0) - (first ?? 0)).toBe(12);
+  },
+};
+
+const canvasRows = (inside: HTMLElement) =>
+  Array.from(
+    inside
+      .closest('[data-slot="tree"]')
+      ?.querySelectorAll<HTMLElement>('[data-slot="tree-item"]') ?? []
+  );

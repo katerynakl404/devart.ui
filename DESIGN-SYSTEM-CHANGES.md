@@ -75,7 +75,7 @@ rewrites that entry; it does not add a section beside it.
 | `CopyButton` | §207 **new** — copy a value and say so in the control that was pressed · draft |
 | `DropdownMenu` | §43 two rows it could not draw — `accent`, `DropdownMenuRow` · draft<br>§55 a link may open a menu · draft<br>§130 `DropdownMenuItem` `isExternal`<br>§131 **new** — `DropdownMenuSegmentedItem`, a choice that keeps the menu open · draft |
 | `FilterMenu` | §148 the hierarchy — a source, its mark, its connections under it; the pill itself is theirs now · draft |
-| `HighlightText` | §109 **new** — what a search matched, marked in the name · draft |
+| `HighlightText` | §109 **new** — what a search matched, marked in the name; `breakAfterSeparators` · draft |
 | `IconHint` | §152 **new** — a glyph beside a name that says one thing on hover · draft |
 | `InlineRename` | §132 **new** — a row title edited in place · draft |
 | `InputGroup` | §7 `InputGroupAddon` resized glyphs it did not own<br>§9 a field label as loud as the hint beneath it — `TextArea`'s half<br>§45 `InputGroupAction` — the docked-icon inks<br>§196 `hintText` — the field explains itself; hint or error from one `FieldMessage`<br>§197 `labelHint` — the required asterisk before the caller's ⓘ, not after it |
@@ -109,7 +109,7 @@ rewrites that entry; it does not add a section beside it.
 | `Toast` | §75 a stack of toasts, each a different width |
 | `Tooltip` |§189 a long press where there is no hover · draft |
 | `Tour` | §122 **new** — a guided walk: Spotlight, their `GuideCard`, annotations; the card's placement, sheet, role and focus · draft |
-| `Tree` | §150 **new** — a hierarchy row by row: one step a level, an icon on every level · draft |
+| `Tree` | §150 **new** — a hierarchy row by row: one step a level (12px below `sm`), a +/− toggle, an icon on every level, a long name wrapped below `sm` · draft |
 | `Typography` | §100 an 18px rung, as prod sets it<br>§113 `lineThrough` ran along the tops of the lowercase<br>§193 `h3` has no size below `md` — `texl-xl` in their file compiles to nothing |
 | Tokens and colour | §2 dark destructive border — hover made it *less* visible<br>§5 `--ink-icon` / `--ink-icon-hover` — a standalone icon<br>§6a table rows as washes that stack; `--brand-300` retuned<br>§87 **new** — colour packs, `palettes.css` · draft<br>§48 `--code-*` — syntax colours, AA in both themes<br>§124 the chat-landing backgrounds were one product's — removed<br>§125 dark scrim on the page's grey, not on a navy<br>§167 green split like red — `--fb-green` a fill in both themes, `--fb-green-text` the ink<br>§174 dark `--ink-inactive` is grey — the placeholder no longer reads blue beside a faded control |
 | Sizes and glyphs |§92 glyph stroke — one weight, set in CSS |
@@ -1257,7 +1257,11 @@ shared `Grid` / `Group`, with `index.tsx` re-exporting.
   the query, case-insensitive, plain substring, as a `<mark>`:
   `bg-badge-brand-bg text-ink-primary font-medium rounded-sm`
   (`data-slot="highlight-text-match"`). An empty query renders the text as it is.
-- **Stories** — `Default`, `InATree`.
+- **Stories** — `Default`, `InATree`, `BreaksAfterSeparators`.
+- **`breakAfterSeparators`** — a `<wbr>` after every `_` and `.`, so an identifier that may wrap
+  (`customer_order_line_items`, `sales.orders`) breaks between its words first. Nothing changes
+  where the text does not wrap. `TreeItem` passes it (§150), for its names below `sm`
+  (DBM-25471, 2026-12-03).
 
 **Where it goes: a tree, or text long enough to hide the match** — not a flat
 list of short names filtered by name. There the filter already says why a row
@@ -4076,14 +4080,28 @@ the library.
     control's `state-hover`: over the card that one is exactly `surface-card2` on dark, the head's
     tone, and a hovered node ran into the head above it (2026-10-27). Card → hover → head:
     `#FFFFFF` → `#F8FBFC` → `#F1F5F9` light, `#17171E` → `#1C1D24` → `#21212C` dark.
-  - **One step a level** — the toggle and its gap, 20 + 8 = 28px (`TREE_INDENT`): a level's +/−
-    starts under the icon above it.
+  - **One step a level** — the toggle and its gap, 20 + 8 = 28px (`TREE_INDENT`): a level's
+    toggle starts under the icon above it. **Below `sm`, 12px** (the `--tree-indent` custom
+    property `treeVariants` sets on `Tree`; a row outside a `Tree` keeps 28). At 28 a table four
+    levels down started 140px into a 320px screen and its name had less than half the row
+    (DBM-25471, 2026-12-03). 12 is Fluent 2's small tree and Primer's touch step.
   - **An icon on every level** (`icon`, 14px, secondary ink), and **every row keeps the toggle's
     slot** — empty on a row that cannot open — so each level's icon stands one full step in from its
     parent's. A column without the slot put its icon under its table's and read as a sibling.
   - The toggle is `IconButton` `3xs` `secondary` (§101), +/−, named "Expand / Collapse {name}",
     `aria-expanded` — a disclosure. The +/− says the state, as a tree's caret does: **an open branch
-    is not a pressed button** (§155).
+    is not a pressed button** (§155). **The same at every width**: a borderless chevron below `sm`
+    was drawn (Primer and Fluent 2 draw one) and taken back (owner's call, 2026-12-07) — the
+    product keeps the control it already has rather than a second glyph for one width.
+  - **A long name** (`treeItemNameVariants`) — truncated on one line on the desktop. **Below `sm` it
+    wraps, whole**: a touch screen has no hover for a tooltip, so a cut name could not be read
+    there at all. `text-wrap: pretty` keeps a short tail ("01") off a line of its own;
+    `HighlightText breakAfterSeparators` breaks an identifier after `_` and `.` before
+    `overflow-wrap: anywhere` breaks it inside a word. The row stands on its first line
+    (`max-sm:items-start`, 10px above and 8 below the 20px line, plus the rule, the toggle, the icon and `actions` in a 20px box): a
+    one-line row is still 40px, and the controls sit beside the first line of a wrapped name, not
+    in the middle of the block. Middle truncation was tried and dropped: four levels down it left
+    "c…chive_2023".
   - `label` — the kind before the name in secondary ink (`Catalog · sakila`).
   - `query` — what a search matched, marked (`HighlightText`, §109).
   - `struck` — gone from the source: the name struck through (§113), secondary ink.
