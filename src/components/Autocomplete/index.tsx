@@ -20,6 +20,8 @@ import {
   type InputGroupProps,
 } from '../InputGroup';
 import { FieldLabel } from '../InputGroup/FieldLabel';
+import { FieldMessage } from '../InputGroup/FieldMessage';
+import { getFieldMessage } from '../InputGroup/get-field-message';
 import { Spinner } from '../Spinner';
 import { BadgeList } from './BadgeList';
 import { OptionItem } from './OptionItem';
@@ -84,6 +86,14 @@ export interface AutocompleteProps<
    * for it (one product marks what is required, the other what is optional).
    */
   required?: boolean;
+  /**
+   * The field's error — the same contract as `InputGroup`: a red border in every
+   * state, `aria-invalid` on the input, and `errorText` under the field.
+   */
+  isInvalid?: boolean;
+  errorText?: string;
+  /** Guidance under the field; an error takes its place. */
+  hintText?: ReactNode;
   className?: string;
   inputClassName?: string;
   listboxClassName?: string;
@@ -122,6 +132,9 @@ export function Autocomplete<
     popupIndicatorLabel = 'Show suggestions',
     label,
     required = false,
+    isInvalid = false,
+    errorText,
+    hintText,
     className,
     inputClassName,
     listboxClassName,
@@ -170,6 +183,14 @@ export function Autocomplete<
   });
 
   const inputProps = getInputProps();
+  /* the line under the field — drawn outside the dropdown's trigger, so the list
+     opens right under the field and a click on the message does not open it */
+  const message = getFieldMessage({
+    fieldId: String(inputProps.id ?? ''),
+    isInvalid,
+    errorText,
+    hintText,
+  });
   const listboxProps = getListboxProps();
 
   const tags = useMemo(
@@ -243,6 +264,7 @@ export function Autocomplete<
               size={size}
               variant="outline"
               required={required}
+              isInvalid={isInvalid}
               className={cn('group h-auto', hasTags && 'flex-wrap')}
             >
               {startAddon && (
@@ -270,6 +292,11 @@ export function Autocomplete<
                 <InputGroupInput
                   {...inputProps}
                   placeholder={placeholder}
+                  aria-describedby={
+                    [inputProps['aria-describedby'], message?.id]
+                      .filter(Boolean)
+                      .join(' ') || undefined
+                  }
                   className={cn(
                     'min-w-8 flex-1 bg-transparent',
                     hasTags && 'px-0',
@@ -337,6 +364,10 @@ export function Autocomplete<
           </DropdownMenuContent>
         )}
       </DropdownMenu>
+
+      {message ? (
+        <FieldMessage message={message} className="mt-1 block" />
+      ) : null}
     </div>
   );
 }

@@ -214,6 +214,32 @@ export const Required: Story = {
 };
 
 /**
+ * The error, as `InputGroup`'s: the red border in every state, `aria-invalid`
+ * on the input, `errorText` under the field and tied to it. The line sits
+ * outside the dropdown's trigger, so the list still opens right under the field.
+ */
+export const Invalid: Story = {
+  args: {
+    label: 'City',
+    required: true,
+    isInvalid: true,
+    errorText: 'Select a city',
+  },
+  play: async ({ canvas }) => {
+    const input = canvas.getByRole('combobox');
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+    await expect(input.getAttribute('aria-describedby')).toContain(
+      canvas.getByText('Select a city').id
+    );
+  },
+};
+
+/** Guidance under the field — an error takes its place, as on `InputGroup`. */
+export const WithHint: Story = {
+  args: { label: 'City', hintText: 'The city your warehouse is in' },
+};
+
+/**
  * §186 — the label steps down with the field, as `InputGroup`'s and
  * `TextArea`'s do: 12 at `xs` and `sm`, 14 from `md`. The three used to
  * disagree at the two small rungs.
