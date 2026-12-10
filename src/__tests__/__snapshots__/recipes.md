@@ -1735,6 +1735,28 @@ color=white
 color=inherit
   animate-spin size-4 text-inherit
 
+## components/SplitPane/index.tsx — splitPaneListVariants
+
+defaultVariants: stacked=false
+
+(defaults)
+  flex shrink-0 flex-col border-stroke border-r
+stacked=true
+  flex shrink-0 flex-col border-stroke border-b
+stacked=false
+  flex shrink-0 flex-col border-stroke border-r
+
+## components/SplitPane/index.tsx — splitPaneVariants
+
+defaultVariants: stacked=false
+
+(defaults)
+  flex border-stroke border-t
+stacked=true
+  flex border-stroke border-t flex-col
+stacked=false
+  flex border-stroke border-t
+
 ## components/Spotlight/index.tsx — spotlightFrameVariants
 
 defaultVariants: pulse=true
@@ -1796,6 +1818,11 @@ size=sm
   flex flex-col bg-surface-card hover:border-stroke gap-1 p-4
 size=md
   flex flex-col bg-surface-card hover:border-stroke gap-1.5 p-5
+
+## components/StatusLine/index.tsx — statusLineVariants
+
+(defaults)
+  flex items-start gap-2
 
 ## components/StatusMark/index.tsx — statusMarkVariants
 

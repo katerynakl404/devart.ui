@@ -73,6 +73,7 @@ rewrites that entry; it does not add a section beside it.
 | `ConnectorLogo` | §16 connector marks as data-URIs, a monogram for the rest; DB2 and SQLite · draft |
 | `Counter` | §213 a circle at one digit, widening sideways from there <br>§220 it dissolved into the surface, and its digit sat high <br>§221 the quiet fill is a wash over the surface, not a colour |
 | `CopyButton` | §207 **new** — copy a value and say so in the control that was pressed · draft |
+| `CountDisclosure` | §210 **new** — a count that opens what it counts, on the column’s text edge · draft |
 | `DropdownMenu` | §43 two rows it could not draw — `accent`, `DropdownMenuRow` · draft<br>§55 a link may open a menu · draft<br>§130 `DropdownMenuItem` `isExternal`<br>§131 **new** — `DropdownMenuSegmentedItem`, a choice that keeps the menu open · draft<br>§222 `DropdownMenuSeparator` runs edge to edge · draft |
 | `FilterMenu` | §148 the hierarchy — a source, its mark, its connections under it; the pill itself is theirs now · draft<br>§224 `searchable` — a field over a long list, narrowing it as you type · draft<br>§225 `multiple` — several choices at once, a checkbox on each row · draft |
 | `HighlightText` | §109 **new** — what a search matched, marked in the name · draft |
@@ -100,8 +101,10 @@ rewrites that entry; it does not add a section beside it.
 | `Separator` | §170 a border, not a filled pixel — thick at 125% display scaling |
 | `Sheet` | §156 the edge in the system's line — a white stripe down a dark sheet<br>§178 `SheetBody` — the bar against the sheet's edge, the content inset alike |
 | `Sidebar` | §10 `SidebarHeader` owns the horizontal inset<br>§11 `SidebarMenuButton` tooltips had no styling<br>§12 `SidebarMenuButton` — a 32px box its padding did not fit<br>§14 collapsing could remove the only way to expand<br>§35 the fixed panel was pinned to the viewport<br>§39 `SidebarMenu` rows 4px apart where the kit says 2<br>§64 `SidebarContent` — the nav column had no gutter<br>§72 the collapsed rail was never finished<br>§94 the product shape — sections, chat row, promo slot, compact footer<br>§139 `SidebarUser` — the rail lost the name<br>§140 `SidebarProvider` — the sheet outlived the phone layout<br>§141 `SidebarChatItem` — the ⋮ where there is no hover, `countLabel`<br>§142 `SidebarNavItem` `badge`, an element as `icon`; the label at its icon on a button<br>§143 the triggers' tooltips<br>§144 `SidebarStat` `asChild` |
+| `SplitPane` | §211 **new** — a list beside what is picked in it, the list pinned and scrolling on its own · draft |
 | `Spotlight` | §119 **new** — the scrim around a lit target, and `useTargetRect` · draft |
 | `StatusMark` | §188 **new** — one glyph that says the state, with its reason on hover · draft |
+| `StatusLine` | §209 **new** — a state said as a sentence: `StatusMark` and the words, an Alert without its box · draft |
 | `StatusView` | §51 the illustration is a pack — empty, and empty search<br>§104 a wider message, 48ch inside the default block<br>§107 `EmptySearchIllustration` visible on a white card |
 | `StepProgress` | §117 `size="sm"`, a state on each bar, no tooltip without a title · draft |
 | `Stepper` | §36 `StepperIndicator` — the numbered rail the headless Stepper never shipped · draft |
@@ -110,7 +113,7 @@ rewrites that entry; it does not add a section beside it.
 | `Toast` | §75 a stack of toasts, each a different width |
 | `Tooltip` |§189 a long press where there is no hover · draft |
 | `Tour` | §122 **new** — a guided walk: Spotlight, their `GuideCard`, annotations; the card's placement, sheet, role and focus · draft |
-| `Tree` | §150 **new** — a hierarchy row by row: one step a level, an icon on every level · draft |
+| `Tree` | §150 **new** — a hierarchy row by row: one step a level, an icon on every level · draft<br>§212 `pruneTree`, `filterTree`, `useTreeState` — the caller's half: search, filter, branches read on demand · draft |
 | `Typography` | §100 an 18px rung, as prod sets it<br>§113 `lineThrough` ran along the tops of the lowercase<br>§193 `h3` has no size below `md` — `texl-xl` in their file compiles to nothing |
 | Tokens and colour | §2 dark destructive border — hover made it *less* visible<br>§5 `--ink-icon` / `--ink-icon-hover` — a standalone icon<br>§6a table rows as washes that stack; `--brand-300` retuned<br>§87 **new** — colour packs, `palettes.css` · draft<br>§48 `--code-*` — syntax colours, AA in both themes<br>§124 the chat-landing backgrounds were one product's — removed<br>§125 dark scrim on the page's grey, not on a navy<br>§167 green split like red — `--fb-green` a fill in both themes, `--fb-green-text` the ink<br>§174 dark `--ink-inactive` is grey — the placeholder no longer reads blue beside a faded control |
 | Sizes and glyphs |§92 glyph stroke — one weight, set in CSS |
@@ -4265,6 +4268,94 @@ Was the prototype's `DescriptionClamp` (a row's description in its hint panel
 and in the pickers).
 
 **minor** (`.changeset/hint-and-clamp.md`).
+
+---
+
+# Promoted from the LinkAI kit (2026-12-06)
+
+Four parts LinkAI had built for itself and marked `ds-candidate`, moved up because Insightis
+needs them too — the Data Sources and datasets redesign (owner's list, 2026-12-06: "у DevartUI —
+лише те, що є в LinkAI і потрібне Insightis"). Each is LinkAI's part with the product taken out
+of its API; LinkAI's kit keeps only what was LinkAI's own, as a thin composition over it.
+LinkAI's `LastCheck` / `CheckResultPill` was on the list and came off it (owner, 2026-12-06: "ласт чек не
+виглядає як компонент який мав бути прям унфікованим — лиши кожному свій"): each kit keeps its own.
+
+## 209. New — `StatusLine` · **DRAFT**
+
+`src/components/StatusLine/index.tsx`
+
+A state said as a sentence: `StatusMark` and the words at body size, in a row of their own — an
+`Alert` without its box, for where a box would be one frame too many.
+
+- `variant` — `StatusMark`'s three tones, `neutral` · `warning` · `error`. **A name outside
+  them falls back to the note**: a guessed `info` made `StatusMark`'s glyph lookup return
+  `undefined` and blanked a whole LinkAI page (2026-11-20).
+- The words stay `body14` in the primary ink whatever the tone — the glyph carries the colour.
+- The glyph's slot is one line tall (`h-5`) and the row aligns to the start, so the glyph stays
+  on the first line however far the sentence wraps.
+
+**From** LinkAI (its kit, marked `ds-candidate`). **Used in** — LinkAI: the kit's copy is replaced by this one; Insightis: datasets' status notes (concept).
+
+## 210. New — `CountDisclosure` · **DRAFT**
+
+`src/components/CountDisclosure/index.tsx`
+
+A count that opens what it counts — "2 workspaces ⌄", "3 metrics ⌄"; the trigger of the menu that
+lists them.
+
+- `Button` `tertiary` `xs`, `align="left"`, a 14px chevron after the label — text on the
+  cell's baseline, not a pill.
+- **`-ms-2`** — the start pulled back by the button's padding, so the label stands on the column
+  header's text edge. The start only: a trailing pull too made the box 16px narrower than the
+  button, and in a card row the next reading began under it (2026-11-19).
+- **Left-aligned** — centred, a count wider than its column slid out of its padding and every row
+  started somewhere else (measured 610.1 / 602.9 against 610.9, 2026-11-25).
+- **Truncates only inside a table cell** (`[td_&]:max-w-[calc(100%+0.5rem)]`): in a row sized by
+  its own content a percentage collapsed counts that had room ("1 worksp…").
+- `spoken` — the accessible name; the click does not reach the row.
+
+**From** LinkAI (its kit, marked `ds-candidate`). **Used in** — LinkAI: the kit's copy is replaced by this one; Insightis: the count of metrics on a dataset's row (concept).
+
+## 211. New — `SplitPane` · **DRAFT**
+
+`src/components/SplitPane/index.tsx`
+
+A list beside what is picked in it. Not `ResizableMainSideLayout` — that is a main pane whose
+side panel collapses on demand; here both panes are always there and the list is the primary one.
+
+- `list` at `listWidth` (default 20rem — at 16 a name, its chip and a remove left the name a
+  third of the row) · `children`, the content, takes the rest.
+- **The list scrolls on its own, pinned**: `stickyTop` / `stickyBottom` / `viewHeight` are CSS
+  lengths the caller knows (its sticky header, its save band); only the rows scroll, in
+  `ScrollShadow`. `head` and `foot` stay put.
+- Below `stackBelow` (default `BREAKPOINTS.md`) the list stacks over the content.
+- Recipes `splitPaneVariants`, `splitPaneListVariants` (`stacked`).
+
+**From** LinkAI (its kit, marked `ds-candidate`). **Used in** — LinkAI: the kit's copy is replaced by this one; Insightis: the Tree variant of the dataset builder (concept).
+
+## 212. `Tree` — `pruneTree`, `filterTree`, `useTreeState` · **DRAFT**
+
+`src/components/Tree/tree-data.ts`
+
+The caller's half of a tree (§150: "the tree holds no data"), the same in every tree with a search,
+a filter or branches read on demand. Nodes are `{ key, name, children }` (`TreeNode`); kept nodes
+are copies.
+
+- `pruneTree(node, query)` — a branch stays when it matches or holds a match; a match keeps its
+  subtree whole and still opens for a match inside it ("invo": the table `invoices` and its column
+  `invoice_id`). Case-insensitive; an empty query returns the node.
+- `filterTree(node, keep)` — keeps what `keep` says and what holds it, only what is kept under
+  it. A level never tested itself returns `false`.
+- Both mark a branch kept for what is inside it `forced` — opened by the search, not by hand.
+- `useTreeState(initialOpen, { load, needsLoad, loaded })` → `open`, `closed`, `loading`,
+  `isOpen(node)`, `toggle(node)`, `refresh(node)`, `reopen()`. A `forced` branch is open until
+  folded by hand (`closed`), and a new search opens it again (`reopen`); any other branch is read
+  by `load` the first time it opens. `loaded` shares what was read between trees of one source.
+  LinkAI's own timer-driven "loading" stays in its kit, as the `load` it passes.
+
+**From** LinkAI (its kit, marked `ds-candidate`). **Used in** — LinkAI: the kit's copy is replaced by this one; Insightis: the Tree variant of the dataset builder (concept).
+
+**minor** (`.changeset/linkai-promote.md`).
 
 ---
 
