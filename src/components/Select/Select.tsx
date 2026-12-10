@@ -121,6 +121,8 @@ function Select<T extends SelectOptionBase = SelectOption>({
             id={option.id}
             label={getOptionLabel(option)}
             disabled={getOptionDisabled(option)}
+            variant={option.variant}
+            icon={option.icon}
           />
         ))}
       </SelectList>

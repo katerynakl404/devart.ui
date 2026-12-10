@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { MapPin } from 'lucide-react';
+import { MapPin, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { expect, fn, waitFor, within } from 'storybook/test';
 import { Autocomplete } from './index';
@@ -323,4 +323,35 @@ export const Loading: Story = {
       </div>
     ),
   ],
+};
+
+/**
+ * The list's action row — `variant: 'accent'` and an `icon` on the last
+ * option: the link ink, medium weight and a leading plus. With a
+ * `filterOptions` that always keeps it, a search that finds nothing still
+ * offers it.
+ */
+export const WithActionOption: StoryObj<
+  typeof Autocomplete<Option & { variant?: 'accent'; icon?: React.ReactNode }>
+> = {
+  args: {
+    label: 'Connection',
+    placeholder: 'Select a connection',
+    options: [
+      { id: 'crm', label: 'Main CRM (Salesforce)' },
+      { id: 'hub', label: 'Marketing Hub (HubSpot)' },
+      {
+        id: 'new',
+        label: 'Create new connection',
+        variant: 'accent',
+        icon: <Plus aria-hidden />,
+      },
+    ],
+    filterOptions: (options, { inputValue }) =>
+      options.filter(
+        (o) =>
+          o.variant === 'accent' ||
+          o.label.toLowerCase().includes(inputValue.trim().toLowerCase())
+      ),
+  },
 };

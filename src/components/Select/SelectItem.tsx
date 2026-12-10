@@ -2,6 +2,7 @@
 
 import * as SelectPrimitive from '@radix-ui/react-select';
 import { Check } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { cva } from '../../lib/cva';
 import { cn } from '../../lib/utils';
 import { dropdownMenuItemVariants } from '../DropdownMenu/DropdownMenuItem';
@@ -16,7 +17,14 @@ const selectItemVariants = cva(
     'text-ink-primary text-sm leading-normal',
     // Check icon
     '[&_svg]:size-4 [&_svg]:stroke-[2.5]'
-  )
+  ),
+  {
+    variants: {
+      /** The list's action row: DropdownMenuItem's accent ink over the row's Text/Primary. */
+      variant: { default: '', accent: 'font-medium text-ink-highlight' },
+    },
+    defaultVariants: { variant: 'default' },
+  }
 );
 
 interface SelectItemProps {
@@ -24,16 +32,24 @@ interface SelectItemProps {
   id: string;
   label: string;
   disabled: boolean;
+  /** `'accent'`: the list's action row (see `SelectOptionBase.variant`). */
+  variant?: 'default' | 'accent';
+  icon?: ReactNode;
 }
 
 /** One option row: its text, and a check when it is chosen. */
-function SelectItem({ id, label, disabled }: SelectItemProps) {
+function SelectItem({ id, label, disabled, variant, icon }: SelectItemProps) {
   return (
     <SelectPrimitive.Item
       value={toRadixValue(id)}
       disabled={disabled}
-      className={cn(dropdownMenuItemVariants(), selectItemVariants())}
+      data-variant={variant}
+      className={cn(
+        dropdownMenuItemVariants({ variant }),
+        selectItemVariants({ variant })
+      )}
     >
+      {icon}
       <span className="min-w-0 flex-1 truncate">
         <SelectPrimitive.ItemText>{label}</SelectPrimitive.ItemText>
       </span>

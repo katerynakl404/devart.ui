@@ -7,6 +7,15 @@ export interface SelectOptionBase {
   id: string;
   label?: string;
   disabled?: boolean;
+  /**
+   * `'accent'` marks the list's action row — "Create new connection", "Create
+   * dataset" — in `DropdownMenuItem`'s `accent` recipe: brand ink, medium
+   * weight. One per list, last. Choosing it still reports its `id`; the
+   * caller acts on it instead of keeping it as the value.
+   */
+  variant?: 'default' | 'accent';
+  /** A leading 16px glyph — the action row's (a plus for "Create …"). */
+  icon?: ReactNode;
 }
 
 export interface SelectOption extends SelectOptionBase {

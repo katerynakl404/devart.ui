@@ -2,8 +2,11 @@
 
 import { type MouseEvent, memo, type ReactNode } from 'react';
 import type { GetBadgeProps } from '../../hooks/use-autocomplete/types';
+import { cn } from '../../lib/utils';
 import { Badge, type BadgeProps } from '../Badge';
 import type { InputGroupProps } from '../InputGroup';
+import { TooltipProvider } from '../Tooltip';
+import { TagTooltip } from './TagTooltip';
 
 const BADGE_SIZE_MAP: Record<
   NonNullable<InputGroupProps['size']>,
@@ -25,6 +28,15 @@ const BADGE_SIDES_MAP: Record<NonNullable<InputGroupProps['size']>, string> = {
   lg: 'h-8 gap-0.5 rounded ps-2 pe-1.5 text-sm',
   xl: 'h-9 gap-0.5 rounded ps-2 pe-1.5 text-sm',
 };
+
+/* A tag never grows past 12rem: a long option ("Product discovery and feature
+   adoption") took a whole row of the field, so the tags stopped reading as a
+   set and the field grew a line per tag. Past the cap the label truncates —
+   Badge's own min-w-0 truncate — and the full name shows in a Tooltip,
+   only when it is actually cut (measured on hover/focus, as
+   TruncatedTitleTooltip does; that one wraps its trigger in a full-width
+   span, which would put every tag on its own row here). */
+const TAG_MAX_WIDTH = 'max-w-48';
 
 interface BadgeListProps<T extends { id: string }> {
   tags: T[];
@@ -48,8 +60,10 @@ const BadgeListComponent = <T extends { id: string }>({
 }: BadgeListProps<T>) => {
   if (tags.length === 0) return null;
 
+  /* its own provider, as ModalContent does: the tags' tooltips must not ask
+     every Autocomplete consumer to add one */
   return (
-    <>
+    <TooltipProvider>
       {tags.map((tag, index) => {
         const badgeProps = getBadgeProps({ index });
         const label = getOptionLabel(tag);
@@ -64,19 +78,23 @@ const BadgeListComponent = <T extends { id: string }>({
         }
 
         return (
-          <Badge
-            key={tag.id}
-            variant={variant}
-            size={BADGE_SIZE_MAP[inputGroupSize ?? 'lg']}
-            className={BADGE_SIDES_MAP[inputGroupSize ?? 'lg']}
-            data-focused={badgeProps['data-focused']}
-            onDelete={onDelete}
-          >
-            {label}
-          </Badge>
+          <TagTooltip key={tag.id} label={label}>
+            <Badge
+              variant={variant}
+              size={BADGE_SIZE_MAP[inputGroupSize ?? 'lg']}
+              className={cn(
+                BADGE_SIDES_MAP[inputGroupSize ?? 'lg'],
+                TAG_MAX_WIDTH
+              )}
+              data-focused={badgeProps['data-focused']}
+              onDelete={onDelete}
+            >
+              {label}
+            </Badge>
+          </TagTooltip>
         );
       })}
-    </>
+    </TooltipProvider>
   );
 };
 

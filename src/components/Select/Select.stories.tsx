@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useArgs } from 'storybook/preview-api';
 import { expect, fn, waitFor, within } from 'storybook/test';
@@ -351,4 +352,27 @@ export const WithLabelHint: Story = {
       />
     </TooltipProvider>
   ),
+};
+
+/**
+ * The list's action row — `variant: 'accent'` on the last option: the link
+ * ink, medium weight and a leading plus, as `DropdownMenuItem`'s `accent`.
+ * Choosing it reports its `id`; the caller opens what it creates instead of
+ * keeping it as the value.
+ */
+export const WithActionOption: Story = {
+  args: {
+    'aria-label': 'Dataset',
+    placeholder: 'Select a dataset',
+    options: [
+      { id: 'deals', label: 'deals' },
+      { id: 'contacts', label: 'contacts' },
+      {
+        id: 'new',
+        label: 'Create dataset',
+        variant: 'accent',
+        icon: <Plus aria-hidden />,
+      },
+    ],
+  },
 };

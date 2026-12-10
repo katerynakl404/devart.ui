@@ -73,7 +73,7 @@ rewrites that entry; it does not add a section beside it.
 | `ConnectorLogo` | §16 connector marks as data-URIs, a monogram for the rest; DB2 and SQLite · draft |
 | `Counter` | §213 a circle at one digit, widening sideways from there <br>§220 it dissolved into the surface, and its digit sat high <br>§221 the quiet fill is a wash over the surface, not a colour |
 | `CopyButton` | §207 **new** — copy a value and say so in the control that was pressed · draft |
-| `DropdownMenu` | §43 two rows it could not draw — `accent`, `DropdownMenuRow` · draft<br>§55 a link may open a menu · draft<br>§130 `DropdownMenuItem` `isExternal`<br>§131 **new** — `DropdownMenuSegmentedItem`, a choice that keeps the menu open · draft |
+| `DropdownMenu` | §43 two rows it could not draw — `accent`, `DropdownMenuRow` · draft<br>§55 a link may open a menu · draft<br>§130 `DropdownMenuItem` `isExternal`<br>§131 **new** — `DropdownMenuSegmentedItem`, a choice that keeps the menu open · draft<br>§222 `DropdownMenuSeparator` runs edge to edge · draft |
 | `FilterMenu` | §148 the hierarchy — a source, its mark, its connections under it; the pill itself is theirs now · draft<br>§224 `searchable` — a field over a long list, narrowing it as you type · draft<br>§225 `multiple` — several choices at once, a checkbox on each row · draft |
 | `HighlightText` | §109 **new** — what a search matched, marked in the name · draft |
 | `IconHint` | §152 **new** — a glyph beside a name that says one thing on hover · draft |
@@ -95,6 +95,7 @@ rewrites that entry; it does not add a section beside it.
 | `SearchInput` | §216 `noun` — one word writes the placeholder and the accessible name |
 | `SegmentedControl` | §73 `tone`, `tinted`, `deselectable`, `semantics` — a fact with a consequence, a value in effect, none chosen, a radio group · draft |
 | `Select` and `TextArea` | §217 `labelHint` — the ⓘ the two fields had to be assembled by hand |
+| `Select` and `Autocomplete` | §223 the list's action row — `variant: 'accent'` and `icon` on an option · draft |
 | `SelectableListCard` | §138 keyboard, `aria-selected`, `menu`<br>§190 the checkbox of a row whose content is two lines; `checkboxAlign` |
 | `Separator` | §170 a border, not a filled pixel — thick at 125% display scaling |
 | `Sheet` | §156 the edge in the system's line — a white stripe down a dark sheet<br>§178 `SheetBody` — the bar against the sheet's edge, the content inset alike |
@@ -1185,6 +1186,23 @@ control alone, full width, so the Insightis account menu changes when it moves
 onto this. Both are **minor** (`.changeset/dropdown-menu-external-and-segmented.md`).
 
 ---
+
+## 222. `DropdownMenuSeparator` — edge to edge · **DRAFT**
+
+`src/components/DropdownMenu/DropdownMenuSeparator.tsx`
+
+- **`w-auto`** in place of `Separator`'s horizontal `w-full`. With the menu's `-mx-1` pull the line was 100% wide and shifted 4px left: flush on the left edge, 8px short of the right one (Insightis review, 2026-12-09). Auto width lets both negative margins stretch it across the 4px padding.
+- Regression test: `DropdownMenu/__tests__/dropdown-menu-separator.test.tsx` (jsdom has no layout — the classes are the contract).
+
+## 223. `Select` and `Autocomplete` — the list's action row · **DRAFT**
+
+`src/components/Select/types.ts`, `Select/SelectItem.tsx`, `Select/Select.tsx`, `Autocomplete/OptionItem.tsx`
+
+- **`variant: 'accent'`** on an option — the list's action row ("+ Create new connection", "+ Create dataset") in `DropdownMenuItem`'s own `accent` recipe: `text-ink-highlight` (the link colour), `font-medium`, over the option row's `text-ink-primary`. One per list, last. Insightis built it by hand twice — a button under the field, then a `renderOption` whose ink lost to the row's (review, 2026-12-09: «кольору лінка хайлайтом … паттерном перевикористовуваним»).
+- **`icon`** on an option — a leading 16px glyph (the action's plus), before the label.
+- The same two optional fields on both: `SelectOptionBase`, and the option an `Autocomplete` row reads (`OptionItem`'s `OptionBase`). Choosing the row still reports it; the caller acts on it instead of keeping it as the value. A search that should keep it passes a `filterOptions` that always returns it (story `WithActionOption`).
+- Recipes: `selectItemVariants` and the new `optionItemVariants` take `variant: default | accent`; the row sets `data-variant`.
+- Regression test: `Autocomplete/__tests__/action-option.test.tsx`. Stories: `Select › WithActionOption`, `Autocomplete › WithActionOption`.
 
 # `File`
 

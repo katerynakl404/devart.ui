@@ -224,6 +224,17 @@ measuring=true
 measuring=false
   fixed flex max-w-60 items-center gap-2 px-3 py-2 rounded-md border border-stroke bg-surface-card shadow-dropdown font-medium text-ink-body text-xs [transition:left_0.3s,top_0.3s] motion-reduce:transition-none [&_b]:font-semibold [&_b]:text-ink-primary [&_strong]:font-semibold [&_strong]:text-ink-primary
 
+## components/Autocomplete/OptionItem.tsx — optionItemVariants
+
+defaultVariants: variant=default
+
+(defaults)
+  min-h-11 cursor-pointer gap-2.5 rounded px-3 py-2.5 text-ink-primary text-sm leading-normal data-[highlighted=true]:bg-state-hover aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 [&_svg]:stroke-[2.5]
+variant=default
+  min-h-11 cursor-pointer gap-2.5 rounded px-3 py-2.5 text-ink-primary text-sm leading-normal data-[highlighted=true]:bg-state-hover aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 [&_svg]:stroke-[2.5]
+variant=accent
+  min-h-11 cursor-pointer gap-2.5 rounded px-3 py-2.5 text-ink-primary text-sm leading-normal data-[highlighted=true]:bg-state-hover aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 [&_svg]:stroke-[2.5] font-medium text-ink-highlight
+
 ## components/Avatar/index.tsx — avatarFallbackVariants
 
 defaultVariants: rounded=md, size=md
@@ -1528,8 +1539,14 @@ size=xl
 
 ## components/Select/SelectItem.tsx — selectItemVariants
 
+defaultVariants: variant=default
+
 (defaults)
   min-h-11 gap-2.5 rounded px-3 py-2.5 text-ink-primary text-sm leading-normal [&_svg]:size-4 [&_svg]:stroke-[2.5]
+variant=default
+  min-h-11 gap-2.5 rounded px-3 py-2.5 text-ink-primary text-sm leading-normal [&_svg]:size-4 [&_svg]:stroke-[2.5]
+variant=accent
+  min-h-11 gap-2.5 rounded px-3 py-2.5 text-ink-primary text-sm leading-normal [&_svg]:size-4 [&_svg]:stroke-[2.5] font-medium text-ink-highlight
 
 ## components/Select/SelectList.tsx — selectContentVariants
 
