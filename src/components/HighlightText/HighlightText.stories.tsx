@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Search } from 'lucide-react';
 import { useState } from 'react';
+import { expect } from 'storybook/test';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '../InputGroup';
 import { Typography } from '../Typography';
 import { HighlightText } from './index';
@@ -44,6 +45,10 @@ export const BreaksAfterSeparators: Story = {
       <HighlightText {...args} />
     </Typography>
   ),
+  /* A break after every separator, those at the edges of the match too. */
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelectorAll('wbr')).toHaveLength(5);
+  },
 };
 
 export const Default: Story = {
