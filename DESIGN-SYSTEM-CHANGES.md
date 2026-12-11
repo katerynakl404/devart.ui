@@ -70,7 +70,7 @@ rewrites that entry; it does not add a section beside it.
 | `ClampedText` | §153 **new** — a text cut to N lines, See more only when there is more · draft |
 | `CodeBlock` | §48 a snippet and the control that copies it — a header, line numbers, a height, wrapping, an error tint, syntax colours, the kit's scrollbar · draft<br>§200 Copy stood on the scrolling code — the body holds a lane open at its end<br>§207 `copyValue` — show one string, copy another; the control is `CopyButton` now |
 | `ConfirmationDialog` | §157 `description` — a paragraph that may name its subject in bold |
-| `ConnectorLogo` | §16 connector marks as data-URIs, a monogram for the rest; DB2 and SQLite · draft |
+| `ConnectorLogo` | §16 connector marks as data-URIs, a monogram for the rest; DB2 and SQLite · draft<br>§226 `2xs` — 16px, the mark that fits inside a chip |
 | `Counter` | §213 a circle at one digit, widening sideways from there <br>§220 it dissolved into the surface, and its digit sat high <br>§221 the quiet fill is a wash over the surface, not a colour |
 | `CopyButton` | §207 **new** — copy a value and say so in the control that was pressed · draft |
 | `DropdownMenu` | §43 two rows it could not draw — `accent`, `DropdownMenuRow` · draft<br>§55 a link may open a menu · draft<br>§130 `DropdownMenuItem` `isExternal`<br>§131 **new** — `DropdownMenuSegmentedItem`, a choice that keeps the menu open · draft |
@@ -969,6 +969,31 @@ one paragraph. A second block still goes in `bodySlot`.
   prototype's logos where the pack has none.
 
 **minor** (`.changeset/connector-logo.md`).
+
+## 226. `ConnectorLogo` — a 16px tile, for the mark that goes inside a chip
+
+`src/components/ConnectorLogo/index.tsx`
+
+**`size="2xs"` — 16px.** The ladder started at `xs` 24 and a `Badge` at `sm` is
+**20px** tall and clips what it holds, so a round mark came out flattened top
+and bottom: measured on LinkAI's source chip beside a page title, the logo
+rendered 24×24 inside a 20px pill. 16 keeps the 8px step the
+ladder already walks — 16 · 24 · 32 · 40 · 48 — and leaves 2px of air on each
+side inside that pill.
+
+- **Deliberately above the badge's own glyph step.** `Badge size="sm"` sets
+  `[&_svg]:size-3`, 12px, and a 12px connector tile is a colour, not a mark —
+  the thing the chip is there to say is which source this is. The badge's step
+  is for a glyph; this is a picture, and it is the one place the two ladders
+  do not meet.
+- The monogram tile keeps `text-xxs` at `2xs`: the type scale has no step
+  below it, and a monogram is one letter.
+- **Held by** the `Sizes` story, which now walks all five, and `InASmallBadge`,
+  which stands the chip at `sm` beside the same chip at `lg`.
+- **From** LinkAI, the source chip beside the connection form’s title on a
+  phone, where the badge steps down to `sm` (DBM-25474).
+
+**minor** — a new value on an existing axis.
 
 ---
 

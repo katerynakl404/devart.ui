@@ -7,7 +7,14 @@ const connectorLogoVariants = cva(
   'inline-flex shrink-0 items-center justify-center overflow-hidden rounded-md',
   {
     variants: {
+      /* `2xs` is 16px, and it exists because `xs` is 24 and a `Badge` at `sm`
+         is 20 tall: the mark was 4px taller than the pill it sat in, and the
+         pill clips, so a round logo came out flattened top and bottom — a
+         connector chip beside a page title in LinkAI (DBM-25475). 16 keeps
+         the 8px step the ladder already walks (24 · 32 · 40 · 48) and leaves
+         2px of air on each side inside that pill. */
       size: {
+        '2xs': 'size-4',
         xs: 'size-6',
         sm: 'size-8',
         md: 'size-10',
@@ -28,7 +35,12 @@ const monogramVariants = cva(
   ),
   {
     variants: {
+      /* `2xs` keeps `text-xxs`: the type scale has no step below it, and a
+         monogram is one letter — at 16px the tile is the smallest thing on
+         the line, so the letter wants the floor of the scale rather than a
+         size invented for it. */
       size: {
+        '2xs': 'text-xxs',
         xs: 'text-xxs',
         sm: 'text-xs',
         md: 'text-sm',
@@ -85,7 +97,7 @@ export interface ConnectorLogoProps
 }
 
 /**
- * The brand mark for a data-source connector, at one of four tile sizes.
+ * The brand mark for a data-source connector, at one of five tile sizes.
  *
  * Marks are inlined in the package, so nothing is fetched at render time and a
  * logo cannot show up as a broken image. A connector the pack does not carry
