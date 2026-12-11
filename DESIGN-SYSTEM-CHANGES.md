@@ -110,7 +110,7 @@ rewrites that entry; it does not add a section beside it.
 | `StepProgress` | §117 `size="sm"`, a state on each bar, no tooltip without a title · draft |
 | `Stepper` | §36 `StepperIndicator` — the numbered rail the headless Stepper never shipped · draft |
 | `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer <br>§218 the frame counts its own columns; `TableCell spanAll` |
-| `Tabs` | §8 `TabsContent` — the inactive panel came back as an empty box<br>§171 the list's line out of the layout — the strip was 39.8px at 125% scaling<br>§214 `count` on a trigger, and the label that says what it means |
+| `Tabs` | §8 `TabsContent` — the inactive panel came back as an empty box<br>§171 the list's line out of the layout — the strip was 39.8px at 125% scaling<br>§214 `count` on a trigger, and the label that says what it means<br>§220 `TabsList overflow` — a strip that does not fit: a scroll unasked, or equal parts and a More tab; `TabsTrigger disabledReason`, `current` · draft |
 | `Toast` | §75 a stack of toasts, each a different width |
 | `Tooltip` |§189 a long press where there is no hover · draft |
 | `Tour` | §122 **new** — a guided walk: Spotlight, their `GuideCard`, annotations; the card's placement, sheet, role and focus · draft |
@@ -3530,6 +3530,108 @@ This also closes the kit's own open marker, "`Tabs` — tab with a counter /
 badge", which was agreed to be needed and never specified.
 
 **minor** (`.changeset/tabs-count.md`).
+
+---
+
+## 220. `TabsList overflow` — a strip that does not fit keeps to one line: a More tab, or a scroll · **DRAFT**
+
+`src/components/Tabs/TabsList.tsx` · `get-tabs-fit.ts` · `Tabs.tsx` · `TabsContext.ts` · `TabsTrigger.tsx`
+
+**From** LinkAI — the kit's `TabStrip` (katerynak/linkai!11, DBM-25472), agreed with the owner on
+2026-12-03 («це треба зробити не в рамках сторінки а в рамках компоненту табів»). **Used in**
+(2026-12-09): every horizontal `TabsList` in both products, since `scroll` is what a list does
+unasked. LinkAI still moves its kit off `TabStrip` in its own MR (ListPage's top strip, SidePanel,
+the connection page's steps, Users' sections, Add to Permissions' Groups / Users), and that MR is
+where `more` is asked for where it is wanted. Insightis: not searched — no clone on this machine.
+
+Tabs.md forbade a strip that scrolls and had no answer for the one that does not fit. In LinkAI on a
+phone a workspace's four sections needed 445px in a 286px column (Effective access past the
+window's edge) and the MCP panel's four clients cut ChatGPT in half.
+
+**Two answers, and `scroll` is the one taken unasked** (owner's call, 2026-12-09): both ship, and
+they stand side by side for comparison (`Components/Tabs › More or scroll — side by side`). A list
+that says nothing scrolls; `more` is asked for where the set is worth seeing whole; `none` leaves a
+strip exactly as it was before the prop. So this is not an opt-in: every horizontal strip in both
+products answers for its width from now on, which is what the owner asked for («всюди»).
+
+- **`TabsList overflow`** — `'scroll'` (default) · `'more'` · `'none'`.
+  - **Not an opt-in**, unlike `StatusView actionsFill` and `ConfirmationDialog fill`: a list that
+    says nothing scrolls. What that changes for a strip that FITS is its line — the list is
+    `w-max min-w-full` inside the scroller, so the rule under the tabs runs the container's width
+    instead of ending at the last tab — and 4px of room above and below for the focus ring. A
+    strip that must be left exactly as it was says `overflow="none"`.
+  - **With `more` the list takes its container's width** (`w-full`) — the room it is measured
+    against. A strip that fits keeps its triggers at their own widths; only its line now runs the
+    whole width.
+  - **WHEN is measured, not a breakpoint**: every trigger at its own size, in a copy of the strip
+    drawn out of sight inside the list (`invisible`, `inert`, `aria-hidden`, a Radix root of its
+    own), against the list's width. A fifth tab or a longer label needs no new number.
+  - **Where it does not fit: equal parts that touch** (`tabsPartVariants`: `flex-1 basis-0 px-0`,
+    the list `gap-0`): the part is the spacing, and flex counts padding into a part's base size, so
+    padded parts came out unequal.
+  - **All tabs, no More, where each label fits its part** — its words plus 8px of air
+    (`TABS_AIR`), not its 24px of free-standing padding. Four short clients at 286: 4 × 71.
+  - **Otherwise the first `k` tabs and a More tab**, `k` the largest whose widest label, More's
+    included, fits its part: 400 → three and More, 286 → two and More. The arithmetic is
+    `getTabsFit`, a module of its own.
+  - **The tabs on the strip keep their places** (owner: «друга завжди друга»): opening one from
+    the menu does not swap it onto the strip. More wears the active underline and the menu marks
+    the tab (`DropdownMenuRadioGroup`, the library's single choice).
+  - **Crossing the threshold moves the tabs, it does not remount them**: the same elements under
+    the same keys in both states, so the focus stays on the tab it was on.
+  - **Horizontal lists only.** A vertical list (`Tabs orientation="vertical"`) is drawn as it is.
+  - **Reads its tabs from the children**, fragments opened, and applies only when every child is a
+    trigger; a list holding anything else is drawn as it is.
+- **`overflow="scroll"`** — the strip keeps every trigger at its own width and scrolls sideways
+  (Material, Carbon), in a `ScrollShadow` (`horizontal`, 32px fade, `data-slot="tabs-scroller"`).
+  - **No scrollbar** — the fade at an edge says there is more; on a phone a bar is not drawn anyway.
+  - **The list is `w-max min-w-full`**: as wide as its triggers, never narrower than the scroller, so
+    the line runs under the whole strip.
+  - **4px of room above and below** (`py-1`, `-mt-1 mb-3` — the strip's 16px down to the panel
+    kept): a scroller clips both axes, and the focus ring stands 4px off the trigger.
+  - **The open tab is brought into view**, 32px clear of the fade, by scrolling the strip alone (the
+    page does not move) — on opening, on choosing, and when the strip's width changes. A tab reached
+    with the arrows is focused, and the browser brings it into view itself.
+  - **Not a Tab stop of its own** (`focusable={false}`): the tabs are.
+  - Tabs.md's old rule («a strip never scrolls») is gone with it: the page now says that a strip
+    keeps to one line in one of two ways, what each costs, and which it takes unasked.
+- **More is a menu button drawn as a tab**, and it is the menu's trigger itself, so the menu hands
+  the focus back to it on close. Radix spends its `data-state` on open / closed, so it is lit by a
+  new axis of the trigger recipe, **`tabsTriggerVariants current`** (`true` — the active ink and
+  underline; `false` — the hover). Unset on a `TabsTrigger`, which reads `data-state` as before.
+  Out of the arrow-key roving: Tab reaches it after the open tab.
+- **`TabsList moreLabel`** — `string`, `'More'`.
+- **A tab's `count` (§214) goes with it into the menu**: the same `Counter size="sm"` after the
+  name, and its `countLabel` spoken instead of the digits. On the strip the count is part of the
+  trigger, so the measuring copy counts it into the tab's width.
+- **`TabsTrigger disabledReason`** — why a disabled tab is off, wherever it lands: a tooltip on the
+  strip (`ControlTooltip`; a disabled trigger keeps its pointer events), a second line in the menu
+  (`Typography body12 secondary`). Ignored while enabled. Hover only on the strip: the trigger is
+  natively disabled, so the keyboard does not reach it.
+- **`Tabs` keeps the open tab itself when uncontrolled** and hands it, with the orientation, to the
+  list through `TabsContext`: Radix does not expose it, and the menu needs it. Controlled or not,
+  what is seen from outside is Radix's.
+- **New recipes**: `tabsListVariants` (`layout`: natural · fill · parts · measure),
+  `tabsPartVariants`, `tabsMeasureVariants`, `tabsMenuItemVariants`, `tabsMenuNameVariants`,
+  `tabsScrollVariants`
+  (`layout` gains `scroll`).
+
+Measured in Storybook (`Components/Tabs › OverflowIntoMore`, `AllInEqualParts`,
+`OpenTabInTheMenu`, `DisabledWithReason`, `OverflowScrolls`, `More or scroll`, `DrawnAsItIs`): 560 → 85/100/103/132, gap 8, as
+before; 400 → 4 × 100 with More; 286 → 3 × 95 with More; the four clients 4 × 71. `OpenTabInTheMenu`
+plays it: More lit, Effective access chosen from the menu, Overview · Data model unmoved, Esc gives
+the focus back to More. Scroll: 560 → no fade; 400 and 286 → the strip 445 wide scrolls, the right
+edge fades; opened on Permissions at 286 it starts scrolled 52, the tab 32 off the edge
+(`OverflowScrolls` plays it).
+
+A test holds the arithmetic (`getTabsFit`) and the component
+(`src/components/Tabs/__tests__/tabs-overflow.test.tsx`, widths stubbed): the strip that fits, all
+four in equal parts, two and More, More lit for a tab in the menu, choosing from the menu, the
+reason line, a tab’s count and its label in the menu, the focus back to More after Esc, the focused tab kept mounted across the threshold
+both ways, a vertical list left alone, and the default left alone; with `scroll`, every tab kept, no More,
+the scroller not a Tab stop, a vertical list left alone.
+
+**minor** (`.changeset/tabs-overflow-more.md`).
 
 ---
 

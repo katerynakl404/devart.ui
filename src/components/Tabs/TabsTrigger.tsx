@@ -1,10 +1,11 @@
 'use client';
 
 import * as TabsPrimitive from '@radix-ui/react-tabs';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { cva } from '../../lib/cva';
 import { cn } from '../../lib/utils';
 import { Counter } from '../Counter';
+import { ControlTooltip } from '../Tooltip/ControlTooltip';
 import { useTabs } from './TabsContext';
 
 // Active = brand underline (::after, full button width) + --ink-highlight text.
@@ -42,6 +43,13 @@ const tabsTriggerVariants = cva(
         sm: 'px-2.5 pt-1.5 pb-2 text-xs',
         md: 'px-3 pt-2 pb-3 text-sm',
       },
+      // For a tab that is not a Radix trigger — TabsList's More, a menu
+      // button whose `data-state` Radix spends on open / closed. Unset on a
+      // TabsTrigger, which reads `data-state`.
+      current: {
+        true: 'text-ink-highlight after:bg-ink-highlight',
+        false: 'enabled:hover:text-ink-body',
+      },
     },
     defaultVariants: {
       size: 'md',
@@ -70,6 +78,13 @@ export interface TabsTriggerProps
    * instead.
    */
   countLabel?: string;
+  /**
+   * Why a `disabled` tab is off. Said wherever the tab ends up: in a tooltip
+   * on the strip (a disabled trigger keeps its pointer events for exactly
+   * this) and as a second line under its name in `TabsList`'s More menu.
+   * Ignored while the tab is enabled.
+   */
+  disabledReason?: ReactNode;
 }
 
 const TabsTrigger = ({
@@ -78,6 +93,7 @@ const TabsTrigger = ({
   countLabel,
   children,
   ref,
+  disabledReason,
   ...props
 }: TabsTriggerProps) => {
   const { size } = useTabs();
@@ -85,19 +101,23 @@ const TabsTrigger = ({
   // beside a tab's label — a navigation word, as the sidebar's — it reads as a
   // token dropped on the row rather than as that word's count.
   return (
-    <TabsPrimitive.Trigger
-      ref={ref}
-      className={cn(tabsTriggerVariants({ size }), className)}
-      {...props}
+    <ControlTooltip
+      content={props.disabled ? (disabledReason ?? undefined) : undefined}
     >
-      {children}
-      {count === undefined ? null : (
-        <Counter aria-hidden={countLabel ? true : undefined} size="sm">
-          {count}
-        </Counter>
-      )}
-      {countLabel ? <span className="sr-only">{countLabel}</span> : null}
-    </TabsPrimitive.Trigger>
+      <TabsPrimitive.Trigger
+        ref={ref}
+        className={cn(tabsTriggerVariants({ size }), className)}
+        {...props}
+      >
+        {children}
+        {count === undefined ? null : (
+          <Counter aria-hidden={countLabel ? true : undefined} size="sm">
+            {count}
+          </Counter>
+        )}
+        {countLabel ? <span className="sr-only">{countLabel}</span> : null}
+      </TabsPrimitive.Trigger>
+    </ControlTooltip>
   );
 };
 
