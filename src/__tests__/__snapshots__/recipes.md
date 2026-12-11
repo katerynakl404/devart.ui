@@ -820,6 +820,8 @@ defaultVariants: size=md
 
 (defaults)
   inline-flex shrink-0 items-center justify-center overflow-hidden rounded-md size-10
+size=2xs
+  inline-flex shrink-0 items-center justify-center overflow-hidden rounded-md size-4
 size=xs
   inline-flex shrink-0 items-center justify-center overflow-hidden rounded-md size-6
 size=sm

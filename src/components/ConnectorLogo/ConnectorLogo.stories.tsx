@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Badge } from '../Badge';
 import { Card } from '../Card';
 import { Typography } from '../Typography';
 import { CONNECTOR_LOGOS, ConnectorLogo } from './index';
@@ -12,7 +13,7 @@ const meta = {
     size: 'md',
   },
   argTypes: {
-    size: { control: 'select', options: ['xs', 'sm', 'md', 'lg'] },
+    size: { control: 'select', options: ['2xs', 'xs', 'sm', 'md', 'lg'] },
     connector: { control: 'text' },
     label: { control: 'text' },
   },
@@ -41,9 +42,27 @@ export const Pack: Story = {
 export const Sizes: Story = {
   render: (args) => (
     <div className="flex items-end gap-4">
-      {(['xs', 'sm', 'md', 'lg'] as const).map((size) => (
+      {(['2xs', 'xs', 'sm', 'md', 'lg'] as const).map((size) => (
         <ConnectorLogo {...args} key={size} size={size} />
       ))}
+    </div>
+  ),
+};
+
+/**
+ * What `2xs` is for. A `Badge` at `sm` is 20px tall and clips what it holds,
+ * so `xs` (24) came out flattened top and bottom; 16 sits inside that pill
+ * with 2px of air on each side. Beside it, the same chip at `lg` with `xs`.
+ */
+export const InASmallBadge: Story = {
+  render: (args) => (
+    <div className="flex items-center gap-4">
+      <Badge size="sm" variant="secondary" leftSlot={<ConnectorLogo {...args} size="2xs" />}>
+        {args.connector}
+      </Badge>
+      <Badge size="lg" variant="secondary" leftSlot={<ConnectorLogo {...args} size="xs" />}>
+        {args.connector}
+      </Badge>
     </div>
   ),
 };
