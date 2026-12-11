@@ -1,5 +1,5 @@
 ---
-'@devart/ui-react': minor
+'@devart/ui-react': major
 ---
 
 `TabsList overflow` — a strip that does not fit its width keeps to one line. Unasked it scrolls

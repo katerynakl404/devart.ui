@@ -4209,6 +4209,8 @@ and in the pickers).
 
 **minor** (`.changeset/hint-and-clamp.md`).
 
+---
+
 # Build and tooling
 
 ## 19. A variant that is not enumerated is never compiled

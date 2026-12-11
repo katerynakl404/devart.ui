@@ -73,11 +73,18 @@ const tabsPartVariants = cva('', {
 });
 
 // The scroller of `overflow="scroll"`: no scrollbar (the fade says there is
-// more), and 4 of room above and below so the focus ring, 2 off the trigger
-// and 2 wide, is not clipped — the scroller clips both axes. The strip's own
-// 16 down to the panel, less those 4.
+// more), and 4 of room on EVERY side, because the scroller clips both axes
+// and the focus ring is drawn outside the trigger's box: 2.4px of outline at
+// no offset, so a trigger standing on the clip edge loses that side of its
+// ring. Measured before the inline half was added: the first trigger's left
+// edge and the scroller's content edge were both at 16.8 and the ring was
+// cut. The negative margins put the four back, so the strip stands where it
+// did and the line under it still runs the container's width — no `w-full`,
+// since a block fills its parent on its own and `w-full` would hold the
+// border box at the container's width and take the padding out of the
+// content. The strip's own 16 down to the panel, less the 4 below.
 const tabsScrollVariants = cva(
-  '-mt-1 mb-3 w-full py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+  '-mx-1 -mt-1 mb-3 px-1 py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
 );
 
 /** The fade at a scrolled strip's edges, and the room kept clear of it when
