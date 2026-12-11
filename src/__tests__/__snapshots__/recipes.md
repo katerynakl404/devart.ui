@@ -2189,17 +2189,17 @@ layout=auto
 defaultVariants: layout=natural
 
 (defaults)
-  relative mb-4 inline-flex items-center gap-2 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-0 before:border-stroke before:border-b before:content-['']
+  relative inline-flex items-center gap-2 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-0 before:border-stroke before:border-b before:content-[''] mb-4
 layout=natural
-  relative mb-4 inline-flex items-center gap-2 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-0 before:border-stroke before:border-b before:content-['']
+  relative inline-flex items-center gap-2 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-0 before:border-stroke before:border-b before:content-[''] mb-4
 layout=fill
-  relative mb-4 inline-flex items-center gap-2 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-0 before:border-stroke before:border-b before:content-[''] w-full
+  relative inline-flex items-center gap-2 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-0 before:border-stroke before:border-b before:content-[''] mb-4 w-full
 layout=parts
-  relative mb-4 inline-flex items-center gap-2 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-0 before:border-stroke before:border-b before:content-[''] w-full gap-0
+  relative inline-flex items-center gap-2 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-0 before:border-stroke before:border-b before:content-[''] mb-4 w-full gap-0
 layout=measure
-  relative mb-4 inline-flex items-center gap-2 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-0 before:border-stroke before:border-b before:content-[''] mb-0
+  relative inline-flex items-center gap-2 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-0 before:border-stroke before:border-b before:content-['']
 layout=scroll
-  relative mb-4 inline-flex items-center gap-2 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-0 before:border-stroke before:border-b before:content-[''] mb-0 w-max min-w-full
+  relative inline-flex items-center gap-2 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-0 before:border-stroke before:border-b before:content-[''] w-max min-w-full
 
 ## components/Tabs/TabsList.tsx — tabsMeasureVariants
 
@@ -2230,22 +2230,22 @@ equal=false
 ## components/Tabs/TabsList.tsx — tabsScrollVariants
 
 (defaults)
-  -mt-1 mb-3 w-full py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
+  -mx-1 -mt-1 mb-3 px-1 py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
 
 ## components/Tabs/TabsTrigger.tsx — tabsTriggerVariants
 
 defaultVariants: size=md
 
 (defaults)
-  relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer rounded-t border-0 bg-transparent font-medium text-ink-secondary transition-colors [&_svg]:shrink-0 after:absolute after:right-0 after:bottom-0 after:left-0 after:h-0.5 after:rounded-[1px] after:bg-transparent after:transition-colors after:content-[''] enabled:data-[state=inactive]:hover:text-ink-body data-[state=active]:text-ink-highlight data-[state=active]:after:bg-ink-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card disabled:cursor-not-allowed disabled:opacity-disabled px-3 pt-2 pb-3 text-sm
+  relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer rounded-t border-0 bg-transparent font-medium text-ink-secondary transition-colors [&_svg]:shrink-0 after:absolute after:right-0 after:bottom-0 after:left-0 after:h-0.5 after:rounded-[1px] after:bg-transparent after:transition-colors after:content-[''] [&:not([data-disabled])]:data-[state=inactive]:hover:text-ink-body data-[state=active]:text-ink-highlight data-[state=active]:after:bg-ink-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card data-[disabled]:cursor-not-allowed data-[disabled]:opacity-disabled px-3 pt-2 pb-3 text-sm
 size=sm
-  relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer rounded-t border-0 bg-transparent font-medium text-ink-secondary transition-colors [&_svg]:shrink-0 after:absolute after:right-0 after:bottom-0 after:left-0 after:h-0.5 after:rounded-[1px] after:bg-transparent after:transition-colors after:content-[''] enabled:data-[state=inactive]:hover:text-ink-body data-[state=active]:text-ink-highlight data-[state=active]:after:bg-ink-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card disabled:cursor-not-allowed disabled:opacity-disabled px-2.5 pt-1.5 pb-2 text-xs
+  relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer rounded-t border-0 bg-transparent font-medium text-ink-secondary transition-colors [&_svg]:shrink-0 after:absolute after:right-0 after:bottom-0 after:left-0 after:h-0.5 after:rounded-[1px] after:bg-transparent after:transition-colors after:content-[''] [&:not([data-disabled])]:data-[state=inactive]:hover:text-ink-body data-[state=active]:text-ink-highlight data-[state=active]:after:bg-ink-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card data-[disabled]:cursor-not-allowed data-[disabled]:opacity-disabled px-2.5 pt-1.5 pb-2 text-xs
 size=md
-  relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer rounded-t border-0 bg-transparent font-medium text-ink-secondary transition-colors [&_svg]:shrink-0 after:absolute after:right-0 after:bottom-0 after:left-0 after:h-0.5 after:rounded-[1px] after:bg-transparent after:transition-colors after:content-[''] enabled:data-[state=inactive]:hover:text-ink-body data-[state=active]:text-ink-highlight data-[state=active]:after:bg-ink-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card disabled:cursor-not-allowed disabled:opacity-disabled px-3 pt-2 pb-3 text-sm
+  relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer rounded-t border-0 bg-transparent font-medium text-ink-secondary transition-colors [&_svg]:shrink-0 after:absolute after:right-0 after:bottom-0 after:left-0 after:h-0.5 after:rounded-[1px] after:bg-transparent after:transition-colors after:content-[''] [&:not([data-disabled])]:data-[state=inactive]:hover:text-ink-body data-[state=active]:text-ink-highlight data-[state=active]:after:bg-ink-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card data-[disabled]:cursor-not-allowed data-[disabled]:opacity-disabled px-3 pt-2 pb-3 text-sm
 current=true
-  relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer rounded-t border-0 bg-transparent font-medium text-ink-secondary transition-colors [&_svg]:shrink-0 after:absolute after:right-0 after:bottom-0 after:left-0 after:h-0.5 after:rounded-[1px] after:bg-transparent after:transition-colors after:content-[''] enabled:data-[state=inactive]:hover:text-ink-body data-[state=active]:text-ink-highlight data-[state=active]:after:bg-ink-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card disabled:cursor-not-allowed disabled:opacity-disabled px-3 pt-2 pb-3 text-sm text-ink-highlight after:bg-ink-highlight
+  relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer rounded-t border-0 bg-transparent font-medium text-ink-secondary transition-colors [&_svg]:shrink-0 after:absolute after:right-0 after:bottom-0 after:left-0 after:h-0.5 after:rounded-[1px] after:bg-transparent after:transition-colors after:content-[''] [&:not([data-disabled])]:data-[state=inactive]:hover:text-ink-body data-[state=active]:text-ink-highlight data-[state=active]:after:bg-ink-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card data-[disabled]:cursor-not-allowed data-[disabled]:opacity-disabled px-3 pt-2 pb-3 text-sm text-ink-highlight after:bg-ink-highlight
 current=false
-  relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer rounded-t border-0 bg-transparent font-medium text-ink-secondary transition-colors [&_svg]:shrink-0 after:absolute after:right-0 after:bottom-0 after:left-0 after:h-0.5 after:rounded-[1px] after:bg-transparent after:transition-colors after:content-[''] enabled:data-[state=inactive]:hover:text-ink-body data-[state=active]:text-ink-highlight data-[state=active]:after:bg-ink-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card disabled:cursor-not-allowed disabled:opacity-disabled px-3 pt-2 pb-3 text-sm enabled:hover:text-ink-body
+  relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer rounded-t border-0 bg-transparent font-medium text-ink-secondary transition-colors [&_svg]:shrink-0 after:absolute after:right-0 after:bottom-0 after:left-0 after:h-0.5 after:rounded-[1px] after:bg-transparent after:transition-colors after:content-[''] [&:not([data-disabled])]:data-[state=inactive]:hover:text-ink-body data-[state=active]:text-ink-highlight data-[state=active]:after:bg-ink-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card data-[disabled]:cursor-not-allowed data-[disabled]:opacity-disabled px-3 pt-2 pb-3 text-sm [&:not([data-disabled])]:hover:text-ink-body
 
 ## components/TextArea/TextAreaCount.tsx — textAreaCountVariants
 

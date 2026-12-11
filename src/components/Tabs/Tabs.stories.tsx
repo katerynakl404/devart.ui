@@ -315,7 +315,7 @@ export const DisabledWithReason: Story = {
     docs: {
       description: {
         story:
-          '`disabledReason` says why a tab is off wherever it lands: a tooltip on the strip (560), a second line in the More menu (286).',
+          '`disabledReason` says why a tab is off wherever it lands: a tooltip on the strip (560), a second line in the More menu (286). A tab that carries one is soft-disabled — `aria-disabled` rather than `disabled` — so the arrows reach it and the reason opens from the keyboard too, and it still opens nothing.',
       },
     },
   },
@@ -347,6 +347,58 @@ export const DisabledWithReason: Story = {
       ))}
     </div>
   ),
+  play: async ({ canvasElement, step }) => {
+    // The wide column: every tab is on the strip there.
+    const strip = within(canvasElement).getAllByRole('tablist')[0];
+    const tabs = within(strip as HTMLElement);
+    const off = tabs.getByRole('tab', { name: 'Permissions' });
+    // The open one — Radix says delayed-open or instant-open — and not the
+    // one still fading out: a tooltip leaves the page after its exit
+    // animation, so for a moment there are two.
+    const reason = () =>
+      within(document.body)
+        .queryAllByRole('tooltip')
+        .find((t) => t.getAttribute('data-state') !== 'closed') ?? null;
+
+    await step('the reason opens under the pointer', async () => {
+      await userEvent.hover(off);
+      await waitFor(() =>
+        expect(reason()).toHaveTextContent('Add a connection first')
+      );
+      await userEvent.unhover(off);
+      await waitFor(() => expect(reason()).toBeNull());
+    });
+
+    await step(
+      'and from the keyboard, which a disabled tab never reached',
+      async () => {
+        // Tab reaches the strip and the open tab takes the focus; each
+        // arrow then moves it, in a timeout of Radix’s own.
+        await userEvent.tab();
+        await waitFor(() =>
+          expect(tabs.getByRole('tab', { name: 'Overview' })).toHaveFocus()
+        );
+        await userEvent.keyboard('{ArrowRight}');
+        await waitFor(() =>
+          expect(tabs.getByRole('tab', { name: 'Data model' })).toHaveFocus()
+        );
+        await userEvent.keyboard('{ArrowRight}');
+        await waitFor(() => expect(off).toHaveFocus());
+        await waitFor(() =>
+          expect(reason()).toHaveTextContent('Add a connection first')
+        );
+      }
+    );
+
+    await step('and the tab it stands on is still the open one', async () => {
+      await expect(off).toHaveAttribute('aria-selected', 'false');
+      await expect(
+        tabs.getByRole('tab', { name: 'Data model' })
+      ).toHaveAttribute('aria-selected', 'true');
+      await userEvent.keyboard('{Enter}');
+      await expect(off).toHaveAttribute('aria-selected', 'false');
+    });
+  },
 };
 
 export const DrawnAsItIs: Story = {
