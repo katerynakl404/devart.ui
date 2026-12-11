@@ -34,6 +34,19 @@ describe('IconCard', () => {
     expect(caption.closest('button')).toBeNull();
   });
 
+  /**
+   * The overlay follows hover, not width: a mouse at any width reveals
+   * the action, a touch screen draws none — the tap on the tile is the act.
+   */
+  it('draws the overlay only where the device can hover', () => {
+    render(<IconCard {...baseProps} />);
+
+    const overlay = screen.getByText('Connect').closest('[aria-hidden="true"]');
+    expect(overlay?.className).toContain('hidden');
+    expect(overlay?.className).toContain('[@media(hover:hover)]:flex');
+    expect(overlay?.className.split(' ')).not.toContain('lg:flex');
+  });
+
   it('activates on click', () => {
     const onActivate = vi.fn();
     render(<IconCard {...baseProps} onActivate={onActivate} />);

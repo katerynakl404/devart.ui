@@ -18,8 +18,9 @@ const connectorArgs = (connector: string, name = connector) => ({
  * decorative, so it holds a styled `span` rather than a nested button, which
  * would be unreachable for assistive technology.
  *
- * The overlay is a `lg:` affordance: below that breakpoint the card is still
- * fully operable, it simply never reveals one.
+ * The overlay is drawn where the device can hover, at any width: a mouse on a
+ * narrow window gets it as the desktop does. On a touch screen there is none —
+ * no scrim, no line under the name — and a tap on the tile is the action.
  */
 const meta = {
   title: 'Compositions/IconCard',
@@ -154,6 +155,25 @@ export const Keyboard: Story = {
 
     await userEvent.keyboard(' ');
     await expect(args.onActivate).toHaveBeenCalledTimes(3);
+  },
+};
+
+/**
+ * A phone-wide window with a mouse still reveals the action: the overlay
+ * follows hover, not width. Run where the pointer can hover (the test runner's
+ * browser can); on a touch device the overlay is never drawn.
+ */
+export const NarrowWithMouse: Story = {
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+  play: async ({ canvas, userEvent }) => {
+    const card = canvas.getByRole('button', { name: 'Connect PostgreSQL' });
+    const overlay = canvas
+      .getByText('Connect')
+      .closest('[aria-hidden="true"]') as HTMLElement;
+
+    await userEvent.tab();
+    await expect(card).toHaveFocus();
+    await expect(getComputedStyle(overlay).display).toBe('flex');
   },
 };
 

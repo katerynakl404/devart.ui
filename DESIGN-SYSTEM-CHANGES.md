@@ -77,6 +77,7 @@ rewrites that entry; it does not add a section beside it.
 | `DropdownMenu` | §43 two rows it could not draw — `accent`, `DropdownMenuRow` · draft<br>§55 a link may open a menu · draft<br>§130 `DropdownMenuItem` `isExternal`<br>§131 **new** — `DropdownMenuSegmentedItem`, a choice that keeps the menu open · draft<br>§222 `DropdownMenuSeparator` runs edge to edge · draft |
 | `FilterMenu` | §148 the hierarchy — a source, its mark, its connections under it; the pill itself is theirs now · draft<br>§224 `searchable` — a field over a long list, narrowing it as you type · draft<br>§225 `multiple` — several choices at once, a checkbox on each row · draft |
 | `HighlightText` | §109 **new** — what a search matched, marked in the name · draft |
+| `IconCard` | §221 the action follows hover, not width — a mouse at any width, none on a touch screen |
 | `IconHint` | §152 **new** — a glyph beside a name that says one thing on hover · draft |
 | `InlineRename` | §132 **new** — a row title edited in place · draft |
 | `InputGroup` | §7 `InputGroupAddon` resized glyphs it did not own<br>§9 a field label as loud as the hint beneath it — `TextArea`'s half<br>§45 `InputGroupAction` — the docked-icon inks<br>§196 `hintText` — the field explains itself; hint or error from one `FieldMessage`<br>§197 `labelHint` — the required asterisk before the caller's ⓘ, not after it |
@@ -1310,6 +1311,37 @@ configure window and page, Permissions — and the connection form's scope tree.
 Tried on the flat lists and pickers too, and taken off them again.
 
 **minor** (`.changeset/highlight-text.md`).
+
+---
+
+# `IconCard`
+
+## 221. `IconCard` — the action follows hover, not width
+
+`src/components/IconCard/index.tsx`
+
+- **The overlay is drawn where the device can hover** —
+  `[@media(hover:hover)]:flex`, where it was `lg:flex`. A width is not a
+  pointer: below 1024 a mouse got no action on the tile at all, and a tablet
+  in landscape (wider than `lg`, no hover) was offered one it could not open.
+- **Where nothing can hover there is no action at rest** — no scrim, no line
+  under the name. The tile is the control: a tap on it is the action
+  (`onActivate`), and its `aria-label` names it. A line under the name at
+  rest was proposed and turned down (katerynak/design-system!4, closed
+  2026-11-20: «На пристроях без наведення плитка не показує дії — ні плівки,
+  ні рядка під назвою. Натискання на картку відкриває форму підключення, і
+  цього достатньо»).
+- **Keyboard** is unchanged where the overlay is drawn: `focus-visible` shows
+  it as hover does.
+- **From** LinkAI DBM-25475, katerynak/linkai!5: the owner's call in its
+  review, 2026-11-20 — «Межа тут — можливість наведення, а не ширина»; the
+  call to make it a separate design-system MR, 2026-12-04.
+- **Used in** (2026-12-08): LinkAI `linkai-kit/CatalogTile` — the connector
+  catalog (`pages/connections/#/catalog`). Insightis not checked: no clone on
+  this machine.
+- **Held by** `icon-card.test.tsx` (the overlay's classes: hover-gated, no
+  `lg:flex`) and the `NarrowWithMouse` story (the overlay shows on focus in
+  a phone-wide window).
 
 ---
 

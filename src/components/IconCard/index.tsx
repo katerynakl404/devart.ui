@@ -62,7 +62,7 @@ export interface IconCardProps extends Omit<ComponentProps<'div'>, 'children'> {
   label: string;
   /** Marker pinned to the icon's top-right corner, e.g. a "popular" flame. */
   badge?: ReactNode;
-  /** Caption on the hover overlay. */
+  /** Caption on the hover overlay — drawn only where the device can hover. */
   actionLabel: string;
   /** Glyph before `actionLabel` on the overlay. */
   actionIcon?: ReactNode;
@@ -78,7 +78,8 @@ export interface IconCardProps extends Omit<ComponentProps<'div'>, 'children'> {
 /**
  * A square icon + caption card with an action revealed on hover. The card
  * itself is the control — the overlay is decoration, which is why it holds a
- * styled `span` rather than a nested button.
+ * styled `span` rather than a nested button. Where nothing can hover (a touch
+ * screen) there is no overlay at all: a tap on the tile is the action.
  *
  * The overlay is a scrim: a sheet of the card's own surface that covers the
  * mark just enough to give the action a ground to sit on while the tile stays
@@ -159,7 +160,8 @@ const IconCard = ({
           className={cn(
             // 8px either side of the action — the kit's gutter. A control
             // touching the edge of the surface it sits on reads as clipped.
-            'absolute inset-0 hidden items-center justify-center px-2 lg:flex',
+            // Drawn only where the device can hover.
+            'absolute inset-0 hidden items-center justify-center px-2 [@media(hover:hover)]:flex',
             'bg-ds-card-scrim',
             // Pointer-inert until it shows: an invisible overlay must not be
             // what a click lands on.
