@@ -62,7 +62,7 @@ rewrites that entry; it does not add a section beside it.
 | `Avatar` | §215 the ladder is spelled as IconButton's, with the 24 step it lacked; the initials follow it |
 | `Badge` | §192 `tooltip` — a status that can explain itself, and `flat`, the opt-out from the hairline<br>§65 a fixed-height pill whose label could wrap<br>§83 `leading-none` clipped every descender<br>§86 `xs` was the same pill as `sm` — removed |
 | `Banner` | §85 the dismiss was a tertiary button on a painting<br>§90 `sm` kept the default's line gap |
-| `Button` and `IconButton` |§101 `IconButton` `3xs` — 20px, the tree-row toggle · draft<br>§208 the label sat up to 1.7px above the middle — `ButtonLabel` trims on the capitals|
+| `Button` and `IconButton` |§208 the label sat up to 1.7px above the middle — `ButtonLabel` trims on the capitals|
 | `Card` | §4 `outline` — the hover border tint is gone<br>§59 `liftOnHover` — one elevation recipe, 1px<br>§60 `elevated` and `ghost` carry the card's box<br>§78 `variant="row"` — its height is padding, not a ceiling<br>§123 `CardFooter` `sticky` and `divided` — a tall card keeps its actions in reach, as a band of its own · draft<br>§162 `CardHeader` `actions` — the head's trailing link or button, on the title's line, a link at 14px · draft<br>§171 `CardHeader` — 4px between title and description, on the 4px step |
 | `File` | §191 the chip is a surface, and an interactive one says so |
 | `Foundations` | §194 **new** — the token system as pages, generated from the live tokens · draft |
@@ -76,7 +76,7 @@ rewrites that entry; it does not add a section beside it.
 | `CountDisclosure` | §210 **new** — a count that opens what it counts, on the column’s text edge · draft |
 | `DropdownMenu` | §43 two rows it could not draw — `accent`, `DropdownMenuRow` · draft<br>§55 a link may open a menu · draft<br>§130 `DropdownMenuItem` `isExternal`<br>§131 **new** — `DropdownMenuSegmentedItem`, a choice that keeps the menu open · draft<br>§222 `DropdownMenuSeparator` runs edge to edge · draft |
 | `FilterMenu` | §148 the hierarchy — a source, its mark, its connections under it; the pill itself is theirs now · draft<br>§224 `searchable` — a field over a long list, narrowing it as you type · draft<br>§225 `multiple` — several choices at once, a checkbox on each row · draft |
-| `HighlightText` | §109 **new** — what a search matched, marked in the name · draft |
+| `HighlightText` | §109 **new** — what a search matched, marked in the name · **theirs is its own** (2.0.0) |
 | `IconCard` | §221 the action follows hover, not width — a mouse at any width, none on a touch screen |
 | `IconHint` | §152 **new** — a glyph beside a name that says one thing on hover · draft |
 | `InlineRename` | §132 **new** — a row title edited in place · draft |
@@ -85,7 +85,7 @@ rewrites that entry; it does not add a section beside it.
 | `ListPageLayout` | §133 the header condenses, and the body takes a class |
 | `ListSelectionBar` | §204 select-all was a copy of the link recipe — it IS the `LinkButton` now, and its labels are sentence case |
 | `ListSkeleton` | §219 **new** — a table's body while its rows are on their way |
-| `Modal` | §71 a `size` ladder — sm, md, lg, xl — and a height it cannot pass · draft<br>§159 **new** — `ModalDescription`, the line under the title, and the dialog's description · draft<br>§176 `ModalBody` — the scrollbar in the dialog's padding, the fields inset 16px on both sides<br>§185 the title clears the close button, and never truncates<br>§198 `ModalBody` — a scrolling body cut its last field in mid-air (with `ScrollShadow`) |
+| `Modal` | §71 a `size` ladder — sm, md, lg, xl — and a height it cannot pass · draft<br>§198 `ModalBody` — a scrolling body cut its last field in mid-air (with `ScrollShadow`) |
 | `PageHeader` | §15 the back control and the slots; `condensed`, moving as one; the title truncates, `wrapTitle` · draft |
 | `Pagination` | §82 `showPageNumbers` — a stream read in order · draft<br>§93 a `size` rung, and the `pageFloor` recipe · draft<br>§161 `totalItems` + `pageSize` — "Showing x–y of z" beside the pager · draft<br>§205 `hideOnSinglePage` — one page draws no pager · draft |
 | `PinToggle` | §136 **new** — pin a row · draft |
@@ -115,7 +115,7 @@ rewrites that entry; it does not add a section beside it.
 | `Toast` | §75 a stack of toasts, each a different width; on a phone it ran off the screen, and it rises from the bottom |
 | `Tooltip` |§189 a long press where there is no hover · draft |
 | `Tour` | §122 **new** — a guided walk: Spotlight, their `GuideCard`, annotations; the card's placement, sheet, role and focus · draft |
-| `Tree` | §150 **new** — a hierarchy row by row: one step a level, an icon on every level · draft<br>§212 `pruneTree`, `filterTree`, `useTreeState` — the caller's half: search, filter, branches read on demand · draft |
+| `Tree` | §150 **new** — a hierarchy row by row: one step a level, an icon on every level · **theirs is its own** (2.0.0)<br>§212 `pruneTree`, `filterTree`, `useTreeState` — the caller's half: search, filter, branches read on demand · **theirs is its own** (2.0.0) |
 | `Typography` | §100 an 18px rung, as prod sets it<br>§113 `lineThrough` ran along the tops of the lowercase<br>§193 `h3` has no size below `md` — `texl-xl` in their file compiles to nothing |
 | Tokens and colour | §2 dark destructive border — hover made it *less* visible<br>§5 `--ink-icon` / `--ink-icon-hover` — a standalone icon<br>§6a table rows as washes that stack; `--brand-300` retuned<br>§87 **new** — colour packs, `palettes.css` · draft<br>§48 `--code-*` — syntax colours, AA in both themes<br>§124 the chat-landing backgrounds were one product's — removed<br>§125 dark scrim on the page's grey, not on a navy<br>§167 green split like red — `--fb-green` a fill in both themes, `--fb-green-text` the ink<br>§174 dark `--ink-inactive` is grey — the placeholder no longer reads blue beside a faded control |
 | Sizes and glyphs |§92 glyph stroke — one weight, set in CSS |
@@ -154,8 +154,29 @@ master at `8d202d7`). Andrii refactored each on the way — `digitsOnly` is `all
 `secondaryDisabled` / `ghostDisabled` are `borderedDisabled` / `borderlessDisabled`, `toRadix`
 is `toRadixValue`, and `TooltipContent` keeps `max-w-72` alone — and all of it is in this
 library since 2026-12-04. Still ahead on those components: `duration-fast`, §92's `glyphStroke`,
-`data-variant` (with `Table`), §101's `IconButton` `3xs` (with `Tree`), and `Tooltip`'s
-`portalContainer` (with §203's `PortalContainer`).
+`data-variant` (with `Table`) and `Tooltip`'s `portalContainer` (with §203's `PortalContainer`).
+
+§159, §176 and §185 → in `upstream` (!48, merged 2026-12-07), and §101 → in `upstream` by
+their own hand (`661c366`): Andrii added `IconButton` `3xs` himself, the same `size-5`
+`[&_svg]:size-3` and the same 4px radius. All of it is **released in 2.0.0** (2026-12-10), the
+first major — its only major entry is §40 §44 §66 §80 §151 §165 §179–§183, the `Button` and
+`IconButton` MR. Still ahead on `Modal`: §71's size ladder (theirs has no `size` variant —
+`ConfirmationDialog` writes `max-w-[22.5rem]`), §198's `useTrailingGap`, and §157's
+`description` as a `ReactNode`. Andrii refactored §176 on the way (`0aa2e88`):
+`useGutterInset` split into `getScrollbarWidth` / `getEndPadding`, reading
+`paddingInlineStart` and returning a number, and `ModalBody` composing refs with
+`composeRefs` — in this library since 2026-12-14, with their `SearchInput` `onBlur` /
+`onSubmit` (`6200e41`, oleksiip).
+
+§109 (`HighlightText`) and §150 §212 (`Tree`) → **they built their own** (`661c366`,
+`cff804f`, AIINS-2237, for LinkAI's Data model), in a shape of their own: a tree described by
+data (`items` + `getId` / `getLabel` / `getChildren`, render props per part) where ours is
+composed of `TreeItem` rows with `pruneTree` / `filterTree` / `useTreeState` beside them,
+and a `HighlightText` whose mark takes `text-inherit` where ours forces `text-ink-primary`.
+Their shape is theirs to pick; ours stays, because LinkAI (`AccessTree`, `workspaces`,
+`principals`) and Insightis (`DatasetBuilder`) call ours today. **Neither is handed over, and
+neither is refreshed from `upstream`** — a sync that overwrote them would break those pages.
+Same standing as §148 (the `FilterMenu` hierarchy) and §192 (`Badge`'s `tooltip` / `flat`).
 
 Open, and the same in `upstream`, so under *Open against the kit*: §22, §24,
 §26, §29, §31, §32, §38.
@@ -471,16 +492,6 @@ air.
 
 # `Button` and `IconButton`
 
-## 101. `IconButton` — `3xs`, the tree-row toggle · draft
-
-- **`IconButton`** — new `size` value `3xs`: `size-5` (20px) with a 12px
-  glyph (`[&_svg]:size-3`), the `rounded` radius as on `2xs` / `xs`, the
-  `xs` spinner. Story `Sizes` and `IconButton.md` list it.
-
-`2xs` (24px) was the smallest box, and it is the expand / collapse at the start
-of every row in the workspaces' data trees (Data model, Permissions, Effective
-access). One to a row, beside a 14px name, it outweighed the names. Asked for
-in review of the workspaces prototype. Row actions stay `2xs`.
 ## 208. `Button` — the label sat up to 1.7px above the middle
 
 `src/components/Button/ButtonLabel.tsx`, `group-text-runs.ts`, `index.tsx`
@@ -1886,58 +1897,6 @@ it compiled to nothing and the cap was never applied at all.
 `dvh`, not `vh`: on a window whose chrome can retract, `vh` measures the
 larger state and a dialog sized against it is clipped in the smaller one.
 
-## 159. New — `ModalDescription` · **DRAFT**
-
-`src/components/Modal/ModalDescription.tsx` · `src/components/Modal/ModalContent.tsx`
-
-- **What** — the line under a dialog's title, on Radix `Dialog.Description`
-  (2026-10-27). `Modal.md` documented it and the package never had it, so
-  dialogs wrapped `ModalTitle` and a `Typography` in a div of their own inside
-  `ModalHeader` (three in the prototype's workspaces page).
-- **Look** — `body14`, `--ink-secondary`, a `<p>`; overridable (`textStyle`,
-  children) for a shorter or iconed line.
-- **Place** — inside `ModalHeader`, after `ModalTitle`, in the header's own
-  gap. Known difference: the prototype set its pair 4px apart; `ModalHeader`'s
-  gap is 6px (`gap-1.5`) and is not changed here.
-- **`ModalContent` no longer passes `aria-describedby={undefined}`** — it
-  silenced the old Radix warning and also overrode the id Radix points at a
-  Description, so the sentence was never announced. Radix 1.1.23 leaves the
-  attribute off by itself when no Description is mounted; a caller's own
-  `aria-describedby` still wins (`ConfirmationDialog`).
-
-**minor** (`.changeset/modal.md`).
-
-## 176. `ModalBody` — the scrollbar in the dialog's padding, the fields inset alike
-
-`src/components/Modal/ModalBody.tsx`
-
-**From** Insightis (Create metric, designer 2026-11-09: "скрол мав бути на краю
-попапа, а він на краю контенту"; "ліва сторона меншою за праву"). **Used in**
-every dialog whose body scrolls.
-
-`ModalBody` reached into the dialog's right padding by a fixed 16px (`-mr-4`)
-and gave 8px back (`pr-2`), as if the bar were always 8px. It is not:
-`scrollbar-thin` is 8px in Firefox, about 11px in Chrome on Windows, and 0
-where scrollbars overlay. So with a bar the fields stopped about 19px from the
-right edge and 16px from the left, and with no bar (a short form) they ran to
-8px from the right — the body was a different width from the header and footer
-it sits between, and changed width as it started to scroll.
-
-Now the body spans the dialog's full width (`-mx-4 px-4`), the gutter is
-reserved whether or not it overflows (`scrollbar-gutter: stable`), and the
-right padding is the **left padding less the bar's width**, both measured
-(re-measured on resize, since a zoom re-sizes the bar in CSS px). The bar sits
-in the dialog's own padding, against its edge; the content is inset alike on
-both sides, with a bar or without one (measured in Chrome on Windows: 10px
-gutter + 6px padding against 16px on the left).
-
-Measuring the left padding rather than assuming 16px keeps a body with its own
-inset symmetric too. `ConfirmationDialog`'s dialog has no padding (`p-0`) and
-its body is `px-5`: it now passes `mx-0` (it passed `mr-0`, which with the new
-`-mx-4` would have pulled its text 16px past the dialog's left edge) and gets
-20px on both sides.
-
-**patch** (`.changeset/modal.md`).
 ## 198. `ModalBody` and `ScrollShadow` — a body that scrolls cut its last field in mid-air
 
 `src/components/Modal/ModalBody.tsx`, `src/hooks/use-trailing-gap/index.ts` (new),
@@ -3712,37 +3671,6 @@ call in the review of katerynak/linkai!5, 2026-12-04: "нижче `sm` він м
 
 # `Tooltip`
 
-## 185. `Modal` — the title clears the close button, and never truncates
-
-`src/components/Modal/ModalHeader.tsx` · `ModalTitle.tsx` · `ModalContext.ts` ·
-`src/components/ConfirmationDialog/index.tsx`
-
-**The close button is drawn over the dialog**, not in the flow, so nothing in
-the header knew it was there. Measured 2026-11-17 in the package: a long title
-ran **32px under the ✕**. `ConfirmationDialog` had solved it for itself
-(`pr-16` on its own header) and the product kits patched the title by hand
-(`break-words` in two Insightis dialogs) — the same fix written twice and
-missing where every other dialog is built.
-
-Now `ModalContent` tells the header whether it draws one
-(`ModalCloseButtonContext`), and `ModalHeader` reserves `pe-8` while it does —
-only while it does, so a dialog without a ✕ keeps a centred title centred.
-`ConfirmationDialog` keeps a wider reserve, because its own button sits further
-in, and drops its hand-patched title.
-
-**The title is never truncated**, and gets `min-w-0 break-words`: a name with no
-spaces (a connection id) breaks instead of running out of the dialog.
-Researched 2026-11-17 against the big systems, and the weight is clear —
-Carbon forbids truncating titles and headers outright, Atlassian says never
-truncate text and, if it cannot be avoided, give a way to read the rest,
-Primer prefers wrapping. Those that do truncate a title do it as an opt-in for
-cramped places (Polaris `lineClamp`, SAP Fiori two lines then an ellipsis,
-PatternFly) — a dialog is not one, and everything that truncates then owes the
-reader the full text, which a hover tooltip cannot give on a touch screen
-(Maersk, Twilio Paste). A 50-character name inside a sentence is two lines,
-rarely three; the body scrolls, so the height is not the title's to save.
-
-**patch** (`.changeset/modal.md`).
 ## 189. `Tooltip` — a long press where there is no hover · **DRAFT**
 
 `src/components/Tooltip/TooltipTrigger.tsx`, `TooltipRoot.tsx`, `context.ts`
