@@ -2230,7 +2230,7 @@ equal=false
 ## components/Tabs/TabsList.tsx — tabsScrollVariants
 
 (defaults)
-  -mt-1 mb-3 w-full py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
+  -mx-1 -mt-1 mb-3 px-1 py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
 
 ## components/Tabs/TabsTrigger.tsx — tabsTriggerVariants
 
