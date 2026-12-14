@@ -65,7 +65,7 @@ function createToast(
          corner measured 317, 268 and 296px, and a stack of ragged boxes
          reads as three unrelated things rather than one log. The variable is
          still the Toaster’s to set, and an explicit `width` still wins.
-         Never wider than the window less the Toaster’s mobile offsets (§75). */
+         Never wider than the window less the Toaster’s mobile offsets. */
       style: { width: options?.width ?? TOAST_FITTED_WIDTH },
     }
   );

@@ -31,8 +31,7 @@ export const TOAST_DEFAULT_POSITION = 'top-right';
 
 /* Below `sm` a toast rises from the bottom edge instead. At the top of a phone it lay over the
    page's header and its Back arrow, and its ✕ sat where a thumb reaches last; at the bottom it
-   covers neither and closes where the thumb already is. A decision by width, not by product
-   (review of katerynak/linkai!5, 2026-12-04). */
+   covers neither and closes where the thumb already is. A decision by width, not by product. */
 export const TOAST_NARROW_POSITION = 'bottom-center';
 
 /* Read at CALL time, like `getUndoWindow`: a toast takes the position of the window it is shown

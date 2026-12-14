@@ -188,7 +188,7 @@ export const WithAction: Story = {
 
 /**
  * On a phone a toast is never wider than the window: the Toaster's 356px is
- * capped by the window less sonner's 16px a side (§75).
+ * capped by the window less sonner's 16px a side.
  */
 export const OnAPhone: Story = {
   globals: { viewport: { value: 'mobile1', isRotated: false } },
@@ -213,6 +213,75 @@ export const OnAPhone: Story = {
       expect(toastEl.getBoundingClientRect().right).toBeLessThanOrEqual(
         window.innerWidth
       )
+    );
+  },
+};
+
+/**
+ * Below `sm` a toast rises from the bottom edge instead of the top right: at
+ * the top of a phone it lay over the page's header, and its ✕ sat where a
+ * thumb reaches last.
+ */
+export const FromTheBottomOnAPhone: Story = {
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+  render: () => (
+    <Button variant="outline" onClick={() => toast.info('Workspace updated')}>
+      Show toast
+    </Button>
+  ),
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Show toast' }));
+    const body = within(document.body);
+    const message = await body.findByText('Workspace updated');
+    const toastEl = message.closest('[data-sonner-toast]') as HTMLElement;
+    const toaster = toastEl.closest('[data-sonner-toaster]') as HTMLElement;
+    await waitFor(() => {
+      expect(toaster.getAttribute('data-y-position')).toBe('bottom');
+      expect(
+        window.innerHeight - toastEl.getBoundingClientRect().bottom
+      ).toBeLessThanOrEqual(24);
+    });
+  },
+};
+
+/**
+ * A bar pinned to the window's bottom edge declares its height as
+ * `--toast-clear-bottom`, and the toast rises above it instead of landing on
+ * its buttons.
+ */
+const PINNED_BAR_HEIGHT = 64;
+
+export const ClearsAPinnedBar: Story = {
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+  beforeEach: () => {
+    document.documentElement.style.setProperty(
+      '--toast-clear-bottom',
+      `${PINNED_BAR_HEIGHT}px`
+    );
+    return () => {
+      document.documentElement.style.removeProperty('--toast-clear-bottom');
+    };
+  },
+  render: () => (
+    <>
+      <Button variant="outline" onClick={() => toast.info('Members invited')}>
+        Show toast
+      </Button>
+      <div
+        className="fixed inset-x-0 bottom-0 border-stroke border-t bg-surface-card2"
+        style={{ height: PINNED_BAR_HEIGHT }}
+      />
+    </>
+  ),
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Show toast' }));
+    const body = within(document.body);
+    const message = await body.findByText('Members invited');
+    const toastEl = message.closest('[data-sonner-toast]') as HTMLElement;
+    await waitFor(() =>
+      expect(
+        window.innerHeight - toastEl.getBoundingClientRect().bottom
+      ).toBeGreaterThanOrEqual(PINNED_BAR_HEIGHT)
     );
   },
 };

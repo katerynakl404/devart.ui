@@ -1,5 +1,5 @@
 ---
-'@devart/ui-react': minor
+'@devart/ui-react': major
 ---
 
 `toast` — below `sm` a toast rises from the bottom edge (`bottom-center`); from

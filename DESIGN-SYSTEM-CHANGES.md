@@ -3672,7 +3672,8 @@ every toast stayed 356px: on a 320px screen it started at 16 and ended at 372,
 - **Used in** (2026-12-08): LinkAI mounts `Toaster` with no props in
   `pages/users/page.jsx`, `pages/workspaces/page.jsx` and
   `_shared/connections.jsx`; no caller passes `width` or `mobileOffset`.
-  Insightis shows no toasts (searched `Insightis/`, outside `ds-bundle`).
+  Insightis mounts `Toaster` 13 times and calls `toast` 60 times, none passing
+  `width`; the cap reaches all of them on the next `ds-bundle` re-vendor.
 - **Held by** `toast.test.tsx` (the fitted width is the fallback) and the
   `OnAPhone` story (a toast at 320 ends inside the window).
 
@@ -3700,7 +3701,9 @@ call in the review of katerynak/linkai!5, 2026-12-04: "нижче `sm` він м
 - **Used in** (2026-12-08): LinkAI mounts `Toaster` in
   `pages/users/page.jsx`, `pages/workspaces/page.jsx` and
   `_shared/connections.jsx`, none with an explicit `position` — so every
-  LinkAI toast below `sm` moves to the bottom. Insightis shows no toasts.
+  LinkAI toast below `sm` moves to the bottom. Insightis mounts `Toaster` 13
+  times and calls `toast` 60 times, none passing `position` — so the new default
+  moves every one of them on the next `ds-bundle` re-vendor.
 - **Held by** `toast.test.tsx` (bottom-center below `sm`, the corner from
   `sm` up, an explicit position over both) and `toaster.test.tsx` (the
   bottom insets carry the clearance; a caller's own offsets win).
