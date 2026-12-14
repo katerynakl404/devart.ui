@@ -50,6 +50,34 @@ describe('toast', () => {
     });
   });
 
+  /**
+   * Below `sm` a toast rises from the bottom edge, read when it is shown.
+   * jsdom ships no `matchMedia`, so a stand-in answers the one query.
+   */
+  it('rises from the bottom below sm, and keeps the corner from sm up', () => {
+    const answer = (wide: boolean) =>
+      vi.fn((query: string) => ({ matches: wide, media: query }));
+    try {
+      window.matchMedia = answer(false) as unknown as typeof window.matchMedia;
+      toast.success('Saved');
+      expect(scheduledWith()).toHaveProperty('position', 'bottom-center');
+
+      window.matchMedia = answer(true) as unknown as typeof window.matchMedia;
+      toast.success('Saved');
+      expect(scheduledWith()).toHaveProperty(
+        'position',
+        TOAST_DEFAULT_POSITION
+      );
+
+      window.matchMedia = answer(false) as unknown as typeof window.matchMedia;
+      toast.success('Saved', { position: 'top-center' });
+      expect(scheduledWith()).toHaveProperty('position', 'top-center');
+    } finally {
+      // @ts-expect-error — restore jsdom's absence of matchMedia
+      delete window.matchMedia;
+    }
+  });
+
   it('lets duration and position be overridden', () => {
     toast.error('Failed', { duration: 100, position: 'bottom-left' });
     expect(scheduledWith()).toMatchObject({
@@ -74,14 +102,18 @@ describe('toast', () => {
   /**
    * Every toast takes one width — the Toaster's own `--width` — so a stack of
    * custom toasts does not size each box to its content. An explicit `width`
-   * still wins.
+   * still wins. The fallback never passes the window less the mobile offsets,
+   * so a phone narrower than 356px + 32px keeps the toast on screen.
    */
   it('turns a width into a style, and falls back to the Toaster width otherwise', () => {
     toast.info('Wide', { width: 420 });
     expect(scheduledWith()).toHaveProperty('style', { width: 420 });
 
     toast.info('Plain');
-    expect(scheduledWith()).toHaveProperty('style', { width: 'var(--width)' });
+    expect(scheduledWith()).toHaveProperty('style', {
+      width:
+        'min(var(--width), calc(100vw - var(--mobile-offset-left, 16px) - var(--mobile-offset-right, 16px)))',
+    });
   });
 
   it('passes description, icon and action to the message', () => {

@@ -7,10 +7,7 @@ import {
   ToastMessage,
   type ToastVariant,
 } from './ToastMessage';
-import {
-  getUndoWindow,
-  TOAST_DEFAULT_POSITION,
-} from './ToastMessage/constants';
+import { getDefaultPosition, getUndoWindow } from './ToastMessage/constants';
 
 type Position =
   | 'top-left'
@@ -32,13 +29,18 @@ export interface ToastOptions {
   closeLabel?: string;
 }
 
+/** The Toaster’s `--width`, capped by the window less its mobile offsets (sonner’s; 16px if
+    absent, so a missing variable cannot void the whole `min()`). */
+const TOAST_FITTED_WIDTH =
+  'min(var(--width), calc(100vw - var(--mobile-offset-left, 16px) - var(--mobile-offset-right, 16px)))';
+
 function createToast(
   variant: ToastVariant,
   message: ReactNode,
   options?: ToastOptions
 ) {
   const duration = options?.duration ?? getUndoWindow();
-  const position = options?.position ?? TOAST_DEFAULT_POSITION;
+  const position = options?.position ?? getDefaultPosition();
 
   return sonnerToast.custom(
     (id) => (
@@ -62,8 +64,9 @@ function createToast(
          back to fitting its content: three success toasts stacked in a
          corner measured 317, 268 and 296px, and a stack of ragged boxes
          reads as three unrelated things rather than one log. The variable is
-         still the Toaster’s to set, and an explicit `width` still wins. */
-      style: { width: options?.width ?? 'var(--width)' },
+         still the Toaster’s to set, and an explicit `width` still wins.
+         Never wider than the window less the Toaster’s mobile offsets. */
+      style: { width: options?.width ?? TOAST_FITTED_WIDTH },
     }
   );
 }

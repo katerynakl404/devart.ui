@@ -5,6 +5,7 @@ import {
   TriangleAlert,
   XCircle,
 } from 'lucide-react';
+import { BREAKPOINTS } from '../../../lib/breakpoints';
 import type { ToastVariant } from './index';
 
 /* The fallback, and the only place this number is written in TypeScript. The real value is the
@@ -27,6 +28,28 @@ export function getUndoWindow(): number {
 }
 
 export const TOAST_DEFAULT_POSITION = 'top-right';
+
+/* Below `sm` a toast rises from the bottom edge instead. At the top of a phone it lay over the
+   page's header and its Back arrow, and its ✕ sat where a thumb reaches last; at the bottom it
+   covers neither and closes where the thumb already is. A decision by width, not by product. */
+export const TOAST_NARROW_POSITION = 'bottom-center';
+
+/* Read at CALL time, like `getUndoWindow`: a toast takes the position of the window it is shown
+   in. One already on screen stays where it rose when the window is resized. No window (server
+   rendering, tests without `matchMedia`) is the desktop. */
+export function getDefaultPosition():
+  | typeof TOAST_DEFAULT_POSITION
+  | typeof TOAST_NARROW_POSITION {
+  if (
+    typeof window === 'undefined' ||
+    typeof window.matchMedia !== 'function'
+  ) {
+    return TOAST_DEFAULT_POSITION;
+  }
+  return window.matchMedia(`(min-width: ${BREAKPOINTS.sm}px)`).matches
+    ? TOAST_DEFAULT_POSITION
+    : TOAST_NARROW_POSITION;
+}
 
 export const VARIANT_COLOR_MAP: Record<
   ToastVariant,

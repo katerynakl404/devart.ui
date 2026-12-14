@@ -103,3 +103,81 @@ export const Page: Story = {
     </ChangePage>
   ),
 };
+
+/** What a toast does below `sm` — the half of §75 that only exists on a phone. */
+type DefaultToast = {
+  success: (message: string, options: { duration: number }) => unknown;
+};
+
+function fireOne(api: DefaultToast) {
+  api.success('Connection OK — analytics-prod', { duration: 10_000 });
+}
+
+export const OnAPhone: Story = {
+  name: 'Toast on a phone',
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+  render: () => (
+    <ChangePage
+      group="Toast"
+      intro="Opens at a 320px viewport, because both halves below only exist under sonner's own 600px rule. At desktop width neither the cap nor the corner changes anything."
+      title="Toast"
+    >
+      <ChangeCase
+        after={
+          <TryIt action="Fire one — it fits, and it rises from the bottom">
+            <Button
+              onClick={() => fireOne(toast)}
+              size="sm"
+              variant="secondary"
+            >
+              Test a connection
+            </Button>
+          </TryIt>
+        }
+        afterNote="288px at a 320 window, bottom-center, 16px clear of the edge"
+        before={
+          <TryIt action="Fire one — 356px wide, top right">
+            <div className="flex items-center">
+              <Button
+                onClick={() => fireOne(upstreamToast)}
+                size="sm"
+                variant="secondary"
+              >
+                Test a connection
+              </Button>
+              <Toaster />
+            </div>
+          </TryIt>
+        }
+        beforeNote="356px at a 320 window — 52px of it past the right edge"
+        beforeSource={
+          <>
+            the developers' own <Code>toast</Code>, vendored unchanged into{' '}
+            <Code>changes/upstream/Toast</Code>: no width cap, and{' '}
+            <Code>top-right</Code> at every width.
+          </>
+        }
+        files={[
+          'src/components/Toast/toast.tsx',
+          'src/components/Toast/ToastMessage/constants.ts',
+          'src/components/Toast/Toaster.tsx',
+        ]}
+        footnote={
+          <>
+            Two halves of one section. The width is{' '}
+            <Code>min(var(--width), calc(100vw - mobile offsets))</Code> on the
+            toast, so sonner's own narrow rule is no longer outranked by an
+            inline width. The corner is read when the toast is shown —{' '}
+            <Code>getDefaultPosition()</Code> — so a toast already on screen
+            keeps where it rose. A bar pinned to the bottom sets{' '}
+            <Code>--toast-clear-bottom</Code> and the toast rises above it. An
+            explicit <Code>width</Code> or <Code>position</Code> still wins.
+          </>
+        }
+        n={75}
+        title="On a phone it fits the screen and rises from the bottom"
+        why="At 320 the toast ended 52px past the right edge, and at the top of a phone it lay over the page's header with its ✕ where a thumb reaches last."
+      />
+    </ChangePage>
+  ),
+};
