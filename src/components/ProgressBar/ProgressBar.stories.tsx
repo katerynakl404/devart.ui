@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, within } from 'storybook/test';
 import { ProgressBar } from './index';
 
 const meta = {
@@ -31,6 +32,7 @@ const meta = {
       control: 'select',
       options: ['lg', 'full'],
     },
+    indeterminate: { control: 'boolean' },
     ref: { control: false, table: { disable: true } },
   },
   decorators: [
@@ -91,4 +93,34 @@ export const States: Story = {
       <ProgressBar {...args} value={100} />
     </div>
   ),
+};
+
+/**
+ * The end is not known — a load with no size to count against. No value is
+ * shown or announced (`data-state="indeterminate"`, no `aria-valuenow`);
+ * a third of the track runs along it, 1.6s a pass, 3.2s under reduced motion.
+ * Both sizes, on the same track and fill as a determinate bar.
+ */
+export const Indeterminate: Story = {
+  args: { indeterminate: true },
+  render: (args) => (
+    <div className="flex w-72 flex-col gap-4">
+      {(['md', 'lg'] as const).map((size) => (
+        <ProgressBar
+          {...args}
+          aria-label={`Loading dataset (${size})`}
+          key={size}
+          size={size}
+        />
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const bars = within(canvasElement).getAllByRole('progressbar');
+    await expect(bars).toHaveLength(2);
+    for (const bar of bars) {
+      await expect(bar).toHaveAttribute('data-state', 'indeterminate');
+      await expect(bar).not.toHaveAttribute('aria-valuenow');
+    }
+  },
 };

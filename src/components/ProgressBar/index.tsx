@@ -43,8 +43,22 @@ const progressVariants = cva('relative w-full overflow-hidden rounded-full', {
   },
 });
 
-const progressIndicatorVariants = cva('h-full transition-all', {
+const progressIndicatorVariants = cva('h-full', {
   variants: {
+    /**
+     * A progress whose end is not known — a load with no size to count
+     * against. The fill is a third of the track and runs along it, left past
+     * right, for as long as the work goes on. Under reduced motion it runs
+     * at half the speed rather than stopping: a still bar would read as
+     * stuck, or as done.
+     */
+    indeterminate: {
+      true: cn(
+        'w-1/3 animate-progress-indeterminate',
+        'motion-reduce:[animation-duration:3.2s]'
+      ),
+      false: 'transition-all',
+    },
     variant: {
       primary: 'bg-primary-gradient',
       tertiary: 'bg-brand-tertiary',
@@ -60,12 +74,21 @@ const progressIndicatorVariants = cva('h-full transition-all', {
   defaultVariants: {
     variant: 'primary',
     rounded: 'lg',
+    indeterminate: false,
   },
 });
 
 export interface ProgressBarProps
   extends React.ComponentPropsWithRef<typeof ProgressPrimitive.Root>,
-    VariantProps<typeof progressVariants> {}
+    VariantProps<typeof progressVariants> {
+  /**
+   * The end is not known: no value is shown or announced (`data-state` is
+   * `indeterminate`, no `aria-valuenow`), and the fill runs along the
+   * track. `value` is ignored while it is set. Keep an `aria-label` — it
+   * is all a screen reader gets.
+   */
+  indeterminate?: boolean;
+}
 
 const ProgressBar = ({
   className,
@@ -76,6 +99,7 @@ const ProgressBar = ({
   rounded,
   ref,
   max = 100,
+  indeterminate = false,
   ...props
 }: ProgressBarProps) => {
   const clampedValue = Math.min(Math.max(value ?? 0, 0), max);
@@ -88,13 +112,17 @@ const ProgressBar = ({
         progressVariants({ variant, trackVariant, size, rounded }),
         className
       )}
-      value={clampedValue}
+      value={indeterminate ? null : clampedValue}
       max={max}
       {...props}
     >
       <ProgressPrimitive.Indicator
-        className={progressIndicatorVariants({ variant, rounded })}
-        style={{ width: `${percentage}%` }}
+        className={progressIndicatorVariants({
+          variant,
+          rounded,
+          indeterminate,
+        })}
+        style={indeterminate ? undefined : { width: `${percentage}%` }}
       />
     </ProgressPrimitive.Root>
   );

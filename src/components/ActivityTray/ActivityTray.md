@@ -35,7 +35,7 @@ outside one it throws.
 |---|---|
 | `title` | The row's name. Truncates — never wraps. |
 | `icon` | The leading 16px mark: a file glyph, or a product's own type chip. |
-| `hasProgress` + `progress` (0–100) + `progressLabel` | Renders a `ProgressBar` under the title. `progressLabel` names it; the title is the fallback. |
+| `hasProgress` + `progress` (0–100) + `progressLabel` | Renders a `ProgressBar` under the title. `progressLabel` names it; the title is the fallback. Without `progress` the bar is indeterminate. |
 | `errorText` | A red sentence under the title. Wins over `description`. |
 | `description` / `descriptionClassName` | A secondary sentence under the title. |
 | `rightSlot` | A reading or a control at the row's end — a size, a percentage, *Retry*. |
@@ -234,6 +234,20 @@ While a row is moving, it takes a progress bar:
   progress={62}
   progressLabel="Uploading quarterly-report.pdf"
   rightSlot="62%"
+/>
+```
+
+When the end is not known — a dataset or a metric loading, with nothing to count
+against — leave `progress` out. The bar runs instead of filling, nothing is
+announced as a number, and the row says what it is doing in words:
+
+```jsx
+<ActivityTrayItem
+  icon={<Database aria-hidden />}
+  title="Sales pipeline"
+  hasProgress
+  progressLabel="Loading Sales pipeline"
+  description="Reading tables"
 />
 ```
 

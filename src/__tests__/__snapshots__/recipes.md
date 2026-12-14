@@ -1325,9 +1325,13 @@ size=xl
 
 ## components/ProgressBar/index.tsx — progressIndicatorVariants
 
-defaultVariants: variant=primary, rounded=lg
+defaultVariants: variant=primary, rounded=lg, indeterminate=false
 
 (defaults)
+  h-full transition-all bg-primary-gradient rounded-lg
+indeterminate=true
+  h-full w-1/3 animate-progress-indeterminate motion-reduce:[animation-duration:3.2s] bg-primary-gradient rounded-lg
+indeterminate=false
   h-full transition-all bg-primary-gradient rounded-lg
 variant=primary
   h-full transition-all bg-primary-gradient rounded-lg

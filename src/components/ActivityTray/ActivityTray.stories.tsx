@@ -1,5 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { CircleAlert, CircleCheck, FileText, Loader2 } from 'lucide-react';
+import {
+  ChartLine,
+  CircleAlert,
+  CircleCheck,
+  Database,
+  FileText,
+  Loader2,
+} from 'lucide-react';
 import type { ComponentProps } from 'react';
 import { useState } from 'react';
 import { expect, fn, within } from 'storybook/test';
@@ -509,4 +516,59 @@ export const StatusAsWords: Story = {
       />
     </ActivityTray>
   ),
+};
+
+/**
+ * A load with no known end. A file counts its bytes, so it gets a percentage;
+ * a dataset or a metric has nothing to count against, so its row leaves
+ * `progress` out — `hasProgress` alone draws the indeterminate bar — and says
+ * what it is doing in words instead of a number.
+ */
+export const UnknownDuration: Story = {
+  args: {
+    headerTitle: '3 loading',
+    headerIcon: (
+      <Loader2
+        aria-hidden="true"
+        className="animate-spin motion-reduce:animate-none"
+      />
+    ),
+  },
+  render: (args) => (
+    <ActivityTray {...args}>
+      <ActivityTrayItem
+        icon={<Glyph />}
+        title="sales-2026.csv"
+        hasProgress
+        progress={62}
+        progressLabel="Uploading sales-2026.csv"
+        rightSlot="62%"
+      />
+      <ActivityTrayItem
+        icon={<Database aria-hidden="true" />}
+        title="Sales pipeline"
+        hasProgress
+        progressLabel="Loading Sales pipeline"
+        description="Reading tables"
+      />
+      <ActivityTrayItem
+        icon={<ChartLine aria-hidden="true" />}
+        title="Monthly revenue"
+        hasProgress
+        progressLabel="Calculating Monthly revenue"
+        description="Calculating"
+      />
+    </ActivityTray>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const dataset = canvas.getByRole('progressbar', {
+      name: 'Loading Sales pipeline',
+    });
+    await expect(dataset).toHaveAttribute('data-state', 'indeterminate');
+    await expect(dataset).not.toHaveAttribute('aria-valuenow');
+    await expect(
+      canvas.getByRole('progressbar', { name: 'Uploading sales-2026.csv' })
+    ).toHaveAttribute('aria-valuenow', '62');
+  },
 };
