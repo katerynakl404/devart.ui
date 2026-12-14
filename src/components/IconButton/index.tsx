@@ -107,8 +107,8 @@ export const iconButtonVariants = cva(
         ),
       },
       size: {
-        // Same boxes as Button (28–44px); 2xs (24px) is the row-action size.
-        // 3xs (20px): the expand toggle of a tree row.
+        // Same boxes as Button (28–44px); 2xs (24px) is the row-action size,
+        // 3xs (20px) an inline toggle inside a row's text line.
         '3xs': 'size-5 [&_svg]:size-3',
         '2xs': 'size-6 [&_svg]:size-3.5',
         xs: 'size-7 [&_svg]:size-3.5',

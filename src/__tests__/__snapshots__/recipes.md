@@ -1230,6 +1230,27 @@ size=lg
 size=xl
   max-w-modal-xl
 
+## components/Modal/ModalFooter.tsx — modalFooterVariants
+
+defaultVariants: align=right, flexDirection=row
+
+(defaults)
+  mt-4 flex flex-shrink-0 items-center gap-2 -mx-4 border-stroke border-t px-4 pt-4 justify-end flex-row
+align=left
+  mt-4 flex flex-shrink-0 items-center gap-2 -mx-4 border-stroke border-t px-4 pt-4 justify-start flex-row
+align=center
+  mt-4 flex flex-shrink-0 items-center gap-2 -mx-4 border-stroke border-t px-4 pt-4 justify-center flex-row
+align=right
+  mt-4 flex flex-shrink-0 items-center gap-2 -mx-4 border-stroke border-t px-4 pt-4 justify-end flex-row
+flexDirection=row
+  mt-4 flex flex-shrink-0 items-center gap-2 -mx-4 border-stroke border-t px-4 pt-4 justify-end flex-row
+flexDirection=col
+  mt-4 flex flex-shrink-0 items-center gap-2 -mx-4 border-stroke border-t px-4 pt-4 justify-end flex-col
+flexDirection=col-reverse
+  mt-4 flex flex-shrink-0 items-center gap-2 -mx-4 border-stroke border-t px-4 pt-4 justify-end flex-col-reverse
+flexDirection=row-reverse
+  mt-4 flex flex-shrink-0 items-center gap-2 -mx-4 border-stroke border-t px-4 pt-4 justify-end flex-row-reverse
+
 ## components/Modal/ModalHeader.tsx — modalHeaderVariants
 
 defaultVariants: align=left, withCloseButton=false

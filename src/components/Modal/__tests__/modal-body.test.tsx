@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { createRef } from 'react';
 import { describe, expect, it } from 'vitest';
 import { SheetBody } from '../../Sheet';
 import { ModalBody } from '../ModalBody';
@@ -19,6 +20,12 @@ describe('ModalBody', () => {
     expect(classes(el)).toEqual(
       expect.arrayContaining(['-mx-4', 'px-4', 'scrollbar-thin'])
     );
+  });
+
+  it('hands its element to the caller ref', () => {
+    const ref = createRef<HTMLDivElement>();
+    render(<ModalBody ref={ref}>body</ModalBody>);
+    expect(ref.current).toBe(screen.getByText('body'));
   });
 
   it('takes a padding-less surface’s mx-0 and its own inset instead', () => {

@@ -51,9 +51,6 @@
   --tint-55: 55%;
   --tint-80: 80%;
 
-  /* Scrim behind modal surfaces. Declared here as well as in .dark so the
-     token is reachable in BOTH themes - it was dark-only, which is why the
-     overlays hardcoded bg-black/80 instead of using it. */
   --overlay-scrim: hsl(var(--slate-950) / 60%); /* #020617 @60% */
 
   /* Type scale — sizes and paired line-heights mirror Tailwind's own defaults.

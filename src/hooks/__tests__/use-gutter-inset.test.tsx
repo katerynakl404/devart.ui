@@ -6,12 +6,12 @@ import { useGutterInset } from '../use-gutter-inset';
  * jsdom lays nothing out, so a body's box and its computed padding are stubbed:
  * `offsetWidth - clientWidth` is the bar the platform draws.
  */
-function body(offset: number, client: number, paddingLeft: string) {
+function body(offset: number, client: number, paddingInlineStart: string) {
   const el = document.createElement('div');
   Object.defineProperty(el, 'offsetWidth', { value: offset });
   Object.defineProperty(el, 'clientWidth', { value: client });
   vi.spyOn(window, 'getComputedStyle').mockReturnValue({
-    paddingLeft,
+    paddingInlineStart,
     borderLeftWidth: '0px',
     borderRightWidth: '0px',
   } as CSSStyleDeclaration);
@@ -30,21 +30,21 @@ describe('useGutterInset (§176, §178)', () => {
 
   it('pads the right by the left padding less the bar — a plain dialog, 16px and a 10px bar', () => {
     const { result } = renderHook(() => useGutterInset(body(300, 290, '16px')));
-    expect(result.current.paddingInlineEnd).toBe('6px');
+    expect(result.current.paddingInlineEnd).toBe(6);
   });
 
   it('mirrors whatever left padding the body has — ConfirmationDialog’s 20px', () => {
     const { result } = renderHook(() => useGutterInset(body(300, 290, '20px')));
-    expect(result.current.paddingInlineEnd).toBe('10px');
+    expect(result.current.paddingInlineEnd).toBe(10);
   });
 
   it('keeps the whole padding where the bar overlays the content (0 wide)', () => {
     const { result } = renderHook(() => useGutterInset(body(300, 300, '24px')));
-    expect(result.current.paddingInlineEnd).toBe('24px');
+    expect(result.current.paddingInlineEnd).toBe(24);
   });
 
   it('never pads below zero', () => {
     const { result } = renderHook(() => useGutterInset(body(300, 289, '4px')));
-    expect(result.current.paddingInlineEnd).toBe('0px');
+    expect(result.current.paddingInlineEnd).toBe(0);
   });
 });
