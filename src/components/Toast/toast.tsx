@@ -7,10 +7,7 @@ import {
   ToastMessage,
   type ToastVariant,
 } from './ToastMessage';
-import {
-  getUndoWindow,
-  TOAST_DEFAULT_POSITION,
-} from './ToastMessage/constants';
+import { getDefaultPosition, getUndoWindow } from './ToastMessage/constants';
 
 type Position =
   | 'top-left'
@@ -43,7 +40,7 @@ function createToast(
   options?: ToastOptions
 ) {
   const duration = options?.duration ?? getUndoWindow();
-  const position = options?.position ?? TOAST_DEFAULT_POSITION;
+  const position = options?.position ?? getDefaultPosition();
 
   return sonnerToast.custom(
     (id) => (

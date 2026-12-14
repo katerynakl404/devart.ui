@@ -50,6 +50,34 @@ describe('toast', () => {
     });
   });
 
+  /**
+   * Below `sm` a toast rises from the bottom edge, read when it is shown.
+   * jsdom ships no `matchMedia`, so a stand-in answers the one query.
+   */
+  it('rises from the bottom below sm, and keeps the corner from sm up', () => {
+    const answer = (wide: boolean) =>
+      vi.fn((query: string) => ({ matches: wide, media: query }));
+    try {
+      window.matchMedia = answer(false) as unknown as typeof window.matchMedia;
+      toast.success('Saved');
+      expect(scheduledWith()).toHaveProperty('position', 'bottom-center');
+
+      window.matchMedia = answer(true) as unknown as typeof window.matchMedia;
+      toast.success('Saved');
+      expect(scheduledWith()).toHaveProperty(
+        'position',
+        TOAST_DEFAULT_POSITION
+      );
+
+      window.matchMedia = answer(false) as unknown as typeof window.matchMedia;
+      toast.success('Saved', { position: 'top-center' });
+      expect(scheduledWith()).toHaveProperty('position', 'top-center');
+    } finally {
+      // @ts-expect-error — restore jsdom's absence of matchMedia
+      delete window.matchMedia;
+    }
+  });
+
   it('lets duration and position be overridden', () => {
     toast.error('Failed', { duration: 100, position: 'bottom-left' });
     expect(scheduledWith()).toMatchObject({
