@@ -84,13 +84,37 @@ leaving=false
 
 ## components/ActivityTray/index.tsx — activityTrayVariants
 
-defaultVariants: leaving=false
+defaultVariants: placement=bottom-end, strategy=fixed, leaving=false
 
 (defaults)
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden end-5 bottom-5 z-40 max-w-[calc(100%-2.5rem)] max-sm:inset-x-4 max-sm:w-auto max-sm:max-w-none fixed max-sm:bottom-4
+placement=inline
   w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden
+placement=bottom-end
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden end-5 bottom-5 z-40 max-w-[calc(100%-2.5rem)] max-sm:inset-x-4 max-sm:w-auto max-sm:max-w-none fixed max-sm:bottom-4
+placement=bottom-start
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden start-5 bottom-5 z-40 max-w-[calc(100%-2.5rem)] max-sm:inset-x-4 max-sm:w-auto max-sm:max-w-none fixed max-sm:bottom-4
+placement=top-end
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden end-5 top-5 z-40 max-w-[calc(100%-2.5rem)] max-sm:inset-x-4 max-sm:w-auto max-sm:max-w-none fixed max-sm:top-4
+placement=top-start
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden start-5 top-5 z-40 max-w-[calc(100%-2.5rem)] max-sm:inset-x-4 max-sm:w-auto max-sm:max-w-none fixed max-sm:top-4
+strategy=fixed
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden end-5 bottom-5 z-40 max-w-[calc(100%-2.5rem)] max-sm:inset-x-4 max-sm:w-auto max-sm:max-w-none fixed max-sm:bottom-4
+strategy=absolute
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden end-5 bottom-5 z-40 max-w-[calc(100%-2.5rem)] max-sm:inset-x-4 max-sm:w-auto max-sm:max-w-none absolute max-sm:bottom-4
 leaving=true
-  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden pointer-events-none animate-panel-out motion-reduce:[animation-duration:1ms]
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden end-5 bottom-5 pointer-events-none animate-panel-out motion-reduce:[animation-duration:1ms] z-40 max-w-[calc(100%-2.5rem)] max-sm:inset-x-4 max-sm:w-auto max-sm:max-w-none fixed max-sm:bottom-4
 leaving=false
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden end-5 bottom-5 z-40 max-w-[calc(100%-2.5rem)] max-sm:inset-x-4 max-sm:w-auto max-sm:max-w-none fixed max-sm:bottom-4
+compound[0] placement=bottom-end,bottom-start,top-end,top-start
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden
+compound[1] placement=bottom-end,bottom-start,top-end,top-start, strategy=fixed
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden
+compound[2] placement=bottom-end,bottom-start,top-end,top-start, strategy=absolute
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden
+compound[3] placement=bottom-end,bottom-start
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden
+compound[4] placement=top-end,top-start
   w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden
 
 ## components/Alert/index.tsx — alertIconVariants

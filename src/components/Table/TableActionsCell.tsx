@@ -71,7 +71,11 @@ function TableActionsCell({
           cn(
             '[&>*]:opacity-0 [&>*]:transition-opacity [&>*]:duration-fast',
             'group-hover/row:[&>*]:opacity-100',
-            'group-focus-within/row:[&>*]:opacity-100',
+            // Keyboard focus only, as RowMenuButton: `group-focus-within`
+            // held the actions up after a click, once a closing menu had
+            // handed the focus back to its trigger.
+            'group-focus-visible/row:[&>*]:opacity-100',
+            'group-has-[:focus-visible]/row:[&>*]:opacity-100',
             '[&>[aria-expanded=true]]:opacity-100'
           ),
         className

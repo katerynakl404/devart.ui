@@ -27,6 +27,8 @@ other root props pass through.
 | `autoDismiss` | `false` | Auto-remove `dismissible` rows; the plate leaves after the last one. |
 | `autoDismissDelay` | `4000` | ms before a dismissible row leaves. |
 | `contentClassName` | — | Classes for the scrollable list. |
+| `placement` | `'bottom-end'` | The corner it docks in — `'bottom-start'`, `'top-end'`, `'top-start'` — or `'inline'`, in the flow. |
+| `strategy` | `'fixed'` | The corner of the viewport, or `'absolute'`: of the nearest positioned ancestor. |
 
 `ActivityTrayItem` — an `<li>`. It must be rendered inside an `ActivityTray`;
 outside one it throws.
@@ -65,10 +67,13 @@ With `isCollapsible={false}` — a tray hosted inside something that already
 opens and closes, a popover or a drawer — the header keeps its icon and title,
 drops the toggle and the chevron, and the list is always rendered.
 
-**2 — The plate is positioning-neutral.** It has a width (26rem, `max-w-full`)
-and a height cap on its list, and no placement of its own. The page docks it —
-a drawer, a panel, the bottom of a screen — which is the same division of
-labour `MetaRow` uses for its sticky behaviour.
+**2 — The plate docks itself.** Both products put it in the bottom-right
+corner by hand, so that is its default: 20px in, `z-40` (under `Sheet` and
+`Modal`), 26rem wide capped at what the edges leave; below `sm` it spans the
+width, 16px in. `placement` picks another corner; `strategy="absolute"`
+measures the corner from the nearest positioned ancestor (a content area);
+`placement="inline"` stands it in the flow where the page puts it — a drawer,
+a panel, a states page.
 
 ## Never colour-only
 

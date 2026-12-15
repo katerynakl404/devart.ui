@@ -56,7 +56,7 @@ rewrites that entry; it does not add a section beside it.
 | Component | Changes |
 |---|---|
 | `Accordion` | §49 `AccordionItem` `standalone` — an item that is its own surface<br>§69 `AccordionTrigger` `size` — a trigger that is a section heading · draft |
-| `ActivityTray` | §79 the kit's values on their tray — the chevron, the scrollbar, the exits |
+| `ActivityTray` | §79 the kit's values on their tray — the chevron, the scrollbar, the exits<br>§228 `placement` · `strategy` — it docks itself in a corner · draft |
 | `Alert` | §95 a description with no title is the message, and reads like one |
 | `Annotation` | §121 **new** — `AnnotationGroup`, labels that point at controls inside a lit area · draft |
 | `Avatar` | §215 the ladder is spelled as IconButton's, with the 24 step it lacked; the initials follow it |
@@ -93,7 +93,7 @@ rewrites that entry; it does not add a section beside it.
 | `PortalContainer` | §203 **new** — overlays render inside a themed subtree, not `document.body` · draft |
 | `ProgressBar` | §105 `trackVariant` — a bar split in two · draft<br>§226 `indeterminate` — a progress with no known end · draft |
 | `PromoCard` | §116 the hover holds over the dismiss |
-| `RowMenuButton` | §137 **new** — the ⋮ at the end of a list row · draft |
+| `RowMenuButton` | §137 **new** — the ⋮ at the end of a list row · draft<br>§227 the reveal keys on keyboard focus — the ⋮ no longer stays up after a click · draft |
 | `SearchInput` | §216 `noun` — one word writes the placeholder and the accessible name |
 | `SegmentedControl` | §73 `tone`, `tinted`, `deselectable`, `semantics` — a fact with a consequence, a value in effect, none chosen, a radio group · draft |
 | `Select` and `TextArea` | §217 `labelHint` — the ⓘ the two fields had to be assembled by hand |
@@ -109,7 +109,7 @@ rewrites that entry; it does not add a section beside it.
 | `StatusView` | §51 the illustration is a pack — empty, and empty search<br>§104 a wider message, 48ch inside the default block<br>§107 `EmptySearchIllustration` visible on a white card |
 | `StepProgress` | §117 `size="sm"`, a state on each bar, no tooltip without a title · draft |
 | `Stepper` | §36 `StepperIndicator` — the numbered rail the headless Stepper never shipped · draft |
-| `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer <br>§218 the frame counts its own columns; `TableCell spanAll` |
+| `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer <br>§218 the frame counts its own columns; `TableCell spanAll`<br>§227 `TableActionsCell` — the reveal keys on keyboard focus, as `RowMenuButton` · draft |
 | `Tabs` | §8 `TabsContent` — the inactive panel came back as an empty box<br>§171 the list's line out of the layout — the strip was 39.8px at 125% scaling<br>§214 `count` on a trigger, and the label that says what it means<br>§220 `TabsList overflow` — a strip that does not fit: a scroll unasked, or equal parts and a More tab; `TabsTrigger disabledReason`, `current` · draft |
 | `Toast` | §75 a stack of toasts, each a different width; on a phone it ran off the screen |
 | `Toast` | §75 a stack of toasts, each a different width; on a phone it ran off the screen, and it rises from the bottom |
@@ -237,6 +237,28 @@ it:
   `.upl-item-err{text-wrap:balance}`.
 - **Leaving** — a row or the plate on its way out is `pointer-events-none`
   (`.animate-row-out`, `.animate-panel-out`).
+
+## 228. `ActivityTray` — `placement` · `strategy` · draft
+
+`src/components/ActivityTray/index.tsx`
+
+The tray was positioning-neutral and both products docked it by hand in the bottom-right corner —
+Insightis `fixed` 20px in (`.ik-dlt-dock`), LinkAI `absolute` in its content area 24px in
+(`ConfigurationTray`). The dock is the component's own now, the corner the default.
+
+- **`placement`** — `'bottom-end'` (default) · `'bottom-start'` · `'top-end'` · `'top-start'` ·
+  `'inline'` (in the flow, where the page puts it — a drawer, a panel, a states page).
+- **`strategy`** — `'fixed'` (default, to the viewport) · `'absolute'` (to the nearest positioned
+  ancestor — a dock inside a content area or a frame). Ignored inline.
+- **20px** (`5`) from both edges; `z-40` — over the page, under the overlays (`Sheet`, `Modal` z-50).
+- **Width** 26rem capped at what the edges leave (`max-w-[calc(100%-2.5rem)]`); **below `sm`** it
+  spans the width, 16px in (`inset-x-4`, `w-auto`) — a 26rem plate does not fit a phone.
+- `data-placement` on the root.
+- **Breaking for a consumer that docked it itself:** pass `placement="inline"` to keep your own
+  dock, or drop the dock and use the props (LinkAI's `ConfigurationTray`: `placement="bottom-end"
+  strategy="absolute"`, its wrapper gone).
+
+**minor** (`.changeset/activity-tray-placement.md`).
 
 ---
 
@@ -2318,9 +2340,10 @@ so it is not a variant, and it is not a part of `SelectableListCard`: exports
 are by subpath, and a `TableRow` would otherwise import a list card to get a
 kebab. Insightis carried its own copy of this in its custom kit; owner's call (2026-10-19): what the kit duplicates comes from the library, and what the library lacks is added here, one capability at a time.
 
-- `reveal` (default on) fades it in off `group/row` — hover, focus inside the
-  row, open — by opacity only, so nothing in the row moves. Below `md` and with
-  `(hover:none)` it is always there.
+- `reveal` (default on) fades it in off `group/row` — hover, keyboard focus on
+  or inside the row, open — by opacity only, so nothing in the row moves. Below
+  `md` and with `(hover:none)` it is always there. (Keyboard focus, not
+  focus-within, since §227.)
 - Its clicks and keys, and the portalled menu's, never reach the row.
 - A menu item that moves focus keeps it: `DropdownMenuContent` hands focus back
   to the trigger only when it went nowhere (`document.body`), so Rename's field is not robbed.
@@ -2328,6 +2351,24 @@ kebab. Insightis carried its own copy of this in its custom kit; owner's call (2
   row menus read alike. Needs a `TooltipProvider` above.
 
 **minor** (`.changeset/list-row-actions.md`).
+
+## 227. `RowMenuButton` · `TableActionsCell` — the reveal keys on keyboard focus · draft
+
+`src/components/RowMenuButton/index.tsx`, `src/components/Table/TableActionsCell.tsx`
+
+Both revealed on `group-focus-within/row`. A closing menu hands the focus back to its trigger, so
+after a click the row kept focus-within and the ⋮ stayed up on a row the pointer had already left
+(Insightis had fixed the same fault by hand in its `FavoriteToggle`).
+
+- **The reveal** — `group-focus-visible/row` (the row itself, a focusable card row) and
+  `group-has-[:focus-visible]/row` (anything in it) in place of `group-focus-within/row`. A focus a
+  script moves after a pointer press is not `:focus-visible`, so the ⋮ fades with the hover; a
+  keyboard user still sees it on every stop in the row.
+- Unchanged: `aria-expanded` holds it up while its menu is open; below `md` and with `(hover:none)`
+  it shows at rest.
+- Regression test: the trigger's class list carries no `focus-within`.
+
+**patch** (`.changeset/row-reveal-keyboard-focus.md`).
 
 ---
 

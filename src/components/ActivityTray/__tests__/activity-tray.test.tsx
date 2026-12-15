@@ -195,6 +195,51 @@ describe('ActivityTray', () => {
 
     expect(screen.getByRole('region', { name: 'Upload status' })).toBeTruthy();
   });
+
+  /* The dock is the component's own: both products positioned the plate in a
+   * corner by hand. jsdom has no layout, so the classes are the contract. */
+  it('docks in the bottom-right corner of the viewport by default', () => {
+    render(
+      <ActivityTray headerTitle="Loads" role="region" aria-label="Loads">
+        <ActivityTrayItem title="deals" />
+      </ActivityTray>
+    );
+    const root = screen.getByRole('region', { name: 'Loads' });
+    expect(root).toHaveAttribute('data-placement', 'bottom-end');
+    expect(root).toHaveClass('fixed', 'end-5', 'bottom-5', 'z-40');
+    // a phone: the width, 16px in
+    expect(root).toHaveClass('max-sm:inset-x-4', 'max-sm:w-auto');
+  });
+
+  it('moves to another corner, measures from a positioned parent, or stands inline', () => {
+    const { rerender } = render(
+      <ActivityTray
+        headerTitle="Loads"
+        role="region"
+        aria-label="Loads"
+        placement="top-start"
+        strategy="absolute"
+      >
+        <ActivityTrayItem title="deals" />
+      </ActivityTray>
+    );
+    const root = () => screen.getByRole('region', { name: 'Loads' });
+    expect(root()).toHaveClass('absolute', 'start-5', 'top-5');
+    expect(root()).not.toHaveClass('fixed');
+
+    rerender(
+      <ActivityTray
+        headerTitle="Loads"
+        role="region"
+        aria-label="Loads"
+        placement="inline"
+      >
+        <ActivityTrayItem title="deals" />
+      </ActivityTray>
+    );
+    expect(root()).not.toHaveClass('fixed', 'absolute', 'z-40');
+    expect(root()).toHaveClass('w-[26rem]', 'max-w-full');
+  });
 });
 
 describe('ActivityTrayItem', () => {
