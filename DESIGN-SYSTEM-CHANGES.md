@@ -56,7 +56,7 @@ rewrites that entry; it does not add a section beside it.
 | Component | Changes |
 |---|---|
 | `Accordion` | §49 `AccordionItem` `standalone` — an item that is its own surface<br>§69 `AccordionTrigger` `size` — a trigger that is a section heading · draft |
-| `ActivityTray` | §79 the kit's values on their tray — the chevron, the scrollbar, the exits<br>§228 `placement` · `strategy` — it docks itself in a corner · draft |
+| `ActivityTray` | §233 the stories' check glyph took the fill half<br>§79 the kit's values on their tray — the chevron, the scrollbar, the exits<br>§228 `placement` · `strategy` — it docks itself in a corner · draft |
 | `Alert` | §95 a description with no title is the message, and reads like one |
 | `Annotation` | §121 **new** — `AnnotationGroup`, labels that point at controls inside a lit area · draft |
 | `Avatar` | §215 the ladder is spelled as IconButton's, with the 24 step it lacked; the initials follow it |
@@ -106,12 +106,12 @@ rewrites that entry; it does not add a section beside it.
 | `Spotlight` | §119 **new** — the scrim around a lit target, and `useTargetRect` · draft |
 | `StatusMark` | §188 **new** — one glyph that says the state, with its reason on hover · draft |
 | `StatusLine` | §209 **new** — a state said as a sentence: `StatusMark` and the words, an Alert without its box · draft |
-| `StatusView` | §229 the page rung — `surface="page"` + `size="xl"` + `kind`, the whole window as one state<br>§230 `GlyphIllustration` — a glyph made large enough to be the picture<br>§51 the illustration is a pack — empty, and empty search<br>§104 a wider message, 48ch inside the default block<br>§107 `EmptySearchIllustration` visible on a white card |
+| `StatusView` | §233 the illustration took the fill half of the red/green pair where it needed the ink<br>§229 the page rung — `surface="page"` + `size="xl"` + `kind`, the whole window as one state<br>§230 `GlyphIllustration` — a glyph made large enough to be the picture<br>§51 the illustration is a pack — empty, and empty search<br>§104 a wider message, 48ch inside the default block<br>§107 `EmptySearchIllustration` visible on a white card |
 | `StepProgress` | §117 `size="sm"`, a state on each bar, no tooltip without a title · draft |
 | `Stepper` | §36 `StepperIndicator` — the numbered rail the headless Stepper never shipped · draft |
 | `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer <br>§218 the frame counts its own columns; `TableCell spanAll`<br>§227 `TableActionsCell` — the reveal keys on keyboard focus, as `RowMenuButton` · draft |
 | `Tabs` | §8 `TabsContent` — the inactive panel came back as an empty box<br>§171 the list's line out of the layout — the strip was 39.8px at 125% scaling<br>§214 `count` on a trigger, and the label that says what it means<br>§220 `TabsList overflow` — a strip that does not fit: a scroll unasked, or equal parts and a More tab; `TabsTrigger disabledReason`, `current` · draft<br>§234 a reason nobody could reach, a class with nothing to reach, a margin only `cn()` held down · draft |
-| `Toast` | §75 a stack of toasts, each a different width; on a phone it ran off the screen |
+| `Toast` | §233 the success icon disagreed with its own surface<br>§75 a stack of toasts, each a different width; on a phone it ran off the screen |
 | `Toast` | §75 a stack of toasts, each a different width; on a phone it ran off the screen, and it rises from the bottom |
 | `Tooltip` |§189 a long press where there is no hover · draft |
 | `Tour` | §122 **new** — a guided walk: Spotlight, their `GuideCard`, annotations; the card's placement, sheet, role and focus · draft |
@@ -4021,6 +4021,57 @@ a click.
 ---
 
 # `Typography`
+
+## 233. `GlyphIllustration` · `Toast` — a drawing is ink, and it took the fill
+
+`src/components/StatusView/GlyphIllustration.tsx` · `src/components/Toast/ToastMessage/constants.ts`
+
+```diff
+- error: 'text-fb-red',      success: 'text-fb-green',
++ error: 'text-fb-red-text', success: 'text-fb-green-text',
+```
+
+Red and green are each **two** tokens, and `globals.css` says which is which in its own
+comment: *"`--fb-green` is the fill — one step in both themes, white text on it, like
+`--fb-red` — and `--fb-green-text` is the ink and the tints, which move with the theme."*
+The illustration is a line drawn on a surface, so it is ink; it took the fill. On the dark
+page that is **2.97:1** (error) and **3.50:1** (success) against `--surface-page`, and the
+drawing read as a smudge. With the ink half: **5.68:1** and **7.57:1**.
+
+**The light theme is where to look before accepting this**, because the two halves are not
+symmetrical. Red is Red-700 on both sides of the pair, so the error drawing does not move at
+all in light. Green is not: the fill is Green-700 and the ink is Green-800, chosen there
+precisely because Green-700 on its own 15% wash was 4.4:1. So the success drawing goes one
+step darker in light — and measured, that is **5.24:1 → 7.34:1**, a gain in both themes
+rather than a trade of one for the other. Looked at in Storybook: it now carries the same
+visual weight as the error and info drawings beside it, which it did not before.
+
+**`Toast`'s `success` row went with it**, and not only for symmetry with its own `error`
+row, which already read `--fb-red-text`. `--toast-bg-success` and `--toast-border-success`
+both mix `--fb-green-text`, so the icon was the one part of that toast disagreeing with the
+surface it sits on: **2.91:1** on the dark toast, under even the 3:1 a bare graphic needs.
+Now 6.30:1, and 5.07 → 7.11:1 in light. The progress bar moved with the icon.
+
+**`ActivityTray`'s stories** carried the same slip — `text-fb-green` on nineteen trailing
+check glyphs, beside an error glyph on `text-fb-red-text` in the same file. Demo code, but
+the stories are this package's visual gate (decision 10), so a muddy check mark there is a
+muddy check mark in review.
+
+**Why it survived.** The library is otherwise unanimous: nineteen files take the `-text`
+half for ink, `StatusView`'s own halo included. What was missing was a measurement —
+`src/__tests__/contrast.test.ts` checked these tokens on `--surface-card` and on washes,
+never on `--surface-page`, and a full-window state is the one place a drawing is painted
+straight onto the page. Three rows now measure the illustration tones there; reverted to the
+fill half, the red and green rows fail in dark and pass in light, which is exactly the shape
+of the defect.
+
+**Not fixed here, and needing a decision:** the `warning` toast icon is `--fb-attention` on
+its own 5% wash — **2.67:1 in light**, below the 3:1 a graphic needs. There is no
+`--fb-attention-text` to move it to, so closing it means adding a token, which is the
+owner's call and not a thing to invent inside a component.
+
+**From** the Insightis error page in dark. **Used in** — Insightis: the error pages;
+LinkAI: no call sites yet.
 
 ## 231. `Typography` — `textStyle="display"` did not survive its own component
 

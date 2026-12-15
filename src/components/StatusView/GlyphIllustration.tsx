@@ -38,11 +38,17 @@ const glyphIllustrationVariants = cva(
        * screen where nothing is broken and the reader can simply move on;
        * `error` for something that failed or was refused; `success` for a step
        * that completed.
+       *
+       * Each takes the **ink** half of its pair, not the fill half. `--fb-red`
+       * and `--fb-green` are one step in both themes, meant to be painted
+       * under white text; the drawing is a line, so it needs the half that
+       * moves with the theme. On the dark page the fill half was 2.97:1 and
+       * 3.50:1 against the surface and the drawing read as a smudge.
        */
       tone: {
-        error: 'text-fb-red',
+        error: 'text-fb-red-text',
         info: 'text-brand-primary',
-        success: 'text-fb-green',
+        success: 'text-fb-green-text',
       },
       /**
        * `lg` is the page rung — the illustration is the whole screen's picture

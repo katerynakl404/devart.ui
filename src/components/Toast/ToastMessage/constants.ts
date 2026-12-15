@@ -51,11 +51,17 @@ export function getDefaultPosition():
     : TOAST_NARROW_POSITION;
 }
 
+/* The ink half of each pair, never the fill half: `--fb-green` and `--fb-red`
+   are one step in both themes and are meant to carry white text, while the
+   `-text` halves move with it. `--toast-bg-success` and `--toast-border-success`
+   already mix the ink half, so the icon reading the fill half left the row
+   disagreeing with the surface it sits on — 2.91:1 on the dark toast, under
+   even the 3:1 a bare graphic needs. */
 export const VARIANT_COLOR_MAP: Record<
   ToastVariant,
   { icon: string; progress: string }
 > = {
-  success: { icon: 'text-fb-green', progress: 'bg-fb-green' },
+  success: { icon: 'text-fb-green-text', progress: 'bg-fb-green-text' },
   info: { icon: 'text-brand-primary', progress: 'bg-brand-primary' },
   warning: { icon: 'text-fb-attention', progress: 'bg-fb-attention' },
   error: { icon: 'text-fb-red-text', progress: 'bg-fb-red-text' },

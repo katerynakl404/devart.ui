@@ -137,7 +137,7 @@ describe('StatusView as the page', () => {
     const illustration = container.querySelector(
       '[data-slot="glyph-illustration"]'
     );
-    expect(illustration).toHaveClass('size-[6.5rem]', 'text-fb-red');
+    expect(illustration).toHaveClass('size-[6.5rem]', 'text-fb-red-text');
     expect(container.querySelector('.rounded-full.bg-fb-red\\/10')).toBeNull();
   });
 });
@@ -152,7 +152,7 @@ describe('StatusView kinds', () => {
       '[data-slot="glyph-illustration"]'
     );
     // The page's artwork rung, the kind's accent, and no halo chip behind it.
-    expect(illustration).toHaveClass('size-[6.5rem]', 'text-fb-red');
+    expect(illustration).toHaveClass('size-[6.5rem]', 'text-fb-red-text');
     expect(container.querySelector('.rounded-full.bg-fb-red\\/10')).toBeNull();
 
     rerender(<StatusView kind="server" size="lg" title="Server error" />);
@@ -184,7 +184,7 @@ describe('StatusView kinds', () => {
         '[data-slot="glyph-illustration"]'
       );
       expect(illustration).toHaveClass(
-        isError ? 'text-fb-red' : 'text-brand-primary'
+        isError ? 'text-fb-red-text' : 'text-brand-primary'
       );
       // An error announces itself; a state where nothing is broken does not.
       expect(container.querySelector('[role="alert"]')).toStrictEqual(

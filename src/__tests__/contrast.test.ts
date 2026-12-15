@@ -80,6 +80,7 @@ function pairs(theme: 'light' | 'dark'): Pair[] {
   const c = (token: string) => color(token, theme);
   const card = c('--surface-card');
   const track = c('--surface-card2');
+  const page = c('--surface-page');
   return [
     ['white on the green fill', c('--content-on-solid'), c('--fb-green')],
     ['white on the red fill', c('--content-on-solid'), c('--fb-red')],
@@ -109,6 +110,28 @@ function pairs(theme: 'light' | 'dark'): Pair[] {
       'SegmentedControl unselected — secondary ink on the track',
       c('--ink-secondary'),
       track,
+    ],
+    /* The page surface, which nothing above measures. A full-window state
+       paints its drawing straight onto it, with no card under the line — and
+       that is the gap the illustration fell through: the fill half of each
+       pair does not move with the theme, so on the dark page it was 2.97:1
+       and 3.50:1 with nothing failing anywhere. The disc behind the glyph is
+       a 6%/12% wash of the same colour and lightens the background a little,
+       so measuring the line against the bare page is the stricter reading. */
+    [
+      'StatusView error illustration — red ink on the page',
+      c('--fb-red-text'),
+      page,
+    ],
+    [
+      'StatusView success illustration — green ink on the page',
+      c('--fb-green-text'),
+      page,
+    ],
+    [
+      'StatusView info illustration — brand ink on the page',
+      c('--brand-primary'),
+      page,
     ],
   ];
 }

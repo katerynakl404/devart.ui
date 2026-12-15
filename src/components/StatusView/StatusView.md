@@ -212,6 +212,13 @@ dropped. `error` where something failed or was refused, which is also what
 turns the block into a `role="alert"`. There is no third: an amber state on an
 error screen asks the reader to grade the failure.
 
+Each accent paints the **ink** half of its pair — `--fb-red-text`,
+`--fb-green-text`, `--brand-primary` — never the fill half. `--fb-red` and
+`--fb-green` are one step in both themes, meant to be painted *under* white
+text; the drawing is a line on the page, so it needs the half that moves with
+the theme. Taking the fill half put the dark page's drawing at 2.97:1 and
+3.50:1 against its own surface, and nothing failed anywhere.
+
 **`auth` takes the shield, not a sign-in arrow.** The glyph says what happened
 — you are blocked — and the arrow belongs on the button that says what to do
 about it.

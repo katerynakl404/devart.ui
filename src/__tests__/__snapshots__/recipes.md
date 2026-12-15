@@ -1908,11 +1908,11 @@ defaultVariants: tone=info, size=lg
 (defaults)
   relative isolate block shrink-0 [&_svg]:stroke-2 text-brand-primary size-[6.5rem]
 tone=error
-  relative isolate block shrink-0 [&_svg]:stroke-2 text-fb-red size-[6.5rem]
+  relative isolate block shrink-0 [&_svg]:stroke-2 text-fb-red-text size-[6.5rem]
 tone=info
   relative isolate block shrink-0 [&_svg]:stroke-2 text-brand-primary size-[6.5rem]
 tone=success
-  relative isolate block shrink-0 [&_svg]:stroke-2 text-fb-green size-[6.5rem]
+  relative isolate block shrink-0 [&_svg]:stroke-2 text-fb-green-text size-[6.5rem]
 size=md
   relative isolate block shrink-0 [&_svg]:stroke-2 text-brand-primary size-16
 size=lg

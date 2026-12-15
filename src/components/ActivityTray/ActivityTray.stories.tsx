@@ -77,13 +77,17 @@ export const Complete: Story = {
         icon={<Glyph />}
         title="giffycanvas.gif"
         rightSlot="1.2 MB"
-        trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+        trailingIcon={
+          <CircleCheck aria-hidden className="text-fb-green-text" />
+        }
       />
       <ActivityTrayItem
         icon={<Glyph />}
         title="Grid.png"
         rightSlot="480 KB"
-        trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+        trailingIcon={
+          <CircleCheck aria-hidden className="text-fb-green-text" />
+        }
       />
     </ActivityTray>
   ),
@@ -123,7 +127,9 @@ export const Uploading: Story = {
       <ActivityTrayItem
         icon={<Glyph />}
         title="notes.txt"
-        trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+        trailingIcon={
+          <CircleCheck aria-hidden className="text-fb-green-text" />
+        }
       />
     </ActivityTray>
   ),
@@ -146,7 +152,9 @@ export const Failed: Story = {
       <ActivityTrayItem
         icon={<Glyph />}
         title="giffycanvas.gif"
-        trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+        trailingIcon={
+          <CircleCheck aria-hidden className="text-fb-green-text" />
+        }
       />
       <ActivityTrayItem
         icon={<Glyph />}
@@ -162,7 +170,9 @@ export const Failed: Story = {
       <ActivityTrayItem
         icon={<Glyph />}
         title="Grid.png"
-        trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+        trailingIcon={
+          <CircleCheck aria-hidden className="text-fb-green-text" />
+        }
       />
     </ActivityTray>
   ),
@@ -183,13 +193,17 @@ export const LongNames: Story = {
         icon={<Glyph />}
         title="2026-Q3-consolidated-revenue-by-region-and-product-line-final.xlsx"
         rightSlot="4.1 MB"
-        trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+        trailingIcon={
+          <CircleCheck aria-hidden className="text-fb-green-text" />
+        }
       />
       <ActivityTrayItem
         icon={<Glyph />}
         title="a.csv"
         rightSlot="12 KB"
-        trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+        trailingIcon={
+          <CircleCheck aria-hidden className="text-fb-green-text" />
+        }
       />
     </ActivityTray>
   ),
@@ -207,12 +221,16 @@ export const Collapsed: Story = {
       <ActivityTrayItem
         icon={<Glyph />}
         title="one.png"
-        trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+        trailingIcon={
+          <CircleCheck aria-hidden className="text-fb-green-text" />
+        }
       />
       <ActivityTrayItem
         icon={<Glyph />}
         title="two.png"
-        trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+        trailingIcon={
+          <CircleCheck aria-hidden className="text-fb-green-text" />
+        }
       />
     </ActivityTray>
   ),
@@ -236,13 +254,17 @@ export const NonCollapsible: Story = {
         icon={<Glyph />}
         title="giffycanvas.gif"
         rightSlot="1.2 MB"
-        trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+        trailingIcon={
+          <CircleCheck aria-hidden className="text-fb-green-text" />
+        }
       />
       <ActivityTrayItem
         icon={<Glyph />}
         title="Grid.png"
         rightSlot="480 KB"
-        trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+        trailingIcon={
+          <CircleCheck aria-hidden className="text-fb-green-text" />
+        }
       />
     </ActivityTray>
   ),
@@ -265,13 +287,17 @@ export const Controlled: Story = {
           icon={<Glyph />}
           title="giffycanvas.gif"
           rightSlot="1.2 MB"
-          trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+          trailingIcon={
+            <CircleCheck aria-hidden className="text-fb-green-text" />
+          }
         />
         <ActivityTrayItem
           icon={<Glyph />}
           title="Grid.png"
           rightSlot="480 KB"
-          trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+          trailingIcon={
+            <CircleCheck aria-hidden className="text-fb-green-text" />
+          }
         />
       </ActivityTray>
     );
@@ -319,14 +345,18 @@ export const AutoDismiss: Story = {
         icon={<Glyph />}
         title="giffycanvas.gif"
         rightSlot="1.2 MB"
-        trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+        trailingIcon={
+          <CircleCheck aria-hidden className="text-fb-green-text" />
+        }
         dismissible
       />
       <ActivityTrayItem
         icon={<Glyph />}
         title="Grid.png"
         rightSlot="480 KB"
-        trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+        trailingIcon={
+          <CircleCheck aria-hidden className="text-fb-green-text" />
+        }
         dismissible
       />
     </AutoDismissDemo>
@@ -364,7 +394,9 @@ export const AutoDismissWithFailure: Story = {
         icon={<Glyph />}
         title="giffycanvas.gif"
         rightSlot="1.2 MB"
-        trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+        trailingIcon={
+          <CircleCheck aria-hidden className="text-fb-green-text" />
+        }
         dismissible
       />
       <ActivityTrayItem
@@ -382,7 +414,9 @@ export const AutoDismissWithFailure: Story = {
         icon={<Glyph />}
         title="Grid.png"
         rightSlot="480 KB"
-        trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+        trailingIcon={
+          <CircleCheck aria-hidden className="text-fb-green-text" />
+        }
         dismissible
       />
     </AutoDismissDemo>
@@ -412,7 +446,9 @@ export const ClickableRows: Story = {
         icon={<Glyph />}
         title="Marketing"
         onActivate={onActivateMarketing}
-        trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+        trailingIcon={
+          <CircleCheck aria-hidden className="text-fb-green-text" />
+        }
         rightSlot={
           <LinkButton asChild>
             <button type="button" onClick={onConfigureMarketing}>
@@ -425,7 +461,9 @@ export const ClickableRows: Story = {
         icon={<Glyph />}
         title="Developers"
         onActivate={onActivateDevelopers}
-        trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+        trailingIcon={
+          <CircleCheck aria-hidden className="text-fb-green-text" />
+        }
         rightSlot={
           <LinkButton asChild>
             <button type="button" onClick={onConfigureDevelopers}>
