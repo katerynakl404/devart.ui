@@ -57,11 +57,11 @@ rewrites that entry; it does not add a section beside it.
 |---|---|
 | `Accordion` | §49 `AccordionItem` `standalone` — an item that is its own surface<br>§69 `AccordionTrigger` `size` — a trigger that is a section heading · draft |
 | `ActivityTray` | §233 the stories' check glyph took the fill half<br>§79 the kit's values on their tray — the chevron, the scrollbar, the exits<br>§228 `placement` · `strategy` — it docks itself in a corner · draft |
-| `Alert` | §95 a description with no title is the message, and reads like one |
+| `Alert` | §245 the warning glyph took the fill half of a pair that did not exist yet, and answers to 3:1, not 4.5<br>§95 a description with no title is the message, and reads like one |
 | `Annotation` | §121 **new** — `AnnotationGroup`, labels that point at controls inside a lit area · draft |
 | `Avatar` | §215 the ladder is spelled as IconButton's, with the 24 step it lacked; the initials follow it |
 | `Autocomplete` | §235 `isMultipleSelect` — the row leads with a checkbox, not a trailing tick · draft |
-| `Badge` | §192 `tooltip` — a status that can explain itself, and `flat`, the opt-out from the hairline<br>§65 a fixed-height pill whose label could wrap<br>§83 `leading-none` clipped every descender<br>§86 `xs` was the same pill as `sm` — removed |
+| `Badge` | §245 the attention label went 2.40 to 3.05:1; the rest is Badge's own colour to come<br>§192 `tooltip` — a status that can explain itself, and `flat`, the opt-out from the hairline<br>§65 a fixed-height pill whose label could wrap<br>§83 `leading-none` clipped every descender<br>§86 `xs` was the same pill as `sm` — removed |
 | `Banner` | §85 the dismiss was a tertiary button on a painting<br>§90 `sm` kept the default's line gap<br>§237 the close button reserves a corner, not the whole right edge |
 | `Button` and `IconButton` |§208 the label sat up to 1.7px above the middle — `ButtonLabel` trims on the capitals<br>§240 `Button` reaches 24px (`2xs`) and takes a `square` axis|
 | `Card` | §4 `outline` — the hover border tint is gone<br>§59 `liftOnHover` — one elevation recipe, 1px<br>§60 `elevated` and `ghost` carry the card's box<br>§78 `variant="row"` — its height is padding, not a ceiling<br>§123 `CardFooter` `sticky` and `divided` — a tall card keeps its actions in reach, as a band of its own · draft<br>§162 `CardHeader` `actions` — the head's trailing link or button, on the title's line, a link at 14px · draft<br>§171 `CardHeader` — 4px between title and description, on the 4px step |
@@ -92,7 +92,7 @@ rewrites that entry; it does not add a section beside it.
 | `PinToggle` | §136 **new** — pin a row · draft |
 | `Popover` | §34 a closed panel stayed painted<br>§88 floated on the page colour |
 | `PortalContainer` | §203 **new** — overlays render inside a themed subtree, not `document.body` · draft |
-| `ProgressBar` | §105 `trackVariant` — a bar split in two · draft<br>§226 `indeterminate` — a progress with no known end · draft |
+| `ProgressBar` | §245 the attention bar moves to the ink half, as green and destructive already had<br>§105 `trackVariant` — a bar split in two · draft<br>§226 `indeterminate` — a progress with no known end · draft |
 | `PromoCard` | §116 the hover holds over the dismiss |
 | `RowMenuButton` | §137 **new** — the ⋮ at the end of a list row · draft<br>§227 the reveal keys on keyboard focus — the ⋮ no longer stays up after a click · draft |
 | `SearchInput` | §216 `noun` — one word writes the placeholder and the accessible name |
@@ -104,21 +104,22 @@ rewrites that entry; it does not add a section beside it.
 | `Sheet` | §156 the edge in the system's line — a white stripe down a dark sheet<br>§178 `SheetBody` — the bar against the sheet's edge, the content inset alike |
 | `Sidebar` | §10 `SidebarHeader` owns the horizontal inset<br>§11 `SidebarMenuButton` tooltips had no styling<br>§12 `SidebarMenuButton` — a 32px box its padding did not fit<br>§14 collapsing could remove the only way to expand<br>§35 the fixed panel was pinned to the viewport<br>§39 `SidebarMenu` rows 4px apart where the kit says 2<br>§64 `SidebarContent` — the nav column had no gutter<br>§72 the collapsed rail was never finished<br>§94 the product shape — sections, chat row, promo slot, compact footer<br>§139 `SidebarUser` — the rail lost the name<br>§140 `SidebarProvider` — the sheet outlived the phone layout<br>§141 `SidebarChatItem` — the ⋮ where there is no hover, `countLabel`<br>§142 `SidebarNavItem` `badge`, an element as `icon`; the label at its icon on a button<br>§143 the triggers' tooltips<br>§144 `SidebarStat` `asChild`<br>§238 `SidebarUser` — the monogram follows the disc it sits in |
 | `SortableList` | §242 **new** — `SortableList`, `SortHandle`, `useSortable`: rows reordered by a handle or Alt+arrows, `canMove` for frozen rows · draft |
+| `Spinner` | §245 the warning spinner took the fill half of the attention pair |
 | `SplitPane` | §211 **new** — a list beside what is picked in it, the list pinned and scrolling on its own · draft |
 | `Spotlight` | §119 **new** — the scrim around a lit target, and `useTargetRect` · draft |
-| `StatusMark` | §188 **new** — one glyph that says the state, with its reason on hover · draft |
+| `StatusMark` | §245 the warning mark took the fill half<br>§188 **new** — one glyph that says the state, with its reason on hover · draft |
 | `StatusLine` | §209 **new** — a state said as a sentence: `StatusMark` and the words, an Alert without its box · draft |
 | `StatusView` | §233 the illustration took the fill half of the red/green pair where it needed the ink<br>§229 the page rung — `surface="page"` + `size="xl"` + `kind`, the whole window as one state<br>§230 `GlyphIllustration` — a glyph made large enough to be the picture<br>§51 the illustration is a pack — empty, and empty search<br>§104 a wider message, 48ch inside the default block<br>§107 `EmptySearchIllustration` visible on a white card |
 | `StepProgress` | §117 `size="sm"`, a state on each bar, no tooltip without a title · draft |
 | `Stepper` | §36 `StepperIndicator` — the numbered rail the headless Stepper never shipped · draft |
 | `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer <br>§218 the frame counts its own columns; `TableCell spanAll`<br>§227 `TableActionsCell` — the reveal keys on keyboard focus, as `RowMenuButton` · draft<br>§242 `TableSortCell`; `TableRow` dims a dragged row and draws the landing line · draft |
 | `Tabs` | §8 `TabsContent` — the inactive panel came back as an empty box<br>§171 the list's line out of the layout — the strip was 39.8px at 125% scaling<br>§214 `count` on a trigger, and the label that says what it means<br>§220 `TabsList overflow` — a strip that does not fit: a scroll unasked, or equal parts and a More tab; `TabsTrigger disabledReason`, `current` · draft<br>§234 a reason nobody could reach, a class with nothing to reach, a margin only `cn()` held down · draft |
-| `Toast` | §233 the success icon disagreed with its own surface<br>§75 a stack of toasts, each a different width; on a phone it ran off the screen |
+| `Toast` | §245 the warning row joined the attention ink half<br>§233 the success icon disagreed with its own surface<br>§75 a stack of toasts, each a different width; on a phone it ran off the screen |
 | `Toast` | §75 a stack of toasts, each a different width; on a phone it ran off the screen, and it rises from the bottom |
 | `Tooltip` |§189 a long press where there is no hover · draft |
 | `Tour` | §122 **new** — a guided walk: Spotlight, their `GuideCard`, annotations; the card's placement, sheet, role and focus · draft |
 | `Tree` | §150 **new** — a hierarchy row by row: one step a level, an icon on every level · **theirs is its own** (2.0.0)<br>§212 `pruneTree`, `filterTree`, `useTreeState` — the caller's half: search, filter, branches read on demand · **theirs is its own** (2.0.0) |
-| `Typography` | §231 `textStyle="display"` did not survive its own component<br>§100 an 18px rung, as prod sets it<br>§113 `lineThrough` ran along the tops of the lowercase<br>§193 `h3` has no size below `md` — `texl-xl` in their file compiles to nothing |
+| `Typography` | §245 the warning rung joined the attention ink half<br>§231 `textStyle="display"` did not survive its own component<br>§100 an 18px rung, as prod sets it<br>§113 `lineThrough` ran along the tops of the lowercase<br>§193 `h3` has no size below `md` — `texl-xl` in their file compiles to nothing |
 | Tokens and colour | §2 dark destructive border — hover made it *less* visible<br>§5 `--ink-icon` / `--ink-icon-hover` — a standalone icon<br>§6a table rows as washes that stack; `--brand-300` retuned<br>§87 **new** — colour packs, `palettes.css` · draft<br>§48 `--code-*` — syntax colours, AA in both themes<br>§124 the chat-landing backgrounds were one product's — removed<br>§125 dark scrim on the page's grey, not on a navy<br>§167 green split like red — `--fb-green` a fill in both themes, `--fb-green-text` the ink<br>§174 dark `--ink-inactive` is grey — the placeholder no longer reads blue beside a faded control |
 | Sizes and glyphs |§92 glyph stroke — one weight, set in CSS |
 | Across components | §99 disabled controls — the not-allowed cursor<br>§155 `pressed:` — an open disclosure is not a held press<br>§186 a field's label — one owner, so `InputGroup`, `TextArea` and `Autocomplete` step together; `Autocomplete` takes `required` |
@@ -4320,6 +4321,68 @@ a click.
 ---
 
 # `Typography`
+
+## 245. Attention gets its ink half, at the threshold a mark actually answers to
+
+`globals.css` · `src/lib/constants.ts` · ten components
+
+```diff
++ --orange-600: 20.5 90.2% 48.2%;          /* #EA580C */
++ --fb-attention-text: var(--orange-600);  /* :root   */
++ --fb-attention-text: var(--orange-500);  /* .dark   */
+```
+
+§233 closed the illustration and left this open: red and green are each two
+tokens, a fill and an ink, and attention was one. So the warning glyph painted
+with the step meant to sit *under* white — **2.67:1** on its own alert and toast
+wash in light, against a card 2.80:1.
+
+**The part worth writing down is the threshold, not the token.** The first pass
+measured attention at 4.5:1 and landed on Orange-800, a burnt orange that stopped
+reading as a warning at all. That was the wrong bar. Nothing in the package writes
+a sentence in attention: `Alert`'s warning variant paints the **glyph** — its title
+and description come from `alertTextVariants` — and `StatusMark`, `Spinner` and
+`Toast` are a mark, a spinner and a bar. WCAG 1.4.11 asks **3:1** of those.
+`Typography`'s `warning` ink would be real text, and is used by nothing but its
+own story.
+
+| light | card | its own 5% wash | needs |
+|---|---|---|---|
+| Orange-500 (what it was) | 2.80 | 2.67 | 3 |
+| **Orange-600** | **3.56** | **3.36** | ✓ |
+| Orange-700 | 5.18 | 4.84 | overshoots |
+| Orange-800 | 7.31 | 6.76 | overshoots |
+
+Orange-600 is the step that clears the bar that applies and stays loud, which is
+what the palette entry already says a feedback colour is for: *"red and attention
+stay loud, because that is their job."* Two steps darker buys contrast nobody
+asked for and spends the only thing the colour is carrying.
+
+**Dark gains no step.** Orange-500 is already 6.36:1 on the card and 5.77:1 on its
+own wash, past both thresholds, so a darker ink there would dim a mark that reads
+correctly. The token is therefore genuinely theme-aware — Orange-600 light,
+Orange-500 dark — and not another no-op override.
+
+**The sweep is §233's, judged per call site:** `Alert`, `Spinner`, `StatusMark`,
+`Typography` and `Toast`'s icon are ink; `ProgressBar`'s bar and `Toast`'s progress
+are bare graphics whose green and red neighbours already read the ink half; the
+four warning tints in `globals.css` follow their own neighbours. `Badge` keeps
+`bg-fb-attention/15` on the fill half, which is also what keeps the fill half from
+becoming a token with no call site.
+
+**One gap stays open, on purpose.** `Badge`'s attention label *is* real text, and
+on its own 15% wash Orange-600 reads **3.05:1** — better than the 2.40:1 it was,
+short of the 4.5:1 a label owes. Darkening `--fb-attention-text` to close it would
+dim every glyph above to buy one pill. `Badge` closes it instead by taking a colour
+of its own, the way `--badge-brand-*` and `--badge-green-*` already do — each with
+its own `-text` half rather than a feedback token. `contrast.test.ts` carries it as
+a deliberately failing expectation, so when that lands the test reports it and the
+note cannot outlive the gap.
+
+**Four contrast rows at 3:1** measure the marks on the surface each sits on;
+reverted to the single step all four fail in light and pass in dark.
+
+**From** §233's open finding. **Used in** — Insightis, LinkAI: every warning.
 
 ## 233. `GlyphIllustration` · `Toast` — a drawing is ink, and it took the fill
 

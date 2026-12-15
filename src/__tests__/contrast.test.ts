@@ -136,8 +136,70 @@ function pairs(theme: 'light' | 'dark'): Pair[] {
   ];
 }
 
+/**
+ * Marks, not text: a glyph, a bar, a dot. WCAG 1.4.11 asks 3:1 of these, and
+ * attention is the whole of this group because it is the one feedback colour
+ * nothing writes a sentence in — `Alert`'s warning paints the glyph alone, its
+ * title and description come from `alertTextVariants`. Measuring it at 4.5:1
+ * is measuring the wrong thing, and it was what pushed the ink two steps too
+ * dark, to a burnt orange that stopped reading as a warning at all.
+ */
+function marks(theme: 'light' | 'dark'): Pair[] {
+  const c = (token: string) => color(token, theme);
+  const card = c('--surface-card');
+  return [
+    [
+      'Alert warning glyph — attention ink on its own wash',
+      c('--fb-attention-text'),
+      wash(c('--fb-attention-text'), theme === 'dark' ? 0.08 : 0.05, card),
+    ],
+    [
+      'Toast warning glyph and progress — attention ink on its own wash',
+      c('--fb-attention-text'),
+      wash(c('--fb-attention-text'), theme === 'dark' ? 0.08 : 0.05, card),
+    ],
+    [
+      'StatusMark warning — attention ink on the card',
+      c('--fb-attention-text'),
+      card,
+    ],
+    [
+      'Spinner warning — attention ink on the card',
+      c('--fb-attention-text'),
+      card,
+    ],
+  ];
+}
+
 describe.each(['light', 'dark'] as const)('%s theme', (theme) => {
   it.each(pairs(theme))('%s reaches 4.5:1', (_, text, background) => {
     expect(contrast(text, background)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(marks(theme))('%s reaches 3:1', (_, mark, background) => {
+    expect(contrast(mark, background)).toBeGreaterThanOrEqual(3);
+  });
+});
+
+/**
+ * The one attention surface that IS text, and the one this token cannot carry:
+ * `Badge`'s attention label on its own 15% wash. It reads 3.05:1 in light, over
+ * the 2.40:1 it was and under the 4.5:1 a label owes. Closing it by darkening
+ * `--fb-attention-text` would dim every glyph above to buy one pill, so `Badge`
+ * takes its own colour instead — `--badge-brand-*` and `--badge-green-*` are
+ * already shaped that way and `attention` is the next.
+ *
+ * Written as a failing expectation on purpose: when that lands, this test starts
+ * passing and vitest reports it, so the note cannot outlive the gap.
+ */
+describe('known gap — Badge attention is text, not a mark', () => {
+  it.fails('Badge attention label on a 15% attention wash reaches 4.5:1', () => {
+    const ink = color('--fb-attention-text', 'light');
+    const background = wash(
+      color('--fb-attention', 'light'),
+      0.15,
+      color('--surface-card', 'light')
+    );
+    expect(contrast(ink, background)).toBeGreaterThanOrEqual(4.5);
   });
 });

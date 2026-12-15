@@ -43,7 +43,7 @@ row action: those stay `2xs`.
   inside dense text.
 
 Never paint a raw red icon in place of `destructiveTertiary`: a bare `<Trash2
-className="text-fb-red" />` has no hit area, no hover and no focus ring.
+className="text-fb-red-text" />` has no hit area, no hover and no focus ring.
 
 ## Behaviour
 

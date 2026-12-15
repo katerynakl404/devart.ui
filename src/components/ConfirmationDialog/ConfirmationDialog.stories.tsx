@@ -163,7 +163,7 @@ export const WithIcon: Story = {
     icon: (
       <AlertTriangle
         aria-hidden
-        className="size-5 shrink-0 text-fb-attention"
+        className="size-5 shrink-0 text-fb-attention-text"
         strokeWidth={1.75}
       />
     ),

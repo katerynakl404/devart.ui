@@ -63,7 +63,7 @@ export const VARIANT_COLOR_MAP: Record<
 > = {
   success: { icon: 'text-fb-green-text', progress: 'bg-fb-green-text' },
   info: { icon: 'text-brand-primary', progress: 'bg-brand-primary' },
-  warning: { icon: 'text-fb-attention', progress: 'bg-fb-attention' },
+  warning: { icon: 'text-fb-attention-text', progress: 'bg-fb-attention-text' },
   error: { icon: 'text-fb-red-text', progress: 'bg-fb-red-text' },
 };
 

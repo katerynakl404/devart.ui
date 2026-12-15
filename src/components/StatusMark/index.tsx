@@ -38,7 +38,7 @@ const statusMarkVariants = cva(
         /** The note and the description: grey, the icon ink. */
         neutral: 'text-ink-icon transition-colors duration-fast',
         /** Will cost an answer and has not yet. */
-        warning: 'text-fb-attention',
+        warning: 'text-fb-attention-text',
         /** Has happened. */
         error: 'text-fb-red-text',
       },

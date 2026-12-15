@@ -92,7 +92,7 @@ const alertIconVariants = cva(cn('flex shrink-0', glyphStroke), {
     variant: {
       success: 'text-fb-green-text',
       info: 'text-brand-tertiary',
-      warning: 'text-fb-attention',
+      warning: 'text-fb-attention-text',
       error: 'text-fb-red-text',
       neutral: 'text-ink-secondary',
     },

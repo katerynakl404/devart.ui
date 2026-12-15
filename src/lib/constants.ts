@@ -64,6 +64,7 @@ export const THEME_COLORS = {
     'error-hover': 'hsl(var(--fb-error-hover) / <alpha-value>)',
     'error-press': 'hsl(var(--fb-error-press) / <alpha-value>)',
     attention: 'hsl(var(--fb-attention) / <alpha-value>)',
+    'attention-text': 'hsl(var(--fb-attention-text) / <alpha-value>)',
     green: 'hsl(var(--fb-green) / <alpha-value>)',
     'green-text': 'hsl(var(--fb-green-text) / <alpha-value>)',
     info: 'hsl(var(--fb-info) / <alpha-value>)',

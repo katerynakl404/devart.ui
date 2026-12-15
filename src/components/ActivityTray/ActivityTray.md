@@ -213,7 +213,7 @@ against a shrink-to-fit dock, that let the plate narrow as its rows left.
   <ActivityTrayItem
     icon={<FileText aria-hidden />}
     title="giffycanvas.gif"
-    trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+    trailingIcon={<CircleCheck aria-hidden className="text-fb-green-text" />}
   />
   <ActivityTrayItem
     icon={<FileText aria-hidden />}

@@ -22,7 +22,7 @@ const spinnerVariants = cva('animate-spin', {
       accent: 'text-brand-primary',
       success: 'text-fb-green-text',
       destructive: 'text-fb-red-text',
-      warning: 'text-fb-attention',
+      warning: 'text-fb-attention-text',
       white: 'text-content-on-solid',
       inherit: 'text-inherit',
     },
