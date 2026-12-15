@@ -95,7 +95,7 @@ rewrites that entry; it does not add a section beside it.
 | `PromoCard` | §116 the hover holds over the dismiss |
 | `RowMenuButton` | §137 **new** — the ⋮ at the end of a list row · draft<br>§227 the reveal keys on keyboard focus — the ⋮ no longer stays up after a click · draft |
 | `SearchInput` | §216 `noun` — one word writes the placeholder and the accessible name |
-| `SegmentedControl` | §73 `tone`, `tinted`, `deselectable`, `semantics` — a fact with a consequence, a value in effect, none chosen, a radio group · draft |
+| `SegmentedControl` | §73 `tone`, `tinted`, `deselectable`, `semantics` — a fact with a consequence, a value in effect, none chosen, a radio group · draft |<br>§232 `size` — a middle step (`md` 32, level with Button sm); the old `md` is `lg` · draft
 | `Select` and `TextArea` | §217 `labelHint` — the ⓘ the two fields had to be assembled by hand |
 | `Select` and `Autocomplete` | §223 the list's action row — `variant: 'accent'` and `icon` on an option · draft |
 | `SelectableListCard` | §138 keyboard, `aria-selected`, `menu`<br>§190 the checkbox of a row whose content is two lines; `checkboxAlign` |
@@ -2465,6 +2465,28 @@ forty-row scope tree, read at a glance for the exceptions.
 - **From** — LinkAI, the workspace's Data model and Permissions trees.
 - **Used in** (2026-11-03) — LinkAI: `LevelToggle`, the row toggle of both
   trees, and the review kit's access page. Insightis: none.
+
+
+## 232. `SegmentedControl` — `size`: a middle step, the old `md` is `lg` · draft
+
+`src/components/SegmentedControl/SegmentedControlTrigger.tsx` · `SegmentedControlContent.tsx` · `SegmentedControlContext.ts`
+
+Two sizes with nothing between: `sm` 26px (the control's full height, the track's 2px inset and
+1px border included) and `md` 38px. `md` stood taller than the buttons beside it and read as
+gigantic on a page's view switch, so it was hardly usable; `sm` is a toolbar size.
+
+- **`sm`** 26 — unchanged (`h-5`).
+- **`md`** 32 — new, the default: a 26px trigger (`h-[1.625rem]`, `px-2.5`, `text-sm`, 14px icon),
+  level with `Button size="sm"`.
+- **`lg`** 38 — what `md` was (`h-8`, `px-3`).
+- **Breaking, visually:** a control with no `size` or `size="md"` is 6px lower. Pass `size="lg"`
+  to keep the old height.
+
+**From** Insightis — the metric preview's period and view switches (2026-12-15).
+**Used in** (checked 2026-12-15) — Insightis: the review bar, the metric preview and editor, the
+Datasets page; LinkAI: six controls on the default size, one `sm`. None asked for 38 on purpose.
+
+**minor** (`.changeset/segmented-control-md-step.md`).
 
 ---
 

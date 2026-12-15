@@ -13,6 +13,7 @@ const segmentedControlContentVariants = cva(
       size: {
         sm: 'mt-2',
         md: 'mt-2',
+        lg: 'mt-2',
       },
     },
     defaultVariants: {

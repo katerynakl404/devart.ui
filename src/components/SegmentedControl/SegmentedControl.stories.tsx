@@ -92,6 +92,15 @@ export const Sizes: Story = {
           ))}
         </SegmentedControlList>
       </SegmentedControl>
+      <SegmentedControl {...args} size="lg" defaultValue="list">
+        <SegmentedControlList>
+          {options.map((option) => (
+            <SegmentedControlTrigger key={option.value} value={option.value}>
+              {option.label}
+            </SegmentedControlTrigger>
+          ))}
+        </SegmentedControlList>
+      </SegmentedControl>
     </div>
   ),
 };
