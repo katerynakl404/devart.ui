@@ -18,7 +18,9 @@ const trigger = (size?: 'sm' | 'md' | 'lg') => {
       </SegmentedControlList>
     </SegmentedControl>
   );
-  return screen.getByText(`A-${size ?? 'default'}`).closest('button') as HTMLElement;
+  return screen
+    .getByText(`A-${size ?? 'default'}`)
+    .closest('button') as HTMLElement;
 };
 
 describe('SegmentedControl sizes', () => {

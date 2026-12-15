@@ -54,7 +54,9 @@ function SidebarUser({
           стається з кружечком?»). `[&_*]` takes the whole subtree, so the
           fallback follows the disc it sits in. 10px is `--font-size-xxs`,
           the step the small avatar elsewhere uses. */}
-      <span className="flex shrink-0 [&>*]:size-6 [&_*]:text-xxs">{avatar}</span>
+      <span className="flex shrink-0 [&>*]:size-6 [&_*]:text-xxs">
+        {avatar}
+      </span>
       <span className="flex min-w-0 flex-1 flex-col gap-px group-data-[collapsible=icon]:sr-only">
         <span className="truncate font-semibold text-ink-primary text-xs leading-4">
           {name}

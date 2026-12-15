@@ -57,10 +57,18 @@ export const Sizes: Story = {
 export const InASmallBadge: Story = {
   render: (args) => (
     <div className="flex items-center gap-4">
-      <Badge size="sm" variant="secondary" leftSlot={<ConnectorLogo {...args} size="2xs" />}>
+      <Badge
+        size="sm"
+        variant="secondary"
+        leftSlot={<ConnectorLogo {...args} size="2xs" />}
+      >
         {args.connector}
       </Badge>
-      <Badge size="lg" variant="secondary" leftSlot={<ConnectorLogo {...args} size="xs" />}>
+      <Badge
+        size="lg"
+        variant="secondary"
+        leftSlot={<ConnectorLogo {...args} size="xs" />}
+      >
         {args.connector}
       </Badge>
     </div>

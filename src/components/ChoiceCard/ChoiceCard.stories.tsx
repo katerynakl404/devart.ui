@@ -261,14 +261,22 @@ export const IndicatorLeading: Story = {
           value={value}
           onValueChange={setValue}
         >
-          <ChoiceCard value="ada" title="Ada Lovelace" indicatorSide="leading" />
+          <ChoiceCard
+            value="ada"
+            title="Ada Lovelace"
+            indicatorSide="leading"
+          />
           <ChoiceCard
             value="grace"
             title="Grace Hopper"
             description="Reads every workspace in Data Analyze"
             indicatorSide="leading"
           />
-          <ChoiceCard value="alan" title="Alan Turing" indicatorSide="leading" />
+          <ChoiceCard
+            value="alan"
+            title="Alan Turing"
+            indicatorSide="leading"
+          />
         </ChoiceGroup>
       </div>
     );

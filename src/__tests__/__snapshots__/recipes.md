@@ -2078,11 +2078,11 @@ orientation=inline
 orientation=stacked
   flex w-full max-w-xs flex-col gap-3
 fill=true
-  flex w-full max-w-xs flex-row items-center justify-center gap-3
+  flex w-full max-w-xs flex-row flex-wrap items-center justify-center gap-3
 fill=false
-  flex w-full max-w-xs flex-row items-center justify-center gap-3
+  flex w-full max-w-xs flex-row flex-wrap items-center justify-center gap-3
 compound[0] orientation=inline, fill=true
-  flex w-full max-w-xs flex-row items-center justify-center gap-3 flex-wrap max-sm:[&:has(>*~*)>*]:w-full max-sm:[&:has(>*~*)]:flex-col
+  flex w-full max-w-xs flex-row flex-wrap items-center justify-center gap-3 max-sm:[&:has(>*~*)>*]:w-full max-sm:[&:has(>*~*)]:flex-col
 
 ## components/StatusView/index.tsx — statusViewDescriptionVariants
 
@@ -2697,7 +2697,7 @@ underline=true
 underline=false
   font-normal text-sm text-ink-primary text-left
 lineThrough=true
-  font-normal text-sm text-ink-primary text-left bg-[linear-gradient(currentColor,currentColor)] bg-[length:100%_max(1px,0.075em)] bg-[position:0_calc(50%+0.107em)] bg-no-repeat
+  font-normal text-sm text-ink-primary text-left bg-[length:100%_max(1px,0.075em)] bg-[linear-gradient(currentColor,currentColor)] bg-[position:0_calc(50%+0.107em)] bg-no-repeat
 lineThrough=false
   font-normal text-sm text-ink-primary text-left
 overline=true

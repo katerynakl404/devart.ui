@@ -21,15 +21,18 @@ import type { ChoiceCardIconVariant } from './types';
  * `[data-slot="choice-card-icon"]`, which is how one picker row ends up
  * looking different in each product.
  */
-const choiceCardIconVariants = cva('flex flex-none items-center justify-center', {
-  variants: {
-    variant: {
-      well: 'size-9 rounded-full bg-brand-primary/5 text-ink-highlight [&_svg]:size-4',
-      bare: 'self-center',
+const choiceCardIconVariants = cva(
+  'flex flex-none items-center justify-center',
+  {
+    variants: {
+      variant: {
+        well: 'size-9 rounded-full bg-brand-primary/5 text-ink-highlight [&_svg]:size-4',
+        bare: 'self-center',
+      },
     },
-  },
-  defaultVariants: { variant: 'well' },
-});
+    defaultVariants: { variant: 'well' },
+  }
+);
 
 const ChoiceCardIcon = ({
   children,

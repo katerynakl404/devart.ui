@@ -195,8 +195,7 @@ const statusViewActionsVariants = cva('flex w-full max-w-xs', {
       fill: true,
       // `w-full` on the actions, not `items-stretch` on the row: `Button` is
       // `w-fit`, which a stretch does not override.
-      className:
-        'flex-wrap max-sm:[&:has(>*~*)>*]:w-full max-sm:[&:has(>*~*)]:flex-col',
+      className: 'max-sm:[&:has(>*~*)>*]:w-full max-sm:[&:has(>*~*)]:flex-col',
     },
   ],
   defaultVariants: { orientation: 'inline', fill: false },

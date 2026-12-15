@@ -126,7 +126,7 @@ export const typographyVariants = cva(null, {
        leading is added evenly above and below). `box-decoration-break` is
        left at `slice`, so a wrapped run is struck on every line. */
     lineThrough: {
-      true: 'bg-[linear-gradient(currentColor,currentColor)] bg-[length:100%_max(1px,0.075em)] bg-[position:0_calc(50%+0.107em)] bg-no-repeat',
+      true: 'bg-[length:100%_max(1px,0.075em)] bg-[linear-gradient(currentColor,currentColor)] bg-[position:0_calc(50%+0.107em)] bg-no-repeat',
       false: null,
     },
     overline: {

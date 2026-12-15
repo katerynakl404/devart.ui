@@ -145,7 +145,9 @@ function ChoiceCard({
     onSelect,
   });
   const state = card.isSelected ? 'checked' : 'unchecked';
-  const indicatorClassName = cn(choiceCardIndicatorVariants({ side: indicatorSide }));
+  const indicatorClassName = cn(
+    choiceCardIndicatorVariants({ side: indicatorSide })
+  );
   const frameClassName = (layout: ChoiceCardLayout) =>
     cn(
       choiceCardVariants({
