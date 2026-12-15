@@ -8,6 +8,7 @@ import { checkboxVariants } from '../Checkbox/Checkbox';
 import { DropdownMenuItem, DropdownMenuSeparator } from '../DropdownMenu';
 import { SearchInput } from '../SearchInput';
 import { Typography } from '../Typography';
+import { FilterMenuClearRow } from './FilterMenuClearRow';
 import { filterOptions } from './filter-options';
 import type { FilterMenuOption } from './types';
 
@@ -61,7 +62,10 @@ interface FilterMenuOptionsProps {
   searchable: boolean;
   searchPlaceholder: string;
   isOn: (value: string) => boolean;
+  /** How many are chosen in a multiple filter; above 0 the menu offers to clear them. */
+  selectedCount: number;
   onPick: (value: string) => void;
+  onClearSelection: () => void;
 }
 
 /**
@@ -76,10 +80,15 @@ const FilterMenuOptions = ({
   searchable,
   searchPlaceholder,
   isOn,
+  selectedCount,
   onPick,
+  onClearSelection,
 }: FilterMenuOptionsProps) => {
   const [query, setQuery] = useState('');
-  const shown = searchable ? filterOptions(options, query, base) : options;
+  // A multiple filter does not list its "no filter" option: nothing chosen is
+  // all, and the clear row below the rows is the way back to it.
+  const listed = multiple ? options.filter((o) => o.value !== base) : options;
+  const shown = searchable ? filterOptions(listed, query, base) : listed;
   const empty = query.trim() !== '' && shown.every((o) => o.value === base);
 
   // From the field: the arrows step into the list; every other key stays in
@@ -97,10 +106,22 @@ const FilterMenuOptions = ({
     (e.key === 'ArrowDown' ? items[0] : items.at(-1))?.focus();
   };
 
-  // From the rows: a typed character goes on into the field (a hover moves
-  // the focus onto the rows), and ↑ on the first row goes back up to it.
+  // From the rows: ↓ on the last row goes on to the clear button; a typed
+  // character goes on into the field (a hover moves the focus onto the rows),
+  // and ↑ on the first row goes back up to it.
   const onListKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.target instanceof HTMLInputElement) return;
+    const items = e.currentTarget.querySelectorAll(ITEM_SELECTOR);
+    if (e.key === 'ArrowDown' && e.target === items[items.length - 1]) {
+      const button = e.currentTarget.querySelector<HTMLElement>(
+        '[data-slot="filter-menu-clear-row"] button'
+      );
+      if (button) {
+        e.preventDefault();
+        button.focus();
+      }
+      return;
+    }
     const input = e.currentTarget.querySelector('input');
     if (!input) return;
     if (e.key === 'ArrowUp') {
@@ -181,20 +202,27 @@ const FilterMenuOptions = ({
       ))
     : shown.map((o) => item(o, false));
 
-  if (!searchable) return rows;
+  const clear =
+    multiple && selectedCount > 0 ? (
+      <FilterMenuClearRow count={selectedCount} onClear={onClearSelection} />
+    ) : null;
+
+  if (!searchable && !multiple) return rows;
 
   return (
     <div onKeyDown={onListKeyDown}>
-      <div className={filterMenuSearchVariants()} onKeyDown={onSearchKeyDown}>
-        <SearchInput
-          autoFocus
-          size="sm"
-          value={query}
-          placeholder={searchPlaceholder}
-          aria-label={searchPlaceholder.replace(/…$/, '')}
-          onValueChange={setQuery}
-        />
-      </div>
+      {searchable ? (
+        <div className={filterMenuSearchVariants()} onKeyDown={onSearchKeyDown}>
+          <SearchInput
+            autoFocus
+            size="sm"
+            value={query}
+            placeholder={searchPlaceholder}
+            aria-label={searchPlaceholder.replace(/…$/, '')}
+            onValueChange={setQuery}
+          />
+        </div>
+      ) : null}
       {rows}
       {empty ? (
         <Typography
@@ -207,6 +235,7 @@ const FilterMenuOptions = ({
           No matches
         </Typography>
       ) : null}
+      {clear}
     </div>
   );
 };

@@ -149,12 +149,14 @@ const FilterMenu = (props: FilterMenuProps) => {
         <FilterMenuOptions
           multiple={props.multiple ?? false}
           isOn={isOn}
+          selectedCount={props.multiple ? props.values.length : 0}
           options={options}
           base={base}
           tree={tree}
           searchable={searchable}
           searchPlaceholder={searchPlaceholder}
           onPick={pick}
+          onClearSelection={clear}
         />
       </DropdownMenuContent>
     </DropdownMenu>

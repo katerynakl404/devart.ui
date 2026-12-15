@@ -76,7 +76,7 @@ rewrites that entry; it does not add a section beside it.
 | `CopyButton` | §207 **new** — copy a value and say so in the control that was pressed · draft |
 | `CountDisclosure` | §210 **new** — a count that opens what it counts, on the column’s text edge · draft |
 | `DropdownMenu` | §43 two rows it could not draw — `accent`, `DropdownMenuRow` · draft<br>§55 a link may open a menu · draft<br>§130 `DropdownMenuItem` `isExternal`<br>§131 **new** — `DropdownMenuSegmentedItem`, a choice that keeps the menu open · draft<br>§222 `DropdownMenuSeparator` runs edge to edge · draft |
-| `FilterMenu` | §148 the hierarchy — a source, its mark, its connections under it; the pill itself is theirs now · draft<br>§224 `searchable` — a field over a long list, narrowing it as you type · draft<br>§225 `multiple` — several choices at once, a checkbox on each row · draft |
+| `FilterMenu` | §148 the hierarchy — a source, its mark, its connections under it; the pill itself is theirs now · draft<br>§224 `searchable` — a field over a long list, narrowing it as you type · draft<br>§225 `multiple` — several choices at once, a checkbox on each row, a count and Clear instead of an All row · draft |
 | `HighlightText` | §109 **new** — what a search matched, marked in the name · **theirs is its own** (2.0.0) |
 | `IconCard` | §221 the action follows hover, not width — a mouse at any width, none on a touch screen |
 | `IconHint` | §152 **new** — a glyph beside a name that says one thing on hover · draft |
@@ -4993,8 +4993,15 @@ a multiple one `values` and `onValuesChange` (`filter-menu-props.test.ts`). In m
 - Each row is a `menuitemcheckbox` and leads with the checkbox `Checkbox` draws (18px, its own
   checked fill), as a mark: the row is the control. The trailing check of single mode is not drawn.
 - Choosing a row toggles it, and the menu stays open.
-- The "no filter" option (`defaultValue`, else the first) stands for the empty set: it is checked
-  while nothing is chosen, and choosing it empties the set.
+- The "no filter" option (`defaultValue`, else the first) is not listed: nothing chosen is all.
+  A checked "All" above unchecked choices said the opposite of what the rows said (designer
+  2026-12-09: «алл не може бути з усіма»).
+- Once something is chosen, a rule and a foot close the list: `N selected` on the left in
+  secondary ink (`role="status"`), and a `Button` `primaryTertiary` `xs` with ✕ and `Clear` on the
+  right (designer 2026-12-09: «можна показувати скільки вибрано і кнопку клеар»). The foot is not
+  a menu row and has no hover; only the button acts («не мав бути весь футер клікабельним, тут
+  тільки clear – це кнопка»). It empties the set and the menu stays open. ↓ on the last row reaches
+  the button, ↑ goes back. With a search the foot sits below the rows and below `No matches`.
 - In a hierarchy a group toggles its own value, as in single mode; nothing cascades to its children.
 - The pill names the "no filter" option while nothing is chosen, the choice when there is one, and
   the first choice and how many more otherwise: `Category: Finance +2`. ✕ clears the set.
@@ -5005,7 +5012,7 @@ Without `multiple` nothing changes.
 **From** Insightis (metrics Library filters, designer 2026-12-09: «зроби мультиселектами фільтри»).
 **Used in** (2026-12-09) — not yet: Insightis bridges it in its own kit until its bundle is rebuilt.
 
-**minor** (`.changeset/filter-menu-multiple.md`).
+**minor** (`.changeset/filter-menu-multiple.md`, `.changeset/filter-menu-multiple-clear.md`).
 
 # `Autocomplete`
 

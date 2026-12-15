@@ -938,6 +938,16 @@ searchable=false
 compound[0] tree=false, searchable=true
   max-h-80 overflow-y-auto w-64
 
+## components/FilterMenu/FilterMenuClearRow.tsx — filterMenuClearRowVariants
+
+(defaults)
+  flex items-center gap-2 py-0.5 pr-0.5 pl-3
+
+## components/FilterMenu/FilterMenuClearRow.tsx — filterMenuSelectedCountVariants
+
+(defaults)
+  min-w-0 flex-1 truncate
+
 ## components/FilterMenu/FilterMenuOptions.tsx — filterMenuBoxCheckVariants
 
 defaultVariants: on=false

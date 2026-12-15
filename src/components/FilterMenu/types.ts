@@ -47,8 +47,8 @@ interface FilterMenuSingleProps {
 
 /**
  * Any number of choices; a row toggles and the menu stays open. The "no
- * filter" option stands for the empty set: it is on while nothing is chosen,
- * and choosing it empties the set.
+ * filter" option is not listed: nothing chosen is all, the pill names it then,
+ * and the Clear button in the foot under the list empties the set.
  */
 interface FilterMenuMultipleProps {
   multiple: true;

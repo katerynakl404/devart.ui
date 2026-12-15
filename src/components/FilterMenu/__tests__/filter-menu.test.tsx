@@ -209,14 +209,49 @@ const boxes = () => screen.getAllByRole('menuitemcheckbox');
 const box = (name: RegExp) => screen.getByRole('menuitemcheckbox', { name });
 const pill = () =>
   screen.getByRole('button', { name: /^Category:/, hidden: true });
+const clearButton = () => screen.queryByRole('button', { name: 'Clear' });
 
 describe('FilterMenu multiple', () => {
-  it('draws checkbox rows, with All on while nothing is chosen', async () => {
+  it('draws checkbox rows and no All row', async () => {
     render(<Multi />);
     await open();
     expect(screen.queryAllByRole('menuitemradio')).toHaveLength(0);
-    expect(boxes()).toHaveLength(CATEGORIES.length);
-    expect(box(/^All/)).toHaveAttribute('aria-checked', 'true');
+    expect(boxes().map((r) => r.textContent?.trim())).toEqual([
+      'Finance (9)',
+      'Marketing (7)',
+      'Sales (12)',
+      'Support (12)',
+    ]);
+  });
+
+  it('shows the count and a Clear button only while something is chosen', async () => {
+    render(<Multi />);
+    await open();
+    expect(clearButton()).toBeNull();
+    fireEvent.click(box(/Finance/));
+    fireEvent.click(box(/Sales/));
+    expect(screen.getByRole('status')).toHaveTextContent(/^2 selected$/);
+    expect(clearButton()).toBeInTheDocument();
+  });
+
+  it('does not make the foot a menu row', async () => {
+    render(<Multi initial={['finance']} />);
+    await open();
+    const row = screen.getByRole('status').parentElement as HTMLElement;
+    expect(row).not.toHaveAttribute('role');
+    expect(row.closest('[role^="menuitem"]')).toBeNull();
+    expect(screen.queryAllByRole('menuitem')).toHaveLength(0);
+  });
+
+  it('steps from the last row to Clear with ↓, and back with ↑', async () => {
+    render(<Multi initial={['finance']} />);
+    await open();
+    const last = box(/Support/);
+    last.focus();
+    key('ArrowDown');
+    expect(clearButton()).toHaveFocus();
+    key('ArrowUp');
+    expect(last).toHaveFocus();
   });
 
   it('toggles a row and stays open', async () => {
@@ -228,20 +263,22 @@ describe('FilterMenu multiple', () => {
     expect(onValuesChange).toHaveBeenLastCalledWith(['finance', 'sales']);
     expect(screen.getByRole('menu')).toBeInTheDocument();
     expect(box(/Finance/)).toHaveAttribute('aria-checked', 'true');
-    expect(box(/^All/)).toHaveAttribute('aria-checked', 'false');
     fireEvent.click(box(/Finance/));
     expect(onValuesChange).toHaveBeenLastCalledWith(['sales']);
   });
 
-  it('empties the set when All is chosen', async () => {
+  it('empties the set with the Clear button and stays open', async () => {
     const onValuesChange = vi.fn();
     render(
       <Multi initial={['finance', 'sales']} onValuesChange={onValuesChange} />
     );
     await open();
-    fireEvent.click(box(/^All/));
+    fireEvent.click(clearButton() as HTMLElement);
     expect(onValuesChange).toHaveBeenLastCalledWith([]);
-    expect(box(/^All/)).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('menu')).toBeInTheDocument();
+    expect(box(/Finance/)).toHaveAttribute('aria-checked', 'false');
+    expect(clearButton()).toBeNull();
+    expect(pill()).toHaveTextContent('Category: All');
   });
 
   it('toggles a group itself, not its children', async () => {
@@ -284,12 +321,21 @@ describe('FilterMenu multiple', () => {
     );
     await open();
     type(screen.getByRole('searchbox'), 'sal');
-    expect(boxes().map((r) => r.textContent?.trim())).toEqual([
-      'All (40)',
-      'Sales (12)',
-    ]);
+    expect(boxes().map((r) => r.textContent?.trim())).toEqual(['Sales (12)']);
     fireEvent.click(box(/Sales/));
     expect(onValuesChange).toHaveBeenLastCalledWith(['finance', 'sales']);
     expect(pill()).toHaveTextContent('Category: Finance +1');
+  });
+
+  it('keeps the clear row below No matches', async () => {
+    render(<Multi initial={['finance']} searchable />);
+    await open();
+    type(screen.getByRole('searchbox'), 'zzz');
+    expect(screen.queryAllByRole('menuitemcheckbox')).toHaveLength(0);
+    const status = screen.getByText('No matches');
+    const clear = clearButton() as HTMLElement;
+    expect(
+      status.compareDocumentPosition(clear) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
   });
 });
