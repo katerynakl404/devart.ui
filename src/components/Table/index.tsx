@@ -16,6 +16,7 @@ import type { TableSortDirection } from './TableHead';
 import { TableHead } from './TableHead';
 import { TableHeader } from './TableHeader';
 import { TableRow } from './TableRow';
+import { TableSortCell } from './TableSortCell';
 
 export const tableVariants = cva('caption-bottom text-sm', {
   variants: {
@@ -143,6 +144,7 @@ export {
   TableHead,
   TableHeader,
   TableRow,
+  TableSortCell,
   type TableActionsCellProps,
   type TableCellProps,
   type TableProps,

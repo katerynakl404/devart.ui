@@ -2,7 +2,7 @@
 
 # The components that exist
 
-These 90 are the whole library. **Nothing outside this list exists in this package.**
+These 91 are the whole library. **Nothing outside this list exists in this package.**
 In particular there is none of
 
 `Box` · `Stack` · `Container` · `Flex` · `Grid` · `Spacer` · `Text` (it is `Typography`) · `Divider` (it is `Separator`) · `Dialog` (it is `Modal`) · `Drawer` (it is `Sheet`) · `Chip` (it is `Badge`) · `Loader` (it is `Spinner`)
@@ -17,7 +17,7 @@ If what you need is not here, say so and stop. Do not invent a component and do 
 hand — `COMPONENT-RULES.md` → *Reuse what exists*. A component missing from the library is a
 decision for its owner, not something to work around in a page.
 
-**†** marks the 32 components that carry usage guidelines beside them
+**†** marks the 33 components that carry usage guidelines beside them
 (`src/components/<Name>/<Name>.md`, shipped into `ds-bundle/guidelines/`). Read it before using
 that component. The rest are undocumented, and an undocumented component is the one that gets
 assembled wrong.
@@ -91,6 +91,7 @@ assembled wrong.
 | `Sheet` | `SheetBody` · `SheetClose` · `SheetContent` · `SheetDescription` · `SheetFooter` · `SheetHeader` · `SheetOverlay` · `SheetPortal` · `SheetTitle` · `SheetTrigger` |
 | `Sidebar` † | `SidebarChatItem` · `SidebarContent` · `SidebarFooter` · `SidebarGroup` · `SidebarHeader` · `SidebarInset` · `SidebarMenu` · `SidebarMenuButton` · `SidebarMenuItem` · `SidebarMenuRow` · `SidebarMenuSub` · `SidebarMenuSubButton` · `SidebarMenuSubItem` · `SidebarMobileTrigger` · `SidebarNavItem` · `SidebarNavigationItems` · `SidebarPanelHeader` · `SidebarPromo` · `SidebarProvider` · `SidebarRail` · `SidebarSection` · `SidebarStat` · `SidebarTrigger` · `SidebarUser` |
 | `Skeleton` | — |
+| `SortableList` † | `SortHandle` |
 | `Spinner` | — |
 | `SplitPane` | — |
 | `Spotlight` † | — |
@@ -102,7 +103,7 @@ assembled wrong.
 | `StepSlider` | — |
 | `Stepper` | `StepperIndicator` |
 | `Switch` † | — |
-| `Table` † | `TableActionsCell` · `TableBody` · `TableCaption` · `TableCell` · `TableFooter` · `TableHead` · `TableHeader` · `TableRow` |
+| `Table` † | `TableActionsCell` · `TableBody` · `TableCaption` · `TableCell` · `TableFooter` · `TableHead` · `TableHeader` · `TableRow` · `TableSortCell` |
 | `Tabs` † | `TabsContent` · `TabsList` · `TabsTrigger` |
 | `TextArea` | — |
 | `Timeline` | `TimelineContent` · `TimelineHeader` · `TimelineStep` · `TimelineStepMarker` |
