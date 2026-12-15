@@ -2,7 +2,7 @@
 
 import { createContext, useContext } from 'react';
 
-export type SegmentedControlSize = 'sm' | 'md';
+export type SegmentedControlSize = 'sm' | 'md' | 'lg';
 export type SegmentedControlVariant = 'default';
 export type SegmentedControlRounded =
   | 'none'

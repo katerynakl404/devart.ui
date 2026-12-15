@@ -40,8 +40,13 @@ const segmentedControlTriggerVariants = cva(
   {
     variants: {
       size: {
+        // The control's full height is the trigger + 6 (the track's 2px inset and
+        // 1px border, each side): sm 26 · md 32 — Button sm's height, so the two
+        // stand in one row — · lg 38. md was 38 until there was a step between;
+        // that one is lg now.
         sm: 'h-5 px-1 text-xs [&_svg]:size-3',
-        md: 'h-8 px-3 text-sm [&_svg]:size-3.5',
+        md: 'h-[1.625rem] px-2.5 text-sm [&_svg]:size-3.5',
+        lg: 'h-8 px-3 text-sm [&_svg]:size-3.5',
       },
       // Inset one step from the track so the raised pill follows its corners.
       rounded: {
