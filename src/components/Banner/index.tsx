@@ -8,9 +8,9 @@ import { Typography } from '../Typography';
 
 const BANNER_ROOT_LAYOUT = cn(
   'group/banner relative flex items-center gap-5 rounded-xl',
-  'max-md:flex-col max-md:items-start max-md:gap-3.5',
+  'max-[880px]:flex-col max-[880px]:items-start max-[880px]:gap-3.5',
   'px-6 py-6',
-  'max-md:px-5 max-md:py-5',
+  'max-[880px]:px-5 max-[880px]:py-5',
   'max-sm:p-4'
 );
 
@@ -20,14 +20,14 @@ const ICON_BASE = cn(
   'rounded-full border-[1.5px] border-solid',
   'size-[3.75rem]',
   '[&_svg]:size-7',
-  'max-md:size-11',
-  'max-md:[&_svg]:size-[22px]'
+  'max-[880px]:size-11',
+  'max-[880px]:[&_svg]:size-[22px]'
 );
 
 const ACTION_LAYOUT = cn(
-  'shrink-0 max-md:flex max-md:w-full',
-  'max-md:[&_button]:max-w-48 max-md:[&_button]:flex-1',
-  'max-md:[&_button]:justify-center',
+  'shrink-0 max-[880px]:flex max-[880px]:w-full',
+  'max-[880px]:[&_button]:max-w-48 max-[880px]:[&_button]:flex-1',
+  'max-[880px]:[&_button]:justify-center',
   'max-sm:[&_button]:max-w-none'
 );
 
@@ -145,7 +145,7 @@ const bannerDescriptionVariants = cva(
 
 const bannerCloseVariants = cva(
   cn(
-    'absolute top-3 right-3',
+    'absolute end-3 top-3',
     'inline-flex size-8 items-center justify-center',
     'rounded-md transition-colors',
     '[&_svg]:size-4',
@@ -208,15 +208,15 @@ const Banner = ({
       className={cn(
         bannerVariants({ variant: resolvedVariant, size }),
         // The close button sits in the top-right CORNER, so only a row that
-        // reaches that corner has to clear it. Stacked (below md) the icon,
+        // reaches that corner has to clear it. Stacked (below 880) the icon,
         // the title, the description and a full-width action each run the
         // banner's width with the close button alone above them, so the
         // reserve is dead space: it held the text and the button 56px off
         // a right edge whose left side is 16, and the button — which is
         // `w-full` there — stopped short of the card it sits in. Beside the
-        // action (md and up) the button really is under the close button,
+        // action (880 and up) the button really is under the close button,
         // and the reserve stays.
-        onDismiss && 'md:pr-14',
+        onDismiss && 'min-[880px]:pe-14',
         className
       )}
       {...props}

@@ -14,16 +14,19 @@ import { FilterMenuOptions } from './FilterMenuOptions';
 import { findOption, selectionText, toggleValue } from './selection';
 import type { FilterMenuProps } from './types';
 
-const filterMenuContentVariants = cva('max-h-80 overflow-y-auto', {
-  variants: {
-    // A tree needs room for a second level of labels.
-    tree: { true: 'w-72', false: '' },
-    // A field needs a width of its own; a flat list would hug its labels.
-    searchable: { true: '', false: '' },
-  },
-  compoundVariants: [{ tree: false, searchable: true, class: 'w-64' }],
-  defaultVariants: { tree: false, searchable: false },
-});
+const filterMenuContentVariants = cva(
+  'max-h-[min(20rem,var(--radix-dropdown-menu-content-available-height))] overflow-y-auto',
+  {
+    variants: {
+      // A tree needs room for a second level of labels.
+      tree: { true: 'w-72', false: '' },
+      // A field needs a width of its own; a flat list would hug its labels.
+      searchable: { true: '', false: '' },
+    },
+    compoundVariants: [{ tree: false, searchable: true, class: 'w-64' }],
+    defaultVariants: { tree: false, searchable: false },
+  }
+);
 
 /**
  * A filter as a pill — "Type: All ▾", "Provider: Main CRM ✕ ▾" — and its menu:

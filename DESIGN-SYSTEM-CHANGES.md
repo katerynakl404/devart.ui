@@ -57,11 +57,11 @@ rewrites that entry; it does not add a section beside it.
 |---|---|
 | `Accordion` | §49 `AccordionItem` `standalone` — an item that is its own surface<br>§69 `AccordionTrigger` `size` — a trigger that is a section heading · draft |
 | `ActivityTray` | §233 the stories' check glyph took the fill half<br>§79 the kit's values on their tray — the chevron, the scrollbar, the exits<br>§228 `placement` · `strategy` — it docks itself in a corner · draft |
-| `Alert` | §245 the warning glyph took the fill half of a pair that did not exist yet, and answers to 3:1, not 4.5<br>§95 a description with no title is the message, and reads like one |
+| `Alert` | §247 the warning glyph took the fill half of a pair that did not exist yet, and answers to 3:1, not 4.5<br>§95 a description with no title is the message, and reads like one |
 | `Annotation` | §121 **new** — `AnnotationGroup`, labels that point at controls inside a lit area · draft |
 | `Avatar` | §215 the ladder is spelled as IconButton's, with the 24 step it lacked; the initials follow it |
 | `Autocomplete` | §235 `isMultipleSelect` — the row leads with a checkbox, not a trailing tick · draft |
-| `Badge` | §245 the attention label went 2.40 to 3.05:1; the rest is Badge's own colour to come<br>§192 `tooltip` — a status that can explain itself, and `flat`, the opt-out from the hairline<br>§65 a fixed-height pill whose label could wrap<br>§83 `leading-none` clipped every descender<br>§86 `xs` was the same pill as `sm` — removed |
+| `Badge` | §247 the attention label went 2.40 to 3.05:1; the rest is Badge's own colour to come<br>§192 `tooltip` — a status that can explain itself, and `flat`, the opt-out from the hairline<br>§65 a fixed-height pill whose label could wrap<br>§83 `leading-none` clipped every descender<br>§86 `xs` was the same pill as `sm` — removed |
 | `Banner` | §85 the dismiss was a tertiary button on a painting<br>§90 `sm` kept the default's line gap<br>§237 the close button reserves a corner, not the whole right edge |
 | `Button` and `IconButton` |§208 the label sat up to 1.7px above the middle — `ButtonLabel` trims on the capitals<br>§240 `Button` reaches 24px (`2xs`) and takes a `square` axis|
 | `Card` | §4 `outline` — the hover border tint is gone<br>§59 `liftOnHover` — one elevation recipe, 1px<br>§60 `elevated` and `ghost` carry the card's box<br>§78 `variant="row"` — its height is padding, not a ceiling<br>§123 `CardFooter` `sticky` and `divided` — a tall card keeps its actions in reach, as a band of its own · draft<br>§162 `CardHeader` `actions` — the head's trailing link or button, on the title's line, a link at 14px · draft<br>§171 `CardHeader` — 4px between title and description, on the 4px step |
@@ -92,7 +92,7 @@ rewrites that entry; it does not add a section beside it.
 | `PinToggle` | §136 **new** — pin a row · draft |
 | `Popover` | §34 a closed panel stayed painted<br>§88 floated on the page colour |
 | `PortalContainer` | §203 **new** — overlays render inside a themed subtree, not `document.body` · draft |
-| `ProgressBar` | §245 the attention bar moves to the ink half, as green and destructive already had<br>§105 `trackVariant` — a bar split in two · draft<br>§226 `indeterminate` — a progress with no known end · draft |
+| `ProgressBar` | §247 the attention bar moves to the ink half, as green and destructive already had<br>§105 `trackVariant` — a bar split in two · draft<br>§226 `indeterminate` — a progress with no known end · draft |
 | `PromoCard` | §116 the hover holds over the dismiss |
 | `RowMenuButton` | §137 **new** — the ⋮ at the end of a list row · draft<br>§227 the reveal keys on keyboard focus — the ⋮ no longer stays up after a click · draft |
 | `SearchInput` | §216 `noun` — one word writes the placeholder and the accessible name |
@@ -104,17 +104,17 @@ rewrites that entry; it does not add a section beside it.
 | `Sheet` | §156 the edge in the system's line — a white stripe down a dark sheet<br>§178 `SheetBody` — the bar against the sheet's edge, the content inset alike |
 | `Sidebar` | §10 `SidebarHeader` owns the horizontal inset<br>§11 `SidebarMenuButton` tooltips had no styling<br>§12 `SidebarMenuButton` — a 32px box its padding did not fit<br>§14 collapsing could remove the only way to expand<br>§35 the fixed panel was pinned to the viewport<br>§39 `SidebarMenu` rows 4px apart where the kit says 2<br>§64 `SidebarContent` — the nav column had no gutter<br>§72 the collapsed rail was never finished<br>§94 the product shape — sections, chat row, promo slot, compact footer<br>§139 `SidebarUser` — the rail lost the name<br>§140 `SidebarProvider` — the sheet outlived the phone layout<br>§141 `SidebarChatItem` — the ⋮ where there is no hover, `countLabel`<br>§142 `SidebarNavItem` `badge`, an element as `icon`; the label at its icon on a button<br>§143 the triggers' tooltips<br>§144 `SidebarStat` `asChild`<br>§238 `SidebarUser` — the monogram follows the disc it sits in |
 | `SortableList` | §242 **new** — `SortableList`, `SortHandle`, `useSortable`: rows reordered by a handle or Alt+arrows, `canMove` for frozen rows · draft |
-| `Spinner` | §245 the warning spinner took the fill half of the attention pair |
+| `Spinner` | §247 the warning spinner took the fill half of the attention pair |
 | `SplitPane` | §211 **new** — a list beside what is picked in it, the list pinned and scrolling on its own · draft |
 | `Spotlight` | §119 **new** — the scrim around a lit target, and `useTargetRect` · draft |
-| `StatusMark` | §245 the warning mark took the fill half<br>§188 **new** — one glyph that says the state, with its reason on hover · draft |
+| `StatusMark` | §247 the warning mark took the fill half<br>§188 **new** — one glyph that says the state, with its reason on hover · draft |
 | `StatusLine` | §209 **new** — a state said as a sentence: `StatusMark` and the words, an Alert without its box · draft |
 | `StatusView` | §233 the illustration took the fill half of the red/green pair where it needed the ink<br>§229 the page rung — `surface="page"` + `size="xl"` + `kind`, the whole window as one state<br>§230 `GlyphIllustration` — a glyph made large enough to be the picture<br>§51 the illustration is a pack — empty, and empty search<br>§104 a wider message, 48ch inside the default block<br>§107 `EmptySearchIllustration` visible on a white card<br>§246 `actionsFill` — a pair of actions stacked below `sm`, opted into · draft |
 | `StepProgress` | §117 `size="sm"`, a state on each bar, no tooltip without a title · draft |
 | `Stepper` | §36 `StepperIndicator` — the numbered rail the headless Stepper never shipped · draft |
 | `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer <br>§218 the frame counts its own columns; `TableCell spanAll`<br>§227 `TableActionsCell` — the reveal keys on keyboard focus, as `RowMenuButton` · draft<br>§242 `TableSortCell`; `TableRow` dims a dragged row and draws the landing line · draft |
 | `Tabs` | §8 `TabsContent` — the inactive panel came back as an empty box<br>§171 the list's line out of the layout — the strip was 39.8px at 125% scaling<br>§214 `count` on a trigger, and the label that says what it means<br>§220 `TabsList overflow` — a strip that does not fit: a scroll unasked, or equal parts and a More tab; `TabsTrigger disabledReason`, `current` · draft<br>§234 a reason nobody could reach, a class with nothing to reach, a margin only `cn()` held down · draft |
-| `Toast` | §245 the warning row joined the attention ink half<br>§233 the success icon disagreed with its own surface<br>§75 a stack of toasts, each a different width; on a phone it ran off the screen |
+| `Toast` | §247 the warning row joined the attention ink half<br>§233 the success icon disagreed with its own surface<br>§75 a stack of toasts, each a different width; on a phone it ran off the screen |
 | `Toast` | §75 a stack of toasts, each a different width; on a phone it ran off the screen, and it rises from the bottom |
 | `Tooltip` |§189 a long press where there is no hover · draft |
 | `Tour` | §122 **new** — a guided walk: Spotlight, their `GuideCard`, annotations; the card's placement, sheet, role and focus · draft |
@@ -5084,6 +5084,41 @@ Without `multiple` nothing changes.
 # `Autocomplete`
 
 ## 235. `isMultipleSelect` — the row leads with a checkbox, not a trailing tick · **DRAFT**
+
+`src/components/Autocomplete/OptionItem.tsx`, `index.tsx`
+
+A multiple select drew its chosen rows the way a single one does: a ✓ at the
+trailing edge. Several answers at once is a checkbox question, and the tick
+says so in the wrong grammar — it reports a state at the far end of the row
+instead of offering a control at its start, and nothing on the row looks
+pressable. Found in LinkAI's Create internal user, where the roles are a
+multiselect (owner, 2026-12-14: «в тих мультиселектах мали би бути чекбокси, а
+не галочки. Якщо це така сама фігня в дизайн-системі в нашій, то виправ це»).
+
+- With `isMultipleSelect`, every row LEADS with the box `Checkbox` draws —
+  `checkboxVariants()` with the glyph forced to 10px, its checked fill its own
+  — and the trailing `Check` is not drawn.
+- The box keeps its room whether or not the row is chosen, so nothing shifts
+  as rows are ticked.
+- It is `aria-hidden`: the row is already `aria-selected`, and a second
+  announcement of the same state is noise.
+- Without `isMultipleSelect` nothing changes.
+
+This is §225's answer, written the same way and from the same parts, so the
+two menus of this library do not read differently: `FilterMenu multiple` made
+each row a `menuitemcheckbox` leading with the box and dropped single mode's
+trailing check. One of them doing it and the other not is the drift this file
+exists to catch.
+
+**From** LinkAI (Create internal user / Create internal group, 2026-12-14).
+**Used in** — not yet: LinkAI waits for the rebuilt bundle; there is no bridge
+for this one, because a CSS rule cannot put a control where there is none.
+
+**minor** (`.changeset/autocomplete-multiple-checkbox.md`).
+
+# `Autocomplete`
+
+## 226. `isMultipleSelect` — the row leads with a checkbox, not a trailing tick · **DRAFT**
 
 `src/components/Autocomplete/OptionItem.tsx`, `index.tsx`
 
