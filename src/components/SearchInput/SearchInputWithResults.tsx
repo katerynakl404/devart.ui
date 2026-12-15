@@ -1,8 +1,10 @@
 'use client';
 
 import { Search } from 'lucide-react';
+import type { FocusEvent, KeyboardEvent } from 'react';
 import { DropdownMenu, DropdownMenuTrigger } from '../DropdownMenu';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '../InputGroup';
+import { isSubmitEnter } from './isSubmitEnter';
 import { DEFAULT_CLEAR_LABEL, searchInputVariants } from './SearchInput';
 import { SearchInputClearButton } from './SearchInputClearButton';
 import { SearchResultsList } from './SearchResultsList';
@@ -38,6 +40,8 @@ function SearchInputWithResults<T extends SearchResultBase = SearchResultBase>({
   emptyText = 'No matches',
   onValueChange,
   onClear,
+  onBlur,
+  onSubmit,
   getResultLabel = (result) => result.label ?? result.id,
   renderResult,
   onSelect,
@@ -50,6 +54,19 @@ function SearchInputWithResults<T extends SearchResultBase = SearchResultBase>({
     getResultLabel,
     onSelect,
   });
+
+  const handleBlur = (event: FocusEvent<HTMLInputElement>) => {
+    search.inputProps.onBlur?.(event);
+    onBlur?.(event);
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    search.inputProps.onKeyDown(event);
+    // Enter that picked a highlighted result is prevented by the hook
+    if (isSubmitEnter(event) && !event.defaultPrevented) {
+      onSubmit?.(event.currentTarget.value);
+    }
+  };
 
   const showClear = typeof value === 'string' && value !== '' && !!onClear;
 
@@ -80,6 +97,8 @@ function SearchInputWithResults<T extends SearchResultBase = SearchResultBase>({
             aria-label={ariaLabel}
             autoFocus={autoFocus}
             className={searchInputVariants()}
+            onBlur={handleBlur}
+            onKeyDown={handleKeyDown}
           />
 
           {showClear && (

@@ -84,13 +84,37 @@ leaving=false
 
 ## components/ActivityTray/index.tsx — activityTrayVariants
 
-defaultVariants: leaving=false
+defaultVariants: placement=bottom-end, strategy=fixed, leaving=false
 
 (defaults)
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden end-5 bottom-5 z-40 max-w-[calc(100%-2.5rem)] max-sm:inset-x-4 max-sm:w-auto max-sm:max-w-none fixed max-sm:bottom-4
+placement=inline
   w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden
+placement=bottom-end
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden end-5 bottom-5 z-40 max-w-[calc(100%-2.5rem)] max-sm:inset-x-4 max-sm:w-auto max-sm:max-w-none fixed max-sm:bottom-4
+placement=bottom-start
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden start-5 bottom-5 z-40 max-w-[calc(100%-2.5rem)] max-sm:inset-x-4 max-sm:w-auto max-sm:max-w-none fixed max-sm:bottom-4
+placement=top-end
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden end-5 top-5 z-40 max-w-[calc(100%-2.5rem)] max-sm:inset-x-4 max-sm:w-auto max-sm:max-w-none fixed max-sm:top-4
+placement=top-start
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden start-5 top-5 z-40 max-w-[calc(100%-2.5rem)] max-sm:inset-x-4 max-sm:w-auto max-sm:max-w-none fixed max-sm:top-4
+strategy=fixed
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden end-5 bottom-5 z-40 max-w-[calc(100%-2.5rem)] max-sm:inset-x-4 max-sm:w-auto max-sm:max-w-none fixed max-sm:bottom-4
+strategy=absolute
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden end-5 bottom-5 z-40 max-w-[calc(100%-2.5rem)] max-sm:inset-x-4 max-sm:w-auto max-sm:max-w-none absolute max-sm:bottom-4
 leaving=true
-  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden pointer-events-none animate-panel-out motion-reduce:[animation-duration:1ms]
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden end-5 bottom-5 pointer-events-none animate-panel-out motion-reduce:[animation-duration:1ms] z-40 max-w-[calc(100%-2.5rem)] max-sm:inset-x-4 max-sm:w-auto max-sm:max-w-none fixed max-sm:bottom-4
 leaving=false
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden end-5 bottom-5 z-40 max-w-[calc(100%-2.5rem)] max-sm:inset-x-4 max-sm:w-auto max-sm:max-w-none fixed max-sm:bottom-4
+compound[0] placement=bottom-end,bottom-start,top-end,top-start
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden
+compound[1] placement=bottom-end,bottom-start,top-end,top-start, strategy=fixed
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden
+compound[2] placement=bottom-end,bottom-start,top-end,top-start, strategy=absolute
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden
+compound[3] placement=bottom-end,bottom-start
+  w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden
+compound[4] placement=top-end,top-start
   w-[26rem] max-w-full border border-stroke bg-surface-card rounded-[0.625rem] shadow-overlay-soft overflow-hidden
 
 ## components/Alert/index.tsx — alertIconVariants
@@ -1230,6 +1254,27 @@ size=lg
 size=xl
   max-w-modal-xl
 
+## components/Modal/ModalFooter.tsx — modalFooterVariants
+
+defaultVariants: align=right, flexDirection=row
+
+(defaults)
+  mt-4 flex flex-shrink-0 items-center gap-2 -mx-4 border-stroke border-t px-4 pt-4 justify-end flex-row
+align=left
+  mt-4 flex flex-shrink-0 items-center gap-2 -mx-4 border-stroke border-t px-4 pt-4 justify-start flex-row
+align=center
+  mt-4 flex flex-shrink-0 items-center gap-2 -mx-4 border-stroke border-t px-4 pt-4 justify-center flex-row
+align=right
+  mt-4 flex flex-shrink-0 items-center gap-2 -mx-4 border-stroke border-t px-4 pt-4 justify-end flex-row
+flexDirection=row
+  mt-4 flex flex-shrink-0 items-center gap-2 -mx-4 border-stroke border-t px-4 pt-4 justify-end flex-row
+flexDirection=col
+  mt-4 flex flex-shrink-0 items-center gap-2 -mx-4 border-stroke border-t px-4 pt-4 justify-end flex-col
+flexDirection=col-reverse
+  mt-4 flex flex-shrink-0 items-center gap-2 -mx-4 border-stroke border-t px-4 pt-4 justify-end flex-col-reverse
+flexDirection=row-reverse
+  mt-4 flex flex-shrink-0 items-center gap-2 -mx-4 border-stroke border-t px-4 pt-4 justify-end flex-row-reverse
+
 ## components/Modal/ModalHeader.tsx — modalHeaderVariants
 
 defaultVariants: align=left, withCloseButton=false
@@ -1325,9 +1370,13 @@ size=xl
 
 ## components/ProgressBar/index.tsx — progressIndicatorVariants
 
-defaultVariants: variant=primary, rounded=lg
+defaultVariants: variant=primary, rounded=lg, indeterminate=false
 
 (defaults)
+  h-full transition-all bg-primary-gradient rounded-lg
+indeterminate=true
+  h-full w-1/3 animate-progress-indeterminate motion-reduce:[animation-duration:3.2s] bg-primary-gradient rounded-lg
+indeterminate=false
   h-full transition-all bg-primary-gradient rounded-lg
 variant=primary
   h-full transition-all bg-primary-gradient rounded-lg
@@ -1847,6 +1896,28 @@ interactive=false
 compound[0] variant=neutral, interactive=true
   inline-flex shrink-0 rounded-sm [&_svg]:stroke-2 text-ink-icon transition-colors duration-fast [&_svg]:size-3.5 group-hover/icon-hint:text-ink-icon-hover group-focus-visible/icon-hint:text-ink-icon-hover
 
+## components/StatusView/GlyphIllustration.tsx — glyphIllustrationGlyphVariants
+
+(defaults)
+  absolute inset-0 flex items-center justify-center [&_svg]:size-[42.86%] [&_svg_*]:[vector-effect:non-scaling-stroke]
+
+## components/StatusView/GlyphIllustration.tsx — glyphIllustrationVariants
+
+defaultVariants: tone=info, size=lg
+
+(defaults)
+  relative isolate block shrink-0 [&_svg]:stroke-2 text-brand-primary size-[6.5rem]
+tone=error
+  relative isolate block shrink-0 [&_svg]:stroke-2 text-fb-red size-[6.5rem]
+tone=info
+  relative isolate block shrink-0 [&_svg]:stroke-2 text-brand-primary size-[6.5rem]
+tone=success
+  relative isolate block shrink-0 [&_svg]:stroke-2 text-fb-green size-[6.5rem]
+size=md
+  relative isolate block shrink-0 [&_svg]:stroke-2 text-brand-primary size-16
+size=lg
+  relative isolate block shrink-0 [&_svg]:stroke-2 text-brand-primary size-[6.5rem]
+
 ## components/StatusView/index.tsx — containerVariants
 
 defaultVariants: size=md, surface=standalone
@@ -1861,10 +1932,14 @@ size=md
   flex min-h-0 flex-1 flex-col items-center justify-center rounded-lg text-center gap-3 p-6 border border-stroke bg-surface-card
 size=lg
   flex min-h-0 flex-1 flex-col items-center justify-center rounded-lg text-center gap-2 px-6 py-12 border border-stroke bg-surface-card
+size=xl
+  flex min-h-0 flex-1 flex-col items-center justify-center rounded-lg text-center gap-5 px-6 py-12 border border-stroke bg-surface-card
 surface=embedded
   flex min-h-0 flex-1 flex-col items-center justify-center rounded-lg text-center gap-3 p-6
 surface=standalone
   flex min-h-0 flex-1 flex-col items-center justify-center rounded-lg text-center gap-3 p-6 border border-stroke bg-surface-card
+surface=page
+  flex min-h-0 flex-1 flex-col items-center justify-center rounded-lg text-center gap-3 p-6 size-full overflow-hidden bg-surface-page
 
 ## components/StatusView/index.tsx — contentVariants
 
@@ -1905,15 +1980,17 @@ size=md
   flex shrink-0 items-center justify-center rounded-full bg-state-hover text-ink-secondary size-10 [&_svg]:size-5
 size=lg
   flex shrink-0 items-center justify-center rounded-full bg-state-hover text-ink-secondary size-14 [&_svg]:size-7
+size=xl
+  flex shrink-0 items-center justify-center rounded-full bg-state-hover text-ink-secondary size-20 [&_svg]:size-10
 
 ## components/StatusView/index.tsx — statusViewActionsVariants
 
 defaultVariants: orientation=inline
 
 (defaults)
-  flex w-full max-w-xs flex-row items-center justify-center gap-3
+  flex w-full max-w-xs flex-row flex-wrap items-center justify-center gap-3
 orientation=inline
-  flex w-full max-w-xs flex-row items-center justify-center gap-3
+  flex w-full max-w-xs flex-row flex-wrap items-center justify-center gap-3
 orientation=stacked
   flex w-full max-w-xs flex-col gap-3
 

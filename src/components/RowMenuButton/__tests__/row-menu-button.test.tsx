@@ -60,11 +60,25 @@ describe('RowMenuButton', () => {
     expect(trigger()).toHaveClass(
       'opacity-0',
       'group-hover/row:opacity-100',
-      'group-focus-within/row:opacity-100',
+      'group-focus-visible/row:opacity-100',
+      'group-has-[:focus-visible]/row:opacity-100',
       'aria-expanded:opacity-100',
       'max-md:opacity-100',
       '[@media(hover:none)]:opacity-100'
     );
+  });
+
+  /* Regression: a closing menu hands the focus back to the trigger, and
+   * `group-focus-within/row` then held the ⋮ up on a row the pointer had
+   * already left. The reveal keys on keyboard focus only. */
+  it('does not stay up after a click — no focus-within in the reveal', () => {
+    render(
+      <RowMenuButton>
+        <DropdownMenuItem>Rename</DropdownMenuItem>
+      </RowMenuButton>
+    );
+
+    expect(trigger().className).not.toMatch(/focus-within/);
   });
 
   it('shows at rest with reveal={false}', () => {

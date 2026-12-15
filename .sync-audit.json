@@ -1,6 +1,6 @@
 {
-  "audited": "2026-11-20",
-  "upstream": "796efa7a4960ff18858c07a52e2a4ef9b58779d6",
+  "audited": "2026-12-14",
+  "upstream": "a6417a239ce5e331319a3a22576447cb6339027f",
   "files": {
     "src/components/Accordion/Accordion.tsx": {
       "ours": "aaaed7a1a6512b63986768b08b681efc39adca81",
@@ -114,7 +114,7 @@
     },
     "src/components/Alert/index.tsx": {
       "ours": "b8b910bfe1e18633f86b57076f484e5836d0e147",
-      "theirs": "1c1aced71c4789db226315e26b5d9488ee2c467e",
+      "theirs": "336cdeb9efb429be69de305e97c517932d27dd99",
       "inUpstream": true,
       "rules": {},
       "comment": 34,
@@ -153,32 +153,42 @@
       "dates": 0
     },
     "src/components/Autocomplete/BadgeList.tsx": {
-      "ours": "6182f39530931a8240e1ab68af5c18cc1115d940",
+      "ours": "44eddeab37315308eb559248c300166260022f98",
       "theirs": "596d87c719005a6394f392f46bba066e402ddc2a",
       "inUpstream": true,
       "rules": {},
-      "comment": 1,
-      "lines": 84,
+      "comment": 3,
+      "lines": 102,
       "sectionRefs": 0,
       "dates": 0
     },
     "src/components/Autocomplete/OptionItem.tsx": {
-      "ours": "00263567bda6888d4b3fb091571d3687b9287e2a",
+      "ours": "386efe088ee68d251ea13bca51c4b304b2445c91",
       "theirs": "00263567bda6888d4b3fb091571d3687b9287e2a",
       "inUpstream": true,
       "rules": {},
-      "comment": 0,
-      "lines": 63,
+      "comment": 6,
+      "lines": 87,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Autocomplete/TagTooltip.tsx": {
+      "ours": "5615770fb656e342bc31437f6980b7283c44ebbe",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 1,
+      "lines": 47,
       "sectionRefs": 0,
       "dates": 0
     },
     "src/components/Autocomplete/index.tsx": {
-      "ours": "83d01b23e1e8fe2e7b947517e28991025844758d",
+      "ours": "6a3612f43ec35674037d7a3ba920110d9513b955",
       "theirs": "1a89452f39a7c72f660239e1861678ee0f649bd4",
       "inUpstream": true,
       "rules": {},
-      "comment": 16,
-      "lines": 343,
+      "comment": 22,
+      "lines": 374,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -193,12 +203,12 @@
       "dates": 0
     },
     "src/components/Avatar/index.tsx": {
-      "ours": "7ad45d194ae4a572e811369ccc0c9ff38244a4e0",
+      "ours": "25232e86d8a984d94718bef01eeab862dbb10fc1",
       "theirs": "116fc58329081d579036c5b32732fd3a313c5fc6",
       "inUpstream": true,
       "rules": {},
-      "comment": 2,
-      "lines": 110,
+      "comment": 7,
+      "lines": 133,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -222,13 +232,33 @@
       "sectionRefs": 0,
       "dates": 0
     },
+    "src/components/Button/ButtonLabel.tsx": {
+      "ours": "1bf64b951bc318bb91e4bd46c05df3ff11f491d5",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 5,
+      "lines": 35,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Button/group-text-runs.ts": {
+      "ours": "304a6c8ebe5e4ee72f201c571ffd4f177db26f1d",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 4,
+      "lines": 20,
+      "sectionRefs": 0,
+      "dates": 0
+    },
     "src/components/Button/index.tsx": {
-      "ours": "444dabe8fd8a3d9c32beff41f81db2302838eaa8",
-      "theirs": "a890e9ae29fa14cd4f953f8428d795dd936add32",
+      "ours": "6dfe90957534037f278e4e0fc27e2a0f26fba2d6",
+      "theirs": "002ec10ef7f53d83e6e7de941363757edececac2",
       "inUpstream": true,
       "rules": {},
-      "comment": 25,
-      "lines": 273,
+      "comment": 27,
+      "lines": 282,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -324,7 +354,7 @@
     },
     "src/components/Checkbox/Checkbox.tsx": {
       "ours": "fc6087e3eef82c795af8791ed2df855bc3968630",
-      "theirs": "2d6c4606cd0db7a72c665c27d7a0e6d94b6e71d3",
+      "theirs": "b2d0354321ad501fce8f56061ddf046c5f1c448b",
       "inUpstream": true,
       "rules": {},
       "comment": 7,
@@ -403,12 +433,12 @@
       "dates": 0
     },
     "src/components/ChoiceCard/ChoiceCardLabel.tsx": {
-      "ours": "cfd1ae3447ea7503215de57307e860875a84f4a1",
+      "ours": "c5255d5f12b5ace813e25f93957f203db29c97b9",
       "theirs": "cfd1ae3447ea7503215de57307e860875a84f4a1",
       "inUpstream": true,
       "rules": {},
       "comment": 1,
-      "lines": 38,
+      "lines": 49,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -523,14 +553,12 @@
       "dates": 0
     },
     "src/components/CodeBlock/index.tsx": {
-      "ours": "746436b49a35c8d7f75d1c0373e65df0f5f37b58",
+      "ours": "79ec691c3331cb50479aca367c7da44117a5d3da",
       "theirs": null,
       "inUpstream": false,
-      "rules": {
-        "conditional-class": 6
-      },
-      "comment": 62,
-      "lines": 270,
+      "rules": {},
+      "comment": 74,
+      "lines": 292,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -545,12 +573,12 @@
       "dates": 0
     },
     "src/components/ConfirmationDialog/index.tsx": {
-      "ours": "132dbc1c4bf887be4cf15d3f1390cf5f7bda4411",
-      "theirs": "90ca575cb2687db970ae19f9749a521e762e13a8",
+      "ours": "4f453c4f8d5a24974b1701f02b440cb9ffe1d9e9",
+      "theirs": "c60ddbcba89e412adb5b17ae70d7b72244ccb44e",
       "inUpstream": true,
       "rules": {},
-      "comment": 12,
-      "lines": 174,
+      "comment": 13,
+      "lines": 181,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -565,23 +593,53 @@
       "dates": 0
     },
     "src/components/ConnectorLogo/logos.ts": {
-      "ours": "69074fbeeda75758ba19e9496af1fe3fd1e4338a",
+      "ours": "68f31e2e32bdaeb89471377795ceabad5a14ff50",
       "theirs": null,
       "inUpstream": false,
       "rules": {},
       "comment": 4,
-      "lines": 70,
+      "lines": 69,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/CopyButton/index.tsx": {
+      "ours": "358f8d25fd295eda10360ca14b83d154c6324811",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 15,
+      "lines": 87,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/CopyButton/write-to-clipboard.ts": {
+      "ours": "4fe3b0be5427ef560d85c591bbccc3d7662d61ab",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 10,
+      "lines": 31,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/CountDisclosure/index.tsx": {
+      "ours": "ba2cba4c0aa337131a102cb6d54746fc7e394c3e",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 7,
+      "lines": 77,
       "sectionRefs": 0,
       "dates": 0
     },
     "src/components/Counter/index.tsx": {
-      "ours": "d2a43069c3674274eb55f58cf2bcb45d890ee92a",
+      "ours": "81682394be0c266f3fb2ef41b4096dd89f409b16",
       "theirs": "ad6631ea6ad78411804b46f923bc076473829a45",
       "inUpstream": true,
       "rules": {},
-      "comment": 2,
-      "lines": 73,
-      "sectionRefs": 0,
+      "comment": 16,
+      "lines": 100,
+      "sectionRefs": 1,
       "dates": 0
     },
     "src/components/CtaBanner/index.tsx": {
@@ -785,12 +843,12 @@
       "dates": 0
     },
     "src/components/DropdownMenu/DropdownMenuSeparator.tsx": {
-      "ours": "720c79d87ac863247a0fa6fdb907faf3d8b22c17",
+      "ours": "8e3ffb5a990fc8ff3c0a422ff06f0f64327b7040",
       "theirs": "720c79d87ac863247a0fa6fdb907faf3d8b22c17",
       "inUpstream": true,
       "rules": {},
-      "comment": 3,
-      "lines": 25,
+      "comment": 6,
+      "lines": 28,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -875,14 +933,12 @@
       "dates": 0
     },
     "src/components/File/index.tsx": {
-      "ours": "27ce9282ce65d6257b1cf0451fe62558c5bb3229",
+      "ours": "fc4672f31d6abefd708b171b9d8d4b4537d4c74b",
       "theirs": "55d6b1c34b928eb404acce745c4a716cd4cbdbbe",
       "inUpstream": true,
-      "rules": {
-        "conditional-class": 1
-      },
+      "rules": {},
       "comment": 10,
-      "lines": 185,
+      "lines": 214,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -896,28 +952,243 @@
       "sectionRefs": 0,
       "dates": 0
     },
+    "src/components/FilterMenu/FilterMenu.tsx": {
+      "ours": "1a969a517d373df350959d580503fd4a61a0d05e",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 20,
+      "lines": 165,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/FilterMenu/FilterMenuOptions.tsx": {
+      "ours": "70e513fe73e8356a7a74cfa8f712d2c4bdabcda3",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 19,
+      "lines": 223,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/FilterMenu/filter-options.ts": {
+      "ours": "c9bd4ebfe995a7405528b6399651b5bf7f4afb8c",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 6,
+      "lines": 24,
+      "sectionRefs": 0,
+      "dates": 0
+    },
     "src/components/FilterMenu/index.tsx": {
-      "ours": "3c1d130065f6f280ba5c40c9a0d6165da1aee4d7",
+      "ours": "12ddd6f772ca75173a177daf4f2741c7f11c0ceb",
       "theirs": "dcaa06d8e25fd10db14bdec1cc3d0815f7e2952f",
       "inUpstream": true,
-      "rules": {
-        "conditional-class": 3,
-        "components-per-file": 1
-      },
-      "comment": 25,
-      "lines": 208,
+      "rules": {},
+      "comment": 0,
+      "lines": 5,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/FilterMenu/selection.ts": {
+      "ours": "896b038388053d0acd98619123376091523ccac5",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 8,
+      "lines": 46,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/FilterMenu/types.ts": {
+      "ours": "df9e06a3d61bbbaeb948ae5d30203aeb8a0a6104",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 24,
+      "lines": 65,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Foundations/Colors.tsx": {
+      "ours": "f92aa58cc0e8ded7f5ac1c6d290b832d1cee63f1",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 8,
+      "lines": 39,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Foundations/Fill.tsx": {
+      "ours": "46751978dafdd6d9ba1dfdc8a70b59ce4820dbeb",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 4,
+      "lines": 14,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Foundations/Grid.tsx": {
+      "ours": "2353dd46849c537a6a211f2516e42d04db053ac5",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 6,
+      "lines": 27,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Foundations/Group.tsx": {
+      "ours": "48ea80013d7e9eae15cc607d18461a0ecfee1209",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 0,
+      "lines": 18,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Foundations/Motion.tsx": {
+      "ours": "2145c299cc5ec98fc20c17301d740fbb044657e3",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 0,
+      "lines": 53,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Foundations/MoveRow.tsx": {
+      "ours": "615ea3a0c556c769b2478565723a497379aaf658",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 0,
+      "lines": 62,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Foundations/PrimitiveSwatch.tsx": {
+      "ours": "c5ab29424962b70a997b111318cf89a35e827abd",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 9,
+      "lines": 40,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Foundations/Primitives.tsx": {
+      "ours": "ff4ad76986db4fc544fc8bc1d17ad73d3e24dcf0",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 9,
+      "lines": 34,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Foundations/Radius.tsx": {
+      "ours": "1ecc94e9afb3a9f0240c61085af3a7df09a75061",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 1,
+      "lines": 39,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Foundations/Rhythm.tsx": {
+      "ours": "2f1560234c0283c945fc19275e4dcfce41c74333",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 1,
+      "lines": 32,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Foundations/Shadows.tsx": {
+      "ours": "ea5a1eb6bf5d324a55d56834ebf924e5a31c4ab3",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 1,
+      "lines": 39,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Foundations/Spacing.tsx": {
+      "ours": "826d4305ecc948b8b5cd3e5684db13ebb37a8131",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 0,
+      "lines": 59,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Foundations/Step.tsx": {
+      "ours": "8741f6f98aa6bc1be78c34bd1c4fb9e8037681af",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 0,
+      "lines": 58,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Foundations/Swatch.tsx": {
+      "ours": "244082277306d85edc4d976ff4f60936389ef51c",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 20,
+      "lines": 88,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Foundations/color-groups.ts": {
+      "ours": "0cc66ec99eab71561463060f8e73f73f50c584a3",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 1,
+      "lines": 22,
       "sectionRefs": 0,
       "dates": 0
     },
     "src/components/Foundations/index.tsx": {
-      "ours": "163772ec05ab512c1ca8e855da5e9a061084ec2f",
+      "ours": "a6ede30624c9afe1ac68e3c6fde5b5d947d03f79",
       "theirs": null,
       "inUpstream": false,
-      "rules": {
-        "components-per-file": 13
-      },
-      "comment": 98,
-      "lines": 688,
+      "rules": {},
+      "comment": 9,
+      "lines": 17,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Foundations/motion-scale.ts": {
+      "ours": "eeb77afe840e36804618e3142b3eb8d653547ada",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 6,
+      "lines": 63,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Foundations/spacing-scale.ts": {
+      "ours": "83eb164ce155a47457542670a7cd575143edaef3",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 11,
+      "lines": 36,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -928,6 +1199,16 @@
       "rules": {},
       "comment": 39,
       "lines": 123,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Foundations/use-token-graph.ts": {
+      "ours": "fe735d95200b63f15b9432fe6be6e4643e37af58",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 12,
+      "lines": 53,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -1043,8 +1324,8 @@
     },
     "src/components/HighlightText/index.tsx": {
       "ours": "e99d5e68b9c628a13dcdb9869585d270ad8df0c2",
-      "theirs": null,
-      "inUpstream": false,
+      "theirs": "11facdda8e71d6cb41478e06b987bce66b6eca6d",
+      "inUpstream": true,
       "rules": {},
       "comment": 4,
       "lines": 73,
@@ -1052,8 +1333,8 @@
       "dates": 0
     },
     "src/components/IconButton/index.tsx": {
-      "ours": "abff350205c8bdba92440865ff98f7dca1022715",
-      "theirs": "ab51d7770cd568b7c568de55aca15b30af5f67c5",
+      "ours": "0ebeb46377bef6a5d826d128feee50458d8ee32c",
+      "theirs": "40cc611444dcf796f1e3fdd2fe51714d47181b21",
       "inUpstream": true,
       "rules": {},
       "comment": 16,
@@ -1072,12 +1353,12 @@
       "dates": 0
     },
     "src/components/IconCard/index.tsx": {
-      "ours": "46668a518b38d5602f56f734c7ab7d4297ea6f30",
+      "ours": "7e7d8ed75ba4ca301c112a28688f8f1713830345",
       "theirs": "4315b1825d176d15dd1fb2cb6553357211161d3b",
       "inUpstream": true,
       "rules": {},
-      "comment": 41,
-      "lines": 197,
+      "comment": 43,
+      "lines": 199,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -1102,22 +1383,42 @@
       "dates": 0
     },
     "src/components/Input/index.tsx": {
-      "ours": "65165fb7d1a8a10a167aafc13df4b74d003af544",
-      "theirs": "fc6957c73aed3d3c488344f575658f06abc4eac8",
+      "ours": "44c19370fd70d74ff3cbd76255c6541f7f86914f",
+      "theirs": "9acc29b63665b5fc38bf5aa12ccfe28df357ce14",
       "inUpstream": true,
       "rules": {},
-      "comment": 6,
-      "lines": 88,
+      "comment": 3,
+      "lines": 54,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Input/use-allowed-chars.ts": {
+      "ours": "460a1adda8b8dc7f2869fbfff005669204ef0dbe",
+      "theirs": "460a1adda8b8dc7f2869fbfff005669204ef0dbe",
+      "inUpstream": true,
+      "rules": {},
+      "comment": 2,
+      "lines": 91,
       "sectionRefs": 0,
       "dates": 0
     },
     "src/components/InputGroup/FieldLabel.tsx": {
-      "ours": "468f6e04070787cb3ba43d7181361b588aed906c",
+      "ours": "1ddf7d40aa2ceeec6d77236c4e71977c91e7606e",
       "theirs": null,
       "inUpstream": false,
       "rules": {},
-      "comment": 19,
-      "lines": 71,
+      "comment": 24,
+      "lines": 90,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/InputGroup/FieldMessage.tsx": {
+      "ours": "efa571f75c165e56fa50776a0913db999b2c9efc",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 7,
+      "lines": 32,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -1142,44 +1443,64 @@
       "dates": 0
     },
     "src/components/InputGroup/InputGroupContext.ts": {
-      "ours": "06261d619a7f6cfa0df5fd63910090b79ef2d217",
+      "ours": "7ee392fefeb9630eebf4fc9727f63b08195e39d8",
       "theirs": "06261d619a7f6cfa0df5fd63910090b79ef2d217",
       "inUpstream": true,
       "rules": {},
-      "comment": 0,
-      "lines": 35,
+      "comment": 1,
+      "lines": 38,
       "sectionRefs": 0,
       "dates": 0
     },
     "src/components/InputGroup/InputGroupInput.tsx": {
-      "ours": "ba77fa50bd28db53aabefb09453f0065f76f0638",
-      "theirs": "229ebcae4375537712f71ddce613034d7fd2e675",
+      "ours": "7a81c842a0610b4b94d8b063ebd1b3fcf5382ee7",
+      "theirs": "ba77fa50bd28db53aabefb09453f0065f76f0638",
       "inUpstream": true,
       "rules": {},
       "comment": 6,
-      "lines": 76,
+      "lines": 81,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/InputGroup/LabelHint.tsx": {
+      "ours": "2a9be87721e3d8989fb37a7bd6053a63794a8d90",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 9,
+      "lines": 30,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/InputGroup/get-field-message.ts": {
+      "ours": "32e0eb876015b076c2166469f3095c6c26458508",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 2,
+      "lines": 34,
       "sectionRefs": 0,
       "dates": 0
     },
     "src/components/InputGroup/index.tsx": {
-      "ours": "f79b4a5b551b92ae29de37a29bba710da2fe1d66",
-      "theirs": "0c34326c7f4bcf9cf261dc46ee32b43789017871",
+      "ours": "5eed0a3687e554655879967a6859227330ad2265",
+      "theirs": "0304d4a5c3a32c30d51f8057b68c9eb662fd03d6",
       "inUpstream": true,
       "rules": {},
-      "comment": 11,
-      "lines": 166,
+      "comment": 16,
+      "lines": 182,
       "sectionRefs": 0,
       "dates": 0
     },
     "src/components/LinkButton/index.tsx": {
-      "ours": "5ba9ea430107efefaddf211d1b77f3c2f79f96dc",
+      "ours": "0d8b6ef8c4cbddccf9f51531e144e97f64309e7a",
       "theirs": "5ba9ea430107efefaddf211d1b77f3c2f79f96dc",
       "inUpstream": true,
       "rules": {},
-      "comment": 28,
-      "lines": 156,
+      "comment": 40,
+      "lines": 187,
       "sectionRefs": 0,
-      "dates": 1
+      "dates": 0
     },
     "src/components/ListPageLayout/index.tsx": {
       "ours": "db79f69414c8b0c2594ed1b917e5d639b951db23",
@@ -1202,12 +1523,52 @@
       "dates": 0
     },
     "src/components/ListSelectionBar/index.tsx": {
-      "ours": "a955eccc9fb0a66cccc565e32387cd2a203ac3b7",
+      "ours": "e01eab9dedb491533f4b15fa375a3c693cb5eca5",
       "theirs": "2ebbac928ad4ce51d45baca7823d7f649496c4b3",
       "inUpstream": true,
       "rules": {},
       "comment": 13,
-      "lines": 137,
+      "lines": 133,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/ListSkeleton/index.tsx": {
+      "ours": "594655c6ae42c69d0a18f944de90bdd140f13864",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 12,
+      "lines": 80,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/MetaRow/MetaRow.tsx": {
+      "ours": "e10acb7181ef7460a98ff513ee963ed7cf87aa2b",
+      "theirs": "e10acb7181ef7460a98ff513ee963ed7cf87aa2b",
+      "inUpstream": true,
+      "rules": {},
+      "comment": 13,
+      "lines": 110,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/MetaRow/MetaRowActions.tsx": {
+      "ours": "15f5f99d9fd325b9a660888538910062f00ae737",
+      "theirs": "15f5f99d9fd325b9a660888538910062f00ae737",
+      "inUpstream": true,
+      "rules": {},
+      "comment": 1,
+      "lines": 20,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/MetaRow/MetaRowCount.tsx": {
+      "ours": "dc4f891fff3894d3f9ca8d6e2b13530cea87cc45",
+      "theirs": "dc4f891fff3894d3f9ca8d6e2b13530cea87cc45",
+      "inUpstream": true,
+      "rules": {},
+      "comment": 1,
+      "lines": 27,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -1232,12 +1593,12 @@
       "dates": 0
     },
     "src/components/Modal/ModalBody.tsx": {
-      "ours": "c90396d02fcc954742ca89f9aea65735a2eb8ddf",
-      "theirs": "0da912c23b60137425bc191b960a5da9365bd815",
+      "ours": "4d62c436a4cf0c57f4ab3fa044007400f09fbf1b",
+      "theirs": "e5019e6f70b16e358466e6a0e2ecebcdcfcbd92b",
       "inUpstream": true,
       "rules": {},
-      "comment": 14,
-      "lines": 58,
+      "comment": 22,
+      "lines": 74,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -1253,7 +1614,7 @@
     },
     "src/components/Modal/ModalContent.tsx": {
       "ours": "1d3a7567a90f52db7e2114fe3c595a51cf6ea277",
-      "theirs": "c65b7da21dd7ad299395fc54117830044bbe48c7",
+      "theirs": "41fd4fe969317832f2dfe3b33f09fe6341d032e0",
       "inUpstream": true,
       "rules": {},
       "comment": 33,
@@ -1263,8 +1624,8 @@
     },
     "src/components/Modal/ModalContext.ts": {
       "ours": "9a6a69bc8d969434fc18232048231e8d04088d74",
-      "theirs": null,
-      "inUpstream": false,
+      "theirs": "9a6a69bc8d969434fc18232048231e8d04088d74",
+      "inUpstream": true,
       "rules": {},
       "comment": 1,
       "lines": 9,
@@ -1273,8 +1634,8 @@
     },
     "src/components/Modal/ModalDescription.tsx": {
       "ours": "8d7c14b406685570379e7523c885d0daa6d17c8d",
-      "theirs": null,
-      "inUpstream": false,
+      "theirs": "85725a487b64d096c1a34af059645177663ec545",
+      "inUpstream": true,
       "rules": {},
       "comment": 16,
       "lines": 48,
@@ -1282,8 +1643,8 @@
       "dates": 0
     },
     "src/components/Modal/ModalFooter.tsx": {
-      "ours": "4e69010e22ed38e445a70f43fa17b6ad3d05c11b",
-      "theirs": "3a52350d7852970333e4487fb18eccf91f4c49bc",
+      "ours": "a5bbb84825ff779c3488bb4125eef50dceaea6c5",
+      "theirs": "a5bbb84825ff779c3488bb4125eef50dceaea6c5",
       "inUpstream": true,
       "rules": {},
       "comment": 3,
@@ -1293,7 +1654,7 @@
     },
     "src/components/Modal/ModalHeader.tsx": {
       "ours": "8cd2d7ba7ab7c8bd64eccc59a587f09c667156a1",
-      "theirs": "d56b46b091720c424f6d041b2336818c35855e45",
+      "theirs": "5cdfe1b1b7e32a59b1df9f3421ac4ade1e86abdc",
       "inUpstream": true,
       "rules": {},
       "comment": 9,
@@ -1303,7 +1664,7 @@
     },
     "src/components/Modal/ModalOverlay.tsx": {
       "ours": "03f8dbd9ab9f8dfffbfb117affcf359c1c8d0e6c",
-      "theirs": "1b3941a18cca0deaf2667ea41c8810842e2fafd6",
+      "theirs": "03f8dbd9ab9f8dfffbfb117affcf359c1c8d0e6c",
       "inUpstream": true,
       "rules": {},
       "comment": 2,
@@ -1323,7 +1684,7 @@
     },
     "src/components/Modal/ModalTitle.tsx": {
       "ours": "a6d59ae5c3517bdf8d5448352cf88033ff21735c",
-      "theirs": "958401edd3a857bcc2498ff55092d75151fe6a0b",
+      "theirs": "314b1eb47c006fa983e39b5491f4280aee9cfdbb",
       "inUpstream": true,
       "rules": {},
       "comment": 2,
@@ -1343,7 +1704,7 @@
     },
     "src/components/Modal/index.tsx": {
       "ours": "e1fc85566089fef2e2c29e14ba9d105d16df93da",
-      "theirs": "9d6023606ca5e9a3855200df22d63ad5ca23bb41",
+      "theirs": "2d51f94e5e570f3a83fbba6206cb1a6e9f8e0672",
       "inUpstream": true,
       "rules": {},
       "comment": 0,
@@ -1432,12 +1793,12 @@
       "dates": 0
     },
     "src/components/Pagination/index.tsx": {
-      "ours": "1a729482cc381482c13d3bbf10370c0da5113487",
+      "ours": "d3cfa59fdc278a90b00fcf196967d7e958500450",
       "theirs": "3176348970619dbd83bdf1e052ce32a18c49ccf2",
       "inUpstream": true,
       "rules": {},
-      "comment": 40,
-      "lines": 191,
+      "comment": 57,
+      "lines": 212,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -1613,7 +1974,7 @@
     },
     "src/components/RadioButton/index.tsx": {
       "ours": "aa0cb7662091a5e838806d7d035df89320d149d9",
-      "theirs": "f3e6a73a94eeaf693eb77f660fae46b85c92ed9b",
+      "theirs": "bbc3aaac225d641d7ad45a26c65f6655672b55c5",
       "inUpstream": true,
       "rules": {},
       "comment": 6,
@@ -1623,8 +1984,8 @@
     },
     "src/components/RequiredMark/index.tsx": {
       "ours": "5999a006815a977dfa7f521d0851e98ef30b4b34",
-      "theirs": null,
-      "inUpstream": false,
+      "theirs": "5999a006815a977dfa7f521d0851e98ef30b4b34",
+      "inUpstream": true,
       "rules": {},
       "comment": 2,
       "lines": 15,
@@ -1691,43 +2052,83 @@
       "sectionRefs": 0,
       "dates": 0
     },
-    "src/components/SearchInput/SearchInputClearButton.tsx": {
-      "ours": "5d9cf4bc70543916f2f1e38f0494891c530e2579",
-      "theirs": "5d9cf4bc70543916f2f1e38f0494891c530e2579",
+    "src/components/SearchInput/SearchInput.tsx": {
+      "ours": "1c4a295c01067cab79c46b213aebb14beade89fc",
+      "theirs": "52b2e6031547bd003384b1479f02834bcea7c201",
       "inUpstream": true,
       "rules": {},
-      "comment": 5,
-      "lines": 43,
-      "sectionRefs": 0,
-      "dates": 0
-    },
-    "src/components/SearchInput/SearchInputWithResults.tsx": {
-      "ours": "5f15965c9a3402d5bac98713fbe682aba344c965",
-      "theirs": null,
-      "inUpstream": false,
-      "rules": {},
-      "comment": 11,
-      "lines": 242,
-      "sectionRefs": 0,
-      "dates": 0
-    },
-    "src/components/SearchInput/index.tsx": {
-      "ours": "2021763905681484cd1e4900af222004b7fc83ab",
-      "theirs": "91e0c0ec59810f801f2a5d9373af418d2bcbc98e",
-      "inUpstream": true,
-      "rules": {},
-      "comment": 9,
+      "comment": 17,
       "lines": 101,
       "sectionRefs": 0,
       "dates": 0
     },
-    "src/components/SearchInput/types.ts": {
-      "ours": "08634e0fd5b8498d03d0f0ef60cf1f38a30e1a60",
-      "theirs": null,
-      "inUpstream": false,
+    "src/components/SearchInput/SearchInputClearButton.tsx": {
+      "ours": "79c22723ccfe5892d5acf0bd41265e4e5afc51ce",
+      "theirs": "79c22723ccfe5892d5acf0bd41265e4e5afc51ce",
+      "inUpstream": true,
       "rules": {},
-      "comment": 6,
-      "lines": 36,
+      "comment": 5,
+      "lines": 47,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/SearchInput/SearchInputWithResults.tsx": {
+      "ours": "2ac921b6932ac05912b51b68f903a168233c720f",
+      "theirs": "87ca8a028b7b3df6da7a3fb98a86bd235258dd82",
+      "inUpstream": true,
+      "rules": {},
+      "comment": 10,
+      "lines": 136,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/SearchInput/SearchResultsList.tsx": {
+      "ours": "d9d2d8c931ed73c375319f15c2076ae4a6fa41fa",
+      "theirs": "d9d2d8c931ed73c375319f15c2076ae4a6fa41fa",
+      "inUpstream": true,
+      "rules": {},
+      "comment": 5,
+      "lines": 78,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/SearchInput/index.tsx": {
+      "ours": "134ce9dc122103efa4fbd55645d081121cb143ff",
+      "theirs": "134ce9dc122103efa4fbd55645d081121cb143ff",
+      "inUpstream": true,
+      "rules": {},
+      "comment": 2,
+      "lines": 15,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/SearchInput/isSubmitEnter.ts": {
+      "ours": "beaed85f7ca63e484272b62cf353b431c1eb41c5",
+      "theirs": "beaed85f7ca63e484272b62cf353b431c1eb41c5",
+      "inUpstream": true,
+      "rules": {},
+      "comment": 1,
+      "lines": 8,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/SearchInput/types.ts": {
+      "ours": "7ae6ce867bf7b01567abb2e26f3c4716cdd0c315",
+      "theirs": "50a2654d17c874d98fb70413ea06158532838ba4",
+      "inUpstream": true,
+      "rules": {},
+      "comment": 30,
+      "lines": 77,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/SearchInput/use-search-results.ts": {
+      "ours": "9c94e4dcc2df7174fbcf11a2484008bdbf312a43",
+      "theirs": "9c94e4dcc2df7174fbcf11a2484008bdbf312a43",
+      "inUpstream": true,
+      "rules": {},
+      "comment": 18,
+      "lines": 115,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -1792,12 +2193,12 @@
       "dates": 0
     },
     "src/components/Select/Select.tsx": {
-      "ours": "abb8fb8ad9113c12a91d06b7fb14a40f079ad6ed",
-      "theirs": "1caf25243aaa69a9d31ecb3aa06b16e3278b5d19",
+      "ours": "a1f343ad07aed180ea6a793a350c7902221a45ab",
+      "theirs": "e4432ef144cf56bc299edaf74235d3b1cf1da589",
       "inUpstream": true,
       "rules": {},
       "comment": 5,
-      "lines": 123,
+      "lines": 134,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -1812,12 +2213,12 @@
       "dates": 0
     },
     "src/components/Select/SelectItem.tsx": {
-      "ours": "afea80fbd319f618cb91566e5063c0b7609e63e7",
-      "theirs": "206e67ea5947306eaf1212cef66c2ffa32bd7784",
+      "ours": "4867030d06b2d48be8205602c6012275e8749e5c",
+      "theirs": "bad534e3b19a4b1ab7960fea2caa86c09fc95832",
       "inUpstream": true,
       "rules": {},
-      "comment": 6,
-      "lines": 48,
+      "comment": 8,
+      "lines": 64,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -1852,22 +2253,22 @@
       "dates": 0
     },
     "src/components/Select/radix-value.ts": {
-      "ours": "4e7e05b3fbed9f9faa4ac03c9376ce8912feaa0a",
-      "theirs": null,
-      "inUpstream": false,
+      "ours": "cdfa8fa422fd22116a4ecb46e5e6d97bbf828c69",
+      "theirs": "cdfa8fa422fd22116a4ecb46e5e6d97bbf828c69",
+      "inUpstream": true,
       "rules": {},
-      "comment": 1,
-      "lines": 6,
+      "comment": 2,
+      "lines": 8,
       "sectionRefs": 0,
       "dates": 0
     },
     "src/components/Select/types.ts": {
-      "ours": "ccb2654efe97594ee4c7dd989bb8b44572f39af1",
+      "ours": "f9f53e0c92579a510bfc0f3d65cc504ec78b3b78",
       "theirs": "ccb2654efe97594ee4c7dd989bb8b44572f39af1",
       "inUpstream": true,
       "rules": {},
-      "comment": 8,
-      "lines": 49,
+      "comment": 20,
+      "lines": 64,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -1901,27 +2302,13 @@
       "sectionRefs": 0,
       "dates": 0
     },
-    "src/components/Sidebar/SidebarAccount.tsx": {
-      "ours": "d892bf4aeb6b8cebf6840023108f2b8ac6466bc1",
-      "theirs": null,
-      "inUpstream": false,
-      "rules": {
-        "components-per-file": 2
-      },
-      "comment": 43,
-      "lines": 174,
-      "sectionRefs": 0,
-      "dates": 0
-    },
     "src/components/Sidebar/SidebarChatItem.tsx": {
-      "ours": "7140ca980b017ed2811f0e4348b4e88d04a1b912",
+      "ours": "a7cb52b878e4455fe5f4db1ecd116571ca9b46d5",
       "theirs": null,
       "inUpstream": false,
-      "rules": {
-        "conditional-class": 2
-      },
-      "comment": 81,
-      "lines": 257,
+      "rules": {},
+      "comment": 82,
+      "lines": 295,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -2007,7 +2394,7 @@
     },
     "src/components/Sidebar/SidebarMenuRow.tsx": {
       "ours": "ce5829b942f3ab48650477ef88e999be11d8243e",
-      "theirs": "05bb286347203fd345a940bd442aab44cf642c94",
+      "theirs": "84779d97db8cfe88952f128b373d94f39087a8b9",
       "inUpstream": true,
       "rules": {},
       "comment": 12,
@@ -2027,7 +2414,7 @@
     },
     "src/components/Sidebar/SidebarMobileTrigger.tsx": {
       "ours": "e129d814e7e58298123023a5685506bccf599004",
-      "theirs": "9e82f31018546a324ba5c72fac06f227637ad8c5",
+      "theirs": "ddbd8be79543f6eaeef345d74c82377ec9eaacfb",
       "inUpstream": true,
       "rules": {},
       "comment": 19,
@@ -2057,7 +2444,7 @@
     },
     "src/components/Sidebar/SidebarPanelHeader.tsx": {
       "ours": "911001e13c95f54b6b4caebce722bd24a6846814",
-      "theirs": "6e7eabd426303b062e548dd833359907cae3f5e3",
+      "theirs": "ade0929dbd0069be563a46b86efceeeb727fbf9f",
       "inUpstream": true,
       "rules": {},
       "comment": 35,
@@ -2065,9 +2452,19 @@
       "sectionRefs": 0,
       "dates": 0
     },
+    "src/components/Sidebar/SidebarPromo.tsx": {
+      "ours": "4beeaecf59d6f9e416bbed76c6613482616bff15",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 9,
+      "lines": 31,
+      "sectionRefs": 0,
+      "dates": 0
+    },
     "src/components/Sidebar/SidebarProvider.tsx": {
       "ours": "e4ceba50cacbeaa5ba823809ab360c294d7bc179",
-      "theirs": "8cb33907f3c3ec16818a8b21825242bba4a1b54f",
+      "theirs": "3fdab8ee6e9800d4740bb82e571c999e03ba936f",
       "inUpstream": true,
       "rules": {},
       "comment": 7,
@@ -2095,6 +2492,16 @@
       "sectionRefs": 0,
       "dates": 0
     },
+    "src/components/Sidebar/SidebarStat.tsx": {
+      "ours": "b94d59c50a0e08e8429ee941983f64d407b25c0a",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 20,
+      "lines": 81,
+      "sectionRefs": 0,
+      "dates": 0
+    },
     "src/components/Sidebar/SidebarTrigger.tsx": {
       "ours": "93b9f971bf751904c07fbdab672ab8e6fe4e5742",
       "theirs": "1659aa9fe035f63feb79b02cde4eaa39004c560b",
@@ -2105,13 +2512,33 @@
       "sectionRefs": 0,
       "dates": 0
     },
+    "src/components/Sidebar/SidebarUser.tsx": {
+      "ours": "491d25c042bc12038b0ac0e0c7562e677909eb12",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 12,
+      "lines": 69,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Sidebar/footer-row.ts": {
+      "ours": "24c7261b436289e20de83ca1c7636e8ff841988c",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 2,
+      "lines": 14,
+      "sectionRefs": 0,
+      "dates": 0
+    },
     "src/components/Sidebar/index.tsx": {
-      "ours": "3539e01f8bc291cced3d96964319dfe17c500ad1",
+      "ours": "bfa47d57214c1e6c0d9e60cf89d12aabc2f727e0",
       "theirs": "942ed015308e7d66d2c2c1e6b0dbb2e7ad1473ff",
       "inUpstream": true,
       "rules": {},
       "comment": 19,
-      "lines": 245,
+      "lines": 241,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -2145,6 +2572,16 @@
       "sectionRefs": 0,
       "dates": 0
     },
+    "src/components/SplitPane/index.tsx": {
+      "ours": "acf7665dfa30a8d7f722319aee764656ad3fe7b4",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 12,
+      "lines": 146,
+      "sectionRefs": 0,
+      "dates": 0
+    },
     "src/components/Spotlight/index.tsx": {
       "ours": "dfbe6afb86d4d84481506020c456dfeb4045083c",
       "theirs": null,
@@ -2165,6 +2602,16 @@
       "sectionRefs": 0,
       "dates": 0
     },
+    "src/components/StatusLine/index.tsx": {
+      "ours": "9a4682e4877796ed1f954d897e5a9f33a5157cdd",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 6,
+      "lines": 79,
+      "sectionRefs": 0,
+      "dates": 0
+    },
     "src/components/StatusMark/index.tsx": {
       "ours": "e9d67e101162b5638ee344b67b59f3caef391a79",
       "theirs": null,
@@ -2175,15 +2622,33 @@
       "sectionRefs": 0,
       "dates": 0
     },
+    "src/components/StatusView/EmptySearchIllustration.tsx": {
+      "ours": "a0ae26d69327be98d5c8a8ce30c2450919524aed",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 11,
+      "lines": 80,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/StatusView/EmptyStateIllustration.tsx": {
+      "ours": "95f2d2e9c9ecdc9ab32ffbae9eccd5fd835fe5bd",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 18,
+      "lines": 112,
+      "sectionRefs": 0,
+      "dates": 0
+    },
     "src/components/StatusView/index.tsx": {
-      "ours": "73ae13dfc75291099240b480da9b0a302e997461",
+      "ours": "ed775291ed279e67ffbf1ec53a47471178e220f1",
       "theirs": "821dbf7f64322e9a904327c9d3f3d96262e0a022",
       "inUpstream": true,
-      "rules": {
-        "components-per-file": 2
-      },
-      "comment": 56,
-      "lines": 519,
+      "rules": {},
+      "comment": 27,
+      "lines": 341,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -2258,14 +2723,12 @@
       "dates": 0
     },
     "src/components/Stepper/StepperIndicator.tsx": {
-      "ours": "4740bd64fb59bd2cec02c7b20b0f8bcf9a3b31d4",
+      "ours": "ee99b09c1e2465bf349bfce06e520a9bb6b46329",
       "theirs": null,
       "inUpstream": false,
-      "rules": {
-        "conditional-class": 6
-      },
-      "comment": 37,
-      "lines": 155,
+      "rules": {},
+      "comment": 38,
+      "lines": 193,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -2301,7 +2764,7 @@
     },
     "src/components/Switch/Switch.tsx": {
       "ours": "0d92c8228141b04cd566e11d7864e9d66a10086c",
-      "theirs": "869e71ab2e893a1c7d2388a8ca7f3b68c07ff846",
+      "theirs": "9d8e4217d470495ead29caeb69aa012fc72f6239",
       "inUpstream": true,
       "rules": {},
       "comment": 3,
@@ -2311,7 +2774,7 @@
     },
     "src/components/Switch/SwitchControl.tsx": {
       "ours": "87ae713f6a4615b2b5a7156cd65819de4a071c2b",
-      "theirs": "5154f0e79b1640cf949098360368b33ebde38d75",
+      "theirs": "87ae713f6a4615b2b5a7156cd65819de4a071c2b",
       "inUpstream": true,
       "rules": {},
       "comment": 16,
@@ -2350,12 +2813,12 @@
       "dates": 0
     },
     "src/components/Table/TableActionsCell.tsx": {
-      "ours": "de93b6a665bfe42a67f5087dd588b8a5a8c6230e",
+      "ours": "17b7ea24c325ad6c1ec39ce8dca93ccca786f8e3",
       "theirs": null,
       "inUpstream": false,
       "rules": {},
-      "comment": 42,
-      "lines": 80,
+      "comment": 47,
+      "lines": 85,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -2380,12 +2843,22 @@
       "dates": 0
     },
     "src/components/Table/TableCell.tsx": {
-      "ours": "07472e9dce67e99cbebcb0873a061cd7311dc608",
+      "ours": "e88086eb732fb2689a769957005306538d48236e",
       "theirs": "d1d4d6d0af41f1e726ef27deacc395d32fecb06a",
       "inUpstream": true,
       "rules": {},
-      "comment": 59,
-      "lines": 98,
+      "comment": 69,
+      "lines": 117,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Table/TableContext.ts": {
+      "ours": "162a7097f5193cbdbca120f83b2615deb718d282",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 9,
+      "lines": 23,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -2430,24 +2903,22 @@
       "dates": 0
     },
     "src/components/Table/index.tsx": {
-      "ours": "e910ede49ae942b5508ed173ca025260d59f912d",
+      "ours": "202a0254080f5ed2eccf031f3d5b4d5d75f5bf02",
       "theirs": "d8d2cba7079af0d888b4ce767e619b2ade051c98",
       "inUpstream": true,
-      "rules": {
-        "conditional-class": 1
-      },
-      "comment": 30,
-      "lines": 96,
+      "rules": {},
+      "comment": 45,
+      "lines": 151,
       "sectionRefs": 0,
-      "dates": 0
+      "dates": 1
     },
     "src/components/Tabs/Tabs.tsx": {
-      "ours": "08f175edf8e98b86d5a40a773c91ee95ad13aa3c",
+      "ours": "aa19ec9e41419e3cf868d31f19e01c64d16b2a49",
       "theirs": "08f175edf8e98b86d5a40a773c91ee95ad13aa3c",
       "inUpstream": true,
       "rules": {},
-      "comment": 4,
-      "lines": 29,
+      "comment": 9,
+      "lines": 63,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -2462,48 +2933,58 @@
       "dates": 0
     },
     "src/components/Tabs/TabsContext.ts": {
-      "ours": "bdc1b410a310fbb3fc1863a7953d84dbe614df12",
+      "ours": "afdc06100c76eecf05050cd2ed98cd087435d1ba",
       "theirs": "bdc1b410a310fbb3fc1863a7953d84dbe614df12",
       "inUpstream": true,
       "rules": {},
-      "comment": 0,
-      "lines": 22,
+      "comment": 1,
+      "lines": 28,
       "sectionRefs": 0,
       "dates": 0
     },
     "src/components/Tabs/TabsList.tsx": {
-      "ours": "58c56bbb8ee979d5468cd66db7355d6e691acf45",
+      "ours": "6d86407f2d1082c8e07328703eedfad897ecf82d",
       "theirs": "17b8197ea1856bccbd30dc684604ed622b16dd01",
       "inUpstream": true,
       "rules": {},
-      "comment": 13,
-      "lines": 41,
+      "comment": 52,
+      "lines": 388,
       "sectionRefs": 0,
       "dates": 0
     },
     "src/components/Tabs/TabsTrigger.tsx": {
-      "ours": "1754e943f6499b0375e3125cfb7b5e5020493b3d",
+      "ours": "021051822246f06a36d4a1e05ca130991bb3c89d",
       "theirs": "82b3a1cd1fd4b89a3f994411f9577dec7010352c",
       "inUpstream": true,
       "rules": {},
-      "comment": 11,
-      "lines": 69,
+      "comment": 40,
+      "lines": 127,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Tabs/get-tabs-fit.ts": {
+      "ours": "279bcea2bcdf972dbc77313578f1ba3d3c710976",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 15,
+      "lines": 42,
       "sectionRefs": 0,
       "dates": 0
     },
     "src/components/Tabs/index.tsx": {
-      "ours": "f2cca6aba9c8b6ec2f8d7d8a47dccc4f69efb97b",
+      "ours": "3a68936d462eb124c0e0099ae1180340665f538d",
       "theirs": "f2cca6aba9c8b6ec2f8d7d8a47dccc4f69efb97b",
       "inUpstream": true,
       "rules": {},
       "comment": 0,
-      "lines": 7,
+      "lines": 20,
       "sectionRefs": 0,
       "dates": 0
     },
     "src/components/TextArea/TextAreaCount.tsx": {
       "ours": "ca773a736000c841d3bc63cb1cd4dd6d1f5c673f",
-      "theirs": "6bd95ab0d1c746492d41d821eef76f8d47f94d70",
+      "theirs": "5acc67cba090d5fb45f31295f15b8a932783a276",
       "inUpstream": true,
       "rules": {},
       "comment": 0,
@@ -2512,32 +2993,22 @@
       "dates": 0
     },
     "src/components/TextArea/TextAreaFooter.tsx": {
-      "ours": "63d7bc4e9718759311909d405d0d02750693e175",
-      "theirs": "e6a3acf85ee8a2ba558fbb1ae6f0bcf591e9bdd4",
+      "ours": "58751fa9b236981ba3ca8f3f6a883e19fd5ee2cf",
+      "theirs": "63d7bc4e9718759311909d405d0d02750693e175",
       "inUpstream": true,
       "rules": {},
       "comment": 0,
-      "lines": 57,
-      "sectionRefs": 0,
-      "dates": 0
-    },
-    "src/components/TextArea/get-footer-message.ts": {
-      "ours": "c122da8a07ee93b0d3103b829d6b2eef8179a543",
-      "theirs": null,
-      "inUpstream": false,
-      "rules": {},
-      "comment": 1,
-      "lines": 28,
+      "lines": 39,
       "sectionRefs": 0,
       "dates": 0
     },
     "src/components/TextArea/index.tsx": {
-      "ours": "87bb288b37131b65fdee1f05fd49953468ba2028",
-      "theirs": "4f0f2f753a80cd81125eee32a8ad788da2dc59d8",
+      "ours": "458cf1e0a271110c7dadcdeb86107050bd10472c",
+      "theirs": "83e80361dea19c90420172afc9a17fed7870dfad",
       "inUpstream": true,
       "rules": {},
-      "comment": 8,
-      "lines": 251,
+      "comment": 13,
+      "lines": 259,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -2622,12 +3093,12 @@
       "dates": 0
     },
     "src/components/Toast/ToastMessage/constants.ts": {
-      "ours": "ca990ac277dc0c0f525024ab720f74e2d613638d",
+      "ours": "142114645689bd80da87d9a476178aec00d50725",
       "theirs": "9ce1b8440ad681537802b17386c070d27feab53e",
       "inUpstream": true,
       "rules": {},
-      "comment": 2,
-      "lines": 61,
+      "comment": 4,
+      "lines": 84,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -2642,12 +3113,12 @@
       "dates": 0
     },
     "src/components/Toast/Toaster.tsx": {
-      "ours": "5b00b7871131dbef56da1d0bd306add565c4e7ec",
+      "ours": "d033bbfe35ab9b24cc7aaca66f8cbe0854078ee7",
       "theirs": "5b00b7871131dbef56da1d0bd306add565c4e7ec",
       "inUpstream": true,
       "rules": {},
-      "comment": 0,
-      "lines": 17,
+      "comment": 1,
+      "lines": 37,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -2662,12 +3133,12 @@
       "dates": 0
     },
     "src/components/Toast/toast.tsx": {
-      "ours": "49cdb020c795686b502b2294fc5b9ec22691de01",
+      "ours": "b95c73990e08311cc8061e33fc57990ea7b3dfba",
       "theirs": "5fc5f6fcb1b949148dd525166ffcb08086c99ae0",
       "inUpstream": true,
       "rules": {},
-      "comment": 2,
-      "lines": 86,
+      "comment": 3,
+      "lines": 89,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -2722,8 +3193,8 @@
       "dates": 0
     },
     "src/components/Tooltip/TooltipContent.tsx": {
-      "ours": "fe96a0c78b752965f3d30e21660c408327104151",
-      "theirs": "131b7ff30b4f04d52ef3b3d390ca9e6dc8f10456",
+      "ours": "d70c59156be46be104cc93ae3a4273bc2b80fc55",
+      "theirs": "56068b1f484f77009c222381cc1546715b42ae32",
       "inUpstream": true,
       "rules": {},
       "comment": 7,
@@ -2763,7 +3234,7 @@
     },
     "src/components/Tooltip/index.tsx": {
       "ours": "8833d33f86e0dfaebb4aabaca94714793a6b7310",
-      "theirs": "b2ad1d79e2530150f19d86f938a55fcde1426324",
+      "theirs": "562e058412e3c05b91a2c059b0eab8db88f627ae",
       "inUpstream": true,
       "rules": {},
       "comment": 3,
@@ -2801,16 +3272,63 @@
       "sectionRefs": 0,
       "dates": 0
     },
-    "src/components/Tree/index.tsx": {
-      "ours": "5bd04b91e1a0405b8398c3303dae97701c1e502c",
+    "src/components/Tree/Tree.tsx": {
+      "ours": "ac9a5c98d67da0f1a67ac1557966815478e2c05e",
+      "theirs": "2ef1deb475f86e11a49821ce73751069ee65e7b0",
+      "inUpstream": true,
+      "rules": {},
+      "comment": 7,
+      "lines": 50,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Tree/TreeItem.tsx": {
+      "ours": "50b9d1f8fcf55a603dac304bd8b2f00c1938355c",
       "theirs": null,
       "inUpstream": false,
-      "rules": {
-        "conditional-class": 2,
-        "components-per-file": 2
-      },
-      "comment": 54,
-      "lines": 305,
+      "rules": {},
+      "comment": 42,
+      "lines": 214,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Tree/TreeLoadingRow.tsx": {
+      "ours": "872801e89a97b24b3e2d1efc1fd373e44a7fbce9",
+      "theirs": "7a9f68e58bb27fa0bc5812e80415be7674c8dabf",
+      "inUpstream": true,
+      "rules": {},
+      "comment": 5,
+      "lines": 52,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Tree/context.ts": {
+      "ours": "8bf00d0b6153ece43711abd45458e4d4a245f196",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 1,
+      "lines": 7,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Tree/index.tsx": {
+      "ours": "7115ae457fc8a2a923e5016712f41ba0164e0974",
+      "theirs": "212de3f6645734c29b7238ac41cfabc786bd0fe7",
+      "inUpstream": true,
+      "rules": {},
+      "comment": 0,
+      "lines": 15,
+      "sectionRefs": 0,
+      "dates": 0
+    },
+    "src/components/Tree/tree-data.ts": {
+      "ours": "b2dbadc05a6685275b0075a9bbf3ce221ada5348",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 47,
+      "lines": 199,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -2955,12 +3473,12 @@
       "dates": 0
     },
     "src/hooks/use-gutter-inset/index.ts": {
-      "ours": "03ba73733a6ca39f67d2b5b8c4d734d5427ad035",
-      "theirs": null,
-      "inUpstream": false,
+      "ours": "5fb319e5bfc6dfeb504480cc0eb8332a0148a149",
+      "theirs": "5fb319e5bfc6dfeb504480cc0eb8332a0148a149",
+      "inUpstream": true,
       "rules": {},
-      "comment": 15,
-      "lines": 57,
+      "comment": 11,
+      "lines": 53,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -2985,22 +3503,22 @@
       "dates": 0
     },
     "src/hooks/use-scroll-shadow/get-mask-image.ts": {
-      "ours": "d56fe3619c145d376735cfb5b4dc7d2f8721ace5",
+      "ours": "8183545eac35ddb14e609800ddab8f5dfb75c6b8",
       "theirs": "d56fe3619c145d376735cfb5b4dc7d2f8721ace5",
       "inUpstream": true,
       "rules": {},
-      "comment": 0,
-      "lines": 21,
+      "comment": 6,
+      "lines": 36,
       "sectionRefs": 0,
       "dates": 0
     },
     "src/hooks/use-scroll-shadow/index.ts": {
-      "ours": "e02aecdb3ae703a65f38c9889660c743d001d254",
+      "ours": "21d0c159b6e0674b66dafe15599a94fcb61462f1",
       "theirs": "e02aecdb3ae703a65f38c9889660c743d001d254",
       "inUpstream": true,
       "rules": {},
-      "comment": 0,
-      "lines": 164,
+      "comment": 15,
+      "lines": 202,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -3064,6 +3582,16 @@
       "sectionRefs": 0,
       "dates": 0
     },
+    "src/hooks/use-trailing-gap/index.ts": {
+      "ours": "29d47b449168d96d4df4ed6de9b7cc3fa9d13c5b",
+      "theirs": null,
+      "inUpstream": false,
+      "rules": {},
+      "comment": 21,
+      "lines": 73,
+      "sectionRefs": 0,
+      "dates": 0
+    },
     "src/lib/breakpoints.ts": {
       "ours": "a19081d33d0744a0643ff9314c89962ed4f11ff5",
       "theirs": "a19081d33d0744a0643ff9314c89962ed4f11ff5",
@@ -3105,12 +3633,12 @@
       "dates": 0
     },
     "src/lib/constants.ts": {
-      "ours": "8aed41a890cf23974b274f69a2b361506a4a42df",
-      "theirs": "bf618148c330cd82d64545e1647067d487ad9bfb",
+      "ours": "c9b5173e068d04a734ef073b64da31ba8fdc63e8",
+      "theirs": "aae02fa124d1a58a94032bde8ae978cb9ef263b7",
       "inUpstream": true,
       "rules": {},
       "comment": 21,
-      "lines": 205,
+      "lines": 209,
       "sectionRefs": 0,
       "dates": 0
     },
@@ -3145,14 +3673,12 @@
       "dates": 0
     },
     "src/lib/utils.ts": {
-      "ours": "bb5af1c7ec16d3e55d2acf3f1403d1096a33930f",
-      "theirs": "a5a21978c2363715773bc9f186d5753fa850ce50",
+      "ours": "4582b83344d51e365b9ef6417b9a53a0899f2ee4",
+      "theirs": "99f1ae2bd2d7623970045aaec03d2e71f2ed752c",
       "inUpstream": true,
-      "rules": {
-        "conditional-class": 1
-      },
+      "rules": {},
       "comment": 63,
-      "lines": 112,
+      "lines": 125,
       "sectionRefs": 0,
       "dates": 0
     },

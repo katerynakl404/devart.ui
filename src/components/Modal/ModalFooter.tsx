@@ -5,9 +5,9 @@ import { cva, type VariantProps } from '../../lib/cva';
 import { cn } from '../../lib/utils';
 
 // The action bar is separated from the body by a divider that runs the full
-// width of the dialog, so it bleeds back out through ModalContent's padding
+// width of the dialog, so it bleeds back out through the dialog's padding
 // before re-applying it.
-const modalFooterVariants = cva(
+export const modalFooterVariants = cva(
   cn(
     'mt-4 flex flex-shrink-0 items-center gap-2',
     '-mx-4 border-stroke border-t px-4 pt-4'

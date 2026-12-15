@@ -1,5 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { CircleAlert, CircleCheck, FileText, Loader2 } from 'lucide-react';
+import {
+  ChartLine,
+  CircleAlert,
+  CircleCheck,
+  Database,
+  FileText,
+  Loader2,
+} from 'lucide-react';
 import type { ComponentProps } from 'react';
 import { useState } from 'react';
 import { expect, fn, within } from 'storybook/test';
@@ -11,9 +18,11 @@ import { ActivityTray, ActivityTrayItem } from './index';
 /**
  * `ActivityTray` is a fully abstract activity plate — a header (leading icon
  * slot · title · collapse toggle · dismiss) over a scrollable list of rows.
- * It is **positioning-neutral**: it owns its own width and height cap but no
- * placement of its own, so the page docks it — a drawer, a panel, the corner
- * of a screen. It also carries no status vocabulary: every glyph and colour
+ * It **docks itself** in the bottom-right corner of the viewport by default;
+ * `placement` picks another corner or `inline` (in the flow — a drawer, a
+ * panel), and `strategy="absolute"` measures the corner from the nearest
+ * positioned ancestor instead. The stories below stand `inline` so they can
+ * sit side by side; `Placement` shows the dock. It carries no status vocabulary: every glyph and colour
  * below arrives through a slot the consumer fills in. The upload content in
  * these stories is sample data only — the component itself knows nothing
  * about uploads.
@@ -28,8 +37,14 @@ const meta = {
   args: {
     onDismiss: fn(),
     onOpenChange: fn(),
+    placement: 'inline',
   },
   argTypes: {
+    placement: {
+      control: 'select',
+      options: ['bottom-end', 'bottom-start', 'top-end', 'top-start', 'inline'],
+    },
+    strategy: { control: 'inline-radio', options: ['fixed', 'absolute'] },
     headerIcon: { control: false },
     children: { control: false },
     isCollapsible: { control: 'boolean' },
@@ -509,4 +524,108 @@ export const StatusAsWords: Story = {
       />
     </ActivityTray>
   ),
+};
+
+/**
+ * A load with no known end. A file counts its bytes, so it gets a percentage;
+ * a dataset or a metric has nothing to count against, so its row leaves
+ * `progress` out — `hasProgress` alone draws the indeterminate bar — and says
+ * what it is doing in words instead of a number.
+ */
+export const UnknownDuration: Story = {
+  args: {
+    headerTitle: '3 loading',
+    headerIcon: (
+      <Loader2
+        aria-hidden="true"
+        className="animate-spin motion-reduce:animate-none"
+      />
+    ),
+  },
+  render: (args) => (
+    <ActivityTray {...args}>
+      <ActivityTrayItem
+        icon={<Glyph />}
+        title="sales-2026.csv"
+        hasProgress
+        progress={62}
+        progressLabel="Uploading sales-2026.csv"
+        rightSlot="62%"
+      />
+      <ActivityTrayItem
+        icon={<Database aria-hidden="true" />}
+        title="Sales pipeline"
+        hasProgress
+        progressLabel="Loading Sales pipeline"
+        description="Reading tables"
+      />
+      <ActivityTrayItem
+        icon={<ChartLine aria-hidden="true" />}
+        title="Monthly revenue"
+        hasProgress
+        progressLabel="Calculating Monthly revenue"
+        description="Calculating"
+      />
+    </ActivityTray>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const dataset = canvas.getByRole('progressbar', {
+      name: 'Loading Sales pipeline',
+    });
+    await expect(dataset).toHaveAttribute('data-state', 'indeterminate');
+    await expect(dataset).not.toHaveAttribute('aria-valuenow');
+    await expect(
+      canvas.getByRole('progressbar', { name: 'Uploading sales-2026.csv' })
+    ).toHaveAttribute('aria-valuenow', '62');
+  },
+};
+
+/**
+ * The dock. By default the plate stands in the bottom-right corner of the
+ * viewport, 20px in; `placement` moves it to another corner, `inline` takes it
+ * out of the corner. Here each frame is a positioned box and the trays use
+ * `strategy="absolute"`, so the four corners show at once; in a product leave
+ * `strategy` at `fixed`. Below `sm` a docked tray spans the width, 16px in.
+ */
+export const Placement: Story = {
+  args: { headerTitle: '1 loading', role: 'region' },
+  parameters: { layout: 'fullscreen' },
+  render: (args) => (
+    <div className="grid gap-4 p-4 md:grid-cols-2">
+      {(['top-start', 'top-end', 'bottom-start', 'bottom-end'] as const).map(
+        (placement) => (
+          <div
+            key={placement}
+            className="relative h-60 overflow-hidden rounded-lg border border-stroke border-dashed bg-surface-card2"
+          >
+            <span className="absolute inset-0 grid place-items-center text-ink-secondary text-xs">
+              {placement}
+            </span>
+            <ActivityTray
+              {...args}
+              aria-label={`Loads, ${placement}`}
+              placement={placement}
+              strategy="absolute"
+              defaultOpen={false}
+              headerIcon={<Loader2 aria-hidden className="animate-spin" />}
+            >
+              <ActivityTrayItem
+                icon={<Database aria-hidden="true" />}
+                title="Sales pipeline"
+                hasProgress
+                progressLabel="Loading Sales pipeline"
+              />
+            </ActivityTray>
+          </div>
+        )
+      )}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.getByRole('region', { name: 'Loads, bottom-end' })
+    ).toHaveAttribute('data-placement', 'bottom-end');
+  },
 };

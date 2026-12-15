@@ -107,7 +107,13 @@ function RowMenuButton({
                   cn(
                     'opacity-0',
                     'group-hover/row:opacity-100',
-                    'group-focus-within/row:opacity-100',
+                    // Keyboard focus only — on the row or anything in it. Not
+                    // `group-focus-within`: a closing menu hands the focus back
+                    // to this trigger, and after a click that held the ⋮ up on
+                    // a row the pointer had already left. A focus a script
+                    // moves after a pointer press is not `:focus-visible`.
+                    'group-focus-visible/row:opacity-100',
+                    'group-has-[:focus-visible]/row:opacity-100',
                     'focus-visible:opacity-100',
                     // `aria-expanded`, not `data-state`: a tooltip around the
                     // trigger overwrites `data-state` (SPEC decision 6).

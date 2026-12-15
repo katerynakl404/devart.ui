@@ -2,11 +2,27 @@ import { type ClassValue, clsx } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
 import { cva } from './cva';
 
+/**
+ * tailwind-merge knows Tailwind's own scales, not this package's additions to
+ * them. Every custom key in the preset's `fontSize` and `letterSpacing` has to
+ * be named here, or the class lands in the wrong group and the merge drops the
+ * wrong one.
+ *
+ * `text-display` is the worked example, and it cost the rung: the group it fell
+ * into by default is `text-color`, not `font-size`, so `Typography`'s own
+ * `textColor` — which it applies even when the caller asks for none — removed
+ * it, and the element kept the default variant's `text-sm`. A numeral asking
+ * for `clamp(5.5rem, 8vw, 8.25rem)` rendered at 14px, with nothing failing
+ * anywhere, and both products restated the token in their own CSS instead.
+ *
+ * So: a key added to `fontSize` or `letterSpacing` in `tailwind-preset.ts` is
+ * added here in the same commit.
+ */
 const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
-      'font-size': [{ text: ['xxs', 'compact'] }],
-      tracking: [{ tracking: ['caps'] }],
+      'font-size': [{ text: ['xxs', 'compact', 'display'] }],
+      tracking: [{ tracking: ['caps', 'display'] }],
     },
   },
 });

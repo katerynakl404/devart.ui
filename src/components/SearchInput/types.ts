@@ -1,4 +1,4 @@
-import type { ReactElement, ReactNode, Ref } from 'react';
+import type { FocusEventHandler, ReactElement, ReactNode, Ref } from 'react';
 import type { VariantProps } from '../../lib/cva';
 import type { inputGroupVariants } from '../InputGroup';
 
@@ -13,6 +13,9 @@ interface SearchInputBaseProps {
   'aria-label'?: string;
   onValueChange?: (value: string) => void;
   onClear?: () => void;
+  onBlur?: FocusEventHandler<HTMLInputElement>;
+  /** Enter in the field, with its value; not when Enter picks a result. */
+  onSubmit?: (value: string) => void;
 }
 
 /**

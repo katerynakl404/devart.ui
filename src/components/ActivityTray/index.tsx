@@ -28,6 +28,17 @@ const DEFAULT_AUTO_DISMISS_DELAY = 4000;
    shrink-to-fit dock let the plate narrow as its rows left. `max-w-full` keeps
    it inside a narrower viewport. The header's focus ring is inset because of
    `overflow-hidden` — an outside ring on a full-bleed bar would be clipped. */
+/* Where it stands. Both products docked it by hand in the bottom-right corner
+   (Insightis `fixed`, 20px in; LinkAI `absolute` in the content area, 24px
+   in), so the dock is the component's own now, and the corner is the default.
+   - `placement`: a corner, or `inline` — in the flow, where the page puts it
+     (a drawer, a panel, a states page).
+   - `strategy`: `fixed` to the viewport (default), or `absolute` to the
+     nearest positioned ancestor — a dock inside a content area or a frame.
+   20px (`5`) from both edges. Below `sm` it spans the width, 16px in, so a
+   26rem plate never runs off a phone. Width is 26rem capped at the space the
+   edges leave, so the plate does not narrow as its rows leave. z-40: over the
+   page, under the overlays (Sheet, Modal are z-50). */
 const activityTrayVariants = cva(
   cn(
     'w-[26rem] max-w-full',
@@ -37,6 +48,17 @@ const activityTrayVariants = cva(
   ),
   {
     variants: {
+      placement: {
+        inline: null,
+        'bottom-end': 'end-5 bottom-5',
+        'bottom-start': 'start-5 bottom-5',
+        'top-end': 'end-5 top-5',
+        'top-start': 'start-5 top-5',
+      },
+      strategy: {
+        fixed: null,
+        absolute: null,
+      },
       leaving: {
         true: cn(
           'pointer-events-none animate-panel-out',
@@ -45,7 +67,36 @@ const activityTrayVariants = cva(
         false: null,
       },
     },
+    compoundVariants: [
+      {
+        placement: ['bottom-end', 'bottom-start', 'top-end', 'top-start'],
+        className: cn(
+          'z-40 max-w-[calc(100%-2.5rem)]',
+          'max-sm:inset-x-4 max-sm:w-auto max-sm:max-w-none'
+        ),
+      },
+      {
+        placement: ['bottom-end', 'bottom-start', 'top-end', 'top-start'],
+        strategy: 'fixed',
+        className: 'fixed',
+      },
+      {
+        placement: ['bottom-end', 'bottom-start', 'top-end', 'top-start'],
+        strategy: 'absolute',
+        className: 'absolute',
+      },
+      {
+        placement: ['bottom-end', 'bottom-start'],
+        className: 'max-sm:bottom-4',
+      },
+      {
+        placement: ['top-end', 'top-start'],
+        className: 'max-sm:top-4',
+      },
+    ],
     defaultVariants: {
+      placement: 'bottom-end',
+      strategy: 'fixed',
       leaving: false,
     },
   }
@@ -70,12 +121,31 @@ interface ActivityTrayProps
   contentClassName?: string;
   /** Shows ✕; called on ✕ click or after auto-dismiss leave. */
   onDismiss?: () => void;
+  /**
+   * The corner it docks in, or `inline` to stand in the flow where the page
+   * puts it. Below `sm` a corner spans the width.
+   * @default 'bottom-end'
+   */
+  placement?:
+    | 'bottom-end'
+    | 'bottom-start'
+    | 'top-end'
+    | 'top-start'
+    | 'inline';
+  /**
+   * What the corner is measured from: the viewport (`fixed`) or the nearest
+   * positioned ancestor (`absolute` — a dock inside a content area).
+   * Ignored with `placement="inline"`.
+   * @default 'fixed'
+   */
+  strategy?: 'fixed' | 'absolute';
 }
 
 /**
- * A plate whose header expands into a list of `ActivityTrayItem` rows. It is
- * positioning-neutral (the consumer docks it) and paints no state of its own:
- * every glyph and colour arrives through slots.
+ * A plate whose header expands into a list of `ActivityTrayItem` rows. It docks
+ * itself in the bottom-right corner of the viewport unless told otherwise
+ * (`placement`, `strategy`), and paints no state of its own: every glyph and
+ * colour arrives through slots.
  */
 const ActivityTray = ({
   headerTitle,
@@ -93,6 +163,8 @@ const ActivityTray = ({
   onOpenChange,
   onDismiss,
   onAnimationEnd,
+  placement = 'bottom-end',
+  strategy = 'fixed',
   ...props
 }: ActivityTrayProps) => {
   const itemCountRef = useRef(0);
@@ -153,9 +225,13 @@ const ActivityTray = ({
     <Collapsible
       data-slot="activity-tray"
       data-leaving={leaving ? '' : undefined}
+      data-placement={placement}
       open={isOpen}
       onOpenChange={isCollapsible ? handleOpenChange : undefined}
-      className={cn(activityTrayVariants({ leaving }), className)}
+      className={cn(
+        activityTrayVariants({ placement, strategy, leaving }),
+        className
+      )}
       onAnimationEnd={handleAnimationEnd}
       {...props}
     >

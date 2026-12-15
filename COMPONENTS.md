@@ -2,7 +2,7 @@
 
 # The components that exist
 
-These 87 are the whole library. **Nothing outside this list exists in this package.**
+These 90 are the whole library. **Nothing outside this list exists in this package.**
 In particular there is none of
 
 `Box` · `Stack` · `Container` · `Flex` · `Grid` · `Spacer` · `Text` (it is `Typography`) · `Divider` (it is `Separator`) · `Dialog` (it is `Modal`) · `Drawer` (it is `Sheet`) · `Chip` (it is `Badge`) · `Loader` (it is `Spinner`)
@@ -45,6 +45,7 @@ assembled wrong.
 | `ConfirmationDialog` | — |
 | `ConnectorLogo` | — |
 | `CopyButton` † | — |
+| `CountDisclosure` | — |
 | `Counter` | — |
 | `CtaBanner` | — |
 | `Datepicker` | `Calendar` · `CalendarDayButton` · `DateRangePicker` · `SingleDatePicker` |
@@ -91,10 +92,12 @@ assembled wrong.
 | `Sidebar` † | `SidebarChatItem` · `SidebarContent` · `SidebarFooter` · `SidebarGroup` · `SidebarHeader` · `SidebarInset` · `SidebarMenu` · `SidebarMenuButton` · `SidebarMenuItem` · `SidebarMenuRow` · `SidebarMenuSub` · `SidebarMenuSubButton` · `SidebarMenuSubItem` · `SidebarMobileTrigger` · `SidebarNavItem` · `SidebarNavigationItems` · `SidebarPanelHeader` · `SidebarPromo` · `SidebarProvider` · `SidebarRail` · `SidebarSection` · `SidebarStat` · `SidebarTrigger` · `SidebarUser` |
 | `Skeleton` | — |
 | `Spinner` | — |
+| `SplitPane` | — |
 | `Spotlight` † | — |
 | `StatTile` | — |
+| `StatusLine` | — |
 | `StatusMark` | — |
-| `StatusView` † | `EmptySearchIllustration` · `EmptyStateIllustration` |
+| `StatusView` † | `EmptySearchIllustration` · `EmptyStateIllustration` · `GlyphIllustration` |
 | `StepProgress` † | — |
 | `StepSlider` | — |
 | `Stepper` | `StepperIndicator` |

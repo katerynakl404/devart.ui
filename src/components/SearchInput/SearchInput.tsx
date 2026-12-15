@@ -4,6 +4,7 @@ import { Search } from 'lucide-react';
 import { cva } from '../../lib/cva';
 import { cn } from '../../lib/utils';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '../InputGroup';
+import { isSubmitEnter } from './isSubmitEnter';
 import { SearchInputClearButton } from './SearchInputClearButton';
 import type { SearchInputProps } from './types';
 
@@ -54,6 +55,8 @@ function SearchInput({
   autoFocus,
   onValueChange,
   onClear,
+  onBlur,
+  onSubmit,
 }: SearchInputProps) {
   const named = searchNaming(noun);
   const showClear = typeof value === 'string' && value !== '' && !!onClear;
@@ -75,6 +78,11 @@ function SearchInput({
         aria-label={ariaLabel ?? named.label}
         autoFocus={autoFocus}
         className={searchInputVariants()}
+        onBlur={onBlur}
+        onKeyDown={(event) => {
+          if (!isSubmitEnter(event)) return;
+          onSubmit?.(event.currentTarget.value);
+        }}
       />
 
       {showClear && (

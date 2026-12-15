@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { Typography } from './index';
 
 const meta = {
@@ -213,4 +214,40 @@ export const TextStyles: Story = {
       ))}
     </div>
   ),
+};
+
+/**
+ * The rung above the ladder: a standalone numeral that IS the page — the 404
+ * of an in-app not-found screen, where the app is alive around it and the
+ * figure is a brand moment rather than the only thing on the screen. A full
+ * window with nothing else on it leads with words instead; that is
+ * `Compositions/StatusView` at `surface="page"`.
+ *
+ * It is `clamp(5.5rem, 8vw, 8.25rem)` at `-0.045em`, so it tracks the viewport
+ * between 88 and 132px.
+ *
+ * The `play` is the regression this story exists for. `text-display` is this
+ * package's own font-size key, so tailwind-merge has to be told about it
+ * (`src/lib/utils.ts`); before it was, the class fell into the `text-color`
+ * group and the component's own `textColor` removed it — leaving the default
+ * variant's `text-sm`, and the numeral rendered at 14px. jsdom cannot see that,
+ * so the size is asserted here, in a browser.
+ */
+export const Display: Story = {
+  args: { children: undefined },
+  render: () => (
+    <Typography
+      className="bg-primary-gradient bg-clip-text text-transparent tabular-nums"
+      element="p"
+      textStyle="display"
+    >
+      404
+    </Typography>
+  ),
+  play: async ({ canvas }) => {
+    const numeral = canvas.getByText('404');
+    const size = Number.parseFloat(getComputedStyle(numeral).fontSize);
+
+    await expect(size).toBeGreaterThanOrEqual(88);
+  },
 };

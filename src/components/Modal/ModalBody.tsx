@@ -1,10 +1,11 @@
 'use client';
 
 import type { ComponentProps, PropsWithChildren } from 'react';
-import { useRef } from 'react';
+import { useMemo, useRef } from 'react';
 
 import { useGutterInset } from '../../hooks/use-gutter-inset';
 import { useTrailingGap } from '../../hooks/use-trailing-gap';
+import { composeRefs } from '../../lib/compose-refs';
 import { cn } from '../../lib/utils';
 import { ScrollShadow, type ScrollShadowProps } from '../ScrollShadow';
 
@@ -42,6 +43,7 @@ export function ModalBody({
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const inset = useGutterInset(bodyRef);
   const trail = useTrailingGap(bodyRef);
+  const composedRef = useMemo(() => composeRefs(ref, bodyRef), [ref]);
   const ownsBottom =
     !!style &&
     (style.paddingBottom != null ||
@@ -53,11 +55,7 @@ export function ModalBody({
 
   return (
     <ScrollShadow
-      ref={(node) => {
-        bodyRef.current = node;
-        if (typeof ref === 'function') ref(node);
-        else if (ref) ref.current = node;
-      }}
+      ref={composedRef}
       size={shadowSize}
       // `scrollbar-thin`: the bar the system draws on every list it ships
       // (DropdownMenu, Autocomplete, CodeBlock). Without it a dialog's body

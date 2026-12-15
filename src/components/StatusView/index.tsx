@@ -1,6 +1,17 @@
 'use client';
 
-import { CircleAlert, CircleCheck, Inbox, Info, RefreshCw } from 'lucide-react';
+import {
+  CircleAlert,
+  CircleCheck,
+  Inbox,
+  Info,
+  RefreshCw,
+  SearchX,
+  ServerCrash,
+  ShieldAlert,
+  TriangleAlert,
+  WifiOff,
+} from 'lucide-react';
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
 import { cva, type VariantProps } from '../../lib/cva';
 import { cn } from '../../lib/utils';
@@ -8,6 +19,11 @@ import { Button, type ButtonProps } from '../Button';
 import { Typography } from '../Typography';
 import { EmptySearchIllustration } from './EmptySearchIllustration';
 import { EmptyStateIllustration } from './EmptyStateIllustration';
+import {
+  GlyphIllustration,
+  glyphIllustrationGlyphVariants,
+  glyphIllustrationVariants,
+} from './GlyphIllustration';
 
 const containerVariants = cva(
   'flex min-h-0 flex-1 flex-col items-center justify-center rounded-lg text-center',
@@ -17,16 +33,30 @@ const containerVariants = cva(
          `.empty-state` and `.empty-state.is-sm`: 48/24 padding at gap 8, and
          24/16 at gap 6. `xs` and `md` have no counterpart in the kit — they
          are the package's own rungs for a status block inside a card, and are
-         marked as such in StatusView.md rather than presented as kit values. */
+         marked as such in StatusView.md rather than presented as kit values.
+
+         `xl` is the page rung: the whole window is this state and there is
+         nothing else on it. It keeps `lg`'s 24px gutter and opens the gap to
+         20, because at `lg`'s 8 the parts sit in close quarters under a 104px
+         illustration. Every other part follows from it — the title becomes a
+         `title20` `<h1>`, the message a 14px line in a 384px column — so the
+         page needs the one value and not a row of overrides. */
       size: {
         xs: 'gap-1 p-3',
         sm: 'gap-1.5 px-4 py-6',
         md: 'gap-3 p-6',
         lg: 'gap-2 px-6 py-12',
+        xl: 'gap-5 px-6 py-12',
       },
+      /* `page` is the window itself: the page surface, the full height, and no
+         card. A box around the one thing on an otherwise empty window makes it
+         read as a dialog that lost its page — and it is what turns a product's
+         root error, in-app 404 and panel error into three unrelated designs
+         instead of one. */
       surface: {
         embedded: '',
         standalone: 'border border-stroke bg-surface-card',
+        page: 'size-full overflow-hidden bg-surface-page',
       },
     },
     defaultVariants: {
@@ -58,13 +88,19 @@ const haloVariants = cva(
 
          `base` is upstream's (1.4.0), at upstream's values: a 48px halo with a
          24px glyph. Upstream puts it between its `sm` (40) and `md` (56); on
-         this ladder 48 falls between `md` (40) and `lg` (56). */
+         this ladder 48 falls between `md` (40) and `lg` (56).
+
+         `xl` carries the ladder up to the page rung for a bare glyph. A page
+         with nothing else on it wants a drawing rather than a chip, so what
+         `surface="page"` actually reaches for is `GlyphIllustration` with
+         `withIconHalo={false}`; this value exists so the axis is total. */
       size: {
         xs: 'size-7 [&_svg]:size-4',
         sm: 'size-8 [&_svg]:size-4',
         base: 'size-12 [&_svg]:size-6',
         md: 'size-10 [&_svg]:size-5',
         lg: 'size-14 [&_svg]:size-7',
+        xl: 'size-20 [&_svg]:size-10',
       },
     },
     defaultVariants: {
@@ -99,6 +135,10 @@ const contentVariants = cva('flex flex-col items-center gap-1.5', {
  * `base` is upstream's (1.4.0) and reachable only through `titleSize`: a
  * `text-base` semibold span, which on this scale is `title16` — the face of
  * `lg`'s title, without its heading tag.
+ *
+ * `xl` is the page rung, and the heading level is the point of it: a block
+ * inside a working page must not claim the page's `h1`, and a block that IS
+ * the page must.
  */
 const TITLE_BY_SIZE = {
   xs: { element: 'span', textStyle: 'title12' },
@@ -106,6 +146,7 @@ const TITLE_BY_SIZE = {
   base: { element: 'span', textStyle: 'title16' },
   md: { element: 'p', textStyle: 'title14' },
   lg: { element: 'h3', textStyle: 'title16' },
+  xl: { element: 'h1', textStyle: 'title20' },
 } as const;
 
 /**
@@ -126,11 +167,15 @@ const statusViewDescriptionVariants = cva('text-balance', {
 });
 
 /* One action or two, and no more. `max-w-xs` caps the row so a stacked pair
-   does not stretch to the width of the block. */
+   does not stretch to the width of the block.
+
+   The inline row wraps: a pair whose labels are longer than the cap used to
+   shrink both buttons instead, which is how one of two buttons ends up with a
+   truncated label on a phone. Within the cap nothing moves. */
 const statusViewActionsVariants = cva('flex w-full max-w-xs', {
   variants: {
     orientation: {
-      inline: 'flex-row items-center justify-center gap-3',
+      inline: 'flex-row flex-wrap items-center justify-center gap-3',
       stacked: 'flex-col gap-3',
     },
   },
@@ -142,6 +187,9 @@ const ACTIONS_OFFSET_BY_SIZE = {
   sm: 'mt-0.5',
   md: '',
   lg: 'mt-1',
+  /* `xl` opens the block's own gap to 20 instead, so the row needs no offset
+     of its own on top of it. */
+  xl: '',
 } as const;
 
 const DESCRIPTION_BY_SIZE = {
@@ -149,6 +197,30 @@ const DESCRIPTION_BY_SIZE = {
   sm: 'body12',
   md: 'body12',
   lg: 'body14',
+  xl: 'body14',
+} as const;
+
+/**
+ * The block the message is measured in. A page's message is written against
+ * the narrower column — two sentences, two lines, no orphan word at 14px in
+ * 384px — so `xl` defaults to `sm` where every other rung defaults to `md`.
+ * `contentWidth` still overrides it.
+ */
+const CONTENT_WIDTH_BY_SIZE = {
+  xs: 'md',
+  sm: 'md',
+  md: 'md',
+  lg: 'md',
+  xl: 'sm',
+} as const;
+
+/** The artwork rung that goes with each block rung. */
+const ILLUSTRATION_BY_SIZE = {
+  xs: 'md',
+  sm: 'md',
+  md: 'md',
+  lg: 'md',
+  xl: 'lg',
 } as const;
 
 type StatusTone =
@@ -168,6 +240,46 @@ const TONE_DEFAULT_ICON: Record<StatusTone, ReactNode> = {
   transparent: null,
 };
 
+/**
+ * The five states a product that is on a network actually has, and the whole
+ * of what tells them apart: **the glyph and the accent**. `kind` sets those
+ * two and nothing else — the words are the caller's, always.
+ *
+ * It is a shorthand over `tone` + `icon`, not a second style axis: a kind
+ * resolves to one of the tones already on the scale, and passing `tone` or
+ * `icon` by hand still wins.
+ *
+ * **The glyph carries the meaning, and a number never does.** Not every reader
+ * knows what 403 is, and the one who does is not helped by seeing it, so every
+ * kind leads with its illustration whether or not a code came back. Where a
+ * code is worth printing at all it goes inside the sentence that sends someone
+ * to support, which is the caller's `description` — which is why there is no
+ * `statusCode` prop.
+ *
+ * **The accent is half the message**, and there are two of them. `info` where
+ * nothing is broken and the reader can simply move on; `error` where something
+ * failed or was refused. No third: an amber state on an error screen asks the
+ * reader to grade the failure.
+ *
+ * `auth` takes the shield rather than a sign-in arrow — the glyph says what
+ * happened, you are blocked, and the arrow belongs on the button that says
+ * what to do about it.
+ */
+const KINDS = {
+  /** 404 — the address is not there. */
+  notFound: { glyph: <SearchX />, tone: 'info' },
+  /** 401 / 403 — the reader is not allowed in. */
+  auth: { glyph: <ShieldAlert />, tone: 'error' },
+  /** 500 and up — the request arrived and failed. */
+  server: { glyph: <ServerCrash />, tone: 'error' },
+  /** The request never left the browser. */
+  network: { glyph: <WifiOff />, tone: 'info' },
+  /** Anything that cannot be classified. */
+  unknown: { glyph: <TriangleAlert />, tone: 'error' },
+} as const satisfies Record<string, { glyph: ReactNode; tone: StatusTone }>;
+
+export type StatusViewKind = keyof typeof KINDS;
+
 const DEFAULT_RETRY_BUTTON = {
   variant: 'secondary',
   size: 'sm',
@@ -178,9 +290,20 @@ const DEFAULT_RETRY_BUTTON = {
 export interface StatusViewProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'title'>,
     VariantProps<typeof containerVariants> {
+  /**
+   * Which failure this is. Sets the glyph and the accent — `GlyphIllustration`
+   * at the rung that goes with `size`, and the tone that goes with the kind —
+   * and nothing else: the words stay the caller's. `tone` and `icon` passed by
+   * hand still win.
+   */
+  kind?: StatusViewKind;
   tone?: StatusTone;
   icon?: ReactNode;
   iconSize?: VariantProps<typeof haloVariants>['size'];
+  /**
+   * Defaults to true, and to false under `kind` — a kind brings a drawing,
+   * which is its own artwork and not a glyph that needs a chip behind it.
+   */
   withIconHalo?: boolean;
   title: string;
   titleSize?: keyof typeof TITLE_BY_SIZE;
@@ -195,12 +318,13 @@ export interface StatusViewProps
 }
 
 const StatusView = ({
-  tone = 'neutral',
+  kind,
+  tone,
   size,
   surface,
   icon,
   iconSize,
-  withIconHalo = true,
+  withIconHalo,
   title,
   titleSize,
   contentWidth,
@@ -214,13 +338,31 @@ const StatusView = ({
   onRetry,
   ...props
 }: StatusViewProps) => {
-  const isError = tone === 'error';
+  /* A kind is a shorthand over `tone` + `icon`: it fills both in, and either
+     one passed by hand still wins. */
+  const kindConfig = kind ? KINDS[kind] : null;
+  const resolvedTone = tone ?? kindConfig?.tone ?? 'neutral';
+  const isError = resolvedTone === 'error';
   const isCompact = size === 'xs';
   const titleStyle = TITLE_BY_SIZE[titleSize ?? size ?? 'md'];
-  // The message's 48ch cap applies inside the default `md` block only.
-  const capsMessage = (contentWidth ?? 'md') === 'md';
+  const blockWidth = contentWidth ?? CONTENT_WIDTH_BY_SIZE[size ?? 'md'];
+  // The message's 48ch cap applies inside the `md` block only.
+  const capsMessage = blockWidth === 'md';
+  /* A kind's artwork is a drawing, not a glyph waiting for a chip. */
+  const showHalo = withIconHalo ?? !kindConfig;
 
-  const resolvedIcon = icon === null ? null : (icon ?? TONE_DEFAULT_ICON[tone]);
+  const kindIcon = kindConfig ? (
+    <GlyphIllustration
+      glyph={kindConfig.glyph}
+      size={ILLUSTRATION_BY_SIZE[size ?? 'md']}
+      tone={kindConfig.tone}
+    />
+  ) : null;
+
+  const resolvedIcon =
+    icon === null
+      ? null
+      : (icon ?? kindIcon ?? TONE_DEFAULT_ICON[resolvedTone]);
 
   const {
     variant: retryVariant = DEFAULT_RETRY_BUTTON.variant,
@@ -252,15 +394,20 @@ const StatusView = ({
       {...props}
     >
       {resolvedIcon &&
-        (withIconHalo ? (
-          <span className={haloVariants({ tone, size: iconSize ?? size })}>
+        (showHalo ? (
+          <span
+            className={haloVariants({
+              tone: resolvedTone,
+              size: iconSize ?? size,
+            })}
+          >
             {resolvedIcon}
           </span>
         ) : (
           resolvedIcon
         ))}
 
-      <div className={contentVariants({ width: contentWidth })}>
+      <div className={contentVariants({ width: blockWidth })}>
         <Typography
           align="center"
           element={titleStyle.element}
@@ -333,8 +480,12 @@ export {
   contentVariants,
   EmptySearchIllustration,
   EmptyStateIllustration,
+  GlyphIllustration,
+  glyphIllustrationGlyphVariants,
+  glyphIllustrationVariants,
   haloVariants,
   StatusView,
   statusViewActionsVariants,
   statusViewDescriptionVariants,
 };
+export type { GlyphIllustrationProps } from './GlyphIllustration';
