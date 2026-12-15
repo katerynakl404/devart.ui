@@ -41,6 +41,14 @@ function TableRow({ className, nested, ...props }: TableRowProps) {
         // documenting the cursor as part of the attribute while no rule
         // emitted it.
         'data-[interactive]:cursor-pointer',
+        // A row being dragged to a new place (`useSortable`): it stays where it
+        // is and dims, and the row it would land beside carries a 2px brand
+        // line on that edge. An inset shadow on the cells, so nothing moves by
+        // the line's height. A table row cannot be lifted out of the table's
+        // layout the way a list item can.
+        'data-[dragging]:[&>td]:opacity-50',
+        'data-[drop=before]:[&>td]:shadow-[inset_0_2px_0_hsl(var(--brand-primary))]',
+        'data-[drop=after]:[&>td]:shadow-[inset_0_-2px_0_hsl(var(--brand-primary))]',
         className
       )}
       {...props}

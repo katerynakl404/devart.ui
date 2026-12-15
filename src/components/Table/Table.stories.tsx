@@ -5,6 +5,7 @@ import { fn } from 'storybook/test';
 import { cn } from '../../lib/utils';
 import { Checkbox } from '../Checkbox';
 import { IconButton } from '../IconButton';
+import { SortHandle, useSortable } from '../SortableList';
 import { Spinner } from '../Spinner';
 import { Typography } from '../Typography';
 import {
@@ -17,6 +18,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TableSortCell,
 } from './index';
 import type { TableSortDirection } from './TableHead';
 
@@ -565,4 +567,62 @@ export const Loading: Story = {
       </TableBody>
     </Table>
   ),
+};
+
+/**
+ * Rows reordered by hand: `TableSortCell` leads the row with a `SortHandle`,
+ * and `useSortable` does the move — drag the handle, or Alt+↑ / Alt+↓ on a
+ * focused row. The row being dragged dims where it stands and a brand line
+ * marks the edge it lands on. The first row here is pinned (`canMove`): it has
+ * no handle and nothing lands above it.
+ */
+export const ReorderableRows: Story = {
+  render: () => {
+    const [rows, setRows] = useState(invoices.slice(0, 4));
+    const canMove = (index: number) => index > 0;
+    const { containerRef, getRowProps, getHandleProps } =
+      useSortable<HTMLTableSectionElement>({
+        canMove,
+        onReorder: (from, to) =>
+          setRows((list) => {
+            const next = [...list];
+            const [row] = next.splice(from, 1);
+            if (row) next.splice(to, 0, row);
+            return next;
+          }),
+      });
+    return (
+      <Table layout="fixed">
+        <TableHeader>
+          <TableRow>
+            <TableHead className="w-10 pe-0">
+              <span className="sr-only">Reorder</span>
+            </TableHead>
+            <TableHead>Invoice</TableHead>
+            <TableHead width="md">Status</TableHead>
+            <TableHead width="md" className="text-right">
+              Amount
+            </TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody ref={containerRef}>
+          {rows.map((row, index) => (
+            <TableRow key={row.id} tabIndex={0} {...getRowProps(index, row.id)}>
+              <TableSortCell>
+                {canMove(index) ? (
+                  <SortHandle
+                    aria-label={`Drag to reorder ${row.invoice}`}
+                    {...getHandleProps(index)}
+                  />
+                ) : null}
+              </TableSortCell>
+              <TableCell className="font-medium">{row.invoice}</TableCell>
+              <TableCell>{row.status}</TableCell>
+              <TableCell className="text-right">{row.amount}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    );
+  },
 };

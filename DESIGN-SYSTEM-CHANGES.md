@@ -103,6 +103,7 @@ rewrites that entry; it does not add a section beside it.
 | `Separator` | §170 a border, not a filled pixel — thick at 125% display scaling |
 | `Sheet` | §156 the edge in the system's line — a white stripe down a dark sheet<br>§178 `SheetBody` — the bar against the sheet's edge, the content inset alike |
 | `Sidebar` | §10 `SidebarHeader` owns the horizontal inset<br>§11 `SidebarMenuButton` tooltips had no styling<br>§12 `SidebarMenuButton` — a 32px box its padding did not fit<br>§14 collapsing could remove the only way to expand<br>§35 the fixed panel was pinned to the viewport<br>§39 `SidebarMenu` rows 4px apart where the kit says 2<br>§64 `SidebarContent` — the nav column had no gutter<br>§72 the collapsed rail was never finished<br>§94 the product shape — sections, chat row, promo slot, compact footer<br>§139 `SidebarUser` — the rail lost the name<br>§140 `SidebarProvider` — the sheet outlived the phone layout<br>§141 `SidebarChatItem` — the ⋮ where there is no hover, `countLabel`<br>§142 `SidebarNavItem` `badge`, an element as `icon`; the label at its icon on a button<br>§143 the triggers' tooltips<br>§144 `SidebarStat` `asChild`<br>§238 `SidebarUser` — the monogram follows the disc it sits in |
+| `SortableList` | §242 **new** — `SortableList`, `SortHandle`, `useSortable`: rows reordered by a handle or Alt+arrows, `canMove` for frozen rows · draft |
 | `SplitPane` | §211 **new** — a list beside what is picked in it, the list pinned and scrolling on its own · draft |
 | `Spotlight` | §119 **new** — the scrim around a lit target, and `useTargetRect` · draft |
 | `StatusMark` | §188 **new** — one glyph that says the state, with its reason on hover · draft |
@@ -110,7 +111,7 @@ rewrites that entry; it does not add a section beside it.
 | `StatusView` | §233 the illustration took the fill half of the red/green pair where it needed the ink<br>§229 the page rung — `surface="page"` + `size="xl"` + `kind`, the whole window as one state<br>§230 `GlyphIllustration` — a glyph made large enough to be the picture<br>§51 the illustration is a pack — empty, and empty search<br>§104 a wider message, 48ch inside the default block<br>§107 `EmptySearchIllustration` visible on a white card |
 | `StepProgress` | §117 `size="sm"`, a state on each bar, no tooltip without a title · draft |
 | `Stepper` | §36 `StepperIndicator` — the numbered rail the headless Stepper never shipped · draft |
-| `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer <br>§218 the frame counts its own columns; `TableCell spanAll`<br>§227 `TableActionsCell` — the reveal keys on keyboard focus, as `RowMenuButton` · draft |
+| `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer <br>§218 the frame counts its own columns; `TableCell spanAll`<br>§227 `TableActionsCell` — the reveal keys on keyboard focus, as `RowMenuButton` · draft<br>§242 `TableSortCell`; `TableRow` dims a dragged row and draws the landing line · draft |
 | `Tabs` | §8 `TabsContent` — the inactive panel came back as an empty box<br>§171 the list's line out of the layout — the strip was 39.8px at 125% scaling<br>§214 `count` on a trigger, and the label that says what it means<br>§220 `TabsList overflow` — a strip that does not fit: a scroll unasked, or equal parts and a More tab; `TabsTrigger disabledReason`, `current` · draft<br>§234 a reason nobody could reach, a class with nothing to reach, a margin only `cn()` held down · draft |
 | `Toast` | §233 the success icon disagreed with its own surface<br>§75 a stack of toasts, each a different width; on a phone it ran off the screen |
 | `Toast` | §75 a stack of toasts, each a different width; on a phone it ran off the screen, and it rises from the bottom |
@@ -5103,6 +5104,29 @@ are copies.
 **From** LinkAI (its kit, marked `ds-candidate`). **Used in** — LinkAI: the kit's copy is replaced by this one; Insightis: the Tree variant of the dataset builder (concept).
 
 **minor** (`.changeset/linkai-promote.md`).
+
+---
+
+## 242. `SortableList`, `SortHandle`, `useSortable`, `TableSortCell` — rows reordered by hand · draft
+
+`src/components/SortableList/` · `src/components/Table/TableSortCell.tsx` · `src/components/Table/TableRow.tsx`
+
+- `useSortable({ onReorder, canMove })` → `containerRef`, `getRowProps(index, key)`, `getHandleProps(index)`, `drag`. The one core under the list and the table.
+  - **Pointer** — press the handle and drag; mouse, pen and touch in one path. The landing place moves on a neighbour's MIDLINE, so it does not flicker on a boundary. `Esc` and a cancelled pointer report nothing.
+  - **Keyboard** — `Alt+↑` / `Alt+↓` on the focused row, one place at a time; the focus follows the row. Alt, because plain arrows walk rows in a product's own list and in NVDA and JAWS. W3C APG's rearrangeable listbox and an editor's Move Line use the same pair.
+  - **`canMove(index)`** — a frozen row is not dragged and nothing is dropped across it. The movable rows are one contiguous run.
+  - It reports ONE move, `onReorder(from, to)`, and reorders nothing itself.
+  - It writes `data-dragging` on the row picked up and `data-drop` (`before` · `after`) on the row it would land beside; the look is the consumer's.
+  - It does not announce: what a move means is the product's sentence.
+- `SortHandle` — the six-dot grip, a `tertiary` IconButton at `2xs`. Not a Tab stop (`tabIndex={-1}` from `getHandleProps`): the row is, and a second stop that does nothing on Enter would be a stop that lies. `touch-none`, so a finger drags the row and does not scroll the page.
+- `SortableList` — `items`, `getKey`, `renderItem(item, index, handle)`, `onReorder`, `canMove`, `as`. The row picked up is LIFTED (card surface, `shadow-lift-hover`) and leaves a dashed, brand-tinted gap. A frozen row is handed `null` for a handle.
+- `TableSortCell` — the leading cell that holds the handle: 40px, the cell's 16 of leading padding and the 24px button, nothing after it. A press in it never opens a clickable row.
+- `TableRow` — reads the two attributes: the row being dragged stays where it is at 50%, and a 2px brand line (an inset shadow on the cells, so nothing moves) marks the edge it lands on. A table row cannot leave the table's layout, so it is not lifted — React Aria and Atlassian's Pragmatic both dim the original.
+- **Always offer the move as a named action too** — a menu item, a pair of buttons. A screen reader in browse mode keeps Alt+arrows, and Atlassian, Primer and Cloudscape all ask for a way to reorder without dragging. That part is the product's.
+
+**From** the Insightis kit (`insightis-kit/SortableList`: the handle, the lift and the gap, Alt+arrows, `onReorder(from, to)`). New here: `canMove`, `Esc`, the table form. **Used in** — Insightis: the message queue, still on the kit's copy; LinkAI: the Authentication list's sign-in priority, on a bridge (`gone-when: table-sort-cell`) until a bundle carries this.
+
+**minor** (`.changeset/sortable-rows.md`).
 
 ---
 
