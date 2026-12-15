@@ -1,5 +1,7 @@
 import type { CSSProperties, ReactNode, Ref } from 'react';
 
+export type ChoiceCardIconVariant = 'well' | 'bare';
+
 export type ChoiceCardIndicator = 'auto' | 'none' | 'radio' | 'checkbox';
 
 export interface ChoiceCardProps {
@@ -14,6 +16,14 @@ export interface ChoiceCardProps {
    * keeps its padding and the indicator stays on the title line.
    */
   icon?: ReactNode;
+  /**
+   * What the leading element IS. `well` (the default) is a flat glyph on a
+   * 36px brand disc, top-aligned. `bare` is a mark that brings its own
+   * ground and its own size — an avatar, a connector logo — so no disc is
+   * drawn under it and it is centred against the row.
+   * @default 'well'
+   */
+  iconVariant?: ChoiceCardIconVariant;
   /**
    * The mark beside the answer. `auto`: a checkbox in a multiple group, none
    * everywhere else — in a single group the card itself shows the choice

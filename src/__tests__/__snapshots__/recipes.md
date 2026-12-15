@@ -757,8 +757,14 @@ compound[0] selected=false, disabled=false
 
 ## components/ChoiceCard/ChoiceCardIcon.tsx — choiceCardIconVariants
 
+defaultVariants: variant=well
+
 (defaults)
-  flex size-9 flex-none items-center justify-center rounded-full bg-brand-primary/5 text-ink-highlight [&_svg]:size-4
+  flex flex-none items-center justify-center size-9 rounded-full bg-brand-primary/5 text-ink-highlight [&_svg]:size-4
+variant=well
+  flex flex-none items-center justify-center size-9 rounded-full bg-brand-primary/5 text-ink-highlight [&_svg]:size-4
+variant=bare
+  flex flex-none items-center justify-center self-center
 
 ## components/ChoiceCard/ChoiceGroup.tsx — choiceGroupVariants
 

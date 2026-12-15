@@ -833,6 +833,41 @@ guards, and the fault was one line of DOM order (owner, 2026-11-30: "кожен 
 
 ---
 
+## 241. `ChoiceCard` — a leading element that is a MARK brings its own ground
+
+**⬆ HAND OVER FIRST** — it travels with §236; both are the picker row, and a
+package that takes one without the other draws that row half-fixed (2026-12-15).
+
+`src/components/ChoiceCard/ChoiceCardIcon.tsx` · `src/components/ChoiceCard/ChoiceCard.tsx` ·
+`src/components/ChoiceCard/types.ts`
+
+`iconVariant`: `'well' | 'bare'`, **`well` by default** — the shape the card has
+always had: a flat glyph on a 36px `bg-brand-primary/5` disc, top-aligned so it
+stays level with the title of a two-line card.
+
+`bare` is for a leading element that is a mark of its own — an avatar, a
+connector logo, a monogram. Two things follow, and both were being written by
+hand in the products:
+
+- **no disc.** The mark arrives with its own ground, so the card's disc is a
+  second ground around the first, and `size-9` fights a size the mark has
+  already chosen. `bare` drops the ground, the fixed size and `[&_svg]:size-4`.
+- **centred.** Top alignment is right for a checkbox and wrong for an avatar:
+  measured in LinkAI's directory picker, a 28px mark on a 60px row stood 11
+  from the top and 21 from the bottom. `self-center` makes it 16 and 16, and it
+  holds at whatever size the mark is given.
+
+The row also carries `data-icon-variant`, so a product can see which shape it
+asked for — and so a kit's bridge over `[data-slot="choice-card-icon"]` has a
+string to retire itself against.
+
+Found in LinkAI, where both halves were CSS in `_shared/pages.css` scoped to a
+class the call site added (`.lk-mark-icon`). Insightis draws the same row in
+`WsDialogs` and has neither, which is what leaving it to the products costs:
+one picker row, two looks.
+
+**minor.**
+
 ## 236. `ChoiceCard` — which edge the mark stands on, as a prop
 
 **⬆ HAND OVER FIRST** — the owner marked this one for the developers' package (`devart/components/devart.ui.react`) ahead of the rest (2026-12-15).
