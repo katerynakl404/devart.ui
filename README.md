@@ -229,7 +229,7 @@ row here; the rest are in `COMPONENTS.md` only.
 | **Skeleton** | CSS | `animation`, `rounded` |
 | **Spinner** | Custom | `size`, `color` |
 | **StatusMark** | CVA | `variant`, `size`, `interactive` *(the state's glyph alone, always `aria-hidden`; the explaining one is `IconHint`)* |
-| **StatusView** | CVA | `ladder`, `size`, `surface`, `tone`, `circles`; per part `iconSize`, `titleSize`, `contentWidth` |
+| **StatusView** | CVA | `kind` (`notFound` · `auth` · `server` · `network` · `unknown` — glyph + accent), `ladder`, `size` (`xl` = the page rung), `surface` (`page` = the whole window), `tone`, `circles`; per part `iconSize`, `titleSize`, `contentWidth` |
 | **StepProgress** | CVA + Radix Tooltip | `labelPosition`, `size` *(`size` is this package's)* |
 | **StepSlider** | Radix Slider | `size` |
 | **Stepper** | Custom | — |

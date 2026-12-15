@@ -106,7 +106,7 @@ rewrites that entry; it does not add a section beside it.
 | `Spotlight` | §119 **new** — the scrim around a lit target, and `useTargetRect` · draft |
 | `StatusMark` | §188 **new** — one glyph that says the state, with its reason on hover · draft |
 | `StatusLine` | §209 **new** — a state said as a sentence: `StatusMark` and the words, an Alert without its box · draft |
-| `StatusView` | §51 the illustration is a pack — empty, and empty search<br>§104 a wider message, 48ch inside the default block<br>§107 `EmptySearchIllustration` visible on a white card |
+| `StatusView` | §229 the page rung — `surface="page"` + `size="xl"` + `kind`, the whole window as one state<br>§230 `GlyphIllustration` — a glyph made large enough to be the picture<br>§51 the illustration is a pack — empty, and empty search<br>§104 a wider message, 48ch inside the default block<br>§107 `EmptySearchIllustration` visible on a white card |
 | `StepProgress` | §117 `size="sm"`, a state on each bar, no tooltip without a title · draft |
 | `Stepper` | §36 `StepperIndicator` — the numbered rail the headless Stepper never shipped · draft |
 | `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer <br>§218 the frame counts its own columns; `TableCell spanAll`<br>§227 `TableActionsCell` — the reveal keys on keyboard focus, as `RowMenuButton` · draft |
@@ -116,7 +116,7 @@ rewrites that entry; it does not add a section beside it.
 | `Tooltip` |§189 a long press where there is no hover · draft |
 | `Tour` | §122 **new** — a guided walk: Spotlight, their `GuideCard`, annotations; the card's placement, sheet, role and focus · draft |
 | `Tree` | §150 **new** — a hierarchy row by row: one step a level, an icon on every level · **theirs is its own** (2.0.0)<br>§212 `pruneTree`, `filterTree`, `useTreeState` — the caller's half: search, filter, branches read on demand · **theirs is its own** (2.0.0) |
-| `Typography` | §100 an 18px rung, as prod sets it<br>§113 `lineThrough` ran along the tops of the lowercase<br>§193 `h3` has no size below `md` — `texl-xl` in their file compiles to nothing |
+| `Typography` | §231 `textStyle="display"` did not survive its own component<br>§100 an 18px rung, as prod sets it<br>§113 `lineThrough` ran along the tops of the lowercase<br>§193 `h3` has no size below `md` — `texl-xl` in their file compiles to nothing |
 | Tokens and colour | §2 dark destructive border — hover made it *less* visible<br>§5 `--ink-icon` / `--ink-icon-hover` — a standalone icon<br>§6a table rows as washes that stack; `--brand-300` retuned<br>§87 **new** — colour packs, `palettes.css` · draft<br>§48 `--code-*` — syntax colours, AA in both themes<br>§124 the chat-landing backgrounds were one product's — removed<br>§125 dark scrim on the page's grey, not on a navy<br>§167 green split like red — `--fb-green` a fill in both themes, `--fb-green-text` the ink<br>§174 dark `--ink-inactive` is grey — the placeholder no longer reads blue beside a faded control |
 | Sizes and glyphs |§92 glyph stroke — one weight, set in CSS |
 | Across components | §99 disabled controls — the not-allowed cursor<br>§155 `pressed:` — an open disclosure is not a held press<br>§186 a field's label — one owner, so `InputGroup`, `TextArea` and `Autocomplete` step together; `Autocomplete` takes `required` |
@@ -3013,6 +3013,101 @@ component has never been in a release, so the split is part of how it arrives.
 
 # `StatusView`
 
+## 229. `StatusView` — the page rung: the whole window as one state
+
+`src/components/StatusView/index.tsx`
+
+```diff
+  size: { xs, sm, md, lg,
++   xl: 'gap-5 px-6 py-12' }
+  surface: { embedded, standalone,
++   page: 'size-full overflow-hidden bg-surface-page' }
++ kind: notFound | auth | server | network | unknown
+```
+
+The address was not found, the reader is not allowed in, the server failed, the connection
+dropped: a window with nothing else on it. **The same component, two more values** — not a
+second one. Which rung to reach for is a question about the surface and not about the error: a
+panel that failed inside a page that still works is `embedded` at `lg`, a window that is only
+this state is `page` at `xl`.
+
+A reader meets one of them at a time and has to recognise the others as the same product, and
+that is exactly what stops happening when they are written apart. A product whose root error,
+in-app 404 and panel error were three implementations shipped a white card against no card,
+buttons at 32/6, 36/6 and 32/pill, and two different glyphs for the same unclassified failure.
+A page-level sibling component was built first and folded back here for the same reason (owner,
+2026-12-15): the block already existed, so the page is its rung.
+
+**Everything follows from `size="xl"`.** The per-part ladders gain their page step, so a page
+sets two values and not a row of overrides:
+
+- `TITLE_BY_SIZE.xl` — a `title20` `<h1>`. The heading level is the point: a block inside a
+  working page must not claim the page's `h1`, and a block that IS the page must.
+- `DESCRIPTION_BY_SIZE.xl` — `body14`.
+- `CONTENT_WIDTH_BY_SIZE` is new, and makes `contentWidth` follow `size` where it was a flat
+  `md`: `xl` takes `sm`, the 384px column a page message is written against. Passing it still
+  wins.
+- `ACTIONS_OFFSET_BY_SIZE.xl` is empty — `xl` opens the block's own gap to 20 instead.
+- `haloVariants.size.xl` (80/40) exists so the axis is total; a page reaches for
+  `GlyphIllustration` with `withIconHalo={false}`, not a chip.
+
+**The inline action row now wraps.** A pair whose labels are wider than the row's `max-w-xs` cap
+used to shrink both buttons instead, which is how one of two ends up with a truncated label on a
+phone. Within the cap nothing moves.
+
+**`kind` carries the five states**: `notFound` · `auth` · `server` · `network` · `unknown`, each
+setting a glyph and an accent and nothing else — `SearchX`/`info`, `ShieldAlert`/`error`,
+`ServerCrash`/`error`, `WifiOff`/`info`, `TriangleAlert`/`error`. Two accents and no third: `info`
+where nothing is broken and the reader can simply move on, `error` where something failed or was
+refused, since an amber state on an error screen asks the reader to grade the failure. It is a
+shorthand over `tone` + `icon`, not a second style axis — both still win when passed, so a
+product with its own artwork keeps it — and it takes the artwork rung that goes with `size`, so
+the page and the block stay one design without the caller restating anything. `withIconHalo`
+defaults to false under a kind: a kind brings a drawing, not a glyph waiting for a chip.
+
+The mapping is the library's because it is a design decision and it was being made five times
+(owner, 2026-12-15: it is being prepared in our library, so it belongs in our library). It was
+first left to the products as written guidance, which is how two products end up with two glyphs
+for a 403.
+
+**The words are not.** The component ships **no copy at all**, and that is the point of the rung
+rather than a component with five named states: `title`, `description`, `retryLabel` and the
+labels inside `actions` are the caller's, so a product with an i18n layer hands in the translated
+line (owner, 2026-12-15) — `kind="notFound"` renders exactly as much text as it was passed.
+There is no `statusCode` prop either — a code printed without a job is decoration, and the one
+place it earns its line is inside the sentence that sends someone to support, which is a
+sentence. The two-sentence message, the 384px measure, no card and primary-last are all in
+`StatusView.md`.
+
+**From** the Insightis error stubs (its kit's `IK.ErrorPage`, read off the product's own
+`RootErrorPage` / `NotFoundPage` and reworked against Metabase, Hex, ThoughtSpot and Elastic
+EUI's error-message guidance). **Used in** — Insightis: the kit's copy is replaced by this rung
+once the bundle lands; LinkAI: no call sites yet.
+
+## 230. `StatusView` — `GlyphIllustration`, a glyph made large enough to be the picture
+
+`src/components/StatusView/GlyphIllustration.tsx`
+
+The third member of §51's pack, and the only general one. `EmptyStateIllustration` and
+`EmptySearchIllustration` each draw one state and say its name; this one draws whatever glyph it
+is given — two concentric `--tint-6` / `--tint-12` washes of one accent with the glyph in the
+middle — so a screen with no scene to depict still gets a drawing rather than a 24px icon in a
+chip. A product that gave each such screen its own artwork ends up with several illustration
+languages in one window; this is the one.
+
+- `tone` — `error` · `info` · `success`. `size` — `lg` 104px (the page rung, §229), `md` 64px
+  (the same artwork for a block inside a page that still works).
+- The glyph draws at about 1.86× its own box, so its stroke is pinned with
+  `vector-effect: non-scaling-stroke` and lands at the package's own 2 (§92 `glyphStroke`) rather
+  than at 3.7, which would read as a heavier weight than every other glyph on the screen.
+- It is **not** the halo of `withIconHalo`, which is a chip the size of the glyph's own line.
+  Pass it as `icon` with `withIconHalo={false}`, the way the pack travels.
+
+**From** the Insightis auth flow, where it was `IK.AuthIllustration` because auth needed it
+first; the error stubs then drew the same artwork with three glyphs added, and the name was
+narrower than what it drew. **Used in** — Insightis: the auth screens and both error surfaces;
+LinkAI: no call sites yet.
+
 ## 51. `StatusView` — the illustration is a pack, not a rule — **revised**
 
 `src/components/StatusView/index.tsx`
@@ -3822,6 +3917,33 @@ a click.
 ---
 
 # `Typography`
+
+## 231. `Typography` — `textStyle="display"` did not survive its own component
+
+`src/lib/utils.ts`
+
+```diff
+- 'font-size': [{ text: ['xxs', 'compact'] }],
+- tracking: [{ tracking: ['caps'] }],
++ 'font-size': [{ text: ['xxs', 'compact', 'display'] }],
++ tracking: [{ tracking: ['caps', 'display'] }],
+```
+
+tailwind-merge knows Tailwind's own scales, not this package's additions to them, and every custom
+key in the preset's `fontSize` and `letterSpacing` has to be named in `cn()` or the class lands
+in the wrong group. `text-display` landed in `text-color`, so `Typography`'s own `textColor` —
+which it applies even when the caller asks for none — removed it, and the element kept the default
+variant's `text-sm`. Measured in the browser 2026-12-14: a numeral asking for
+`clamp(5.5rem, 8vw, 8.25rem)` rendered at **14px**.
+
+Nothing failed anywhere. The recipe snapshot could not see it either, because `cva` concatenates
+and the merge runs inside the component; and the rung had no story. Both products worked around it
+in their own CSS — Insightis's `NotFoundPage` hard-codes `text-[clamp(…)]`, the prototype kit
+restated the rung's two tokens — which is why it survived as long as it did.
+
+`text-display` has exactly one call site in the package, `Typography`'s `display` rung, so no
+other component's output moves. The rung now has a `play` story that asserts the computed size in
+a browser, since jsdom has no layout; `typography.test.tsx` asserts the class list.
 
 ## 100. `Typography` — an 18px rung, as prod sets it
 

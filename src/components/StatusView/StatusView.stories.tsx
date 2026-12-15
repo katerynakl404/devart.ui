@@ -1,10 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SearchX } from 'lucide-react';
+import {
+  House,
+  RefreshCw,
+  SearchX,
+  ServerCrash,
+  ShieldCheck,
+} from 'lucide-react';
 import { fn } from 'storybook/test';
 import { Button } from '../Button';
 import {
   EmptySearchIllustration,
   EmptyStateIllustration,
+  GlyphIllustration,
   StatusView,
 } from './index';
 
@@ -23,25 +30,37 @@ const meta = {
     onRetry: fn(),
   },
   argTypes: {
+    kind: {
+      control: 'select',
+      options: ['notFound', 'auth', 'server', 'network', 'unknown'],
+      description:
+        "Which failure this is. Sets the glyph and the accent, and nothing else — the words stay the caller's. `tone` and `icon` passed by hand still win.",
+    },
     tone: {
       control: 'select',
       options: ['neutral', 'muted', 'error', 'info', 'success', 'transparent'],
     },
     size: {
       control: 'select',
-      options: ['xs', 'sm', 'md', 'lg'],
+      options: ['xs', 'sm', 'md', 'lg', 'xl'],
+      description:
+        '`xl` is the page rung: the title becomes a `title20` `<h1>`, the message a 14px line in a 384px column, and the gap opens to 20 under a full-size illustration.',
     },
     surface: {
       control: 'select',
-      options: ['embedded', 'standalone'],
+      options: ['embedded', 'standalone', 'page'],
+      description:
+        '`page` is the window itself — the page surface, the full height, and no card.',
     },
     iconSize: {
       control: 'select',
-      options: ['xs', 'sm', 'base', 'md', 'lg'],
+      options: ['xs', 'sm', 'base', 'md', 'lg', 'xl'],
     },
     titleSize: {
       control: 'select',
-      options: ['xs', 'sm', 'base', 'md', 'lg'],
+      options: ['xs', 'sm', 'base', 'md', 'lg', 'xl'],
+      description:
+        "The title's face and its tag. `xl` is the page rung — a `title20` `<h1>` — for a block that is the whole screen; see the Page stories.",
     },
     contentWidth: {
       control: 'select',
@@ -201,11 +220,12 @@ export const PartSizes: Story = {
 };
 
 /**
- * Both illustrations are exported on their own, for a layout that needs the
- * artwork without the rest of `StatusView`. `EmptyStateIllustration` mirrors
- * the list that is missing; `EmptySearchIllustration` says that nothing matched
- * the query, which is a different thing from nothing existing. Every colour is
- * a token, so they re-theme with the page.
+ * The pack is exported on its own, for a layout that needs the artwork without
+ * the rest of `StatusView`. `EmptyStateIllustration` mirrors the list that is
+ * missing; `EmptySearchIllustration` says that nothing matched the query,
+ * which is a different thing from nothing existing; `GlyphIllustration` draws
+ * whatever glyph it is given, for a state that has no scene to depict. Every
+ * colour is a token, so they re-theme with the page.
  */
 export const Illustrations: Story = {
   render: () => (
@@ -222,6 +242,203 @@ export const Illustrations: Story = {
           EmptySearchIllustration
         </span>
       </div>
+      <div className="flex flex-col items-center gap-3">
+        <GlyphIllustration glyph={<ServerCrash />} tone="error" />
+        <span className="text-ink-secondary text-xs">GlyphIllustration</span>
+      </div>
     </div>
   ),
+};
+
+/**
+ * `GlyphIllustration`'s two rungs and three accents. `lg` (104px) is the page
+ * rung — a window that is nothing but this state (`surface="page"`). `md`
+ * (64px) is the same artwork for a block inside a page that still works, so a
+ * reader who meets both recognises them as one design.
+ *
+ * `info` is for a screen where nothing is broken and the reader can move on,
+ * `error` for something that failed or was refused, `success` for a step that
+ * completed.
+ */
+export const GlyphIllustrationRungs: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-end gap-10">
+      {(
+        [
+          ['info', <SearchX key="i" />],
+          ['error', <ServerCrash key="e" />],
+          ['success', <ShieldCheck key="s" />],
+        ] as const
+      ).map(([tone, glyph]) => (
+        <div className="flex items-end gap-4" key={tone}>
+          <GlyphIllustration glyph={glyph} size="lg" tone={tone} />
+          <GlyphIllustration glyph={glyph} size="md" tone={tone} />
+          <span className="text-ink-secondary text-xs">{tone}</span>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+/* The page rung fills whatever box it is given — in a product that box is the
+   window. Each page story hands it one. */
+const Window = ({
+  children,
+  height = 480,
+}: {
+  children: React.ReactNode;
+  height?: number;
+}) => (
+  <div
+    className="w-full overflow-hidden rounded-lg border border-stroke"
+    style={{ height }}
+  >
+    {children}
+  </div>
+);
+
+/* Placeholders, not copy. The component ships no strings at all, and these
+   stand in for what a product passes — translated, where it has an i18n layer.
+   They are written at the length real copy runs to, so the column, the wrap
+   and the two-line message are still what you see. */
+const PLACEHOLDER = {
+  title: '{error_title}',
+  description: '{description_the_likely_cause} {description_the_fallback}',
+  goHome: '{go_home}',
+  tryAgain: '{try_again}',
+} as const;
+
+/**
+ * **The page rung.** `surface="page"` + `size="xl"` is the whole window as one
+ * state: the address was not found, the reader is not allowed in, the server
+ * failed, the connection dropped. It is the same block as every story above —
+ * a panel that failed inside a page that still works is this component at
+ * `lg`, and a window with nothing else on it is this component at `xl`. A
+ * reader meets one of them at a time and has to recognise the others as the
+ * same product, which is exactly what stops happening when a product writes
+ * its root error, its in-app 404 and its panel error as three screens.
+ *
+ * Everything follows from those two values: `kind` brings the glyph and the
+ * accent, `size="xl"` the `title20` `<h1>`, the 384px column, the 14px message
+ * and the 20px gap. **Every string is the caller's** — the component ships
+ * none.
+ */
+export const Page: Story = {
+  args: {
+    kind: 'notFound',
+    size: 'xl',
+    surface: 'page',
+    title: PLACEHOLDER.title,
+    description: PLACEHOLDER.description,
+    actions: (
+      <Button leftSlot={<House />} onClick={fn()}>
+        {PLACEHOLDER.goHome}
+      </Button>
+    ),
+  },
+  render: (args) => (
+    <Window>
+      <StatusView {...args} />
+    </Window>
+  ),
+};
+
+/**
+ * The five kinds, and the whole of what `kind` decides: **the glyph and the
+ * accent**. `info` where nothing is broken and the reader can simply move on,
+ * `error` where something failed or was refused — there is no third, because
+ * an amber state on an error screen asks the reader to grade the failure.
+ *
+ * The glyph carries the meaning and a number never does: not every reader
+ * knows what 403 is, and the one who does is not helped by seeing it. Where a
+ * code is worth printing at all it goes inside the sentence that sends someone
+ * to support, which is the caller's `description` and not a line of its own —
+ * which is why there is no `statusCode` prop.
+ */
+export const PageKinds: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="grid gap-4 md:grid-cols-2">
+      {(
+        [
+          ['notFound', '404 · the address is not there'],
+          ['auth', '401 / 403 · the reader is blocked'],
+          ['server', '500 and up · the request failed'],
+          ['network', 'the request never left the browser'],
+          ['unknown', 'anything unclassified'],
+        ] as const
+      ).map(([kind, label]) => (
+        <div className="flex flex-col gap-2" key={kind}>
+          <Window height={320}>
+            <StatusView
+              description={PLACEHOLDER.description}
+              kind={kind}
+              size="xl"
+              surface="page"
+              title={PLACEHOLDER.title}
+            />
+          </Window>
+          <span className="text-ink-secondary text-xs">
+            <code>{kind}</code> — {label}
+          </span>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+/**
+ * One action or two, never three, and **the primary is drawn last** — the
+ * reader scans left to right, and the last thing they land on should be the
+ * thing to do. The buttons are the package's default size and radius in all
+ * the places this family appears; a pill here and a square there is how one
+ * design becomes three.
+ *
+ * On a phone the pair wraps onto two lines rather than shrinking to fit, and
+ * the gutter stays the block's own 24px.
+ */
+export const PageOnAPhone: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="w-[375px] overflow-hidden rounded-lg border border-stroke">
+      <Window height={520}>
+        <StatusView
+          actions={
+            <>
+              <Button leftSlot={<House />} onClick={fn()} variant="secondary">
+                {PLACEHOLDER.goHome}
+              </Button>
+              <Button leftSlot={<RefreshCw />} onClick={fn()}>
+                {PLACEHOLDER.tryAgain}
+              </Button>
+            </>
+          }
+          description={PLACEHOLDER.description}
+          kind="server"
+          size="xl"
+          surface="page"
+          title={PLACEHOLDER.title}
+        />
+      </Window>
+    </div>
+  ),
+};
+
+/**
+ * The same kind one surface down: a panel that failed inside a page that still
+ * works. `kind` takes the block's artwork rung automatically, so the two
+ * surfaces are one design without the caller restating anything — only the
+ * retry is squared to the package's default button, so they also end on one
+ * button.
+ */
+export const FailedPanel: Story = {
+  args: {
+    kind: 'unknown',
+    size: 'lg',
+    surface: 'embedded',
+    title: PLACEHOLDER.title,
+    description: PLACEHOLDER.description,
+    retryLabel: PLACEHOLDER.tryAgain,
+    retryButton: { rounded: 'md', size: 'md' },
+  },
 };

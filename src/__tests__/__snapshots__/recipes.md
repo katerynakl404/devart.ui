@@ -1896,6 +1896,28 @@ interactive=false
 compound[0] variant=neutral, interactive=true
   inline-flex shrink-0 rounded-sm [&_svg]:stroke-2 text-ink-icon transition-colors duration-fast [&_svg]:size-3.5 group-hover/icon-hint:text-ink-icon-hover group-focus-visible/icon-hint:text-ink-icon-hover
 
+## components/StatusView/GlyphIllustration.tsx — glyphIllustrationGlyphVariants
+
+(defaults)
+  absolute inset-0 flex items-center justify-center [&_svg]:size-[42.86%] [&_svg_*]:[vector-effect:non-scaling-stroke]
+
+## components/StatusView/GlyphIllustration.tsx — glyphIllustrationVariants
+
+defaultVariants: tone=info, size=lg
+
+(defaults)
+  relative isolate block shrink-0 [&_svg]:stroke-2 text-brand-primary size-[6.5rem]
+tone=error
+  relative isolate block shrink-0 [&_svg]:stroke-2 text-fb-red size-[6.5rem]
+tone=info
+  relative isolate block shrink-0 [&_svg]:stroke-2 text-brand-primary size-[6.5rem]
+tone=success
+  relative isolate block shrink-0 [&_svg]:stroke-2 text-fb-green size-[6.5rem]
+size=md
+  relative isolate block shrink-0 [&_svg]:stroke-2 text-brand-primary size-16
+size=lg
+  relative isolate block shrink-0 [&_svg]:stroke-2 text-brand-primary size-[6.5rem]
+
 ## components/StatusView/index.tsx — containerVariants
 
 defaultVariants: size=md, surface=standalone
@@ -1910,10 +1932,14 @@ size=md
   flex min-h-0 flex-1 flex-col items-center justify-center rounded-lg text-center gap-3 p-6 border border-stroke bg-surface-card
 size=lg
   flex min-h-0 flex-1 flex-col items-center justify-center rounded-lg text-center gap-2 px-6 py-12 border border-stroke bg-surface-card
+size=xl
+  flex min-h-0 flex-1 flex-col items-center justify-center rounded-lg text-center gap-5 px-6 py-12 border border-stroke bg-surface-card
 surface=embedded
   flex min-h-0 flex-1 flex-col items-center justify-center rounded-lg text-center gap-3 p-6
 surface=standalone
   flex min-h-0 flex-1 flex-col items-center justify-center rounded-lg text-center gap-3 p-6 border border-stroke bg-surface-card
+surface=page
+  flex min-h-0 flex-1 flex-col items-center justify-center rounded-lg text-center gap-3 p-6 size-full overflow-hidden bg-surface-page
 
 ## components/StatusView/index.tsx — contentVariants
 
@@ -1954,15 +1980,17 @@ size=md
   flex shrink-0 items-center justify-center rounded-full bg-state-hover text-ink-secondary size-10 [&_svg]:size-5
 size=lg
   flex shrink-0 items-center justify-center rounded-full bg-state-hover text-ink-secondary size-14 [&_svg]:size-7
+size=xl
+  flex shrink-0 items-center justify-center rounded-full bg-state-hover text-ink-secondary size-20 [&_svg]:size-10
 
 ## components/StatusView/index.tsx — statusViewActionsVariants
 
 defaultVariants: orientation=inline
 
 (defaults)
-  flex w-full max-w-xs flex-row items-center justify-center gap-3
+  flex w-full max-w-xs flex-row flex-wrap items-center justify-center gap-3
 orientation=inline
-  flex w-full max-w-xs flex-row items-center justify-center gap-3
+  flex w-full max-w-xs flex-row flex-wrap items-center justify-center gap-3
 orientation=stacked
   flex w-full max-w-xs flex-col gap-3
 
