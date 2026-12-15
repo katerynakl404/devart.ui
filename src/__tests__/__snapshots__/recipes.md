@@ -128,7 +128,7 @@ variant=success
 variant=info
   flex shrink-0 [&_svg]:stroke-2 text-brand-tertiary [&_svg]:size-4
 variant=warning
-  flex shrink-0 [&_svg]:stroke-2 text-fb-attention [&_svg]:size-4
+  flex shrink-0 [&_svg]:stroke-2 text-fb-attention-text [&_svg]:size-4
 variant=error
   flex shrink-0 [&_svg]:stroke-2 text-fb-red-text [&_svg]:size-4
 variant=neutral
@@ -352,7 +352,7 @@ variant=primary
 variant=secondary
   inline-flex items-center border border-badge-border overflow-hidden whitespace-nowrap [&_svg]:shrink-0 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-focus-ring-brand focus:ring-offset-2 bg-badge-secondary-bg text-badge-secondary-text h-7 gap-2 px-2.5 text-xs [&_svg]:size-3.5 rounded-md
 variant=attention
-  inline-flex items-center border border-badge-border overflow-hidden whitespace-nowrap [&_svg]:shrink-0 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-focus-ring-brand focus:ring-offset-2 bg-fb-attention/15 text-fb-attention h-7 gap-2 px-2.5 text-xs [&_svg]:size-3.5 rounded-md
+  inline-flex items-center border border-badge-border overflow-hidden whitespace-nowrap [&_svg]:shrink-0 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-focus-ring-brand focus:ring-offset-2 bg-fb-attention/15 text-fb-attention-text h-7 gap-2 px-2.5 text-xs [&_svg]:size-3.5 rounded-md
 variant=success
   inline-flex items-center border border-badge-border overflow-hidden whitespace-nowrap [&_svg]:shrink-0 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-focus-ring-brand focus:ring-offset-2 bg-fb-green/15 text-fb-green-text h-7 gap-2 px-2.5 text-xs [&_svg]:size-3.5 rounded-md
 variant=error
@@ -1444,7 +1444,7 @@ variant=tertiary
 variant=green
   h-full transition-all bg-fb-green-text rounded-lg
 variant=attention
-  h-full transition-all bg-fb-attention rounded-lg
+  h-full transition-all bg-fb-attention-text rounded-lg
 variant=destructive
   h-full transition-all bg-fb-red-text rounded-lg
 rounded=lg
@@ -1841,7 +1841,7 @@ color=success
 color=destructive
   animate-spin size-4 text-fb-red-text
 color=warning
-  animate-spin size-4 text-fb-attention
+  animate-spin size-4 text-fb-attention-text
 color=white
   animate-spin size-4 text-content-on-solid
 color=inherit
@@ -1945,7 +1945,7 @@ defaultVariants: variant=neutral, size=sm, interactive=false
 variant=neutral
   inline-flex shrink-0 rounded-sm [&_svg]:stroke-2 text-ink-icon transition-colors duration-fast [&_svg]:size-3.5
 variant=warning
-  inline-flex shrink-0 rounded-sm [&_svg]:stroke-2 text-fb-attention [&_svg]:size-3.5
+  inline-flex shrink-0 rounded-sm [&_svg]:stroke-2 text-fb-attention-text [&_svg]:size-3.5
 variant=error
   inline-flex shrink-0 rounded-sm [&_svg]:stroke-2 text-fb-red-text [&_svg]:size-3.5
 size=sm
@@ -2640,7 +2640,7 @@ textColor=success
 textColor=destructive
   font-normal text-sm text-fb-red-text text-left
 textColor=warning
-  font-normal text-sm text-fb-attention text-left
+  font-normal text-sm text-fb-attention-text text-left
 textColor=white
   font-normal text-sm text-content-on-solid text-left
 textColor=inherit

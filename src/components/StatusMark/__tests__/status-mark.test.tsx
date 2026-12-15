@@ -17,7 +17,7 @@ describe('StatusMark', () => {
   it('paints the tone it is given', () => {
     const { container } = render(<StatusMark variant="warning" />);
 
-    expect(mark(container)).toHaveClass('text-fb-attention');
+    expect(mark(container)).toHaveClass('text-fb-attention-text');
   });
 
   /** Only the neutral note steps up, and only inside `IconHint`'s button. */

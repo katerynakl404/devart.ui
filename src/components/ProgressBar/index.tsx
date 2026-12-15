@@ -63,7 +63,7 @@ const progressIndicatorVariants = cva('h-full', {
       primary: 'bg-primary-gradient',
       tertiary: 'bg-brand-tertiary',
       green: 'bg-fb-green-text',
-      attention: 'bg-fb-attention',
+      attention: 'bg-fb-attention-text',
       destructive: 'bg-fb-red-text',
     },
     rounded: {

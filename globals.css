@@ -176,7 +176,8 @@
      be dropped in later without the ramp breaking around a stranger. --orange-500 was a custom
      #FF6900 sitting off its own curve, which is what made every neighbour unusable. This moves
      --fb-attention, #FF6900 -> #F97316. */
-  --orange-500: 24.6 95% 53.1%; /* #F97316 */
+  --orange-500: 24.6 95% 53.1%; /* #F97316 — --fb-attention */
+  --orange-600: 20.5 90.2% 48.2%; /* #EA580C — --fb-attention-text on light */
   /* Blue (Tailwind). The palette had none: Brand and Tertiary are both teal, so an informational
      surface had no colour to be that was not also the product talking about itself. Two steps,
      the ones --fb-info uses; the rest of the ramp drops straight in when something needs it. */
@@ -262,7 +263,16 @@
   --fb-red-text: var(--red-700); /* #B91C1C */
   --fb-error-hover: var(--red-800); /* #991B1B */
   --fb-error-press: var(--red-850); /* #7F1D1D */
+  /* Attention is split the way red and green are, but it answers to a different
+     threshold, because nothing in the package writes a sentence in it: the
+     warning glyph in Alert, StatusMark, Spinner and Toast is a mark, and a mark
+     needs 3:1, not 4.5:1. Orange-500 cleared neither — 2.67:1 on its own wash.
+     Orange-600 clears the one that applies and stays loud, which is what a
+     feedback colour is for. The one label that is real text, Badge's, is not
+     carried by this token for much longer: it gets its own --badge-* colour,
+     the way brand and green already have one. */
   --fb-attention: var(--orange-500); /* #F97316 */
+  --fb-attention-text: var(--orange-600); /* #EA580C */
   /* Green is split the way red is: --fb-green is the fill — one step in both
      themes, white text on it, like --fb-red — and --fb-green-text is the ink
      and the tints, which move with the theme. Green-800, not 700, for the
@@ -496,7 +506,7 @@
   );
   --alert-bg-warning: color-mix(
     in srgb,
-    hsl(var(--fb-attention)) var(--alert-tint),
+    hsl(var(--fb-attention-text)) var(--alert-tint),
     hsl(var(--surface-card))
   );
   --alert-bg-error: color-mix(
@@ -516,7 +526,7 @@
   );
   --alert-border-warning: color-mix(
     in srgb,
-    hsl(var(--fb-attention)) var(--tint-30),
+    hsl(var(--fb-attention-text)) var(--tint-30),
     transparent
   );
   --alert-border-error: color-mix(
@@ -538,7 +548,7 @@
   );
   --toast-bg-warning: color-mix(
     in srgb,
-    hsl(var(--fb-attention)) 5%,
+    hsl(var(--fb-attention-text)) 5%,
     hsl(var(--surface-card))
   );
   --toast-bg-error: color-mix(
@@ -558,7 +568,7 @@
   );
   --toast-border-warning: color-mix(
     in srgb,
-    hsl(var(--fb-attention)) var(--tint-30),
+    hsl(var(--fb-attention-text)) var(--tint-30),
     transparent
   );
   --toast-border-error: color-mix(
@@ -758,6 +768,10 @@
   --fb-error-hover: var(--red-800); /* #991B1B */
   --fb-error-press: var(--red-850); /* #7F1D1D */
   --fb-attention: var(--orange-500); /* #F97316 */
+  /* The ink does not step on dark: Orange-500 is already 6.36:1 on the card and
+     5.77:1 on its own wash, well past both thresholds, so a darker step here
+     would only dim a mark that reads correctly. */
+  --fb-attention-text: var(--orange-500); /* #F97316 */
   --fb-green: var(--green-700); /* #047857 — the fill does not move, as --fb-red */
   --fb-green-text: var(--green-500); /* #10B981 */
   /* Blue-600 falls to 2.9:1 on dark Surface/Card, so dark steps two up: Blue-400 = 6.4:1.
@@ -849,7 +863,7 @@
   );
   --alert-bg-warning: color-mix(
     in srgb,
-    hsl(var(--fb-attention)) var(--alert-tint),
+    hsl(var(--fb-attention-text)) var(--alert-tint),
     hsl(var(--surface-card))
   );
   --alert-bg-error: color-mix(
@@ -871,7 +885,7 @@
   );
   --toast-bg-warning: color-mix(
     in srgb,
-    hsl(var(--fb-attention)) 8%,
+    hsl(var(--fb-attention-text)) 8%,
     hsl(var(--surface-card))
   );
   --toast-bg-error: color-mix(
@@ -1003,7 +1017,7 @@
   --badge-green-text: color-mix( in srgb, hsl(var(--fb-green-text)) 85%, hsl(var(--ink-primary)) );
   --toast-border-success: color-mix( in srgb, hsl(var(--fb-green-text)) var(--tint-30), transparent );
   --toast-border-info: color-mix( in srgb, hsl(var(--brand-primary)) var(--tint-30), transparent );
-  --toast-border-warning: color-mix( in srgb, hsl(var(--fb-attention)) var(--tint-30), transparent );
+  --toast-border-warning: color-mix( in srgb, hsl(var(--fb-attention-text)) var(--tint-30), transparent );
   --toast-border-error: color-mix( in srgb, hsl(var(--fb-red-text)) var(--tint-30), transparent );
   --tbl-row-hover: color-mix( in srgb, hsl(var(--state-overlay)) var(--tint-4), transparent );
   --tbl-row-pressed: color-mix( in srgb, hsl(var(--state-overlay)) var(--tint-8), transparent );

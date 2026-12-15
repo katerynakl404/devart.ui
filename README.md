@@ -420,12 +420,21 @@ Design System v2 is the only token system (the pre-redesign palette has been del
 | `surface` | `bg-surface-page`, `bg-surface-card`, `bg-surface-card2` |
 | `stroke` | `border-stroke`, `border-stroke-hover` |
 | `state` | `bg-state-hover`, `bg-state-pressed`, `bg-state-disabled` |
-| `fb` (feedback) | `text-fb-red`, `bg-fb-green/10`, `text-fb-attention` |
+| `fb` (feedback) | `bg-fb-red`, `text-fb-red-text`, `bg-fb-green/10`, `text-fb-attention-text` |
 | `table` / `tbl` | `bg-table-row-hover`, `bg-tbl-row-pressed` |
 | `badge` | `bg-badge-primary-bg`, `text-badge-secondary-text` |
 | `btn` | `bg-btn-primary-bg`, `bg-btn-primary-bg-hover` |
 | `toast` | `bg-toast-bg-success`, `border-toast-border-error` (no alpha) |
 | `dropzone` | `border-dropzone-border`, `bg-dropzone-bg-active` (no alpha) |
+
+**Each feedback colour is two tokens, not one.** `--fb-red` / `--fb-green` / `--fb-attention` are
+the **fill** — one step in both themes, meant to carry white text on it — and `--fb-red-text` /
+`--fb-green-text` / `--fb-attention-text` are the **ink and the tints**, which do move with the
+theme. Anything a person reads, and any glyph that has to be seen rather than sat on, takes the
+`-text` half; the fill is for a solid area under white text. Painting ink with the fill is how a
+red illustration landed at 2.97:1 on the dark page and a warning glyph at 2.67:1 on its own wash,
+under the 3:1 a mark has to meet. A mark answers to 3:1 and a label to 4.5:1, so which half a
+component takes is a question about what it paints, not about which feedback colour it is.
 
 Both light and dark values are defined for theme-dependent tokens — theming is automatic. To add a new color token: define it in `globals.css` for `:root` (and `.dark` if it is theme-dependent), then expose it in `src/lib/constants.ts`'s `THEME_COLORS`. For a non-color axis (radius, shadow, duration, …) expose it in `tailwind-preset.ts` instead.
 

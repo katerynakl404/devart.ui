@@ -168,7 +168,7 @@ const Rows = ({
             struck={n.deleted}
             after={
               n.deleted ? (
-                <span className="flex text-fb-attention [&_svg]:size-3.5">
+                <span className="flex text-fb-attention-text [&_svg]:size-3.5">
                   <TriangleAlert />
                 </span>
               ) : null
