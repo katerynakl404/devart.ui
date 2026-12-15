@@ -86,6 +86,7 @@ rewrites that entry; it does not add a section beside it.
 | `ListPageLayout` | §133 the header condenses, and the body takes a class |
 | `ListSelectionBar` | §204 select-all was a copy of the link recipe — it IS the `LinkButton` now, and its labels are sentence case |
 | `ListSkeleton` | §219 **new** — a table's body while its rows are on their way |
+| `MetaRow` | §245 **new** — `MetaRowAction`, a selection action whose words go to the tooltip below `md` · draft |
 | `Modal` | §71 a `size` ladder — sm, md, lg, xl — and a height it cannot pass · draft<br>§198 `ModalBody` — a scrolling body cut its last field in mid-air (with `ScrollShadow`) |
 | `PageHeader` | §15 the back control and the slots; `condensed`, moving as one; the title truncates, `wrapTitle` · draft |
 | `Pagination` | §82 `showPageNumbers` — a stream read in order · draft<br>§93 a `size` rung, and the `pageFloor` recipe · draft<br>§161 `totalItems` + `pageSize` — "Showing x–y of z" beside the pager · draft<br>§205 `hideOnSinglePage` — one page draws no pager · draft<br>§239 one ladder — every button in the row is the same square |
