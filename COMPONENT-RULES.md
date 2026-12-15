@@ -144,6 +144,13 @@ from this library's files, so the diff between the two versions is their review,
   CSS declarations (`Foundations/tokens.ts` `Decls`) or a cast of theme colours is flagged as a
   class map. `scripts/sync-audit.mjs` narrows it to a `const` whose values read as class strings;
   the baseline still carries the two false positives.
+- **`Counter` beside `Badge`, `IconCard` beside `Card` — two pairs that look like one
+  component each, and are not** (owner, 2026-12-15). `IconCard` already renders `<Card>`:
+  it is a composition over the surface, not a second copy of it, here and in `upstream`
+  alike. `Counter` is standalone in both packages and stays that way — a count will want
+  axes a chip never does, and pulling the two apart after they have been merged costs far
+  more than keeping them apart now. Neither is to be proposed as a variant of the other
+  again.
 - Splitting by length alone; `displayName` everywhere (their Select parts have none); arbitrary lengths
   in rem (a nit — they kept `end-[34px]` in Select); `context.ts` vs `<Component>Context.ts` (both live
   in their tree).
