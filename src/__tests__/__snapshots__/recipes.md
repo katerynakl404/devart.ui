@@ -846,6 +846,27 @@ isExternal=true
 isExternal=false
   relative flex items-center gap-2 rounded px-3 py-1.5 text-sm outline-none transition-colors cursor-pointer select-none [transform:translateZ(0)] data-[disabled]:cursor-not-allowed data-[disabled]:text-ink-inactive [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:stroke-2 focus-visible:outline-none text-ink-body focus:bg-state-hover data-[highlighted]:bg-state-hover active:bg-state-pressed
 
+## components/DropdownMenu/DropdownMenuRadioItem.tsx — dropdownMenuRadioCheckVariants
+
+(defaults)
+  ms-auto flex size-4 shrink-0 items-center justify-center text-ink-highlight [&_svg]:size-4 [&_svg]:stroke-[1.75]
+
+## components/DropdownMenu/DropdownMenuRadioItem.tsx — dropdownMenuRadioDotVariants
+
+(defaults)
+  absolute left-2 flex h-3.5 w-3.5 items-center justify-center
+
+## components/DropdownMenu/DropdownMenuRadioItem.tsx — dropdownMenuRadioItemVariants
+
+defaultVariants: indicator=start
+
+(defaults)
+  relative flex items-center rounded py-1.5 text-ink-body text-sm outline-none transition-colors select-none focus:bg-state-hover data-[highlighted]:bg-state-hover active:bg-state-pressed data-[disabled]:cursor-not-allowed data-[disabled]:text-ink-inactive cursor-default pr-2 pl-8
+indicator=start
+  relative flex items-center rounded py-1.5 text-ink-body text-sm outline-none transition-colors select-none focus:bg-state-hover data-[highlighted]:bg-state-hover active:bg-state-pressed data-[disabled]:cursor-not-allowed data-[disabled]:text-ink-inactive cursor-default pr-2 pl-8
+indicator=end
+  relative flex items-center rounded py-1.5 text-ink-body text-sm outline-none transition-colors select-none focus:bg-state-hover data-[highlighted]:bg-state-hover active:bg-state-pressed data-[disabled]:cursor-not-allowed data-[disabled]:text-ink-inactive cursor-pointer gap-2 px-3
+
 ## components/File/index.tsx — fileVariants
 
 defaultVariants: variant=default, size=md, rounded=sm, isLoading=false, isError=false, interactive=false
