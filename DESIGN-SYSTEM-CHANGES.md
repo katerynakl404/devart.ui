@@ -110,7 +110,7 @@ rewrites that entry; it does not add a section beside it.
 | `StepProgress` | §117 `size="sm"`, a state on each bar, no tooltip without a title · draft |
 | `Stepper` | §36 `StepperIndicator` — the numbered rail the headless Stepper never shipped · draft |
 | `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer <br>§218 the frame counts its own columns; `TableCell spanAll`<br>§227 `TableActionsCell` — the reveal keys on keyboard focus, as `RowMenuButton` · draft |
-| `Tabs` | §8 `TabsContent` — the inactive panel came back as an empty box<br>§171 the list's line out of the layout — the strip was 39.8px at 125% scaling<br>§214 `count` on a trigger, and the label that says what it means<br>§220 `TabsList overflow` — a strip that does not fit: a scroll unasked, or equal parts and a More tab; `TabsTrigger disabledReason`, `current` · draft |
+| `Tabs` | §8 `TabsContent` — the inactive panel came back as an empty box<br>§171 the list's line out of the layout — the strip was 39.8px at 125% scaling<br>§214 `count` on a trigger, and the label that says what it means<br>§220 `TabsList overflow` — a strip that does not fit: a scroll unasked, or equal parts and a More tab; `TabsTrigger disabledReason`, `current` · draft<br>§234 a reason nobody could reach, a class with nothing to reach, a margin only `cn()` held down · draft |
 | `Toast` | §75 a stack of toasts, each a different width; on a phone it ran off the screen |
 | `Toast` | §75 a stack of toasts, each a different width; on a phone it ran off the screen, and it rises from the bottom |
 | `Tooltip` |§189 a long press where there is no hover · draft |
@@ -3726,9 +3726,8 @@ products answers for its width from now on, which is what the owner asked for (�
   name, and its `countLabel` spoken instead of the digits. On the strip the count is part of the
   trigger, so the measuring copy counts it into the tab's width.
 - **`TabsTrigger disabledReason`** — why a disabled tab is off, wherever it lands: a tooltip on the
-  strip (`ControlTooltip`; a disabled trigger keeps its pointer events), a second line in the menu
-  (`Typography body12 secondary`). Ignored while enabled. Hover only on the strip: the trigger is
-  natively disabled, so the keyboard does not reach it.
+  strip (`ControlTooltip`), a second line in the menu (`Typography body12 secondary`). Ignored
+  while enabled. The strip tooltip opened on hover alone until §234 made the tab soft-disabled.
 - **`Tabs` keeps the open tab itself when uncontrolled** and hands it, with the orientation, to the
   list through `TabsContext`: Radix does not expose it, and the menu needs it. Controlled or not,
   what is seen from outside is Radix's.
@@ -3752,7 +3751,112 @@ reason line, a tab’s count and its label in the menu, the focus back to More a
 both ways, a vertical list left alone, and the default left alone; with `scroll`, every tab kept, no More,
 the scroller not a Tab stop, a vertical list left alone.
 
-**minor** (`.changeset/tabs-overflow-more.md`).
+**major** (`.changeset/tabs-overflow-more.md`).
+
+
+## 234. The three the review of §220 left: a reason nobody could reach, a class with nothing to reach, a margin only `cn()` held down · **DRAFT**
+
+`src/components/Tabs/TabsTrigger.tsx` · `TabsList.tsx` · `Tabs.tsx` · `TabsContext.ts`
+
+**From** the review of !8 (2026-12-11), which merged §220 and held three findings back as bigger
+than a nit. All three are the library’s, not a page’s: they are fixed here rather than worked
+around in LinkAI or Insightis. **Used in** (checked 2026-12-12) — the scrolling strip is the
+default, so every `TabsList` is on it: LinkAI `linkai-kit/SidePanel/SidePanel.jsx:44` and
+`_shared/workspaces.jsx:3955` (both `className="w-full"`), `linkai-kit/ListPage/ListPage.jsx:378`
+(vertical, untouched); Insightis `insightis-kit/MxRedesign/MxRedesign.js:1120`
+(`className="mb-0 flex w-full"`). No product uses `disabledReason` yet.
+
+### A reason only a mouse could read
+
+A tab off with a `disabledReason` was natively `disabled` — measured in Storybook:
+`disabled=true`, `aria-disabled=null`. A disabled button takes no focus, so "Add a connection
+first" opened on hover and was unreachable from the keyboard, which is the half of the audience
+the reason was written for. The library already has one answer, `disabledProps`
+(`src/components/Tooltip/ControlTooltip.tsx`), and the other four refused controls take it —
+`Button`, `IconButton`, `LinkButton`, `Switch`. `TabsTrigger` took only the wrapper.
+
+- **A reason makes the tab soft-disabled**: `aria-disabled`, `data-disabled`, the click swallowed,
+  and the trigger left in the roving tabindex so an arrow reaches it and the tooltip opens on
+  keyboard focus. `disabledProps` is spread after the consumer’s props, as in the other four.
+- **A tab off with nothing to say stays natively disabled**, as it was: there is nothing to reach,
+  and Radix keeps it out of the arrows itself.
+- **The refusal lives on the root, not on the trigger.** Radix is never told the tab is off — that
+  is what keeps it focusable — so its own trigger still opens it on pointer down, on Enter or
+  Space, and on focus under automatic activation. All three end in the root’s `onValueChange`, so
+  `Tabs` holds the set of refused values (`TabsContext refuseTab`, registered by the trigger) and
+  returns early. The trigger cannot do it: cancelling the focus event stops Radix opening the tab
+  AND the tooltip, since both read that one event and both skip a handler whose default is already
+  prevented — which would put the reason back out of reach.
+- **The root is controlled on every path**, `value={value ?? ''}`. Given neither `value` nor
+  `defaultValue`, Radix keeps the open tab in state of its own and only tells the kit afterwards:
+  the refusal would have cancelled the kit’s copy of the value while the panel had already
+  switched, and the tab would open. Empty names no tab, which is what no open tab means.
+- **The dimming reads `data-disabled` rather than `:disabled`** (`data-[disabled]:opacity-disabled`,
+  `[&:not([data-disabled])]:…:hover:` for the hover, the `Switch` idiom): a soft-disabled control is
+  not `:disabled` at all, and the attribute is the one marker both forms carry.
+
+### `className` on a scrolling strip had nothing left to reach
+
+Under `overflow="scroll"` the outer element is the `ScrollShadow`; `className`, `style`, `...props`
+and `ref` all went to the inner `TabsPrimitive.List`. The strip’s own margin down to the panel moved
+to the scroller with §220, so a class that used to set it no longer could — and a width class there
+fights the `w-max min-w-full` that makes the strip scroll in the first place. Both halves are live
+in the products: Insightis writes `mb-0` to take the gap off and gets it back, and LinkAI’s two
+`w-full` strips lose `w-max`, so the line under the tabs stops at the container’s width instead of
+the strip’s — 398.4 where the tabs run to 445, measured on master in the story’s 406 column — while
+the tabs keep running past it.
+
+- **`className` lands on the strip’s outermost element** — the scroller where the strip scrolls,
+  the list everywhere else. That is the box the page lays the strip out as.
+- **`style` goes with it.** `mb-0` and `style={{ marginBottom: 0 }}` are one instruction written two
+  ways; landing them on two different boxes is worse than either choice.
+- **`ref` and the rest of the props stay on the `role="tablist"` element.** They name the list: an
+  `aria-label` on the scroller would be said by nobody. Splitting the two is the price, and it is
+  the smaller one — the alternative, leaving `className` where it is and writing down where it
+  lands, documents a dead prop rather than fixing it: nothing a page can write reaches the
+  scroller, so the Insightis call site would have had to say `overflow="none"` to get its margin
+  back, which is a layout decision made through a navigation prop, and the two LinkAI strips would
+  have kept their broken line.
+
+### And a margin that only `cn()` held down
+
+Found while measuring the above, and it moves nothing on screen. `tabsListVariants` put `mb-4` in
+its base and took it off again with `mb-0` in the `scroll` and `measure` variants — which worked
+only because every branch wrapped the recipe in `cn()`, where twMerge dropped the base. `cva` does
+not merge: both class names ship in one string, and Tailwind orders `.mb-0` before `.mb-4`, so the
+base wins. Taking `className` off the scrolling list takes that `cn()` with it, and the strip would
+have stood 16 under its line on top of the 16 the scroller had already taken.
+
+- **The gap belongs to the layouts that own it**: `mb-4` on `natural`, `fill` and `parts`, nothing
+  on `measure` and `scroll`. No class cancels another, and nothing rests on a merge that is no
+  longer there.
+
+### Measured (Storybook, 100% scaling, light)
+
+| | before §220 | master at `8107b7f` | here |
+|---|---|---|---|
+| a plain `<TabsList>`, gap under the line | 16 | 16 | 16 |
+| `more` and `none`, gap under the line | 16 | 16 | 16 |
+| `className="mb-0 …"` on a scrolling list — Insightis `MxRedesign.js:1120` | 0 | 16 | 4 |
+| `className="w-full"` on a scrolling list — LinkAI `SidePanel.jsx:44`, `workspaces.jsx:3955`: the line under tabs running to 445 | 444.5 | 398.4 | 444.5 |
+| a tab with a reason | — | `disabled`, `aria-disabled=null`, mouse only | `aria-disabled=true`, focusable, the reason on ArrowRight |
+
+The 4 left at the Insightis call site is the scroller’s own `py-1`, the room the focus ring needs
+on a container that clips both axes; a page that wants the strip flush writes `-mb-1`. Insightis is
+vendored from `dda5b45`, before §220, so it sees the 0 today and takes the 4 when it re-vendors.
+The two LinkAI strips can drop their `w-full` once they take this: `min-w-full` already fills the
+container, and on the scroller `w-full` pins the border box and gives back the 4 of ring room the
+`-mx-1` was keeping, so the strip ends 8 short on the right.
+
+`DisabledWithReason` plays it (hover → the reason; Tab, ArrowRight ×2 → the tab focused, the
+reason open, the open tab unmoved; Enter → still unmoved). Tests:
+`src/components/Tabs/__tests__/tabs-disabled.test.tsx` — soft and hard disabled side by side, no
+open on pointer down, on Enter or Space or on focus, a strip with no tab open, the arrows reaching
+the soft one and stopping at the hard one, the reason on keyboard focus; and in
+`tabs-overflow.test.tsx`, where `className` lands in each layout and the `aria-label` left on the
+tablist.
+
+**major** (`.changeset/tabs-review-findings.md`).
 
 ---
 

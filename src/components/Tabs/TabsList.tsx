@@ -38,25 +38,33 @@ import { type TabsTriggerProps, tabsTriggerVariants } from './TabsTrigger';
 // panel's: it separates the strip from what the strip controls.
 const tabsListVariants = cva(
   cn(
-    'relative mb-4 inline-flex items-center gap-2',
+    'relative inline-flex items-center gap-2',
     "before:pointer-events-none before:absolute before:inset-x-0 before:bottom-0 before:border-stroke before:border-b before:content-['']"
   ),
   {
     variants: {
+      // The gap down to the panel is carried by the layouts that own it
+      // rather than by the base. It used to sit on the base and be taken off
+      // again by a mb-0 here, which worked only because every branch wrapped
+      // this recipe in cn() and twMerge dropped the base. Once className left
+      // the scrolling list that wrapper went with it, and a cva base and its
+      // variant are two class names in one string, not a merge: mb-4 would
+      // have outlived mb-0 on source order and stood 16 under the line where
+      // the scroller had already taken it. Same pixels either way.
       layout: {
         // As drawn: every trigger at its own width.
-        natural: '',
+        natural: 'mb-4',
         // `overflow="more"`: the list takes its container's width, which is
         // the room it is measured against.
-        fill: 'w-full',
+        fill: 'mb-4 w-full',
         // Equal parts that touch — the part is the spacing.
-        parts: 'w-full gap-0',
+        parts: 'mb-4 w-full gap-0',
         // The measuring copy: nothing under it to keep apart from.
-        measure: 'mb-0',
+        measure: '',
         // `overflow="scroll"`: as wide as its triggers and never narrower
         // than the scroller, so the line runs under the whole strip. The gap
         // down to the panel is the scroller's.
-        scroll: 'mb-0 w-max min-w-full',
+        scroll: 'w-max min-w-full',
       },
     },
     defaultVariants: { layout: 'natural' },
@@ -150,9 +158,23 @@ const measureKey = (m: TabsMeasure | null) =>
     ? [m.room, m.more, m.pad, m.gap, ...m.tabs].map((w) => w.toFixed(1)).join()
     : '';
 
-/** The row of triggers; with `overflow`, one that keeps to one line. */
+/**
+ * The row of triggers; with `overflow`, one that keeps to one line.
+ *
+ * `className` lands on the strip's outermost element, which under
+ * `overflow="scroll"` is the scroller and not the list: that is the box the
+ * page lays the strip out as, and the one carrying the strip's own margin
+ * down to the panel. On the list those classes had nothing to reach — a
+ * margin set there is inside a box that clips, and a width fights the
+ * `w-max min-w-full` the scrolling strip is drawn with. `ref` and the rest
+ * of the props stay on the `role="tablist"` element, which is what they
+ * name: a list's `aria-label` on the scroller would say nothing. `style`
+ * goes with `className`, since `mb-0` and `style={{ marginBottom: 0 }}` are
+ * one instruction written two ways and must land on one box.
+ */
 const TabsList = ({
   className,
+  style,
   ref,
   children,
   overflow = 'scroll',
@@ -247,11 +269,12 @@ const TabsList = ({
         size={TABS_SCROLL_FADE}
         focusable={false}
         data-slot="tabs-scroller"
-        className={tabsScrollVariants()}
+        className={cn(tabsScrollVariants(), className)}
+        style={style}
       >
         <TabsPrimitive.List
           ref={ref}
-          className={cn(tabsListVariants({ layout: 'scroll' }), className)}
+          className={tabsListVariants({ layout: 'scroll' })}
           {...props}
         >
           {children}
@@ -265,6 +288,7 @@ const TabsList = ({
       <TabsPrimitive.List
         ref={ref}
         className={cn(tabsListVariants(), className)}
+        style={style}
         {...props}
       >
         {children}
@@ -282,6 +306,7 @@ const TabsList = ({
     <TabsPrimitive.List
       ref={composeRefs(ref, listRef)}
       className={cn(tabsListVariants({ layout }), className)}
+      style={style}
       {...props}
     >
       {/* The same elements under the same keys in both states, so crossing

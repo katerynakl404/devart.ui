@@ -1,11 +1,11 @@
 'use client';
 
 import * as TabsPrimitive from '@radix-ui/react-tabs';
-import type { ComponentProps, ReactNode } from 'react';
+import { type ComponentProps, type ReactNode, useEffect } from 'react';
 import { cva } from '../../lib/cva';
 import { cn } from '../../lib/utils';
 import { Counter } from '../Counter';
-import { ControlTooltip } from '../Tooltip/ControlTooltip';
+import { ControlTooltip, disabledProps } from '../Tooltip/ControlTooltip';
 import { useTabs } from './TabsContext';
 
 // Active = brand underline (::after, full button width) + --ink-highlight text.
@@ -22,7 +22,11 @@ const tabsTriggerVariants = cva(
     "after:absolute after:right-0 after:bottom-0 after:left-0 after:h-0.5 after:rounded-[1px] after:bg-transparent after:transition-colors after:content-['']",
 
     // Hover (inactive only): body text shift only — no background change.
-    'enabled:data-[state=inactive]:hover:text-ink-body',
+    // Guarded by `data-disabled` rather than `:disabled`, because a tab that
+    // says why it is off is soft-disabled and so not `:disabled` at all;
+    // Radix stamps the attribute on the hard form and `disabledProps` on the
+    // soft one, so the one selector covers both.
+    '[&:not([data-disabled])]:data-[state=inactive]:hover:text-ink-body',
 
     // Active: highlight text + brand underline.
     'data-[state=active]:text-ink-highlight',
@@ -35,7 +39,7 @@ const tabsTriggerVariants = cva(
     // Not `pointer-events-none`: it hides the not-allowed cursor, and the
     // tooltip that says why the control is off. A disabled control fires
     // nothing either way.
-    'disabled:cursor-not-allowed disabled:opacity-disabled'
+    'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-disabled'
   ),
   {
     variants: {
@@ -48,7 +52,7 @@ const tabsTriggerVariants = cva(
       // TabsTrigger, which reads `data-state`.
       current: {
         true: 'text-ink-highlight after:bg-ink-highlight',
-        false: 'enabled:hover:text-ink-body',
+        false: '[&:not([data-disabled])]:hover:text-ink-body',
       },
     },
     defaultVariants: {
@@ -80,9 +84,13 @@ export interface TabsTriggerProps
   countLabel?: string;
   /**
    * Why a `disabled` tab is off. Said wherever the tab ends up: in a tooltip
-   * on the strip (a disabled trigger keeps its pointer events for exactly
-   * this) and as a second line under its name in `TabsList`'s More menu.
-   * Ignored while the tab is enabled.
+   * on the strip and as a second line under its name in `TabsList`'s More
+   * menu. Ignored while the tab is enabled.
+   *
+   * A tab that carries one is soft-disabled, the shape every other refused
+   * control in the library takes: `aria-disabled` instead of `disabled`, so
+   * the arrows reach it and the reason opens from the keyboard as well as
+   * under the pointer, and picking it opens nothing.
    */
   disabledReason?: ReactNode;
 }
@@ -93,21 +101,35 @@ const TabsTrigger = ({
   countLabel,
   children,
   ref,
+  value,
+  disabled,
   disabledReason,
   ...props
 }: TabsTriggerProps) => {
-  const { size } = useTabs();
+  const { size, refuseTab } = useTabs();
+  const reason = disabled ? (disabledReason ?? undefined) : undefined;
+  // Soft only where there is something to reach. A tab that is off and says
+  // nothing stays natively disabled, as it was, and Radix keeps it out of
+  // the roving tabindex itself.
+  const soft = reason !== undefined;
+
+  // Radix is never told this tab is off — that is what keeps it focusable —
+  // so its own trigger would still open it. The root refuses the value.
+  useEffect(
+    () => (soft ? refuseTab(value) : undefined),
+    [soft, value, refuseTab]
+  );
   // `sm` at both rungs: `Counter.md` is for 14px body text in a list row, and
   // beside a tab's label — a navigation word, as the sidebar's — it reads as a
   // token dropped on the row rather than as that word's count.
   return (
-    <ControlTooltip
-      content={props.disabled ? (disabledReason ?? undefined) : undefined}
-    >
+    <ControlTooltip content={reason}>
       <TabsPrimitive.Trigger
         ref={ref}
+        value={value}
         className={cn(tabsTriggerVariants({ size }), className)}
         {...props}
+        {...disabledProps(disabled, soft)}
       >
         {children}
         {count === undefined ? null : (

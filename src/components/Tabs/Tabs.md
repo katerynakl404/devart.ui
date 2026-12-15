@@ -38,7 +38,19 @@ set is worth seeing whole; `overflow="none"` leaves a strip exactly as it was
 before the prop.
 
 A disabled tab says why with `disabledReason`: a tooltip on the strip, a
-second line in the More menu.
+second line in the More menu. A tab that carries one is soft-disabled —
+`aria-disabled` rather than `disabled` — so the arrows reach it and the
+reason opens from the keyboard as well as under the pointer; picking it
+opens nothing. A tab off with nothing to say stays plainly disabled, out of
+the arrows the way Radix leaves it.
+
+`className` and `style` land on the strip's outermost element, which under
+`overflow="scroll"` is the scroller rather than the list: that is the box the
+page lays the strip out as, and the one carrying the strip's margin down to
+the panel. On the list a margin would sit inside a box that clips, and a width
+would fight the `w-max min-w-full` the scrolling strip is drawn with. `ref` and
+the rest of the props stay on the `role="tablist"` element — an `aria-label`
+names the list, not the box around it.
 
 `TabsContent` mounts only the active panel by default, so state inside an
 inactive tab is lost on switch. Lift anything that must survive.

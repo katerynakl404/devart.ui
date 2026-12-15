@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TooltipProvider } from '../../Tooltip';
-import { Tabs, TabsList, TabsTrigger } from '..';
+import { Tabs, TabsList, TabsTrigger, tabsListVariants } from '..';
 import { getTabsFit } from '../get-tabs-fit';
 
 describe('getTabsFit', () => {
@@ -315,5 +315,44 @@ describe('TabsList overflow="none"', () => {
     expect(screen.getAllByRole('tablist')).toHaveLength(1);
     expect(container.querySelector('[data-slot="tabs-scroller"]')).toBeNull();
     expect(more()).toBeNull();
+  });
+});
+
+describe('TabsList className', () => {
+  const markup = (overflow: 'more' | 'none' | 'scroll') => (
+    <Tabs defaultValue="overview">
+      <TabsList aria-label="Sections" className="mb-0" overflow={overflow}>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="model">Data model</TabsTrigger>
+      </TabsList>
+    </Tabs>
+  );
+
+  it('lands on the scroller, the outermost box of a strip that scrolls', () => {
+    room = 100;
+    const { container } = render(markup('scroll'));
+    const scroller = container.querySelector(
+      '[data-slot="tabs-scroller"]'
+    ) as HTMLElement;
+    expect(scroller.className).toContain('mb-0');
+    expect(scroller.className).not.toContain('mb-3');
+    // The list keeps its recipe and nothing else.
+    expect(shown().className).toBe(tabsListVariants({ layout: 'scroll' }));
+  });
+
+  it('lands on the list where the list is that box', () => {
+    room = 1000;
+    for (const overflow of ['more', 'none'] as const) {
+      const { container, unmount } = render(markup(overflow));
+      expect(container.querySelector('[data-slot="tabs-scroller"]')).toBeNull();
+      expect(shown().className).toContain('mb-0');
+      unmount();
+    }
+  });
+
+  it('leaves the rest of the props on the tablist, which is what they name', () => {
+    room = 100;
+    render(markup('scroll'));
+    expect(shown()).toHaveAttribute('aria-label', 'Sections');
   });
 });

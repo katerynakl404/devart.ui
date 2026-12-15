@@ -1,7 +1,13 @@
 'use client';
 
 import * as TabsPrimitive from '@radix-ui/react-tabs';
-import { type ComponentProps, useCallback, useMemo, useState } from 'react';
+import {
+  type ComponentProps,
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { TabsContext, type TabsSize } from './TabsContext';
 
 export interface TabsProps extends ComponentProps<typeof TabsPrimitive.Root> {
@@ -31,8 +37,19 @@ const Tabs = ({
   const controlled = valueProp !== undefined;
   const value = controlled ? valueProp : own;
 
+  // The tabs that are off. A ref rather than state: nothing on screen reads
+  // it, and `change` must read it as the event fires.
+  const refused = useRef<Set<string>>(new Set());
+  const refuseTab = useCallback((tab: string) => {
+    refused.current.add(tab);
+    return () => {
+      refused.current.delete(tab);
+    };
+  }, []);
+
   const change = useCallback(
     (next: string) => {
+      if (refused.current.has(next)) return;
       if (!controlled) setOwn(next);
       onValueChange?.(next);
     },
@@ -40,15 +57,20 @@ const Tabs = ({
   );
 
   const contextValue = useMemo(
-    () => ({ size, value, onValueChange: change, orientation }),
-    [size, value, change, orientation]
+    () => ({ size, value, onValueChange: change, orientation, refuseTab }),
+    [size, value, change, orientation, refuseTab]
   );
 
   return (
     <TabsContext.Provider value={contextValue}>
       <TabsPrimitive.Root
         className={className}
-        value={value}
+        // Always a string, so Radix is always controlled and every path into
+        // it ends in `change`. With `undefined` Radix keeps the open tab
+        // itself and only tells us afterwards, and the refusal below would
+        // cancel our copy of the value while the panel had already switched.
+        // Empty names no tab, which is what no open tab means.
+        value={value ?? ''}
         onValueChange={change}
         orientation={orientation}
         {...props}
