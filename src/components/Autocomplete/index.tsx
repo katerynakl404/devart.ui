@@ -218,6 +218,7 @@ export function Autocomplete<
         key={option.id}
         option={option}
         index={index}
+        multiple={Boolean(isMultipleSelect)}
         getOptionProps={getOptionProps}
         getOptionLabel={getOptionLabel}
         renderOption={renderOption}
@@ -226,6 +227,7 @@ export function Autocomplete<
   }, [
     filteredOptions,
     noOptionsText,
+    isMultipleSelect,
     getOptionProps,
     getOptionLabel,
     renderOption,

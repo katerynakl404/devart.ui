@@ -13,7 +13,7 @@ the range alone rather than inventing a page count.
 
 Pass `totalItems` and `pageSize` and the pager draws that readout itself —
 "Showing 26–50 of 60", `body12` in `--ink-secondary`, on the leading edge of one
-band with the controls on the trailing one. Under a table that is `size="xs"`:
+band with the controls on the trailing one. Under a table that is `size="2xs"`:
 
 ```jsx
 <Pagination
@@ -22,7 +22,7 @@ band with the controls on the trailing one. Under a table that is `size="xs"`:
   totalItems={rows.length}
   pageSize={25}
   onPageChange={setPage}
-  size="xs"
+  size="2xs"
   showFirstLast={false}
 />
 ```

@@ -35,7 +35,7 @@ const meta = {
     },
     size: {
       control: 'select',
-      options: ['xs', 'sm', 'md', 'lg', 'xl'],
+      options: ['2xs', 'xs', 'sm', 'md', 'lg', 'xl'],
     },
     rounded: {
       control: 'select',
@@ -53,7 +53,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Primary: Story = {};
 
-/** Every boxed variant. Size is independent of variant — any of the five sizes
+/** Every boxed variant. Size is independent of variant — any of the six sizes
  * pairs with any of these. */
 const BOXED_VARIANTS = [
   ['primary', 'Primary'],
@@ -81,6 +81,9 @@ export const Variants: Story = {
 export const Sizes: Story = {
   render: (args) => (
     <div className="flex flex-wrap items-center gap-3">
+      <Button {...args} size="2xs">
+        2xs
+      </Button>
       <Button {...args} size="xs">
         Extra small
       </Button>

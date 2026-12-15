@@ -62,7 +62,7 @@ rewrites that entry; it does not add a section beside it.
 | `Avatar` | §215 the ladder is spelled as IconButton's, with the 24 step it lacked; the initials follow it |
 | `Badge` | §192 `tooltip` — a status that can explain itself, and `flat`, the opt-out from the hairline<br>§65 a fixed-height pill whose label could wrap<br>§83 `leading-none` clipped every descender<br>§86 `xs` was the same pill as `sm` — removed |
 | `Banner` | §85 the dismiss was a tertiary button on a painting<br>§90 `sm` kept the default's line gap |
-| `Button` and `IconButton` |§101 `IconButton` `3xs` — 20px, the tree-row toggle · draft<br>§208 the label sat up to 1.7px above the middle — `ButtonLabel` trims on the capitals|
+| `Button` and `IconButton` |§101 `IconButton` `3xs` — 20px, the tree-row toggle · draft<br>§208 the label sat up to 1.7px above the middle — `ButtonLabel` trims on the capitals<br>§231 `Button` reaches 24px (`2xs`) and takes a `square` axis|
 | `Card` | §4 `outline` — the hover border tint is gone<br>§59 `liftOnHover` — one elevation recipe, 1px<br>§60 `elevated` and `ghost` carry the card's box<br>§78 `variant="row"` — its height is padding, not a ceiling<br>§123 `CardFooter` `sticky` and `divided` — a tall card keeps its actions in reach, as a band of its own · draft<br>§162 `CardHeader` `actions` — the head's trailing link or button, on the title's line, a link at 14px · draft<br>§171 `CardHeader` — 4px between title and description, on the 4px step |
 | `File` | §191 the chip is a surface, and an interactive one says so |
 | `Foundations` | §194 **new** — the token system as pages, generated from the live tokens · draft |
@@ -87,7 +87,7 @@ rewrites that entry; it does not add a section beside it.
 | `ListSkeleton` | §219 **new** — a table's body while its rows are on their way |
 | `Modal` | §71 a `size` ladder — sm, md, lg, xl — and a height it cannot pass · draft<br>§159 **new** — `ModalDescription`, the line under the title, and the dialog's description · draft<br>§176 `ModalBody` — the scrollbar in the dialog's padding, the fields inset 16px on both sides<br>§185 the title clears the close button, and never truncates<br>§198 `ModalBody` — a scrolling body cut its last field in mid-air (with `ScrollShadow`) |
 | `PageHeader` | §15 the back control and the slots; `condensed`, moving as one; the title truncates, `wrapTitle` · draft |
-| `Pagination` | §82 `showPageNumbers` — a stream read in order · draft<br>§93 a `size` rung, and the `pageFloor` recipe · draft<br>§161 `totalItems` + `pageSize` — "Showing x–y of z" beside the pager · draft<br>§205 `hideOnSinglePage` — one page draws no pager · draft |
+| `Pagination` | §82 `showPageNumbers` — a stream read in order · draft<br>§93 a `size` rung, and the `pageFloor` recipe · draft<br>§161 `totalItems` + `pageSize` — "Showing x–y of z" beside the pager · draft<br>§205 `hideOnSinglePage` — one page draws no pager · draft<br>§230 one ladder — every button in the row is the same square · draft |
 | `PinToggle` | §136 **new** — pin a row · draft |
 | `Popover` | §34 a closed panel stayed painted<br>§88 floated on the page colour |
 | `PortalContainer` | §203 **new** — overlays render inside a themed subtree, not `document.body` · draft |
@@ -436,6 +436,34 @@ flat?: boolean                                      // default false
 
 # `Banner`
 
+## 228. `Banner` — the close button reserves a CORNER, not the whole right edge
+
+**⬆ HAND OVER FIRST** — the owner marked this one for the developers' package (`devart/components/devart.ui.react`) ahead of the rest (2026-12-15).
+
+`src/components/Banner/index.tsx`
+
+A dismissible banner padded its right side 56px (`pr-14 max-sm:pr-14
+`max-md:pr-14`) so the action would clear the close button. The close button is
+`absolute top-3 right-3` — it occupies a 32px square in the top-right corner —
+and only a row that reaches that corner has to clear it.
+
+Stacked (below `md`) nothing does. The icon, the title, the description and the
+action are a column, the action is `w-full`, and the close button sits above all
+of them. So the reserve was dead space: measured on `Banner/Dismissible`, the
+banner is 992 wide with `padding-left: 24px` and `padding-right: 56px`, the body
+ends 208 from the right edge and the action 57 — against a left edge of 24. In
+LinkAI, where the same banner is the connection page's one notice, the text
+wrapped early and the full-width button stopped short of its own card (owner,
+2026-12-15: «щоб текст і кнопка повністю доходили до правого краю так само, як
+вони доходять до лівого краю»).
+
+It is `md:pr-14` now: beside the action, where the button really is under the
+close button, the reserve stays; stacked, the banner keeps its own `px-5` /
+`p-4` on both sides.
+
+LinkAI carries the same rule as a bridge in `_shared/pages.css` until the next
+bundle; the bridge names this section and goes with it.
+
 ## 85. `Banner` — the dismiss answers with colour, not a fill
 
 `src/components/Banner/index.tsx`
@@ -509,8 +537,39 @@ on rendered pixels (headless Chromium, `HELT`, ink edges, 4 DPRs × 5 sizes × 4
 
 **patch.**
 
+## 231. `Button` — the ladder reaches 24px, and a button can be a square
+
+`src/components/Button/index.tsx`, `Button.stories.tsx`, `Button.md`
+
+- **New `size` value `2xs`** — `h-6` (24px) with `text-xs`, a 14px glyph
+  (`[&_svg]:size-3.5`), `px-2`, the `rounded` radius (4px, as `xs`) and the `xs`
+  spinner. The two ladders now read the same from 24 to 44: `2xs` `xs` `sm` `md`
+  `lg` `xl` = 24 / 28 / 32 / 36 / 40 / 44px on both `Button` and `IconButton`.
+  `IconButton` keeps one rung below, `3xs` (20px, §101), which no labelled
+  button has a use for.
+- **New boolean axis `square`** — `aspect-square !w-auto px-0`: the box is as
+  wide as it is tall and the label no longer sets the width, so a row of them
+  does not reflow as the labels change ("1" and "15" are the same button). The
+  width is marked important because `fullWidth: false` always emits `w-fit`,
+  and Tailwind emits `w-fit` after `w-auto` in the stylesheet — a consumer
+  reading `buttonVariants` without `cn()` would otherwise get the label's width
+  back. Default `false`, so nothing that exists moves.
+
+**Why now.** `Button` stopped at `xs` = 28px while `IconButton` went down to
+`2xs` = 24px, so there was no 24px labelled button in the library. `Pagination`
+needed one for the footer rung and wrote its own box map instead (§93), which
+is where §230's defect came from. The owner, on the pager (2026-12-15):
+«Створювати нові компоненти треба було поправити ті кнопки, які є.»
+
+Measured in Storybook, `Components/Button` → `Sizes`: 24 / 28 / 32 / 36 / 40 /
+44px tall, radius 4 / 4 / 6 / 6 / 6 / 6 — the radius rule of §182 holds at the
+new rung without a line of its own.
+
+**minor** (`.changeset/button-2xs-square.md`).
+
 
 # `Card`
+
 ## 4. `Card` / `outline` — the hover border tint is gone
 
 `src/components/Card/index.tsx`
@@ -741,7 +800,60 @@ guards, and the fault was one line of DOM order (owner, 2026-11-30: "кожен 
 
 ---
 
-# `CodeBlock`
+## 227. `ChoiceCard` — which edge the mark stands on, as a prop
+
+**⬆ HAND OVER FIRST** — the owner marked this one for the developers' package (`devart/components/devart.ui.react`) ahead of the rest (2026-12-15).
+
+`src/components/ChoiceCard/ChoiceCard.tsx` · `src/components/ChoiceCard/types.ts` ·
+`src/components/ChoiceCard/ChoiceCardLabel.tsx`
+
+`indicatorSide`: `'leading' | 'trailing'`, **`trailing` by default** — the side the card
+has had since it was written. `order-1` moves off the base class and becomes the
+`trailing` variant of `choiceCardIndicatorVariants`; nothing changes for a call site that
+says nothing.
+
+**Why a prop and not a new default.** LinkAI's picker windows ask one question two ways:
+`PickWindow` builds its own row, ticking on the leading edge because that is what a table
+does, while `PickList` + `PickRow` are `ChoiceCard`, ticking on the trailing one (owner,
+2026-12-14: «чого чекбокси в тебе на одних попапах з лівого боку, з іншого з правого?»).
+That is LinkAI's inconsistency to settle, and settling it by moving the library's default
+would move a product that never asked. Insightis' chat is the case: `AskUserPanel` answers
+a question with these rows — `indicator: 'checkbox'` for a multi answer — and the
+component's own story states the shape in words, "a DevartUI Checkbox on its right". A new
+default would rewrite that chat the next time Insightis rebuilds its bundle, silently, in a
+round nobody there is reviewing (owner, 2026-12-14: «навіть коли бандл перезбереться, воно
+не має зламатись»).
+
+**What the market says, for whoever sets the prop.** The split is by SHAPE, not by whether
+the row carries a description, and no system found holds two sides inside one list:
+
+- a **card or tile** ticks on the trailing edge — Carbon's multi-select Tile (measured in
+  their storybook: the mark at x=949 on a tile spanning 42→982), Cloudscape's Cards (the box
+  in the card's top-right corner, measured on their Cards demo);
+- a **row in a list** ticks on the leading one — Carbon's Checkbox page states "Checkbox
+  labels are positioned to the right of their inputs"; Primer's SelectPanel puts
+  `ActionList.Selection` first at x=32 in the 32px row AND in the 52px row that carries a
+  second line, in its anchored and its modal variant alike;
+- GOV.UK keeps the box leading even when a grey hint paragraph sits under the label, which
+  is why "has a description" is not the line to cut on.
+
+The accessibility reading favours leading for a row: a magnifier user finds a control where
+the reading starts, and WCAG's G162 checks that the label comes immediately after the box.
+
+**What it moves, measured: nothing.** LinkAI has 7 call sites (`PickRow` and one direct
+`ChoiceCard`), Insightis has 4 checkbox cards (`WsDialogs` ×3, `AskUserPanel`), 2 radio
+(`OnbSetup`) and 3 `ChoiceGroup multiple` — and none of them passes the prop, so all of
+them keep the side they have. A product that wants the other edge passes one word, per
+window, and keeps one side inside that window.
+
+The DOM order is §202's and does not move: the mark is first, so the `<label>` activates
+the checkbox rather than a `See more` button inside the description. From §227 the DOM
+order and the painted order differ on purpose, and the comment in `ChoiceCardLabel` says so.
+
+**The developers' package has neither §202 nor this.** `devart/components/devart.ui.react`
+at HEAD renders `{children}` then `<Checkbox>` in `ChoiceCardLabel`, with `order-1` on the
+indicator — so a press on a long description's `See more` still lands wrong there, and the
+side is fixed with no way to ask for the other one.
 
 ## 48. New — `CodeBlock` · **DRAFT**
 
@@ -2169,6 +2281,65 @@ hideOnSinglePage?: boolean   // default false — at totalPages <= 1, render not
 
 ---
 
+## 230. `Pagination` — one ladder, so every button in the row is the same square
+
+**⬆ HAND OVER FIRST** — the owner marked this one for the developers' package (`devart/components/devart.ui.react`) ahead of the rest (2026-12-15).
+
+`src/components/Pagination/size.ts`, `PageButton.tsx`, `NavButton.tsx`,
+`EllipsisIndicator.tsx`, `index.tsx`
+
+The owner, on the pager in the prototype (2026-12-15): «Досі не виправлена
+пагінація. Тут різні розміри кнопок.» And on the fix: «Створювати нові
+компоненти треба було поправити ті кнопки, які є.»
+
+**Measured in Storybook, `Compositions/Pagination` → `WithRange`
+(the footer rung), `getBoundingClientRect()`:**
+
+| | before | after |
+|---|---|---|
+| Prev / Next | 28 × 28, glyph 14 | 24 × 24, glyph 14 |
+| Page number | 24 × 24, text 12px | 24 × 24, text 12px |
+| Ellipsis | 24 × 24 | 24 × 24 |
+
+`Default` (`sm`) was already one square — 32 × 32 everywhere — and is
+pixel-identical after the change, "10" included.
+
+- **Cause** — the pager carried a THIRD size ladder. `size.ts` named two rungs
+  of its own, `{ sm: 'size-8', xs: 'size-6' }` (32 and 24), and `NavButton`
+  passed those letters straight to `IconButton`:
+
+  ```tsx
+  <IconButton size={size} … />   // 'xs' here meant 24; on IconButton it is 28
+  ```
+
+  `Button` and `IconButton` agree letter for letter — `xs` 28, `sm` 32, `md` 36,
+  `lg` 40, `xl` 44 — so the rule "the same size is the same height" held
+  everywhere except here. It broke because `xs` meant 24px in one file and 28px
+  in another, and because `'xs'` is a real `IconButton` size, TypeScript had
+  nothing to say. `sm` happened to agree at 32 in both, which is why only the
+  footer rung showed it.
+- **Why the third ladder existed** — `Button`'s own ladder stopped at `xs` = 28,
+  so the library had no 24px labelled button for a table footer. §93 wrote a
+  local box map rather than add the rung. §231 adds it: `Button` gains `2xs`
+  (24px) and a `square` axis.
+- **Changed** — `PaginationSize` is now `'sm' | '2xs'`, the shared ladder's own
+  names, and the pager owns no size map: the numbers take the rung from
+  `Button` (`size={size} square`), the arrows from `IconButton` (`size={size}`,
+  passed through, which is now correct). `paginationBoxVariants` is deleted, and
+  with it the hand-written `px-0` on `PageButton`.
+- **One recipe stays** — `paginationEllipsisVariants`, because the "…" is a
+  `<span>` and not a button, and it has to hold the same width in the row.
+- **The rung is renamed, not re-measured** — `size="xs"` becomes `size="2xs"`,
+  the same 24px. A draft prop, and it moves only a consumer that passes `size`
+  explicitly: in the LinkAI prototype none of the five call sites does
+  (`_shared/connections.jsx`, `_shared/form.jsx`, `prd/candidates.jsx` twice,
+  the `ListPage` story), so they all keep `sm` and nothing there changes. The
+  call sites that move are this package's own stories and review page.
+
+**minor** (`.changeset/pagination-shared-size-ladder.md`).
+
+---
+
 # `PinToggle`
 
 ## 136. New — `PinToggle` · **DRAFT**
@@ -2595,6 +2766,22 @@ left beside the new `-mx-4`.
 ---
 
 # `Sidebar`
+
+## 229. `SidebarUser` — the monogram follows the disc it sits in
+
+`src/components/Sidebar/SidebarUser.tsx`
+
+The account row sizes the avatar from outside: `[&>*]:size-6 [&>*]:text-xs`.
+`[&>*]` reaches the `Avatar` and stops there, but the initials are one level
+deeper in `AvatarFallback`, which carries the component's own `text-sm`. So a
+two-letter monogram was 14px type in a 24px circle — measured: circle 24×24,
+font-size 14px, `overflow: hidden` — and read as cropped (owner, 2026-12-15:
+«що тут взагалі стається з кружечком?»).
+
+`[&_*]:text-xxs` takes the whole subtree, so the fallback follows the disc.
+Measured after: 10px in the same 24px circle.
+
+LinkAI carries it as a bridge in `_shared/pages.css` until the next bundle.
 
 ## 10. `SidebarHeader` owns the horizontal inset
 
@@ -4330,6 +4517,41 @@ Without `multiple` nothing changes.
 **Used in** (2026-12-09) — not yet: Insightis bridges it in its own kit until its bundle is rebuilt.
 
 **minor** (`.changeset/filter-menu-multiple.md`).
+
+# `Autocomplete`
+
+## 226. `isMultipleSelect` — the row leads with a checkbox, not a trailing tick · **DRAFT**
+
+`src/components/Autocomplete/OptionItem.tsx`, `index.tsx`
+
+A multiple select drew its chosen rows the way a single one does: a ✓ at the
+trailing edge. Several answers at once is a checkbox question, and the tick
+says so in the wrong grammar — it reports a state at the far end of the row
+instead of offering a control at its start, and nothing on the row looks
+pressable. Found in LinkAI's Create internal user, where the roles are a
+multiselect (owner, 2026-12-14: «в тих мультиселектах мали би бути чекбокси, а
+не галочки. Якщо це така сама фігня в дизайн-системі в нашій, то виправ це»).
+
+- With `isMultipleSelect`, every row LEADS with the box `Checkbox` draws —
+  `checkboxVariants()` with the glyph forced to 10px, its checked fill its own
+  — and the trailing `Check` is not drawn.
+- The box keeps its room whether or not the row is chosen, so nothing shifts
+  as rows are ticked.
+- It is `aria-hidden`: the row is already `aria-selected`, and a second
+  announcement of the same state is noise.
+- Without `isMultipleSelect` nothing changes.
+
+This is §225's answer, written the same way and from the same parts, so the
+two menus of this library do not read differently: `FilterMenu multiple` made
+each row a `menuitemcheckbox` leading with the box and dropped single mode's
+trailing check. One of them doing it and the other not is the drift this file
+exists to catch.
+
+**From** LinkAI (Create internal user / Create internal group, 2026-12-14).
+**Used in** — not yet: LinkAI waits for the rebuilt bundle; there is no bridge
+for this one, because a CSS rule cannot put a control where there is none.
+
+**minor** (`.changeset/autocomplete-multiple-checkbox.md`).
 
 # `Tree`
 

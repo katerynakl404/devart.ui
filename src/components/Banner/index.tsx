@@ -207,8 +207,16 @@ const Banner = ({
       ref={ref}
       className={cn(
         bannerVariants({ variant: resolvedVariant, size }),
-        // reserves the corner the close button occupies, so it clears the CTA
-        onDismiss && 'pr-14 max-sm:pr-14 max-md:pr-14',
+        // The close button sits in the top-right CORNER, so only a row that
+        // reaches that corner has to clear it. Stacked (below md) the icon,
+        // the title, the description and a full-width action each run the
+        // banner's width with the close button alone above them, so the
+        // reserve is dead space: it held the text and the button 56px off
+        // a right edge whose left side is 16, and the button — which is
+        // `w-full` there — stopped short of the card it sits in. Beside the
+        // action (md and up) the button really is under the close button,
+        // and the reserve stays.
+        onDismiss && 'md:pr-14',
         className
       )}
       {...props}
