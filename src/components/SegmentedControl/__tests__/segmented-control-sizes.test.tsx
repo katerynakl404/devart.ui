@@ -6,7 +6,7 @@ import {
   SegmentedControlTrigger,
 } from '../index';
 
-// jsdom has no layout, so the heights are read off the classes: sm 26 · md 32 ·
+// jsdom has no layout, so the heights are read off the classes: sm 28 · md 32 ·
 // lg 38 by the control's full height (trigger + the track's 6). md is the
 // default and sits level with Button sm; lg is what md was before the step.
 const trigger = (size?: 'sm' | 'md' | 'lg') => {
@@ -22,8 +22,10 @@ const trigger = (size?: 'sm' | 'md' | 'lg') => {
 };
 
 describe('SegmentedControl sizes', () => {
-  it('sm keeps its 20px trigger', () => {
-    expect(trigger('sm').className).toContain('h-5');
+  it('sm is a 22px trigger: 28px with the track, level with Button xs', () => {
+    const el = trigger('sm');
+    expect(el.className).toContain('h-[1.375rem]');
+    expect(el.className).not.toContain('h-5');
   });
 
   it('md is the middle step: a 26px trigger, 32px with the track', () => {

@@ -96,7 +96,7 @@ rewrites that entry; it does not add a section beside it.
 | `PromoCard` | §116 the hover holds over the dismiss |
 | `RowMenuButton` | §137 **new** — the ⋮ at the end of a list row · draft<br>§227 the reveal keys on keyboard focus — the ⋮ no longer stays up after a click · draft |
 | `SearchInput` | §216 `noun` — one word writes the placeholder and the accessible name |
-| `SegmentedControl` | §73 `tone`, `tinted`, `deselectable`, `semantics` — a fact with a consequence, a value in effect, none chosen, a radio group · draft |<br>§232 `size` — a middle step (`md` 32, level with Button sm); the old `md` is `lg` · draft
+| `SegmentedControl` | §73 `tone`, `tinted`, `deselectable`, `semantics` — a fact with a consequence, a value in effect, none chosen, a radio group · draft |<br>§232 `size` — a middle step (`md` 32, level with Button sm); the old `md` is `lg` · draft<br>§244 `sm` is 28, level with Button xs — it was 26, level with nothing · draft
 | `Select` and `TextArea` | §217 `labelHint` — the ⓘ the two fields had to be assembled by hand |
 | `Select` and `Autocomplete` | §223 the list's action row — `variant: 'accent'` and `icon` on an option · draft |
 | `SelectableListCard` | §138 keyboard, `aria-selected`, `menu`<br>§190 the checkbox of a row whose content is two lines; `checkboxAlign` |
@@ -2726,6 +2726,28 @@ gigantic on a page's view switch, so it was hardly usable; `sm` is a toolbar siz
 Datasets page; LinkAI: six controls on the default size, one `sm`. None asked for 38 on purpose.
 
 **minor** (`.changeset/segmented-control-md-step.md`).
+
+## 244. `SegmentedControl` — `sm` is 28, level with `Button size="xs"` · draft
+
+`src/components/SegmentedControl/SegmentedControlTrigger.tsx` · `src/components/DropdownMenu/DropdownMenuSegmentedItem.tsx`
+
+`sm` was 26px by the control's full height and stood beside `Button size="xs"`, which is 28: in a
+tree row the level switch and Preview were 2px apart in height, on every row. Nothing in the
+library or in either product was level with 26 — the one place that named the number, the menu row,
+named it as the reason the row was 2px over its neighbours.
+
+- **`sm`** 28 — a 22px trigger (`h-[1.375rem]`), the same `trigger + 6` as §232. Each of the two
+  small sizes is now a button's height: `sm` = Button `xs` (28), `md` = Button `sm` (32).
+- **`DropdownMenuSegmentedItem`** — `py-1` → `py-0.5`: the row is 32px, the height of the items
+  around it. It was 34.
+- `lg` stays 38. Button `md` is 36, so `lg` is level with no button — open, not changed here.
+
+**From** LinkAI — Include / Exclude beside Preview in the Data model's tree (owner, 2026-12-15:
+«підігнати сегмент-контрол … 26 нам не потрібно»).
+**Used in** (checked 2026-12-15) — LinkAI: `LevelToggle` (Data model, Permissions, the privilege
+matrix), the MCP panel's OAuth / API key, the review bar; Insightis: no `sm` in product code.
+
+**patch** (`.changeset/segmented-control-sm-28.md`).
 
 ---
 

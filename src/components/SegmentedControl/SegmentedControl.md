@@ -150,10 +150,10 @@ straight onto a trigger it repaints the selected option as unselected.
 
 ## Sizes and shape
 
-Three sizes, by the control's full height (track included): `sm` 26px · `md`
+Three sizes, by the control's full height (track included): `sm` 28px · `md`
 32px · `lg` 38px. `md` is the default and stands level with `Button size="sm"`
-— the size for a page's view switch beside its buttons; `sm` only inside a dense
-toolbar or a menu row; `lg` where the control is a page's main choice and has the
+— the size for a page's view switch beside its buttons; `sm` stands level with
+`Button size="xs"` and is for a dense toolbar, a table or tree row, or a menu row; `lg` where the control is a page's main choice and has the
 room. (`lg` is what `md` was before the middle step existed.) The `rounded` scale runs `none | sm | md | lg | xl`; set it once
 on the list, since the triggers derive their radius from the group.
 

@@ -110,9 +110,9 @@ const DropdownMenuSegmentedItem = ({
       disabled={disabled}
       className={cn(
         dropdownMenuItemVariants({ variant: 'default' }),
-        // 4px, not the rail's 6px: with the 26px control the row is 34px, 2px
-        // over its 32px neighbours rather than 6px.
-        'justify-between gap-3 py-1',
+        // 2px, not the rail's 6px: with the 28px control the row is 32px, the
+        // height of its neighbours.
+        'justify-between gap-3 py-0.5',
         // The control's own 12px glyph, not the item recipe's 16px one.
         '[&_[data-slot=dropdown-menu-segmented-control]_svg]:size-3',
         className
