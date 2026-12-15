@@ -132,6 +132,15 @@ export const THEME_COLORS = {
     'chip-text': 'hsl(var(--badge-chip-text) / <alpha-value>)',
     // The shared hairline — color-mix from currentColor, so no hsl() wrapper
     border: 'var(--badge-border)',
+    // The chip's own feedback colours. The -bg half is a wash over nothing, so
+    // it still sits on any surface; the -text half names a step of its own,
+    // because a label is 4.5:1 where the role it used to read serves marks at 3:1.
+    'attention-bg': 'var(--badge-attention-bg)',
+    'attention-text': 'var(--badge-attention-text)',
+    'success-bg': 'var(--badge-success-bg)',
+    'success-text': 'var(--badge-success-text)',
+    'error-bg': 'var(--badge-error-bg)',
+    'error-text': 'var(--badge-error-text)',
     // color-mix values (opaque tints) — no alpha channel substitution
     'brand-bg': 'var(--badge-brand-bg)',
     'brand-border': 'var(--badge-brand-border)',

@@ -178,6 +178,11 @@
      --fb-attention, #FF6900 -> #F97316. */
   --orange-500: 24.6 95% 53.1%; /* #F97316 — --fb-attention */
   --orange-600: 20.5 90.2% 48.2%; /* #EA580C — --fb-attention-text on light */
+  /* The third orange, and the comment above is why there can be one. §247 set the mark's ink at
+     the bar a mark answers to, 3:1; a chip's label is real text at 4.5:1, and Orange-600 reads
+     3.93:1 on Attention's own 15% wash. One more step down the same ramp is 5.50:1. The three
+     steps are a fill, a mark and a label — not three opinions about the same orange. */
+  --orange-700: 17.5 88.3% 40.4%; /* #C2410C — --badge-attention-text on light */
   /* Blue (Tailwind). The palette had none: Brand and Tertiary are both teal, so an informational
      surface had no colour to be that was not also the product talking about itself. Two steps,
      the ones --fb-info uses; the rest of the ramp drops straight in when something needs it. */
@@ -449,8 +454,55 @@
     hsl(var(--state-overlay)) var(--tint-6),
     transparent
   );
+  /* ===== The chip's own colours =====
+     A chip's label is the only place in this library where a feedback colour
+     has to be TEXT. Everywhere else it is a mark — a glyph, a spinner, a bar,
+     a drawn line — and a mark clears at 3:1, which is why --fb-attention can
+     be Orange-500 and should stay there. A label is 4.5:1, and Orange-500 on
+     Attention's own wash is 2.41:1. One token cannot be both, so the chip
+     stops reading the role and names its own step.
+
+     Each colour is a FILL step and an INK step, the split §233 gave the
+     feedback roles. The ink is pulled 15% toward Ink/Primary — that pull is
+     what the wash underneath costs the label back, and it is the same 85% the
+     brand and green chips already used. The fills do not move: every one of
+     these is the colour the variant paints today, written with the step named
+     instead of the role. */
+  --badge-attention-bg: color-mix(
+    in srgb,
+    hsl(var(--orange-500)) var(--tint-15),
+    transparent
+  );
+  --badge-attention-text: color-mix(
+    in srgb,
+    hsl(var(--orange-700)) 85%,
+    hsl(var(--ink-primary))
+  );
+  --badge-success-bg: color-mix(
+    in srgb,
+    hsl(var(--green-700)) var(--tint-15),
+    transparent
+  );
+  --badge-success-text: color-mix(
+    in srgb,
+    hsl(var(--green-800)) 85%,
+    hsl(var(--ink-primary))
+  );
+  --badge-error-bg: color-mix(
+    in srgb,
+    hsl(var(--red-700)) var(--tint-15),
+    transparent
+  );
+  --badge-error-text: color-mix(
+    in srgb,
+    hsl(var(--red-700)) 85%,
+    hsl(var(--ink-primary))
+  );
   /* Opaque tints — these badges overlap a card border, so an alpha fill
-     would let the border show through */
+     would let the border show through. Brand is the one colour here that
+     follows a palette pack: it reads the --brand-* ramp, which a pack
+     redeclares, so a brand chip is not always teal and is not green's
+     twin. The green steps are named outright for the same reason. */
   --badge-brand-bg: color-mix(
     in srgb,
     hsl(var(--brand-primary)) 22%,
@@ -461,24 +513,29 @@
     hsl(var(--brand-primary)) var(--tint-40),
     transparent
   );
+  /* Brand-700, not Brand/Primary. The fill is 22% of Brand-600 and the label
+     was 85% of the same step, which landed at 4.34:1 — and raising the mix
+     makes it worse, not better, because the pull toward Ink/Primary was the
+     only thing carrying it. The ink steps down the ramp instead; the fill
+     does not move. */
   --badge-brand-text: color-mix(
     in srgb,
-    hsl(var(--brand-primary)) 85%,
+    hsl(var(--brand-700)) 85%,
     hsl(var(--ink-primary))
   );
   --badge-green-bg: color-mix(
     in srgb,
-    hsl(var(--fb-green-text)) 22%,
+    hsl(var(--green-800)) 22%,
     hsl(var(--surface-card))
   );
   --badge-green-border: color-mix(
     in srgb,
-    hsl(var(--fb-green-text)) var(--tint-40),
+    hsl(var(--green-800)) var(--tint-40),
     transparent
   );
   --badge-green-text: color-mix(
     in srgb,
-    hsl(var(--fb-green-text)) 85%,
+    hsl(var(--green-800)) 85%,
     hsl(var(--ink-primary))
   );
 
@@ -844,6 +901,46 @@
   --badge-primary-bg: var(
     --brand-800
   ); /* #142B31 (dark analogue of Brand-50) */
+  /* The chip's own colours, dark half. Only the INK steps up its ramp — every
+     fill above is theme-independent or reads a role, so none is repeated here.
+     Attention is the one colour whose ink lands back on Orange-500: on the
+     near-black card the wash is dark, so the step that failed in light is the
+     step that passes here. */
+  --badge-attention-text: color-mix(
+    in srgb,
+    hsl(var(--orange-500)) 85%,
+    hsl(var(--ink-primary))
+  );
+  --badge-success-text: color-mix(
+    in srgb,
+    hsl(var(--green-500)) 85%,
+    hsl(var(--ink-primary))
+  );
+  --badge-error-text: color-mix(
+    in srgb,
+    hsl(var(--red-400)) 85%,
+    hsl(var(--ink-primary))
+  );
+  --badge-brand-text: color-mix(
+    in srgb,
+    hsl(var(--brand-400)) 85%,
+    hsl(var(--ink-primary))
+  );
+  --badge-green-bg: color-mix(
+    in srgb,
+    hsl(var(--green-500)) 22%,
+    hsl(var(--surface-card))
+  );
+  --badge-green-border: color-mix(
+    in srgb,
+    hsl(var(--green-500)) var(--tint-40),
+    transparent
+  );
+  --badge-green-text: color-mix(
+    in srgb,
+    hsl(var(--green-500)) 85%,
+    hsl(var(--ink-primary))
+  );
 
   /* Switch tokens */
   --switch-off-bg: var(--grey-700); /* #2A2834 */
@@ -982,7 +1079,7 @@
      here it keeps its light result under a scoped `.dark` (an auth layout,
      a preview panel, a DarkTheme story). The expressions are identical to
      :root, so document-level dark is unchanged; this only makes a scoped
-     .dark behave the same way. 44 tokens. */
+     .dark behave the same way. 40 tokens. */
   --ink-icon: var(--ink-secondary);
   --ink-icon-hover: var(--ink-primary);
   --state-hover: color-mix( in srgb, hsl(var(--state-overlay)) var(--tint-8), transparent );
@@ -1011,10 +1108,6 @@
   --badge-chip-text: var(--ink-body);
   --badge-brand-bg: color-mix( in srgb, hsl(var(--brand-primary)) 22%, hsl(var(--surface-card)) );
   --badge-brand-border: color-mix( in srgb, hsl(var(--brand-primary)) var(--tint-40), transparent );
-  --badge-brand-text: color-mix( in srgb, hsl(var(--brand-primary)) 85%, hsl(var(--ink-primary)) );
-  --badge-green-bg: color-mix( in srgb, hsl(var(--fb-green-text)) 22%, hsl(var(--surface-card)) );
-  --badge-green-border: color-mix( in srgb, hsl(var(--fb-green-text)) var(--tint-40), transparent );
-  --badge-green-text: color-mix( in srgb, hsl(var(--fb-green-text)) 85%, hsl(var(--ink-primary)) );
   --toast-border-success: color-mix( in srgb, hsl(var(--fb-green-text)) var(--tint-30), transparent );
   --toast-border-info: color-mix( in srgb, hsl(var(--brand-primary)) var(--tint-30), transparent );
   --toast-border-warning: color-mix( in srgb, hsl(var(--fb-attention-text)) var(--tint-30), transparent );

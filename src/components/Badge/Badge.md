@@ -6,6 +6,9 @@ A small status or category chip.
 `attention` `success` `error` — feedback states.
 `brand` `green` — emphasis chips with an opaque tint.
 
+Seven variants over five colours: the names say what a chip **means**, and the
+colours underneath them are the Badge's own (see *A note on the colours*).
+
 Pick by **meaning, not colour**: a "Syncing" chip is `attention`, a "Connected"
 chip is `success`, a "Failed" chip is `error`. Do not use `error` for a count or
 `success` for a label that is merely positive-sounding.
@@ -78,15 +81,33 @@ surface it already contrasts with:
 <Badge variant="secondary" flat>Draft</Badge>
 ```
 
-## A note on the tints
+## A note on the colours
 
-The feedback variants are alpha tints of the feedback roles
-(`bg-fb-green/15` and friends), so they sit on any surface. The `brand` and
-`green` variants are built with `color-mix()` instead, because they need to be
-**opaque** — a translucent chip over a card border lets the border show through.
+Every variant paints from `--badge-*` and from nothing else. That is not
+tidiness: a chip's label is the one place in this library where a feedback
+colour has to be **text**. Everywhere else — `Alert`'s glyph, `StatusMark`,
+`Spinner`, a progress bar — it is a mark, and a mark answers to 3:1 where a
+label owes 4.5:1. `--fb-attention` is Orange-500 because a warning has to stay
+loud; on Attention's own wash that label read 2.41:1. One token cannot be both
+thresholds, so the chip names its own step and the roles stay free to serve
+what they were chosen for.
 
-That has one consequence worth knowing: a `color-mix()` token takes **no**
-opacity modifier. `bg-badge-brand-bg/50` silently emits nothing.
+So a feedback colour can move for its glyphs without dragging a label with it,
+and a label can darken without dimming a glyph. If you are changing one of
+these, change it here and measure it in `src/__tests__/contrast.test.ts` —
+every variant has a row.
+
+The fills still come in two shapes. `attention` / `success` / `error` are
+washes (`color-mix(…, transparent)`), so they sit on any surface; `brand` and
+`green` are **opaque** mixes, because a translucent chip over a card border
+lets the border show through.
+
+`brand` is also the only colour here that follows a palette pack — it reads the
+`--brand-*` ramp, which a pack redeclares, so a brand chip is not always teal
+and is not `green`'s twin under another palette.
+
+One consequence worth knowing: a `color-mix()` token takes **no** opacity
+modifier. `bg-badge-brand-bg/50` silently emits nothing.
 
 ## Placement
 

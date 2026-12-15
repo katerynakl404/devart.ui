@@ -46,21 +46,73 @@ function hslToRgb(triplet: string): Rgb {
   return [f(0) * 255, f(8) * 255, f(4) * 255];
 }
 
-/** A token's colour in a theme: `.dark` over `:root`, `var()` followed down. */
-function color(token: string, theme: 'light' | 'dark'): Rgb {
+/**
+ * A colour as the browser holds it before compositing: `alpha` is below 1 only
+ * for a `color-mix(… , transparent)` wash, which is what every tinted chip
+ * fill is — that is the whole reason a chip can sit on any surface.
+ */
+type Paint = { rgb: Rgb; alpha: number };
+
+const opaque = (rgb: Rgb): Paint => ({ rgb, alpha: 1 });
+
+/** A declaration's value: `var()` followed down, `color-mix()` evaluated. */
+function paint(value: string, theme: 'light' | 'dark'): Paint {
+  const text = value.trim().replace(/\s+/g, ' ');
+  const alias = /^var\(\s*(--[\w-]+)\s*\)$/.exec(text)?.[1];
+  if (alias) return color(alias, theme);
+  const wrapped = /^hsl\(\s*var\(\s*(--[\w-]+)\s*\)\s*\)$/.exec(text)?.[1];
+  if (wrapped) return color(wrapped, theme);
+  if (text.startsWith('color-mix(')) return mix(text, theme);
+  return opaque(hslToRgb(text));
+}
+
+/** A token's colour in a theme: `.dark` over `:root`. */
+function color(token: string, theme: 'light' | 'dark'): Paint {
   const value =
     (theme === 'dark' ? dark.get(token) : undefined) ?? root.get(token);
   if (!value) throw new Error(`${token} is not declared`);
-  const alias = /^var\((--[\w-]+)\)$/.exec(value)?.[1];
-  return alias ? color(alias, theme) : hslToRgb(value);
+  return paint(value, theme);
 }
 
-/** `bg-x/NN` over a surface: the wash composited, as the page shows it. */
-function wash(fill: Rgb, alpha: number, over: Rgb): Rgb {
-  return fill.map((v, i) => v * alpha + (over[i] ?? 0) * (1 - alpha)) as Rgb;
+/**
+ * `color-mix(in srgb, A P%, B)` — the only shape the token file writes, with
+ * `P` either a literal or one of the `--tint-*` steps, and `B` either a colour
+ * or `transparent`. Mixing with `transparent` keeps A's channels and scales
+ * its alpha, which is why a tint and a blend are not the same thing.
+ */
+function mix(value: string, theme: 'light' | 'dark'): Paint {
+  const inner = value.slice('color-mix('.length, value.lastIndexOf(')'));
+  const [, first = '', second = ''] = inner.split(',');
+  const found = /\s([\d.]+%|var\(\s*--tint-\d+\s*\))\s*$/.exec(first);
+  if (!found?.[1]) throw new Error(`no percentage in "${first}"`);
+  const step = /var\(\s*(--tint-\d+)\s*\)/.exec(found[1])?.[1];
+  const ratio =
+    Number.parseFloat(step ? (root.get(step) ?? '') : found[1]) / 100;
+  const a = paint(first.slice(0, found.index), theme);
+  if (second.trim() === 'transparent') {
+    return { rgb: a.rgb, alpha: a.alpha * ratio };
+  }
+  const b = paint(second, theme);
+  return {
+    rgb: a.rgb.map((v, i) => v * ratio + (b.rgb[i] ?? 0) * (1 - ratio)) as Rgb,
+    alpha: a.alpha * ratio + b.alpha * (1 - ratio),
+  };
 }
 
-function luminance([r, g, b]: Rgb): number {
+/** A translucent paint composited onto an opaque surface, as the page shows it. */
+function over(fill: Paint, surface: Paint): Paint {
+  const a = fill.alpha;
+  return opaque(
+    fill.rgb.map((v, i) => v * a + (surface.rgb[i] ?? 0) * (1 - a)) as Rgb
+  );
+}
+
+/** `bg-x/NN` over a surface — a class's alpha, not a token's. */
+function wash(fill: Paint, alpha: number, surface: Paint): Paint {
+  return over({ rgb: fill.rgb, alpha }, surface);
+}
+
+function luminance({ rgb: [r, g, b] }: Paint): number {
   const channel = (v: number) => {
     const c = v / 255;
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
@@ -68,13 +120,36 @@ function luminance([r, g, b]: Rgb): number {
   return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
 }
 
-function contrast(a: Rgb, b: Rgb): number {
+function contrast(a: Paint, b: Paint): number {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return ((hi ?? 0) + 0.05) / ((lo ?? 0) + 0.05);
 }
 
 /** [what is painted, text, background] — every pair is body-size text: 4.5:1. */
-type Pair = [string, Rgb, Rgb];
+type Pair = [string, Paint, Paint];
+
+/** The seven chips, each as `<variant>-bg` with `<variant>-text` on it. */
+const BADGE_VARIANTS = [
+  'primary',
+  'secondary',
+  'attention',
+  'success',
+  'error',
+  'brand',
+  'green',
+] as const;
+
+function badges(theme: 'light' | 'dark'): Pair[] {
+  const card = color('--surface-card', theme);
+  return BADGE_VARIANTS.map((variant) => {
+    const fill = over(color(`--badge-${variant}-bg`, theme), card);
+    return [
+      `Badge ${variant} — its label on its own fill`,
+      over(color(`--badge-${variant}-text`, theme), fill),
+      fill,
+    ];
+  });
+}
 
 function pairs(theme: 'light' | 'dark'): Pair[] {
   const c = (token: string) => color(token, theme);
@@ -86,16 +161,14 @@ function pairs(theme: 'light' | 'dark'): Pair[] {
     ['white on the red fill', c('--content-on-solid'), c('--fb-red')],
     ['green ink on the card', c('--fb-green-text'), card],
     ['red ink on the card', c('--fb-red-text'), card],
-    [
-      'Badge success — green ink on a 15% green wash',
-      c('--fb-green-text'),
-      wash(c('--fb-green'), 0.15, card),
-    ],
-    [
-      'Badge error — red ink on a 15% red wash',
-      c('--fb-red-text'),
-      wash(c('--fb-red'), 0.15, card),
-    ],
+    /* Every Badge variant, read off the two tokens its recipe actually names
+       rather than re-derived from a role. That is the point of the set: the
+       chip's colours are its own, so this is the only place that has to hold
+       them to 4.5:1 — and a label IS text, where the roles these used to read
+       answer to glyphs at 3:1. `attention` was 2.41:1 here and `brand` 4.34:1
+       before the set existed; reverted, those two rows fail and the rest do
+       not, which is the shape of the defect. */
+    ...badges(theme),
     [
       'SegmentedControl tinted positive — green ink on 10% over the track',
       c('--fb-green-text'),
@@ -182,24 +255,22 @@ describe.each(['light', 'dark'] as const)('%s theme', (theme) => {
 });
 
 /**
- * The one attention surface that IS text, and the one this token cannot carry:
- * `Badge`'s attention label on its own 15% wash. It reads 3.05:1 in light, over
- * the 2.40:1 it was and under the 4.5:1 a label owes. Closing it by darkening
- * `--fb-attention-text` would dim every glyph above to buy one pill, so `Badge`
- * takes its own colour instead — `--badge-brand-*` and `--badge-green-*` are
- * already shaped that way and `attention` is the next.
+ * The gap §247 left open, now closed and measured as an ordinary row.
  *
- * Written as a failing expectation on purpose: when that lands, this test starts
- * passing and vitest reports it, so the note cannot outlive the gap.
+ * It was written there as `it.fails` — `--fb-attention-text` is a mark's step,
+ * 3.05:1 under a label that owes 4.5:1, and darkening it would have dimmed
+ * every glyph in `marks()` above to buy one pill. `Badge` took its own colour
+ * instead, so the row that used to fail is in `badges()` and this one only
+ * holds the line the two tokens are now on either side of: the chip's label
+ * must be a step DARKER than the mark's ink, or the set has quietly collapsed
+ * back onto the feedback role and the gap is open again.
  */
-describe('known gap — Badge attention is text, not a mark', () => {
-  it.fails('Badge attention label on a 15% attention wash reaches 4.5:1', () => {
-    const ink = color('--fb-attention-text', 'light');
-    const background = wash(
-      color('--fb-attention', 'light'),
-      0.15,
-      color('--surface-card', 'light')
-    );
-    expect(contrast(ink, background)).toBeGreaterThanOrEqual(4.5);
+describe('the attention label and the attention mark are not one step', () => {
+  it('Badge attention reads darker than the mark ink it was split from', () => {
+    const card = color('--surface-card', 'light');
+    const fill = over(color('--badge-attention-bg', 'light'), card);
+    const label = over(color('--badge-attention-text', 'light'), fill);
+    const mark = over(color('--fb-attention-text', 'light'), fill);
+    expect(contrast(label, fill)).toBeGreaterThan(contrast(mark, fill));
   });
 });
