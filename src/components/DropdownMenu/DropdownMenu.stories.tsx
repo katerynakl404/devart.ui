@@ -172,6 +172,34 @@ export const WithSelectionItems: Story = {
   },
 };
 
+/** `indicator="end"`: the chosen item carries a check on the right, as in `FilterMenu`. */
+export const RadioWithEndIndicator: Story = {
+  render: (args) => {
+    const [sort, setSort] = useState('newest');
+
+    return (
+      <DropdownMenu defaultOpen modal={false}>
+        <DropdownMenuTrigger asChild>
+          <Button variant="secondary">Sort</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent {...args} align="start">
+          <DropdownMenuRadioGroup value={sort} onValueChange={setSort}>
+            <DropdownMenuRadioItem value="newest" indicator="end">
+              Newest first
+            </DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="oldest" indicator="end">
+              Oldest first
+            </DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="name" indicator="end">
+              Name
+            </DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+  },
+};
+
 /**
  * Every item state the menu ships, rendered open.
  *
