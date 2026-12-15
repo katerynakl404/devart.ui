@@ -67,7 +67,7 @@ assembled wrong.
 | `ListPageLayout` | — |
 | `ListSelectionBar` | — |
 | `ListSkeleton` | — |
-| `MetaRow` † | `MetaRowActions` · `MetaRowCount` |
+| `MetaRow` † | `MetaRowAction` · `MetaRowActions` · `MetaRowCount` |
 | `Modal` † | `ModalBody` · `ModalClose` · `ModalContent` · `ModalDescription` · `ModalFooter` · `ModalHeader` · `ModalOverlay` · `ModalPortal` · `ModalTitle` · `ModalTrigger` |
 | `PageHeader` † | — |
 | `Pagination` † | — |

@@ -1,12 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   House,
+  Plus,
   RefreshCw,
   SearchX,
   ServerCrash,
   ShieldCheck,
 } from 'lucide-react';
-import { fn } from 'storybook/test';
+import { expect, fn, within } from 'storybook/test';
 import { Button } from '../Button';
 import {
   EmptySearchIllustration,
@@ -440,5 +441,123 @@ export const FailedPanel: Story = {
     description: PLACEHOLDER.description,
     retryLabel: PLACEHOLDER.tryAgain,
     retryButton: { rounded: 'md', size: 'md' },
+  },
+};
+
+/** An empty search: the thing to undo, and the thing that is missing. */
+const twoActions = (
+  <>
+    <Button variant="secondary" size="sm">
+      Clear Search
+    </Button>
+    <Button variant="primary" size="sm" leftSlot={<Plus />}>
+      Create Connection
+    </Button>
+  </>
+);
+
+/**
+ * Two actions side by side, centred. `actionsFill` changes nothing at this
+ * width; it only acts below `sm`, and in a block narrower than the pair.
+ */
+export const TwoActions: Story = {
+  args: {
+    surface: 'embedded',
+    tone: 'transparent',
+    size: 'lg',
+    title: 'No connections match “zzz”',
+    description: 'Try a different term, or connect a new data source',
+    icon: <SearchX aria-hidden="true" className="size-12 text-ink-inactive" />,
+    withIconHalo: false,
+    actions: twoActions,
+    actionsFill: true,
+    // The play functions measure against the block itself, not the canvas.
+    ...{ 'data-testid': 'status-view' },
+  },
+};
+
+const boxes = (root: HTMLElement) => {
+  const box = (name: string) =>
+    within(root).getByRole('button', { name }).getBoundingClientRect();
+  return {
+    block: within(root).getByTestId('status-view').getBoundingClientRect(),
+    clear: box('Clear Search'),
+    create: box('Create Connection'),
+  };
+};
+
+/**
+ * `actionsFill` below `sm`: a pair is stacked, each action a line of its own
+ * at the row's full width, in the order given — the shape `ModalFooter fill`
+ * takes when two labels do not fit their halves. Without it the pair stays a
+ * row and runs out of the block on a phone. One action keeps its own width.
+ */
+export const TwoActionsOnAPhone: Story = {
+  ...TwoActions,
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+  play: async ({ canvasElement }) => {
+    // Fails, not skips, when the story is not at a phone's width.
+    await expect(window.matchMedia('(max-width: 639px)').matches).toBe(true);
+    const { block, clear, create } = boxes(canvasElement);
+    await expect(clear.width).toBeCloseTo(create.width, 0);
+    await expect(create.top).toBeGreaterThan(clear.bottom);
+    await expect(clear.left).toBeGreaterThanOrEqual(block.left);
+    await expect(create.right).toBeLessThanOrEqual(block.right);
+  },
+};
+
+/**
+ * `actionsFill` in a block narrower than the pair on a wide screen — a
+ * popover, a side column. The row wraps: the second action goes under the
+ * first, centred, instead of past the block's edge.
+ */
+export const TwoActionsInANarrowBlock: Story = {
+  ...TwoActions,
+  decorators: [
+    (Story) => (
+      <div className="w-60">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const { block, clear, create } = boxes(canvasElement);
+    await expect(create.top).toBeGreaterThan(clear.bottom);
+    await expect(clear.right).toBeLessThanOrEqual(block.right);
+    await expect(create.right).toBeLessThanOrEqual(block.right);
+  },
+};
+
+/**
+ * `actionsFill` with ONE action, on a phone: nothing to stack, so the button
+ * keeps its own width — "No connections yet" and its one way out look as
+ * they do without the prop.
+ */
+export const OneActionOnAPhone: Story = {
+  ...TwoActions,
+  args: {
+    ...TwoActions.args,
+    title: 'No connections yet',
+    description: 'Connect a data source to start',
+    actions: (
+      <Button variant="primary" size="sm" leftSlot={<Plus />}>
+        Create Connection
+      </Button>
+    ),
+  },
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+  play: async ({ canvasElement }) => {
+    // Fails, not skips, when the story is not at a phone's width.
+    await expect(window.matchMedia('(max-width: 639px)').matches).toBe(true);
+    const button = within(canvasElement).getByRole('button', {
+      name: 'Create Connection',
+    });
+    const create = button.getBoundingClientRect();
+    const row = (button.parentElement as HTMLElement).getBoundingClientRect();
+    // Its own width, not the row's; centred in the row.
+    await expect(create.width).toBeLessThan(row.width - 1);
+    await expect(
+      Math.abs(create.left - row.left - (row.right - create.right))
+    ).toBeLessThan(1);
   },
 };

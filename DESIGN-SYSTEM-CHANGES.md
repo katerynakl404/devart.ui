@@ -108,7 +108,7 @@ rewrites that entry; it does not add a section beside it.
 | `Spotlight` | §119 **new** — the scrim around a lit target, and `useTargetRect` · draft |
 | `StatusMark` | §188 **new** — one glyph that says the state, with its reason on hover · draft |
 | `StatusLine` | §209 **new** — a state said as a sentence: `StatusMark` and the words, an Alert without its box · draft |
-| `StatusView` | §233 the illustration took the fill half of the red/green pair where it needed the ink<br>§229 the page rung — `surface="page"` + `size="xl"` + `kind`, the whole window as one state<br>§230 `GlyphIllustration` — a glyph made large enough to be the picture<br>§51 the illustration is a pack — empty, and empty search<br>§104 a wider message, 48ch inside the default block<br>§107 `EmptySearchIllustration` visible on a white card |
+| `StatusView` | §233 the illustration took the fill half of the red/green pair where it needed the ink<br>§229 the page rung — `surface="page"` + `size="xl"` + `kind`, the whole window as one state<br>§230 `GlyphIllustration` — a glyph made large enough to be the picture<br>§51 the illustration is a pack — empty, and empty search<br>§104 a wider message, 48ch inside the default block<br>§107 `EmptySearchIllustration` visible on a white card<br>§246 `actionsFill` — a pair of actions stacked below `sm`, opted into · draft |
 | `StepProgress` | §117 `size="sm"`, a state on each bar, no tooltip without a title · draft |
 | `Stepper` | §36 `StepperIndicator` — the numbered rail the headless Stepper never shipped · draft |
 | `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer <br>§218 the frame counts its own columns; `TableCell spanAll`<br>§227 `TableActionsCell` — the reveal keys on keyboard focus, as `RowMenuButton` · draft<br>§242 `TableSortCell`; `TableRow` dims a dragged row and draws the landing line · draft |
@@ -2047,6 +2047,60 @@ arrive is not about any one product (candidate 8).
 
 ---
 
+# `MetaRow`
+
+## 245. New — `MetaRowAction` · **DRAFT**
+
+`src/components/MetaRow/MetaRowAction.tsx`
+
+`MetaRow` is in `upstream` and identical to theirs since 2026-11-20 (§52,
+retired). This part is ours on top of it: one action in `MetaRowActions`.
+
+```ts
+icon: ReactNode
+children: string                                // the words
+variant?: 'tertiary' | 'destructiveTertiary'    // default 'tertiary'
+// …and every Button prop but its shape: ref, aria-label, disabled, isLoading, onClick, …
+```
+
+- **From `md` (768) up** — the row's `sm` tertiary `Button`, glyph and words.
+  Its classes are the `metaRowActionVariants` recipe (`button`, `label`).
+- **Below `md`** — the words are visually hidden (`max-md:sr-only`) and go to
+  the tooltip; the button closes to the 32px square of an `sm` `IconButton`.
+  Weight, size and place in the row stay.
+- **Why** — on a phone the row holds the count, the link, the actions and the
+  ✕ on one line ("20 selected · Deselect all · ⟳ 🗑 ✕"); with the words in,
+  two actions push it onto a second line at 375, and a row that wraps when a
+  selection appears is the jump its 44px floor exists to prevent.
+- **One element at every width** (review of design-system !6, 2026-11-19,
+  `COMPONENT-RULES.md` › "A child keeps its place in the tree"). It was an
+  `IconButton` below `md` and a `Button` above, so turning a phone (375 →
+  812) remounted it: focus dropped, `isLoading` reset. Now the label is hidden
+  by CSS and the tooltip is always mounted, kept shut from `md` up through
+  `useMaxWidth(BREAKPOINTS.md)`. A disabled action is soft-disabled
+  (`aria-disabled`), as any control with a tooltip is, so its tooltip opens.
+- **Opt-in** — a plain `Button` in `MetaRowActions` keeps its label at every
+  width. Whether "below `md` an action keeps its glyph" becomes the library's
+  rule is the owner's to decide (2026-11-20); until then a row opts in.
+- **How many fit** (measured, "Deselect all" and the ✕ in the row): at 320,
+  two actions while the count is "99 selected" or shorter — "999 selected"
+  already wraps the row to 84px; at 360, three with a two-digit count, two up
+  to "1,240 selected". A fourth action, or a longer count at 320, wraps the
+  row; nothing folds actions away yet, and that is an open question, not a
+  rule (`MetaRow.md` › How many fit on one line).
+
+**Used in** — nowhere yet. LinkAI's Connections and Workspaces selection rows
+are built by hand today from `MetaRow`, `MetaRowCount`, `LinkButton` and
+`MetaRowActions` with buttons of their own (`_shared/connections.jsx`,
+`_shared/workspaces.jsx`); they take this part once the bundle carries it
+(DBM-25175). Insightis's chat library is the other candidate.
+
+**Both products.** Additive; a part of our own beside `upstream`'s `MetaRow`.
+
+**minor** (`.changeset/meta-row-action.md`).
+
+---
+
 # `Modal`
 
 ## 71. `Modal` — a `size` ladder, and a height it cannot pass · **DRAFT**
@@ -3462,6 +3516,58 @@ that grey again at 40% and 20%, dashed, white on white: in the workspaces
 prototype's "Find somebody" window only the field showed, and barely. Still the
 same drawing — a search over rows that came back empty, fading — at the
 strength `EmptyStateIllustration` beside it already has.
+
+## 246. `StatusView` `actionsFill` — a pair of actions that stays in the block · **DRAFT**
+
+`src/components/StatusView/index.tsx` (`statusViewActionsVariants`, the prop `actionsFill`)
+
+**From** LinkAI (DBM-25473, 2026-12-02): an empty search offers Clear Search
+and Create …, side by side, `flex-row` with no wrap in a row capped at
+`max-w-xs`. At 320 the pair is ~295px in a row of ~240, so it ran out of
+the block and past the table around it — 8 → 302px in a table of 13 → 297,
+on the Connections list and the Workspaces list alike.
+
+- **`actionsFill`, a boolean, opted into** — default `false`, so every
+  `StatusView` is as it was until it asks; the same terms as `ModalFooter
+  fill` (§187). It acts only on `actionsOrientation="inline"`.
+- **Below `sm` (640), with two actions** — stacked: each a line of its own at
+  the row's full width (`max-w-xs`), in the order given. The shape
+  `ModalFooter fill` takes when two labels do not fit their halves, so a
+  phone shows one answer to "two actions, no room". `Button` is `w-fit`, so
+  the width is set on the actions (`w-full`), not by stretching the row.
+- **Halves are not offered.** At 320 a half is ~115px; "+ Create
+  Connection" is 173px, so the pair would wrap anyway.
+- **One action keeps its own width** at every width — the rule reads
+  `:has(>*~*)`, so "No workspaces yet" and its one button do not change.
+- **`flex-wrap` from `sm` up** is the floor for a block narrower than the
+  pair on a wide screen (a popover, a side column): the second action drops
+  under, centred, instead of overflowing. Where the pair fits, nothing moves.
+- **Why `sm` and not the width where the pair stops fitting.** The pair of
+  the empty search fits from a 376px window, so between 376 and 640 it is
+  stacked though a row would fit. The threshold is the library's ladder, not
+  a number of this one pair: another pair's labels set another width, and
+  the block sits in a card whose width the window does not give. Measuring
+  the block itself (a container query, as LinkAI's list rows do) is the
+  exact answer and is left open below.
+- **Held by** four stories: `TwoActions` (the row, from `sm` up),
+  `TwoActionsOnAPhone` (`play` at 320: equal widths, one under the other,
+  both inside the block), `TwoActionsInANarrowBlock` (`play` in a 240px
+  block on a wide screen: the second action under the first, both inside)
+  and `OneActionOnAPhone` (`play` at 320: the one action keeps its own
+  width, centred).
+
+**Used in** — nowhere yet (2026-12-02). Planned in LinkAI (DBM-25473, its
+merge request not opened yet): the kit's `EmptyState` passes it, so every
+empty state of the product with two actions takes it once the bundle
+carries it — the pair overflowed in the empty search of the Connections
+list, of the Workspaces list and of a workspace's Connections tab, and in
+the catalog's "No connector for …". Insightis: not checked.
+
+**Open**
+1. The order in the column (the action to undo on top, the one that creates
+   at the bottom) is the order given, as in `fill`; whether the main action
+   goes on top is the same question as §187's, asked once for both.
+2. `sm` or the block's own width (a container query) as the threshold.
 
 ---
 
@@ -5425,6 +5531,7 @@ as bugs:
 | `DropdownMenu` | item keyboard focus; item selected / checked |
 | `Toast` | pause countdown on hover; focus-visible |
 | `File` | disabled; pressed (marked optional) |
+| `MetaRow` | §245 **new** — `MetaRowAction`, a selection action whose words go to the tooltip below `md` · draft |
 | `Separator` | a `muted` variant between `border` and `primary` |
 | `Sheet` | surface harmonization — the `Popover` half was retracted (archive), still open in the kit’s own text |
 | `Resizable` | the kit draws a 6px handle, the package a 1px line plus a grip; neither clears 24px, and the kit has no `:active` rule to compare against |

@@ -1277,6 +1277,17 @@ sticky=false
 sticky=true
   flex flex-wrap items-center gap-3 gap-y-2 min-h-11 py-1.5 border-none text-sm leading-5 sticky z-10 bg-surface-page
 
+## components/MetaRow/MetaRowAction.tsx — metaRowActionVariants
+
+defaultVariants: part=button
+
+(defaults)
+  max-md:w-8 max-md:px-0
+part=button
+  max-md:w-8 max-md:px-0
+part=label
+  max-md:sr-only
+
 ## components/Modal/ModalContent.tsx — modalContentVariants
 
 defaultVariants: size=md
@@ -2027,7 +2038,7 @@ size=xl
 
 ## components/StatusView/index.tsx — statusViewActionsVariants
 
-defaultVariants: orientation=inline
+defaultVariants: orientation=inline, fill=false
 
 (defaults)
   flex w-full max-w-xs flex-row flex-wrap items-center justify-center gap-3
@@ -2035,6 +2046,12 @@ orientation=inline
   flex w-full max-w-xs flex-row flex-wrap items-center justify-center gap-3
 orientation=stacked
   flex w-full max-w-xs flex-col gap-3
+fill=true
+  flex w-full max-w-xs flex-row items-center justify-center gap-3
+fill=false
+  flex w-full max-w-xs flex-row items-center justify-center gap-3
+compound[0] orientation=inline, fill=true
+  flex w-full max-w-xs flex-row items-center justify-center gap-3 flex-wrap max-sm:[&:has(>*~*)>*]:w-full max-sm:[&:has(>*~*)]:flex-col
 
 ## components/StatusView/index.tsx — statusViewDescriptionVariants
 

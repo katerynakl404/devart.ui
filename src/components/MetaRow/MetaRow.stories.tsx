@@ -1,14 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Trash2 } from 'lucide-react';
+import { RefreshCw, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useArgs } from 'storybook/preview-api';
-import { expect, userEvent } from 'storybook/test';
+import { expect, fn, screen, userEvent } from 'storybook/test';
 import { Button } from '../Button';
 import { Card } from '../Card';
 import { LinkButton } from '../LinkButton';
 import { TooltipProvider } from '../Tooltip';
 import {
   MetaRow,
+  MetaRowAction,
   MetaRowActions,
   MetaRowCount,
   type MetaRowProps,
@@ -123,6 +124,76 @@ export const WithSelection: Story = {
       </MetaRowActions>
     </MetaRow>
   ),
+};
+
+/**
+ * `MetaRowAction`: from `md` up a glyph and its words; below `md` the glyph
+ * only, the words in the tooltip — so the row stays one line on a phone. It is
+ * one button at every width: resize across 768 and focus stays on it.
+ */
+export const NarrowActions: Story = {
+  play: async ({ canvas }) => {
+    // Delete is reached by the keyboard like any button in the row.
+    await userEvent.tab();
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(
+      canvas.getByRole('button', { name: 'Delete 20 selected' })
+    ).toHaveFocus();
+  },
+  render: (args) => (
+    <MetaRow {...args} className="w-full max-w-2xl" onClear={fn()}>
+      <MetaRowCount>20 selected</MetaRowCount>
+      <LinkButton>Deselect all</LinkButton>
+      <MetaRowActions>
+        <MetaRowAction icon={<RefreshCw />} aria-label="Test 20 selected">
+          Test
+        </MetaRowAction>
+        <MetaRowAction
+          icon={<Trash2 />}
+          variant="destructiveTertiary"
+          aria-label="Delete 20 selected"
+        >
+          Delete
+        </MetaRowAction>
+      </MetaRowActions>
+    </MetaRow>
+  ),
+};
+
+/** At 320, the narrowest width every screen is checked at. */
+const onAPhone = {
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+};
+
+/** Fails, not skips, when the story is not below `md`. */
+const belowMd = () =>
+  expect(window.matchMedia('(max-width: 767px)').matches).toBe(true);
+
+/** The same row at a phone's width, whatever the window: glyphs only. */
+export const NarrowActionsOnAPhone: Story = {
+  ...NarrowActions,
+  ...onAPhone,
+  play: async ({ canvas }) => {
+    await belowMd();
+    const del = canvas.getByRole('button', { name: 'Delete 20 selected' });
+    await expect(del.getBoundingClientRect().width).toBe(32);
+  },
+};
+
+/** Below `md` the words of an action are its tooltip. */
+export const NarrowActionsTooltipOnAPhone: Story = {
+  ...NarrowActions,
+  ...onAPhone,
+  play: async ({ canvas }) => {
+    await belowMd();
+    await userEvent.hover(
+      canvas.getByRole('button', { name: 'Delete 20 selected' })
+    );
+    await expect(await screen.findByRole('tooltip')).toHaveTextContent(
+      'Delete'
+    );
+  },
 };
 
 /** The spacing contract. The row carries its own 6px and a 44px floor; the list
