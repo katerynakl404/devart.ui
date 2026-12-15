@@ -91,7 +91,7 @@ rewrites that entry; it does not add a section beside it.
 | `PinToggle` | §136 **new** — pin a row · draft |
 | `Popover` | §34 a closed panel stayed painted<br>§88 floated on the page colour |
 | `PortalContainer` | §203 **new** — overlays render inside a themed subtree, not `document.body` · draft |
-| `ProgressBar` | §105 `trackVariant` — a bar split in two · draft |
+| `ProgressBar` | §105 `trackVariant` — a bar split in two · draft<br>§226 `indeterminate` — a progress with no known end · draft |
 | `PromoCard` | §116 the hover holds over the dismiss |
 | `RowMenuButton` | §137 **new** — the ⋮ at the end of a list row · draft |
 | `SearchInput` | §216 `noun` — one word writes the placeholder and the accessible name |
@@ -2260,6 +2260,31 @@ For a bar that splits a whole into two answers — the workspaces prototype's
 "Members with access": 12 Allowed · 12 Denied — the grey track read as "nothing
 yet", so the Denied half looked empty. With `variant="green"` and
 `trackVariant="destructive"` both halves show.
+
+## 226. `ProgressBar` — `indeterminate` · draft
+
+`src/components/ProgressBar/index.tsx`, `ActivityTray/ActivityTrayItem.tsx`, `src/tailwind-preset.ts`
+
+```ts
+indeterminate?: boolean   // default false
+```
+
+**From** Insightis: the loads tray shows a file's upload as a percentage, but a dataset's or a
+metric's load has nothing to count against, so its row had a moving bar Insightis drew itself
+(`MovingBar`, `.ik-dlt-bar-fill`) out of the bar's own classes. **Used in** (2026-12-14): Insightis
+— that one row, still on the stand-in until the bundle is re-vendored; LinkAI — none.
+
+- The track, the fill, the sizes and the rounding are the determinate bar's. The fill is a third of
+  the track and runs from off its left edge to past its right one (`animate-progress-indeterminate`:
+  1.6s, `cubic-bezier(0.4, 0, 0.2, 1)`, infinite). Under reduced motion it runs at 3.2s rather
+  than stopping — a still bar reads as stuck, or as done.
+- Radix gets `value={null}`: `data-state="indeterminate"` on the bar and its indicator, no
+  `aria-valuenow` or `aria-valuetext`. The `aria-label` is all a screen reader gets, so keep it.
+- `indeterminate` wins over a `value` passed beside it.
+- A bar with no `value` and no `indeterminate` is still an empty bar, as before: `File` and
+  any other caller that leaves `value` out keep what they had.
+- **`ActivityTrayItem`** — `progress` is optional when `hasProgress` is set; left out, the bar is
+  indeterminate. `progress={0}` stays a determinate empty bar.
 
 ---
 

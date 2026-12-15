@@ -241,6 +241,7 @@ const ActivityTrayItem = ({
             }
             className="w-full"
             size="md"
+            indeterminate={progress === undefined}
             value={progress}
           />
         )}

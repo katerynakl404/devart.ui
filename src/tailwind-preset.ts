@@ -311,6 +311,14 @@ export const preset: Partial<Config> = {
             'min-height': '0',
           },
         },
+        /* A progress whose end is not known. The fill is a third of the track and runs
+           from just off its left edge to just past its right one: `translateX` counts in the
+           fill's own width, so -100% starts it hidden and 300% ends it hidden. The track
+           clips it (`overflow-hidden`), so the bar never grows wider than itself. */
+        'progress-indeterminate': {
+          from: { transform: 'translateX(-100%)' },
+          to: { transform: 'translateX(300%)' },
+        },
         /* A panel leaving once it has nothing left to say. */
         'panel-out': {
           from: { opacity: '1', transform: 'translateY(0)' },
@@ -353,6 +361,10 @@ export const preset: Partial<Config> = {
         'row-swap-out': 'row-swap-out var(--motion-fast) ease-in-out forwards',
         'row-swap-in': 'row-swap-in var(--motion-slow) ease-in-out both',
         'panel-out': 'panel-out var(--motion-slow) ease-in-out forwards',
+        /* Not a --motion-* step: a loop that says "still working" has no end to
+           reach, so it is paced for the eye to follow. */
+        'progress-indeterminate':
+          'progress-indeterminate 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite',
         'spotlight-in': 'spotlight-fade 0.5s 0.1s ease both',
         'annotation-in': 'spotlight-fade 0.4s 0.35s ease both',
         'spotlight-ring': 'spotlight-ring 2.2s ease-out infinite',

@@ -234,6 +234,30 @@ describe('ActivityTrayItem', () => {
     expect(progressbar.getAttribute('aria-valuenow')).toBe('62');
   });
 
+  it('renders an indeterminate progressbar when hasProgress has no progress', () => {
+    renderRow(
+      <ActivityTrayItem
+        title="Sales dataset"
+        hasProgress
+        progressLabel="Loading Sales dataset"
+      />
+    );
+
+    const progressbar = screen.getByRole('progressbar', {
+      name: 'Loading Sales dataset',
+    });
+    expect(progressbar.getAttribute('data-state')).toBe('indeterminate');
+    expect(progressbar.hasAttribute('aria-valuenow')).toBe(false);
+  });
+
+  it('keeps a progress of 0 determinate', () => {
+    renderRow(<ActivityTrayItem title="file.pdf" hasProgress progress={0} />);
+
+    const progressbar = screen.getByRole('progressbar');
+    expect(progressbar.getAttribute('data-state')).toBe('loading');
+    expect(progressbar.getAttribute('aria-valuenow')).toBe('0');
+  });
+
   it('omits the progressbar when hasProgress is not set', () => {
     renderRow(<ActivityTrayItem title="file.pdf" />);
 

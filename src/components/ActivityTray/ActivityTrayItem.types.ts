@@ -16,7 +16,11 @@ interface ActivityTrayItemBaseProps
 type ActivityTrayItemProps =
   | (ActivityTrayItemBaseProps & {
       hasProgress: true;
-      progress: number;
+      /**
+       * 0–100. Left out, the bar is indeterminate: the work is under way
+       * but its end is not known (a load with no size to count against).
+       */
+      progress?: number;
       progressLabel?: string;
     })
   | (ActivityTrayItemBaseProps & {
