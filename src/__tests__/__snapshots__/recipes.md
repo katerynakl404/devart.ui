@@ -369,17 +369,17 @@ flat=false
 defaultVariants: variant=default
 
 (defaults)
-  absolute top-3 right-3 inline-flex size-8 items-center justify-center rounded-md transition-colors [&_svg]:size-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card focus-visible:ring-focus-ring-brand text-ink-icon hover:text-ink-icon-hover
+  absolute end-3 top-3 inline-flex size-8 items-center justify-center rounded-md transition-colors [&_svg]:size-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card focus-visible:ring-focus-ring-brand text-ink-icon hover:text-ink-icon-hover
 variant=default
-  absolute top-3 right-3 inline-flex size-8 items-center justify-center rounded-md transition-colors [&_svg]:size-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card focus-visible:ring-focus-ring-brand text-ink-icon hover:text-ink-icon-hover
+  absolute end-3 top-3 inline-flex size-8 items-center justify-center rounded-md transition-colors [&_svg]:size-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card focus-visible:ring-focus-ring-brand text-ink-icon hover:text-ink-icon-hover
 variant=horizontalWide
-  absolute top-3 right-3 inline-flex size-8 items-center justify-center rounded-md transition-colors [&_svg]:size-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card focus-visible:ring-focus-ring-brand text-banner-grad-sub hover:text-banner-grad-text
+  absolute end-3 top-3 inline-flex size-8 items-center justify-center rounded-md transition-colors [&_svg]:size-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card focus-visible:ring-focus-ring-brand text-banner-grad-sub hover:text-banner-grad-text
 variant=diagonalAiry
-  absolute top-3 right-3 inline-flex size-8 items-center justify-center rounded-md transition-colors [&_svg]:size-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card focus-visible:ring-focus-ring-brand text-banner-grad-sub hover:text-banner-grad-text
+  absolute end-3 top-3 inline-flex size-8 items-center justify-center rounded-md transition-colors [&_svg]:size-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card focus-visible:ring-focus-ring-brand text-banner-grad-sub hover:text-banner-grad-text
 variant=diagonalFade
-  absolute top-3 right-3 inline-flex size-8 items-center justify-center rounded-md transition-colors [&_svg]:size-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card focus-visible:ring-focus-ring-brand text-banner-grad-sub hover:text-banner-grad-text
+  absolute end-3 top-3 inline-flex size-8 items-center justify-center rounded-md transition-colors [&_svg]:size-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card focus-visible:ring-focus-ring-brand text-banner-grad-sub hover:text-banner-grad-text
 variant=horizontalSlab
-  absolute top-3 right-3 inline-flex size-8 items-center justify-center rounded-md transition-colors [&_svg]:size-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card focus-visible:ring-focus-ring-brand text-banner-grad-sub hover:text-banner-grad-text
+  absolute end-3 top-3 inline-flex size-8 items-center justify-center rounded-md transition-colors [&_svg]:size-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card focus-visible:ring-focus-ring-brand text-banner-grad-sub hover:text-banner-grad-text
 
 ## components/Banner/index.tsx — bannerDescriptionVariants
 
@@ -900,17 +900,17 @@ compound[0] interactive=true, isError=false
 defaultVariants: tree=false, searchable=false
 
 (defaults)
-  max-h-80 overflow-y-auto
+  max-h-[min(20rem,var(--radix-dropdown-menu-content-available-height))] overflow-y-auto
 tree=true
-  max-h-80 overflow-y-auto w-72
+  max-h-[min(20rem,var(--radix-dropdown-menu-content-available-height))] overflow-y-auto w-72
 tree=false
-  max-h-80 overflow-y-auto
+  max-h-[min(20rem,var(--radix-dropdown-menu-content-available-height))] overflow-y-auto
 searchable=true
-  max-h-80 overflow-y-auto
+  max-h-[min(20rem,var(--radix-dropdown-menu-content-available-height))] overflow-y-auto
 searchable=false
-  max-h-80 overflow-y-auto
+  max-h-[min(20rem,var(--radix-dropdown-menu-content-available-height))] overflow-y-auto
 compound[0] tree=false, searchable=true
-  max-h-80 overflow-y-auto w-64
+  max-h-[min(20rem,var(--radix-dropdown-menu-content-available-height))] overflow-y-auto w-64
 
 ## components/FilterMenu/FilterMenuOptions.tsx — filterMenuBoxCheckVariants
 

@@ -445,7 +445,7 @@ flat?: boolean                                      // default false
 
 A dismissible banner padded its right side 56px (`pr-14 max-sm:pr-14
 `max-md:pr-14`) so the action would clear the close button. The close button is
-`absolute top-3 right-3` — it occupies a 32px square in the top-right corner —
+`absolute end-3 top-3` — it occupies a 32px square in the top trailing corner —
 and only a row that reaches that corner has to clear it.
 
 Stacked (below `md`) nothing does. The icon, the title, the description and the
@@ -458,9 +458,16 @@ wrapped early and the full-width button stopped short of its own card (owner,
 2026-12-15: «щоб текст і кнопка повністю доходили до правого краю так само, як
 вони доходять до лівого краю»).
 
-It is `md:pr-14` now: beside the action, where the button really is under the
+It is `md:pe-14` now: beside the action, where the button really is under the
 close button, the reserve stays; stacked, the banner keeps its own `px-5` /
 `p-4` on both sides.
+
+The reserve and the button are logical, not physical (`pe-14`, `end-3`, where
+they were `pr-14` and `right-3`). They read the same in LTR and follow the text
+direction otherwise; this package already writes 72 logical edges against 60
+physical, and `upstream` reserves this very corner with `pe-11`. The 56px is
+ours and stays: our close button is a 32px square 12 from the edge, theirs a
+28px one 10 from it, so their 44 is their arithmetic, not a smaller reserve.
 
 LinkAI has no bridge for this in `_shared/pages.css`: the page gets the rule
 when the bundle is rebuilt, and there is nothing there to retire with it.

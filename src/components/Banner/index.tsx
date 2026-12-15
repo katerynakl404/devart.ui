@@ -145,7 +145,7 @@ const bannerDescriptionVariants = cva(
 
 const bannerCloseVariants = cva(
   cn(
-    'absolute top-3 right-3',
+    'absolute end-3 top-3',
     'inline-flex size-8 items-center justify-center',
     'rounded-md transition-colors',
     '[&_svg]:size-4',
@@ -216,7 +216,7 @@ const Banner = ({
         // `w-full` there — stopped short of the card it sits in. Beside the
         // action (md and up) the button really is under the close button,
         // and the reserve stays.
-        onDismiss && 'md:pr-14',
+        onDismiss && 'md:pe-14',
         className
       )}
       {...props}
