@@ -3,6 +3,7 @@ import { BarChart3, Briefcase, Code2, Megaphone } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useArgs } from 'storybook/preview-api';
 import { expect } from 'storybook/test';
+import { Avatar, AvatarFallback } from '../Avatar';
 import { TextArea } from '../TextArea';
 import {
   ChoiceCard,
@@ -203,6 +204,51 @@ export const Multiple: Story = {
  * already ticked and the answer should read down one column. The default
  * is `trailing`, the card's own shape; one side per list, never both.
  */
+/**
+ * `iconVariant="bare"` — the leading element is a MARK of its own (an
+ * avatar, a connector logo, a monogram), so no disc is drawn under it and
+ * it is centred against the row. The default `well` is for a flat glyph,
+ * which needs the ground and sits level with the title.
+ */
+export const IconBare: Story = {
+  args: { 'aria-label': 'People' },
+  render: function Render(args) {
+    const [value, setValue] = useState<string[]>(['ada']);
+    const person = (initials: string) => (
+      <Avatar size="3xs">
+        <AvatarFallback className="text-xxs">{initials}</AvatarFallback>
+      </Avatar>
+    );
+    return (
+      <div className="w-96">
+        <ChoiceGroup
+          {...groupProps(args)}
+          type="multiple"
+          value={value}
+          onValueChange={setValue}
+        >
+          <ChoiceCard
+            value="ada"
+            title="Ada Lovelace"
+            description="@ada.lovelace · Corporate directory"
+            icon={person('AL')}
+            iconVariant="bare"
+            indicatorSide="leading"
+          />
+          <ChoiceCard
+            value="grace"
+            title="Grace Hopper"
+            description="@grace.hopper · Corporate directory"
+            icon={person('GH')}
+            iconVariant="bare"
+            indicatorSide="leading"
+          />
+        </ChoiceGroup>
+      </div>
+    );
+  },
+};
+
 export const IndicatorLeading: Story = {
   args: { 'aria-label': 'People' },
   render: function Render(args) {

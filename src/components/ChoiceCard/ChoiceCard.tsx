@@ -124,6 +124,7 @@ function ChoiceCard({
   description,
   badge,
   icon,
+  iconVariant,
   indicator,
   indicatorSide,
   disabled,
@@ -164,7 +165,9 @@ function ChoiceCard({
 
   const headContent = (
     <>
-      {icon ? <ChoiceCardIcon>{icon}</ChoiceCardIcon> : null}
+      {icon ? (
+        <ChoiceCardIcon variant={iconVariant}>{icon}</ChoiceCardIcon>
+      ) : null}
 
       <ChoiceCardBody title={title} badge={badge} description={description} />
 
