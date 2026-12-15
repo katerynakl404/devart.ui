@@ -72,7 +72,7 @@ rewrites that entry; it does not add a section beside it.
 | `CodeBlock` | §48 a snippet and the control that copies it — a header, line numbers, a height, wrapping, an error tint, syntax colours, the kit's scrollbar · draft<br>§200 Copy stood on the scrolling code — the body holds a lane open at its end<br>§207 `copyValue` — show one string, copy another; the control is `CopyButton` now |
 | `ConfirmationDialog` | §157 `description` — a paragraph that may name its subject in bold |
 | `ConnectorLogo` | §16 connector marks as data-URIs, a monogram for the rest; DB2 and SQLite · draft<br>§243 `2xs` — 16px, the mark that fits inside a chip |
-| `Counter` | §213 a circle at one digit, widening sideways from there <br>§220 it dissolved into the surface, and its digit sat high <br>§221 the quiet fill is a wash over the surface, not a colour |
+| `Counter` | §213 a circle at one digit, widening sideways from there <br>§248 it dissolved into the surface, and its digit sat high <br>§249 the quiet fill is a wash over the surface, not a colour |
 | `CopyButton` | §207 **new** — copy a value and say so in the control that was pressed · draft |
 | `CountDisclosure` | §210 **new** — a count that opens what it counts, on the column’s text edge · draft |
 | `DropdownMenu` | §43 two rows it could not draw — `accent`, `DropdownMenuRow` · draft<br>§55 a link may open a menu · draft<br>§130 `DropdownMenuItem` `isExternal`<br>§131 **new** — `DropdownMenuSegmentedItem`, a choice that keeps the menu open · draft<br>§222 `DropdownMenuSeparator` runs edge to edge · draft |
@@ -1243,7 +1243,7 @@ and `Tabs` still has no count in its API — a count in a tab is drawn by hand.
 
 ---
 
-## 220. `Counter` — it dissolved into the surface, and its digit sat high
+## 248. `Counter` — it dissolved into the surface, and its digit sat high
 
 `src/components/Counter/index.tsx`, `globals.css`, `src/lib/constants.ts`
 
@@ -1279,7 +1279,7 @@ moved: every rung measures what it measured before.
 
 ---
 
-## 221. `Counter` — the quiet fill is a wash over the surface, not a colour
+## 249. `Counter` — the quiet fill is a wash over the surface, not a colour
 
 `globals.css`, `src/lib/constants.ts`, `src/components/Counter/index.tsx`
 
@@ -5085,41 +5085,6 @@ Without `multiple` nothing changes.
 # `Autocomplete`
 
 ## 235. `isMultipleSelect` — the row leads with a checkbox, not a trailing tick · **DRAFT**
-
-`src/components/Autocomplete/OptionItem.tsx`, `index.tsx`
-
-A multiple select drew its chosen rows the way a single one does: a ✓ at the
-trailing edge. Several answers at once is a checkbox question, and the tick
-says so in the wrong grammar — it reports a state at the far end of the row
-instead of offering a control at its start, and nothing on the row looks
-pressable. Found in LinkAI's Create internal user, where the roles are a
-multiselect (owner, 2026-12-14: «в тих мультиселектах мали би бути чекбокси, а
-не галочки. Якщо це така сама фігня в дизайн-системі в нашій, то виправ це»).
-
-- With `isMultipleSelect`, every row LEADS with the box `Checkbox` draws —
-  `checkboxVariants()` with the glyph forced to 10px, its checked fill its own
-  — and the trailing `Check` is not drawn.
-- The box keeps its room whether or not the row is chosen, so nothing shifts
-  as rows are ticked.
-- It is `aria-hidden`: the row is already `aria-selected`, and a second
-  announcement of the same state is noise.
-- Without `isMultipleSelect` nothing changes.
-
-This is §225's answer, written the same way and from the same parts, so the
-two menus of this library do not read differently: `FilterMenu multiple` made
-each row a `menuitemcheckbox` leading with the box and dropped single mode's
-trailing check. One of them doing it and the other not is the drift this file
-exists to catch.
-
-**From** LinkAI (Create internal user / Create internal group, 2026-12-14).
-**Used in** — not yet: LinkAI waits for the rebuilt bundle; there is no bridge
-for this one, because a CSS rule cannot put a control where there is none.
-
-**minor** (`.changeset/autocomplete-multiple-checkbox.md`).
-
-# `Autocomplete`
-
-## 226. `isMultipleSelect` — the row leads with a checkbox, not a trailing tick · **DRAFT**
 
 `src/components/Autocomplete/OptionItem.tsx`, `index.tsx`
 
