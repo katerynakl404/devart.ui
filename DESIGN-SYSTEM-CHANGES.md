@@ -448,7 +448,7 @@ A dismissible banner padded its right side 56px (`pr-14 max-sm:pr-14
 `absolute end-3 top-3` — it occupies a 32px square in the top trailing corner —
 and only a row that reaches that corner has to clear it.
 
-Stacked (below `md`) nothing does. The icon, the title, the description and the
+Stacked (below 880) nothing does. The icon, the title, the description and the
 action are a column, the action is `w-full`, and the close button sits above all
 of them. So the reserve was dead space: measured on `Banner/Dismissible`, the
 banner is 992 wide with `padding-left: 24px` and `padding-right: 56px`, the body
@@ -458,9 +458,17 @@ wrapped early and the full-width button stopped short of its own card (owner,
 2026-12-15: «щоб текст і кнопка повністю доходили до правого краю так само, як
 вони доходять до лівого краю»).
 
-It is `md:pe-14` now: beside the action, where the button really is under the
+It is `min-[880px]:pe-14` now: beside the action, where the button really is under the
 close button, the reserve stays; stacked, the banner keeps its own `px-5` /
-`p-4` on both sides.
+`p-4` on both sides. The reserve and the column share one threshold: a column
+that still reserved the corner would be the dead space over again.
+
+The threshold is 880, not `md`. It is `upstream`'s own, taken to match it
+(owner, 2026-12-15). Measured at 820 on the Insightis text, our row still held:
+the description ran to two lines 475 wide with 20px left to the action — not
+broken, but tighter than a banner that leads with an icon and ends with a
+button should be. It is the one pixel threshold in this component; every other
+edge here is a named one.
 
 The reserve and the button are logical, not physical (`pe-14`, `end-3`, where
 they were `pr-14` and `right-3`). They read the same in LTR and follow the text

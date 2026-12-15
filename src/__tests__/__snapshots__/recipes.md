@@ -403,17 +403,17 @@ variant=horizontalSlab
 defaultVariants: variant=default
 
 (defaults)
-  box-border overflow-visible flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-solid size-[3.75rem] [&_svg]:size-7 max-md:size-11 max-md:[&_svg]:size-[22px] border-transparent bg-brand-primary text-content-on-solid shadow-banner-ic
+  box-border overflow-visible flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-solid size-[3.75rem] [&_svg]:size-7 max-[880px]:size-11 max-[880px]:[&_svg]:size-[22px] border-transparent bg-brand-primary text-content-on-solid shadow-banner-ic
 variant=default
-  box-border overflow-visible flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-solid size-[3.75rem] [&_svg]:size-7 max-md:size-11 max-md:[&_svg]:size-[22px] border-transparent bg-brand-primary text-content-on-solid shadow-banner-ic
+  box-border overflow-visible flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-solid size-[3.75rem] [&_svg]:size-7 max-[880px]:size-11 max-[880px]:[&_svg]:size-[22px] border-transparent bg-brand-primary text-content-on-solid shadow-banner-ic
 variant=horizontalWide
-  box-border overflow-visible flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-solid size-[3.75rem] [&_svg]:size-7 max-md:size-11 max-md:[&_svg]:size-[22px] border-banner-grad-ic-border bg-banner-grad-ic-bg text-banner-grad-text shadow-banner-grad-ic
+  box-border overflow-visible flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-solid size-[3.75rem] [&_svg]:size-7 max-[880px]:size-11 max-[880px]:[&_svg]:size-[22px] border-banner-grad-ic-border bg-banner-grad-ic-bg text-banner-grad-text shadow-banner-grad-ic
 variant=diagonalAiry
-  box-border overflow-visible flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-solid size-[3.75rem] [&_svg]:size-7 max-md:size-11 max-md:[&_svg]:size-[22px] border-banner-grad-ic-border bg-banner-grad-ic-bg text-banner-grad-text shadow-banner-grad-ic
+  box-border overflow-visible flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-solid size-[3.75rem] [&_svg]:size-7 max-[880px]:size-11 max-[880px]:[&_svg]:size-[22px] border-banner-grad-ic-border bg-banner-grad-ic-bg text-banner-grad-text shadow-banner-grad-ic
 variant=diagonalFade
-  box-border overflow-visible flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-solid size-[3.75rem] [&_svg]:size-7 max-md:size-11 max-md:[&_svg]:size-[22px] border-banner-grad-ic-border bg-banner-grad-ic-bg text-banner-grad-text shadow-banner-grad-ic
+  box-border overflow-visible flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-solid size-[3.75rem] [&_svg]:size-7 max-[880px]:size-11 max-[880px]:[&_svg]:size-[22px] border-banner-grad-ic-border bg-banner-grad-ic-bg text-banner-grad-text shadow-banner-grad-ic
 variant=horizontalSlab
-  box-border overflow-visible flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-solid size-[3.75rem] [&_svg]:size-7 max-md:size-11 max-md:[&_svg]:size-[22px] border-banner-grad-ic-border bg-banner-grad-ic-bg text-banner-grad-text shadow-banner-grad-ic
+  box-border overflow-visible flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-solid size-[3.75rem] [&_svg]:size-7 max-[880px]:size-11 max-[880px]:[&_svg]:size-[22px] border-banner-grad-ic-border bg-banner-grad-ic-bg text-banner-grad-text shadow-banner-grad-ic
 
 ## components/Banner/index.tsx — bannerTitleVariants
 
@@ -437,21 +437,21 @@ variant=horizontalSlab
 defaultVariants: variant=default, size=default
 
 (defaults)
-  group/banner relative flex items-center gap-5 rounded-xl max-md:flex-col max-md:items-start max-md:gap-3.5 px-6 py-6 max-md:px-5 max-md:py-5 max-sm:p-4 border border-stroke bg-surface-card
+  group/banner relative flex items-center gap-5 rounded-xl max-[880px]:flex-col max-[880px]:items-start max-[880px]:gap-3.5 px-6 py-6 max-[880px]:px-5 max-[880px]:py-5 max-sm:p-4 border border-stroke bg-surface-card
 variant=default
-  group/banner relative flex items-center gap-5 rounded-xl max-md:flex-col max-md:items-start max-md:gap-3.5 px-6 py-6 max-md:px-5 max-md:py-5 max-sm:p-4 border border-stroke bg-surface-card
+  group/banner relative flex items-center gap-5 rounded-xl max-[880px]:flex-col max-[880px]:items-start max-[880px]:gap-3.5 px-6 py-6 max-[880px]:px-5 max-[880px]:py-5 max-sm:p-4 border border-stroke bg-surface-card
 variant=horizontalWide
-  group/banner relative flex items-center gap-5 rounded-xl max-md:flex-col max-md:items-start max-md:gap-3.5 px-6 py-6 max-md:px-5 max-md:py-5 max-sm:p-4 border-none bg-banner-grad-horizontal-wide
+  group/banner relative flex items-center gap-5 rounded-xl max-[880px]:flex-col max-[880px]:items-start max-[880px]:gap-3.5 px-6 py-6 max-[880px]:px-5 max-[880px]:py-5 max-sm:p-4 border-none bg-banner-grad-horizontal-wide
 variant=diagonalAiry
-  group/banner relative flex items-center gap-5 rounded-xl max-md:flex-col max-md:items-start max-md:gap-3.5 px-6 py-6 max-md:px-5 max-md:py-5 max-sm:p-4 border-none bg-banner-grad-diagonal-airy
+  group/banner relative flex items-center gap-5 rounded-xl max-[880px]:flex-col max-[880px]:items-start max-[880px]:gap-3.5 px-6 py-6 max-[880px]:px-5 max-[880px]:py-5 max-sm:p-4 border-none bg-banner-grad-diagonal-airy
 variant=diagonalFade
-  group/banner relative flex items-center gap-5 rounded-xl max-md:flex-col max-md:items-start max-md:gap-3.5 px-6 py-6 max-md:px-5 max-md:py-5 max-sm:p-4 border-none bg-banner-grad-diagonal-fade
+  group/banner relative flex items-center gap-5 rounded-xl max-[880px]:flex-col max-[880px]:items-start max-[880px]:gap-3.5 px-6 py-6 max-[880px]:px-5 max-[880px]:py-5 max-sm:p-4 border-none bg-banner-grad-diagonal-fade
 variant=horizontalSlab
-  group/banner relative flex items-center gap-5 rounded-xl max-md:flex-col max-md:items-start max-md:gap-3.5 px-6 py-6 max-md:px-5 max-md:py-5 max-sm:p-4 border-none bg-banner-grad-horizontal-slab
+  group/banner relative flex items-center gap-5 rounded-xl max-[880px]:flex-col max-[880px]:items-start max-[880px]:gap-3.5 px-6 py-6 max-[880px]:px-5 max-[880px]:py-5 max-sm:p-4 border-none bg-banner-grad-horizontal-slab
 size=default
-  group/banner relative flex items-center gap-5 rounded-xl max-md:flex-col max-md:items-start max-md:gap-3.5 px-6 py-6 max-md:px-5 max-md:py-5 max-sm:p-4 border border-stroke bg-surface-card
+  group/banner relative flex items-center gap-5 rounded-xl max-[880px]:flex-col max-[880px]:items-start max-[880px]:gap-3.5 px-6 py-6 max-[880px]:px-5 max-[880px]:py-5 max-sm:p-4 border border-stroke bg-surface-card
 size=sm
-  group/banner relative flex items-center gap-5 rounded-xl max-md:flex-col max-md:items-start max-md:gap-3.5 px-6 py-6 max-md:px-5 max-md:py-5 max-sm:p-4 border border-stroke bg-surface-card px-5 py-4 [&_[data-slot=banner-icon]]:size-10 [&_[data-slot=banner-icon]_svg]:size-5 [&_[data-slot=banner-title]]:text-sm [&_[data-slot=banner-title]]:leading-5 [&_[data-slot=banner-action]]:gap-2 [&_[data-slot=banner-body]]:gap-0.5
+  group/banner relative flex items-center gap-5 rounded-xl max-[880px]:flex-col max-[880px]:items-start max-[880px]:gap-3.5 px-6 py-6 max-[880px]:px-5 max-[880px]:py-5 max-sm:p-4 border border-stroke bg-surface-card px-5 py-4 [&_[data-slot=banner-icon]]:size-10 [&_[data-slot=banner-icon]_svg]:size-5 [&_[data-slot=banner-title]]:text-sm [&_[data-slot=banner-title]]:leading-5 [&_[data-slot=banner-action]]:gap-2 [&_[data-slot=banner-body]]:gap-0.5
 
 ## components/Button/ButtonLabel.tsx — buttonLabelVariants
 
