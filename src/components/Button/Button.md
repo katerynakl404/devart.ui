@@ -39,8 +39,8 @@ there, not per variant.
 6. **Disabled does not answer the pointer** (§66). No hover, no press, and the
    `aria-disabled` form looks the same as `disabled`.
 7. **The icon stands beside the label**, with `fullWidth` too (§183).
-8. **The radius follows the box** (§182): 28px and smaller (`xs`, `IconButton`
-   `2xs` / `3xs`) take 4px, larger boxes 6px, unless `rounded` is set.
+8. **The radius follows the box** (§182): 28px and smaller (`2xs`, `xs`,
+   `IconButton` `3xs`) take 4px, larger boxes 6px, unless `rounded` is set.
 9. **An icon-only button has a name.** `IconButton` requires `aria-label`; a
    `tooltip` shows it and does not replace it.
 10. **One focus ring**: 2px `--focus-ring-brand` with a 2px card gap on every
@@ -48,10 +48,16 @@ there, not per variant.
 
 ## Sizes
 
-`xs` `sm` `md` `lg` `xl`, with horizontal padding 8 / 12 / 12 / 16 / 20. A field
-(`InputGroup`, `TextArea`) has the same edge at `xs`, `sm` and `md`, so a button
-and a field of the same size line up on a row; at `lg` and `xl` the field holds
-12. Prefer `sm` and `md`; modal footer buttons are always `sm`.
+`2xs` `xs` `sm` `md` `lg` `xl` — 24 / 28 / 32 / 36 / 40 / 44px, the same boxes
+`IconButton` carries under the same names, with horizontal padding 8 / 8 / 12 /
+12 / 16 / 20. A field (`InputGroup`, `TextArea`) has the same edge at `xs`, `sm`
+and `md`, so a button and a field of the same size line up on a row; at `lg` and
+`xl` the field holds 12. Prefer `sm` and `md`; modal footer buttons are always
+`sm`. `2xs` is the footer rung — a control that shares a band with 12px text,
+such as the pager under a table.
+
+`square` makes the box as wide as it is tall, for a label that must not set the
+width: a row of page numbers where "1" and "15" are the same button.
 
 ## Icons
 
@@ -65,6 +71,21 @@ An icon can be passed either way, and the difference matters:
 Both are supported and both stay on one line. Use `leftSlot` / `rightSlot` when
 the icon is a fixed affordance of the control (a chevron, a spinner slot), and a
 plain child when it reads as part of the label.
+
+**A button that opens a menu carries ONE glyph — the chevron.** Where the press
+opens a `DropdownMenu` instead of doing the thing, drop the leading icon:
+`<Button rightSlot={<ChevronDown />}>Add principal</Button>`, not a plus as
+well. The plus and the word "Add" say the same thing, while the chevron says the
+other half — that a choice comes first — so the row ends up with three signals
+for two meanings. Measured in LinkAI: "Add Principal" is 157px with the plus and
+135px without it, on a title row where the heading is competing for the same
+space.
+
+The line is what the press DOES, not what the button looks like. A button that
+acts at once keeps its leading glyph (`<Button leftSlot={<Plus />}>Create
+connection</Button>`); a button that opens a menu has the chevron and nothing
+else. An icon-only button below a breakpoint keeps its glyph either way — there
+is no label left for it to duplicate.
 
 ## Behaviour
 

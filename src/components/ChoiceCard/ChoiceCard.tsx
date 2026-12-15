@@ -69,9 +69,45 @@ const choiceCardVariants = cva(
   }
 );
 
-/* The indicator sits on the right, centred on the TITLE line:
-   (20px line − 18px control) / 2 = 1px — with or without a leading icon. */
-const choiceCardIndicatorVariants = cva('order-1 mt-px flex-none');
+/* ── Which edge the indicator stands on — a PROP, and the default
+      does not move ──────────────────────────────────────────────────
+   Centred on the TITLE line either way: (20px line − 18px control) / 2
+   = 1px, with or without a leading icon.
+
+   The mark has sat on the trailing edge since the component was
+   written, and `trailing` stays the default, because two products draw
+   this card and only one of them is asking. Insightis' chat is the
+   case that decides it: `AskUserPanel` answers a question with these
+   rows (`indicator: 'checkbox'` for a multi answer), and its own story
+   describes the shape in words — "a DevartUI Checkbox on its right".
+   A new default would rewrite that chat the next time Insightis
+   rebuilds its bundle, in a round nobody there asked for and nobody
+   there would be reviewing (owner, 2026-12-14: «навіть коли бандл
+   перезбереться, воно не має зламатись»).
+
+   So the side is `indicatorSide`, and a product that wants the other
+   edge says so at the call site. An opt-in costs the asking product
+   one word; a new default costs the other product every row it has.
+
+   What the market does, for whoever sets the prop. The split is by
+   SHAPE, not by whether the row has a description: a card or tile
+   ticks on the trailing edge — Carbon's multi-select Tile (the mark at
+   x=949 on a 42→982 tile), Cloudscape's Cards (the box in the card's
+   top-right corner) — while a row in a list ticks on the leading one:
+   Carbon's own Checkbox page states "Checkbox labels are positioned to
+   the right of their inputs", and Primer's SelectPanel puts
+   `ActionList.Selection` first at x=32 in both the 32px row and the
+   52px one with a second line, in its anchored and its modal variant
+   alike. Nothing found holds two sides inside one list.
+
+   The DOM order is §202's and does not move: the mark is first, so the
+   `<label>` hands its click to the checkbox rather than to a
+   `See more` button inside the description. `order-1` is what paints
+   it on the trailing edge. */
+const choiceCardIndicatorVariants = cva('mt-px flex-none', {
+  variants: { side: { leading: '', trailing: 'order-1' } },
+  defaultVariants: { side: 'trailing' },
+});
 
 type ChoiceCardLayout = 'button' | 'label' | 'expandable';
 
@@ -89,6 +125,7 @@ function ChoiceCard({
   badge,
   icon,
   indicator,
+  indicatorSide,
   disabled,
   selected,
   name,
@@ -107,7 +144,7 @@ function ChoiceCard({
     onSelect,
   });
   const state = card.isSelected ? 'checked' : 'unchecked';
-  const indicatorClassName = cn(choiceCardIndicatorVariants());
+  const indicatorClassName = cn(choiceCardIndicatorVariants({ side: indicatorSide }));
   const frameClassName = (layout: ChoiceCardLayout) =>
     cn(
       choiceCardVariants({

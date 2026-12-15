@@ -15,13 +15,21 @@ export interface ChoiceCardProps {
    */
   icon?: ReactNode;
   /**
-   * The mark on the right. `auto`: a checkbox in a multiple group, none
+   * The mark beside the answer. `auto`: a checkbox in a multiple group, none
    * everywhere else — in a single group the card itself shows the choice
    * (border + wash) and still carries `role="radio"` / `aria-checked`.
    * `radio` is an explicit opt-in.
    * @default 'auto'
    */
   indicator?: ChoiceCardIndicator;
+  /**
+   * Which edge the mark stands on. `trailing` is the card's own shape and
+   * the default; `leading` is for a list of rows picked by NAME, where the
+   * question is what is already ticked and the answer should read down one
+   * edge. One side per list — never both inside one window.
+   * @default 'trailing'
+   */
+  indicatorSide?: 'leading' | 'trailing';
   disabled?: boolean;
   /** Standalone only (no group): the chosen state. */
   selected?: boolean;

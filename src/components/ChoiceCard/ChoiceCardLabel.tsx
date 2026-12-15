@@ -38,8 +38,9 @@ const ChoiceCardLabel = ({
         from one press, the second landing on `link-button` rather than
         on the checkbox. A card whose description is short has no
         button in it, which is why this only showed on the long ones.
-        `order-1` on the Checkbox keeps it at the trailing edge, so
-        nothing moves. */}
+        Which EDGE it is painted on is a separate question, and the
+        answer is `indicatorSide` (§236) — `trailing` by default, so
+        the DOM order and the screen order differ on purpose. */}
     <Checkbox {...checkbox} />
     {children}
   </label>

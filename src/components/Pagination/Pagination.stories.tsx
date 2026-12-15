@@ -64,7 +64,7 @@ export const Interactive: Story = {
 /**
  * `totalItems` + `pageSize` — the range readout, "Showing 26–50 of 60" in
  * `body12` secondary, on the leading edge of one band with the controls on the
- * trailing one. The table footer's shape: `size="xs"` beside the 12px text,
+ * trailing one. The table footer's shape: `size="2xs"` beside the 12px text,
  * directly under the table. **Draft.**
  */
 export const WithRange: Story = {
@@ -74,7 +74,7 @@ export const WithRange: Story = {
     totalPages: 3,
     totalItems: 60,
     pageSize: 25,
-    size: 'xs',
+    size: '2xs',
     showFirstLast: false,
   },
   render: (args) => {

@@ -248,6 +248,22 @@ measuring=true
 measuring=false
   fixed flex max-w-60 items-center gap-2 px-3 py-2 rounded-md border border-stroke bg-surface-card shadow-dropdown font-medium text-ink-body text-xs [transition:left_0.3s,top_0.3s] motion-reduce:transition-none [&_b]:font-semibold [&_b]:text-ink-primary [&_strong]:font-semibold [&_strong]:text-ink-primary
 
+## components/Autocomplete/OptionItem.tsx — optionBoxCheckVariants
+
+defaultVariants: on=false
+
+(defaults)
+  [stroke-width:3.6] opacity-0
+on=true
+  [stroke-width:3.6]
+on=false
+  [stroke-width:3.6] opacity-0
+
+## components/Autocomplete/OptionItem.tsx — optionBoxVariants
+
+(defaults)
+  peer grid shrink-0 place-content-center border-[1.5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card focus-visible:ring-focus-ring-brand disabled:cursor-not-allowed disabled:opacity-disabled transition-colors duration-fast ease-in-out border-stroke-field-hover bg-surface-card enabled:hover:border-ink-secondary data-[state=checked]:border-brand-primary data-[state=checked]:bg-brand-primary data-[state=checked]:text-content-on-solid enabled:data-[state=checked]:hover:border-brand-hover enabled:data-[state=checked]:hover:bg-brand-hover data-[state=indeterminate]:border-brand-primary data-[state=indeterminate]:bg-brand-primary data-[state=indeterminate]:text-content-on-solid enabled:data-[state=indeterminate]:hover:border-brand-hover enabled:data-[state=indeterminate]:hover:bg-brand-hover aria-invalid:border-input-error enabled:aria-invalid:hover:border-input-error aria-invalid:data-[state=checked]:border-input-error aria-invalid:data-[state=checked]:bg-input-error enabled:aria-invalid:data-[state=checked]:hover:border-input-error enabled:aria-invalid:data-[state=checked]:hover:bg-input-error aria-invalid:data-[state=indeterminate]:border-input-error aria-invalid:data-[state=indeterminate]:bg-input-error enabled:aria-invalid:data-[state=indeterminate]:hover:border-input-error enabled:aria-invalid:data-[state=indeterminate]:hover:bg-input-error size-[18px] rounded [&>svg]:!size-2.5
+
 ## components/Autocomplete/OptionItem.tsx — optionItemVariants
 
 defaultVariants: variant=default
@@ -474,7 +490,7 @@ fullWidth=false
 
 ## components/Button/index.tsx — buttonVariants
 
-defaultVariants: variant=primary, size=md, rounded=md, fullWidth=false
+defaultVariants: variant=primary, size=md, rounded=md, fullWidth=false, square=false
 
 (defaults)
   inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer border transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card disabled:cursor-not-allowed aria-disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:stroke-2 border-transparent bg-btn-primary-bg text-btn-primary-text hover:bg-btn-primary-bg-hover pressed:bg-btn-primary-bg-press focus-visible:ring-focus-ring-brand disabled:bg-state-disabled disabled:text-ink-inactive disabled:hover:bg-state-disabled aria-disabled:bg-state-disabled aria-disabled:text-ink-inactive aria-disabled:pressed:bg-state-disabled aria-disabled:hover:bg-state-disabled h-9 px-3 text-sm [&_svg]:size-4 rounded-md w-fit
@@ -498,6 +514,8 @@ variant=transparent
   inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer border transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card disabled:cursor-not-allowed aria-disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:stroke-2 m-0 max-h-fit max-w-fit border-none bg-transparent text-ink-body focus-visible:ring-focus-ring-brand disabled:bg-transparent disabled:text-ink-body disabled:opacity-disabled disabled:hover:bg-transparent disabled:hover:text-ink-body aria-disabled:bg-transparent aria-disabled:text-ink-body aria-disabled:opacity-disabled aria-disabled:hover:bg-transparent aria-disabled:hover:text-ink-body aria-disabled:pressed:bg-transparent aria-disabled:pressed:text-ink-body h-9 px-3 text-sm [&_svg]:size-4 rounded-md w-fit p-0
 variant=transparentUnderline
   inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer border transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card disabled:cursor-not-allowed aria-disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:stroke-2 border-none bg-transparent text-ink-body underline underline-offset-4 focus-visible:ring-focus-ring-brand disabled:bg-transparent disabled:text-ink-body disabled:opacity-disabled disabled:hover:bg-transparent disabled:hover:text-ink-body aria-disabled:bg-transparent aria-disabled:text-ink-body aria-disabled:opacity-disabled aria-disabled:hover:bg-transparent aria-disabled:hover:text-ink-body aria-disabled:pressed:bg-transparent aria-disabled:pressed:text-ink-body h-9 px-3 text-sm [&_svg]:size-4 rounded-md w-fit
+size=2xs
+  inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer border transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card disabled:cursor-not-allowed aria-disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:stroke-2 border-transparent bg-btn-primary-bg text-btn-primary-text hover:bg-btn-primary-bg-hover pressed:bg-btn-primary-bg-press focus-visible:ring-focus-ring-brand disabled:bg-state-disabled disabled:text-ink-inactive disabled:hover:bg-state-disabled aria-disabled:bg-state-disabled aria-disabled:text-ink-inactive aria-disabled:pressed:bg-state-disabled aria-disabled:hover:bg-state-disabled h-6 gap-1 px-2 text-xs [&_svg]:size-3.5 rounded-md w-fit rounded
 size=xs
   inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer border transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card disabled:cursor-not-allowed aria-disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:stroke-2 border-transparent bg-btn-primary-bg text-btn-primary-text hover:bg-btn-primary-bg-hover pressed:bg-btn-primary-bg-press focus-visible:ring-focus-ring-brand disabled:bg-state-disabled disabled:text-ink-inactive disabled:hover:bg-state-disabled aria-disabled:bg-state-disabled aria-disabled:text-ink-inactive aria-disabled:pressed:bg-state-disabled aria-disabled:hover:bg-state-disabled h-7 gap-1 px-2 text-xs [&_svg]:size-3.5 rounded-md w-fit rounded
 size=sm
@@ -532,9 +550,15 @@ fullWidth=true
   inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer border transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card disabled:cursor-not-allowed aria-disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:stroke-2 border-transparent bg-btn-primary-bg text-btn-primary-text hover:bg-btn-primary-bg-hover pressed:bg-btn-primary-bg-press focus-visible:ring-focus-ring-brand disabled:bg-state-disabled disabled:text-ink-inactive disabled:hover:bg-state-disabled aria-disabled:bg-state-disabled aria-disabled:text-ink-inactive aria-disabled:pressed:bg-state-disabled aria-disabled:hover:bg-state-disabled h-9 px-3 text-sm [&_svg]:size-4 rounded-md w-full
 fullWidth=false
   inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer border transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card disabled:cursor-not-allowed aria-disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:stroke-2 border-transparent bg-btn-primary-bg text-btn-primary-text hover:bg-btn-primary-bg-hover pressed:bg-btn-primary-bg-press focus-visible:ring-focus-ring-brand disabled:bg-state-disabled disabled:text-ink-inactive disabled:hover:bg-state-disabled aria-disabled:bg-state-disabled aria-disabled:text-ink-inactive aria-disabled:pressed:bg-state-disabled aria-disabled:hover:bg-state-disabled h-9 px-3 text-sm [&_svg]:size-4 rounded-md w-fit
+square=true
+  inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer border transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card disabled:cursor-not-allowed aria-disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:stroke-2 border-transparent bg-btn-primary-bg text-btn-primary-text hover:bg-btn-primary-bg-hover pressed:bg-btn-primary-bg-press focus-visible:ring-focus-ring-brand disabled:bg-state-disabled disabled:text-ink-inactive disabled:hover:bg-state-disabled aria-disabled:bg-state-disabled aria-disabled:text-ink-inactive aria-disabled:pressed:bg-state-disabled aria-disabled:hover:bg-state-disabled h-9 px-3 text-sm [&_svg]:size-4 rounded-md w-fit !w-auto aspect-square px-0
+square=false
+  inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer border transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card disabled:cursor-not-allowed aria-disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:stroke-2 border-transparent bg-btn-primary-bg text-btn-primary-text hover:bg-btn-primary-bg-hover pressed:bg-btn-primary-bg-press focus-visible:ring-focus-ring-brand disabled:bg-state-disabled disabled:text-ink-inactive disabled:hover:bg-state-disabled aria-disabled:bg-state-disabled aria-disabled:text-ink-inactive aria-disabled:pressed:bg-state-disabled aria-disabled:hover:bg-state-disabled h-9 px-3 text-sm [&_svg]:size-4 rounded-md w-fit
 compound[0] variant=transparent
   inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer border transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card disabled:cursor-not-allowed aria-disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:stroke-2 m-0 max-h-fit max-w-fit border-none bg-transparent text-ink-body focus-visible:ring-focus-ring-brand disabled:bg-transparent disabled:text-ink-body disabled:opacity-disabled disabled:hover:bg-transparent disabled:hover:text-ink-body aria-disabled:bg-transparent aria-disabled:text-ink-body aria-disabled:opacity-disabled aria-disabled:hover:bg-transparent aria-disabled:hover:text-ink-body aria-disabled:pressed:bg-transparent aria-disabled:pressed:text-ink-body h-9 px-3 text-sm [&_svg]:size-4 rounded-md w-fit p-0
-compound[1] size=xs, rounded=md
+compound[1] size=2xs, rounded=md
+  inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer border transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card disabled:cursor-not-allowed aria-disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:stroke-2 border-transparent bg-btn-primary-bg text-btn-primary-text hover:bg-btn-primary-bg-hover pressed:bg-btn-primary-bg-press focus-visible:ring-focus-ring-brand disabled:bg-state-disabled disabled:text-ink-inactive disabled:hover:bg-state-disabled aria-disabled:bg-state-disabled aria-disabled:text-ink-inactive aria-disabled:pressed:bg-state-disabled aria-disabled:hover:bg-state-disabled h-6 gap-1 px-2 text-xs [&_svg]:size-3.5 rounded-md w-fit rounded
+compound[2] size=xs, rounded=md
   inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer border transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card disabled:cursor-not-allowed aria-disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:stroke-2 border-transparent bg-btn-primary-bg text-btn-primary-text hover:bg-btn-primary-bg-hover pressed:bg-btn-primary-bg-press focus-visible:ring-focus-ring-brand disabled:bg-state-disabled disabled:text-ink-inactive disabled:hover:bg-state-disabled aria-disabled:bg-state-disabled aria-disabled:text-ink-inactive aria-disabled:pressed:bg-state-disabled aria-disabled:hover:bg-state-disabled h-7 gap-1 px-2 text-xs [&_svg]:size-3.5 rounded-md w-fit rounded
 
 ## components/Card/CardFooter.tsx — cardFooterVariants
@@ -694,8 +718,14 @@ rounded=md
 
 ## components/ChoiceCard/ChoiceCard.tsx — choiceCardIndicatorVariants
 
+defaultVariants: side=trailing
+
 (defaults)
-  order-1 mt-px flex-none
+  mt-px flex-none order-1
+side=leading
+  mt-px flex-none
+side=trailing
+  mt-px flex-none order-1
 
 ## components/ChoiceCard/ChoiceCard.tsx — choiceCardVariants
 
@@ -1337,19 +1367,19 @@ defaultVariants: size=sm
   flex items-center gap-2
 size=sm
   flex items-center gap-2
-size=xs
+size=2xs
   flex items-center gap-1
 
-## components/Pagination/size.ts — paginationBoxVariants
+## components/Pagination/size.ts — paginationEllipsisVariants
 
 defaultVariants: size=sm
 
 (defaults)
-  size-8
+  flex cursor-default items-center justify-center text-ink-inactive size-8 [&_svg]:size-4
 size=sm
-  size-8
-size=xs
-  size-6
+  flex cursor-default items-center justify-center text-ink-inactive size-8 [&_svg]:size-4
+size=2xs
+  flex cursor-default items-center justify-center text-ink-inactive size-6 [&_svg]:size-3.5
 
 ## components/PasswordInput/index.tsx — passwordToggleVariants
 

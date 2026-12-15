@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
+import { Button } from '../../src/components/Button';
+import { IconButton } from '../../src/components/IconButton';
 import {
   Pagination,
   type PaginationProps,
@@ -101,7 +104,7 @@ function LogFooter({ numbers }: { numbers?: boolean }) {
 const ROWS = ['analytics-prod', 'billing-eu', 'crm-sync'];
 
 /** A table and its footer band — 300 rows, 20 to a page. */
-function TableFooterBand({ xs }: { xs?: boolean }) {
+function TableFooterBand({ compact }: { compact?: boolean }) {
   const [page, setPage] = useState(1);
   return (
     <div className="flex w-full flex-col gap-3">
@@ -128,7 +131,7 @@ function TableFooterBand({ xs }: { xs?: boolean }) {
           showFirstLast={false}
           showPrevNext
           siblingCount={1}
-          size={xs ? 'xs' : undefined}
+          size={compact ? '2xs' : undefined}
           totalPages={15}
         />
       </div>
@@ -156,6 +159,54 @@ function Floor({ old }: { old?: boolean }) {
           ))}
         </div>
       </div>
+    </div>
+  );
+}
+
+/**
+ * §239 Before — the footer pager as it stood: the arrows took IconButton's own
+ * `xs` (28px), the numbers the pager's own 24px box. Both halves are the live
+ * primitives; the number's old box comes back as the class string the deleted
+ * `paginationBoxVariants` produced, which twMerge keeps over the rung's own.
+ */
+function OldFooterPager() {
+  return (
+    <div className="flex items-center gap-1">
+      <IconButton
+        aria-label="Previous page"
+        rounded="md"
+        size="xs"
+        variant="secondary"
+      >
+        <ChevronLeft />
+      </IconButton>
+      <Button
+        className="size-6 px-0"
+        rounded="md"
+        size="xs"
+        variant="secondary"
+      >
+        1
+      </Button>
+      <Button className="size-6 px-0" rounded="md" size="xs" variant="primary">
+        2
+      </Button>
+      <Button
+        className="size-6 px-0"
+        rounded="md"
+        size="xs"
+        variant="secondary"
+      >
+        3
+      </Button>
+      <IconButton
+        aria-label="Next page"
+        rounded="md"
+        size="xs"
+        variant="secondary"
+      >
+        <ChevronRight />
+      </IconButton>
     </div>
   );
 }
@@ -201,8 +252,8 @@ export const Page: Story = {
       />
 
       <ChangeCase
-        after={<TableFooterBand xs />}
-        afterNote="xs — number squares 24px, Prev / Next 28px, gap 4px"
+        after={<TableFooterBand compact />}
+        afterNote="2xs — every button a 24px square, gap 4px"
         before={<TableFooterBand />}
         beforeNote="32px squares, gap 8px — the only rung"
         beforeSource={
@@ -266,7 +317,7 @@ export const Page: Story = {
           <Pager
             pageSize={25}
             showFirstLast={false}
-            size="xs"
+            size="2xs"
             start={2}
             totalItems={60}
             totalPages={3}
@@ -274,9 +325,9 @@ export const Page: Story = {
         }
         afterNote="the range on the leading edge, the pager on the trailing one"
         before={
-          <Pager showFirstLast={false} size="xs" start={2} totalPages={3} />
+          <Pager showFirstLast={false} size="2xs" start={2} totalPages={3} />
         }
-        beforeNote="the pager alone · size xs in both halves"
+        beforeNote="the pager alone · size 2xs in both halves"
         beforeSource={
           <>
             the live pager with <Code>totalItems</Code> and{' '}
@@ -297,6 +348,48 @@ export const Page: Story = {
         state="draft"
         title="totalItems and pageSize — the range"
         why="Pagination.md asks every pager to show the current range and the total, and the component had nowhere to put it — so the band was built by hand beside the pager, three times in one prototype."
+      />
+
+      <ChangeCase
+        after={
+          <Pager showFirstLast={false} size="2xs" start={2} totalPages={3} />
+        }
+        afterNote="every button a 24px square · size 2xs"
+        before={<OldFooterPager />}
+        beforeNote="arrows 28 × 28, numbers 24 × 24 · size xs"
+        beforeSource={
+          <>
+            the live <Code>IconButton</Code> at <Code>xs</Code> and the live{' '}
+            <Code>Button</Code> carrying the old box as a class string (
+            <Code>size-6 px-0</Code>, what the deleted{' '}
+            <Code>paginationBoxVariants</Code> produced) — the parts the pager
+            composed, with the props it passed, not a drawing of them.
+          </>
+        }
+        files={[
+          'src/components/Pagination/size.ts',
+          'src/components/Pagination/PageButton.tsx',
+          'src/components/Pagination/NavButton.tsx',
+          'src/components/Pagination/EllipsisIndicator.tsx',
+        ]}
+        footnote={
+          <>
+            <Code>Button</Code> and <Code>IconButton</Code> agree letter for
+            letter, so "the same size is the same height" held everywhere but
+            here: the pager named two rungs of its own, where <Code>xs</Code>{' '}
+            meant 24px and on <Code>IconButton</Code> it means 28. The local box
+            map is gone — the numbers take their rung from <Code>Button</Code>{' '}
+            (§240 adds 24px and <Code>square</Code>), the arrows from{' '}
+            <Code>IconButton</Code>. One recipe stays, for the "…", which is a{' '}
+            <Code>span</Code> and not a button. The rung is renamed, not
+            re-measured: <Code>size="xs"</Code> becomes <Code>size="2xs"</Code>,
+            the same 24px. <Code>sm</Code> is pixel-identical, "10" included.
+          </>
+        }
+        n={230}
+        state="draft"
+        title="One ladder, so every button in the row is the same square"
+        why="At the footer rung the arrows stood 4px taller and wider than every number beside them, on a control whose whole job is to be quiet under a table."
       />
     </ChangePage>
   ),

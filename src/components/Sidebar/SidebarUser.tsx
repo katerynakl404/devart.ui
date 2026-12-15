@@ -46,7 +46,15 @@ function SidebarUser({
       type={type}
       {...props}
     >
-      <span className="flex shrink-0 [&>*]:size-6 [&>*]:text-xs">{avatar}</span>
+      {/* The 24px disc AND the letters inside it. `[&>*]` reaches the
+          avatar; the initials live one level deeper in `AvatarFallback`,
+          which carries the component's own `text-sm` — so a two-letter
+          monogram was 14px type in a 24px circle, filling it edge to edge
+          and reading as cropped (owner, 2026-12-15: «що тут взагалі
+          стається з кружечком?»). `[&_*]` takes the whole subtree, so the
+          fallback follows the disc it sits in. 10px is `--font-size-xxs`,
+          the step the small avatar elsewhere uses. */}
+      <span className="flex shrink-0 [&>*]:size-6 [&_*]:text-xxs">{avatar}</span>
       <span className="flex min-w-0 flex-1 flex-col gap-px group-data-[collapsible=icon]:sr-only">
         <span className="truncate font-semibold text-ink-primary text-xs leading-4">
           {name}

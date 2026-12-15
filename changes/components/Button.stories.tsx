@@ -1,5 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ChevronDown, ChevronRight, RefreshCw, Settings } from 'lucide-react';
+import {
+  Check,
+  ChevronDown,
+  ChevronRight,
+  RefreshCw,
+  Settings,
+} from 'lucide-react';
 import type { ComponentType, ReactNode } from 'react';
 import { Button } from '../../src/components/Button';
 import { IconButton } from '../../src/components/IconButton';
@@ -258,6 +264,160 @@ function ConsentRow({ Btn }: { Btn: AnyButton }) {
   );
 }
 
+/** §240 — the rungs each ladder carries above 20px, with their boxes. */
+const UPSTREAM_RUNGS = [
+  { name: 'xs', px: 28 },
+  { name: 'sm', px: 32 },
+  { name: 'md', px: 36 },
+  { name: 'lg', px: 40 },
+  { name: 'xl', px: 44 },
+] as const;
+
+const LIVE_RUNGS = [{ name: '2xs', px: 24 }, ...UPSTREAM_RUNGS] as const;
+
+/** One column of the ladder: the icon box over the labelled box, then the rung. */
+function Rung({
+  button,
+  icon,
+  name,
+  px,
+}: {
+  button: ReactNode;
+  icon: ReactNode;
+  name: string;
+  px: number;
+}) {
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <div className="flex min-h-11 items-end">{icon}</div>
+      <div className="flex min-h-11 items-end">{button}</div>
+      <Caption>
+        {name} · {px}px
+      </Caption>
+    </div>
+  );
+}
+
+/** §240 Before — IconButton reaches 24px, Button has no rung there. */
+function UpstreamLadders() {
+  return (
+    <div className="flex flex-wrap items-end gap-4">
+      <Rung
+        button={null}
+        icon={
+          <UpstreamIconButton aria-label="2xs" size="2xs" variant="secondary">
+            <Check />
+          </UpstreamIconButton>
+        }
+        name="2xs"
+        px={24}
+      />
+      {UPSTREAM_RUNGS.map(({ name, px }) => (
+        <Rung
+          button={
+            <UpstreamButton size={name} variant="secondary">
+              {name}
+            </UpstreamButton>
+          }
+          icon={
+            <UpstreamIconButton
+              aria-label={name}
+              size={name}
+              variant="secondary"
+            >
+              <Check />
+            </UpstreamIconButton>
+          }
+          key={name}
+          name={name}
+          px={px}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** §240 After — the same letters on both ladders, 24 to 44. */
+function LiveLadders() {
+  return (
+    <div className="flex flex-wrap items-end gap-4">
+      {LIVE_RUNGS.map(({ name, px }) => (
+        <Rung
+          button={
+            <Button size={name} variant="secondary">
+              {name}
+            </Button>
+          }
+          icon={
+            <IconButton aria-label={name} size={name} variant="secondary">
+              <Check />
+            </IconButton>
+          }
+          key={name}
+          name={name}
+          px={px}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** §240 Before — three page numbers, each as wide as its label. */
+function UpstreamNumberRow() {
+  return (
+    <div className="flex items-center gap-2">
+      <UpstreamButton size="sm" variant="secondary">
+        1
+      </UpstreamButton>
+      <UpstreamButton size="sm" variant="secondary">
+        15
+      </UpstreamButton>
+      <UpstreamButton size="sm" variant="secondary">
+        100
+      </UpstreamButton>
+    </div>
+  );
+}
+
+/** §240 After — the same three on `square`: one box, whatever the label. */
+function LiveNumberRow() {
+  return (
+    <div className="flex items-center gap-2">
+      <Button size="sm" square variant="secondary">
+        1
+      </Button>
+      <Button size="sm" square variant="secondary">
+        15
+      </Button>
+      <Button size="sm" square variant="secondary">
+        100
+      </Button>
+    </div>
+  );
+}
+
+/** §240 — the ladders over the row they were needed for. */
+function LadderCase({
+  ladders,
+  numbers,
+}: {
+  ladders: ReactNode;
+  numbers: ReactNode;
+}) {
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-2">
+        <Caption>IconButton over Button, one column to a rung</Caption>
+        {ladders}
+      </div>
+      <div className="flex flex-col gap-2">
+        <Caption>three page numbers at sm</Caption>
+        {numbers}
+      </div>
+    </div>
+  );
+}
+
 export const Page: Story = {
   name: 'Button',
   render: () => (
@@ -408,6 +568,40 @@ export const Page: Story = {
         title="A disabled secondary fades, it is not repainted"
         why="Switched off, the label was repainted --ink-inactive, which read blue on dark — and beside a loading primary, faded with its own colours kept, the pair looked like two systems."
       />
+      <ChangeCase
+        after={
+          <LadderCase ladders={<LiveLadders />} numbers={<LiveNumberRow />} />
+        }
+        afterNote="both ladders 24 → 44, and square holds one box"
+        before={
+          <LadderCase
+            ladders={<UpstreamLadders />}
+            numbers={<UpstreamNumberRow />}
+          />
+        }
+        beforeNote="Button starts at 28 — no rung under IconButton's 24"
+        beforeSource={UPSTREAM_SOURCE}
+        files={['src/components/Button/index.tsx']}
+        footnote={
+          <>
+            The letters now mean one box on both: <Code>2xs</Code>{' '}
+            <Code>xs</Code> <Code>sm</Code> <Code>md</Code> <Code>lg</Code>{' '}
+            <Code>xl</Code> = 24 / 28 / 32 / 36 / 40 / 44px. One asymmetry is
+            left on purpose — <Code>IconButton</Code> keeps <Code>3xs</Code>{' '}
+            (20px, §101), which a labelled button has no use for. The radius
+            rule of §182 holds at the new rung without a line of its own: 28px
+            and smaller take 4px. <Code>square</Code> is marked important on the
+            width, because <Code>fullWidth: false</Code> always emits{' '}
+            <Code>w-fit</Code> and Tailwind emits it after <Code>w-auto</Code> —
+            a consumer reading <Code>buttonVariants</Code> without{' '}
+            <Code>cn()</Code> would otherwise get the label's width back.
+          </>
+        }
+        n={231}
+        title="The ladder reaches 24px, and a button can be a square"
+        why="Button stopped at 28px while IconButton went down to 24, so the library had no 24px labelled button — and the pager, which needed one under a table, wrote its own box map instead (§239)."
+      />
+
       <NoPanel
         section={66}
         title="A switched-off control lit up under the pointer"

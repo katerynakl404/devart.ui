@@ -128,6 +128,8 @@ const buttonVariants = cva(
         ),
       },
       size: {
+        // Same boxes as IconButton; 2xs (24px) is the footer rung.
+        '2xs': 'h-6 gap-1 px-2 text-xs [&_svg]:size-3.5',
         xs: 'h-7 gap-1 px-2 text-xs [&_svg]:size-3.5',
         sm: 'h-8 gap-1.5 px-3 text-sm [&_svg]:size-4',
         md: 'h-9 px-3 text-sm [&_svg]:size-4',
@@ -152,9 +154,20 @@ const buttonVariants = cva(
         true: 'w-full',
         false: 'w-fit',
       },
+      // A box as wide as it is tall, so the label does not set the width and a
+      // row of them does not reflow as the labels change: "1" and "15" are the
+      // same button. The width is marked important because `fullWidth: false`
+      // always emits `w-fit`, and Tailwind emits `w-fit` after `w-auto` in the
+      // stylesheet — a consumer reading the recipe without `cn()` would get the
+      // label's width back.
+      square: {
+        true: '!w-auto aspect-square px-0',
+        false: '',
+      },
     },
     compoundVariants: [
       { variant: 'transparent', class: 'p-0' },
+      { size: '2xs', rounded: 'md', class: 'rounded' },
       { size: 'xs', rounded: 'md', class: 'rounded' },
     ],
     defaultVariants: {
@@ -162,6 +175,7 @@ const buttonVariants = cva(
       size: 'md',
       rounded: 'md',
       fullWidth: false,
+      square: false,
     },
   }
 );
@@ -192,6 +206,7 @@ const Button = ({
   size,
   rounded,
   fullWidth,
+  square,
   align,
   asChild = false,
   isLoading = false,
@@ -219,7 +234,15 @@ const Button = ({
     <Comp
       data-variant={variant ?? undefined}
       className={cn(
-        buttonVariants({ variant, size, rounded, fullWidth, align, className }),
+        buttonVariants({
+          variant,
+          size,
+          rounded,
+          fullWidth,
+          align,
+          square,
+          className,
+        }),
         isLoading && 'pointer-events-none opacity-disabled'
       )}
       ref={ref}
@@ -231,7 +254,7 @@ const Button = ({
         <Spinner
           aria-hidden
           color="inherit"
-          size={size === 'xs' ? 'xs' : 'sm'}
+          size={size === 'xs' || size === '2xs' ? 'xs' : 'sm'}
         />
       ) : (
         leftSlot

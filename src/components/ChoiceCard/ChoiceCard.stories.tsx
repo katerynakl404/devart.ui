@@ -198,6 +198,38 @@ export const Multiple: Story = {
 };
 
 /**
+ * `indicatorSide="leading"` — the mark on the edge the reading starts at,
+ * for a window that picks rows BY NAME, where the question is what is
+ * already ticked and the answer should read down one column. The default
+ * is `trailing`, the card's own shape; one side per list, never both.
+ */
+export const IndicatorLeading: Story = {
+  args: { 'aria-label': 'People' },
+  render: function Render(args) {
+    const [value, setValue] = useState<string[]>(['ada']);
+    return (
+      <div className="w-96">
+        <ChoiceGroup
+          {...groupProps(args)}
+          type="multiple"
+          value={value}
+          onValueChange={setValue}
+        >
+          <ChoiceCard value="ada" title="Ada Lovelace" indicatorSide="leading" />
+          <ChoiceCard
+            value="grace"
+            title="Grace Hopper"
+            description="Reads every workspace in Data Analyze"
+            indicatorSide="leading"
+          />
+          <ChoiceCard value="alan" title="Alan Turing" indicatorSide="leading" />
+        </ChoiceGroup>
+      </div>
+    );
+  },
+};
+
+/**
  * `onPick` — a click, Enter or Space is a pick and the question moves on; an
  * arrow key only moves the choice (`onValueChange`).
  */

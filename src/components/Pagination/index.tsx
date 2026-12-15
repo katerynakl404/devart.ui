@@ -15,7 +15,7 @@ import { getPaginationRange, isEllipsisItem } from './utils';
 /** The pager's own row: the buttons tighten with the rung. */
 const paginationRowVariants = cva('flex items-center', {
   variants: {
-    size: { sm: 'gap-2', xs: 'gap-1' },
+    size: { sm: 'gap-2', '2xs': 'gap-1' },
   },
   defaultVariants: { size: 'sm' },
 });
@@ -46,7 +46,7 @@ export interface PaginationProps {
    * The rung the whole control is drawn on. **Draft.**
    *
    * `sm` (32px) is the default and is right when the pager is the page's own
-   * control. `xs` (24px) is for a pager inside a TABLE's footer, where it
+   * control. `2xs` (24px) is for a pager inside a TABLE's footer, where it
    * shares a band with the range it annotates — "Showing 1–20 of 300" at
    * `body12` — and a 32px control beside 12px text is the loudest thing in a
    * footer whose whole job is to be quiet.
