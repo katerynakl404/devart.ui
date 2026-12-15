@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Search } from 'lucide-react';
 import { useState } from 'react';
+import { expect } from 'storybook/test';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '../InputGroup';
 import { Typography } from '../Typography';
 import { HighlightText } from './index';
@@ -18,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'The part of a name a search matched, marked where the name is shown. For a tree, or text long enough to hide the match — not a flat list of short names filtered by name, where the filter already says why a row stayed. A highlighter: the `brand` badge’s fill (`--badge-brand-bg`) under the name’s own ink, one weight step up (`font-medium`) so it does not rest on colour alone; AA in both themes. Every occurrence, case-insensitive, plain substring — the same test that kept the row. An empty query renders the text as it is.',
+          'The part of a name a search matched, marked where the name is shown. For a tree, or text long enough to hide the match — not a flat list of short names filtered by name, where the filter already says why a row stayed. A highlighter: the `brand` badge’s fill (`--badge-brand-bg`) under the name’s own ink, one weight step up (`font-medium`) so it does not rest on colour alone; AA in both themes. Every occurrence, case-insensitive, plain substring — the same test that kept the row. An empty query renders the text as it is. `breakAfterSeparators` lets an identifier wrap after `_` and `.` before it wraps inside a word.',
       },
     },
   },
@@ -26,6 +27,29 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+/** An identifier in a narrow box: it wraps after `_`, not inside a word. */
+export const BreaksAfterSeparators: Story = {
+  args: {
+    text: 'customer_order_line_items_archive_2023',
+    query: 'line',
+    breakAfterSeparators: true,
+  },
+  render: (args) => (
+    <Typography
+      element="p"
+      textStyle="body14"
+      textColor="primary"
+      className="w-40 rounded border border-stroke p-2"
+    >
+      <HighlightText {...args} />
+    </Typography>
+  ),
+  /* A break after every separator, those at the edges of the match too. */
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelectorAll('wbr')).toHaveLength(5);
+  },
+};
 
 export const Default: Story = {
   render: (args) => (

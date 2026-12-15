@@ -1,6 +1,7 @@
 'use client';
 
 import type { HTMLAttributes } from 'react';
+import { cva } from '../../lib/cva';
 import { cn } from '../../lib/utils';
 import { TreeContext } from './context';
 
@@ -17,13 +18,23 @@ import { TreeContext } from './context';
 
    Every level carries its icon (`icon`), and every row keeps the toggle's
    slot — empty on a row that cannot open, a column — so each level's icon
-   stands one full step (28px) in from its parent's. A leaf without the slot
-   put its icon under its parent's and read as a sibling.
+   stands one full step in from its parent's. A leaf without the slot put
+   its icon under its parent's and read as a sibling.
+
+   Below `sm` the tree is a phone's: a level is 12px, and a name that does
+   not fit wraps whole instead of truncating, an identifier breaking after
+   `_` and `.` first; the row then stands on the name's first line. The
+   toggle is the +/− in its box at every width.
 
    The tree knows nothing of what it holds. Which rows exist, which are open,
    what loads and what a search keeps is the caller's: the parts here are the
    container (`Tree`), the row (`TreeItem`) and the line a branch shows while
    its children load (`TreeLoadingRow`). */
+
+/** The container: one level's step, 28 and 12 below `sm`. */
+const treeVariants = cva(
+  'flex flex-col [--tree-indent:28px] max-sm:[--tree-indent:12px]'
+);
 
 export interface TreeProps extends HTMLAttributes<HTMLDivElement> {
   /**
@@ -42,8 +53,10 @@ export const Tree = ({
   ...props
 }: TreeProps) => (
   <TreeContext.Provider value={{ inset }}>
-    <div data-slot="tree" className={cn('flex flex-col', className)} {...props}>
+    <div data-slot="tree" className={cn(treeVariants(), className)} {...props}>
       {children}
     </div>
   </TreeContext.Provider>
 );
+
+export { treeVariants };

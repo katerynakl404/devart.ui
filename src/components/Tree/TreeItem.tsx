@@ -13,15 +13,32 @@ import { HighlightText } from '../HighlightText';
 import { IconButton } from '../IconButton';
 import { Skeleton } from '../Skeleton';
 import { Typography } from '../Typography';
-import { TREE_INDENT, TreeContext } from './context';
+import { TreeContext, treeStep } from './context';
 
-const treeItemIconVariants = cva('flex shrink-0 text-ink-secondary', {
-  variants: {
-    // A head carries its own mark (a source's logo) at its own size.
-    head: { true: '', false: '[&_svg]:size-3.5' },
-  },
-  defaultVariants: { head: false },
-});
+/** The level's mark; below sm, in a 20px box on the name's first line. */
+const treeItemIconVariants = cva(
+  'flex shrink-0 items-center text-ink-secondary max-sm:h-5',
+  {
+    variants: {
+      // A head carries its own mark (a source's logo) at its own size.
+      head: { true: '', false: '[&_svg]:size-3.5' },
+    },
+    defaultVariants: { head: false },
+  }
+);
+
+/** The row's controls at its end; below sm, on the name's first line. */
+const treeItemActionsVariants = cva(
+  'ms-auto flex shrink-0 items-center gap-2 max-sm:h-5'
+);
+
+/** The name: one truncated line; below sm, all of it, wrapped evenly. */
+const treeItemNameVariants = cva(
+  cn(
+    'min-w-0 truncate',
+    'max-sm:flex-1 max-sm:whitespace-normal max-sm:text-pretty max-sm:[overflow-wrap:anywhere]'
+  )
+);
 
 const treeItemVariants = cva(
   cn(
@@ -30,7 +47,10 @@ const treeItemVariants = cva(
     // the tree — two lines there read as one thick one. Transparent there,
     // not removed: a row that became the last on folding lost the rule's
     // height and its contents moved.
-    'border-stroke border-b py-1 last:border-b-transparent'
+    'border-stroke border-b py-1 last:border-b-transparent',
+    // Below sm a wrapped name grows the row downwards; the rest keeps to a
+    // 20px box on its first line (10 + 20 + 8 + the rule: the same 40px).
+    'max-sm:items-start max-sm:pt-2.5 max-sm:pb-2'
   ),
   {
     variants: {
@@ -135,7 +155,7 @@ export const TreeItem = ({
       }}
       className={cn(treeItemVariants({ variant, expandable }), className)}
       style={{
-        paddingInlineStart: inset + level * TREE_INDENT,
+        paddingInlineStart: `calc(${inset}px + ${treeStep(level)})`,
         paddingInlineEnd: inset,
         ...style,
       }}
@@ -177,7 +197,7 @@ export const TreeItem = ({
         textStyle={head ? 'title14' : 'body14'}
         textColor={struck ? 'secondary' : 'primary'}
         lineThrough={struck}
-        className="min-w-0 truncate"
+        className={treeItemNameVariants()}
       >
         {label ? <span className="text-ink-secondary">{label} · </span> : null}
         {loading ? (
@@ -190,7 +210,7 @@ export const TreeItem = ({
             {name}
           </Skeleton>
         ) : (
-          <HighlightText text={name} query={query} />
+          <HighlightText text={name} query={query} breakAfterSeparators />
         )}
       </Typography>
 
@@ -201,7 +221,7 @@ export const TreeItem = ({
         <span
           data-slot="tree-item-actions"
           onClick={(e) => e.stopPropagation()}
-          className="ms-auto flex shrink-0 items-center gap-2"
+          className={treeItemActionsVariants()}
         >
           {actions}
         </span>
@@ -210,4 +230,9 @@ export const TreeItem = ({
   );
 };
 
-export { treeItemVariants };
+export {
+  treeItemActionsVariants,
+  treeItemIconVariants,
+  treeItemNameVariants,
+  treeItemVariants,
+};

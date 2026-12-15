@@ -5,7 +5,7 @@ import { useContext } from 'react';
 import { cn } from '../../lib/utils';
 import { Spinner } from '../Spinner';
 import { Typography } from '../Typography';
-import { TREE_INDENT, TreeContext } from './context';
+import { TreeContext, treeStep } from './context';
 
 export interface TreeLoadingRowProps extends HTMLAttributes<HTMLDivElement> {
   /** The level of the rows coming — one deeper than the branch reading them. */
@@ -34,7 +34,7 @@ export const TreeLoadingRow = ({
         className
       )}
       style={{
-        paddingInlineStart: inset + level * TREE_INDENT + TREE_INDENT,
+        paddingInlineStart: `calc(${inset}px + ${treeStep(level + 1)})`,
         paddingInlineEnd: inset,
         ...style,
       }}

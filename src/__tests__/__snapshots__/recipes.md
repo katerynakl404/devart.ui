@@ -2496,20 +2496,46 @@ measuring=true
 measuring=false
   fixed z-[calc(var(--spotlight-z)+2)] max-w-[calc(100vw-1.5rem)] [transition:top_var(--spotlight-move),left_var(--spotlight-move)] focus:outline-none motion-reduce:transition-none [@media(max-width:640px)]:!left-3 [@media(max-width:640px)]:right-3 [@media(max-width:640px)]:!top-auto [@media(max-width:640px)]:bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] [@media(max-width:640px)]:w-auto [@media(max-width:640px)]:max-w-none [@media(max-width:640px)]:[&>[data-slot=guide-card-arrow]]:hidden
 
+## components/Tree/Tree.tsx — treeVariants
+
+(defaults)
+  flex flex-col [--tree-indent:28px] max-sm:[--tree-indent:12px]
+
+## components/Tree/TreeItem.tsx — treeItemActionsVariants
+
+(defaults)
+  ms-auto flex shrink-0 items-center gap-2 max-sm:h-5
+
+## components/Tree/TreeItem.tsx — treeItemIconVariants
+
+defaultVariants: head=false
+
+(defaults)
+  flex shrink-0 items-center text-ink-secondary max-sm:h-5 [&_svg]:size-3.5
+head=true
+  flex shrink-0 items-center text-ink-secondary max-sm:h-5
+head=false
+  flex shrink-0 items-center text-ink-secondary max-sm:h-5 [&_svg]:size-3.5
+
+## components/Tree/TreeItem.tsx — treeItemNameVariants
+
+(defaults)
+  min-w-0 truncate max-sm:flex-1 max-sm:whitespace-normal max-sm:text-pretty max-sm:[overflow-wrap:anywhere]
+
 ## components/Tree/TreeItem.tsx — treeItemVariants
 
 defaultVariants: variant=default, expandable=false
 
 (defaults)
-  flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1 border-stroke border-b py-1 last:border-b-transparent hover:bg-tbl-row-hover
+  flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1 border-stroke border-b py-1 last:border-b-transparent max-sm:items-start max-sm:pt-2.5 max-sm:pb-2 hover:bg-tbl-row-hover
 variant=default
-  flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1 border-stroke border-b py-1 last:border-b-transparent hover:bg-tbl-row-hover
+  flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1 border-stroke border-b py-1 last:border-b-transparent max-sm:items-start max-sm:pt-2.5 max-sm:pb-2 hover:bg-tbl-row-hover
 variant=head
-  flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1 border-stroke border-b py-1 last:border-b-transparent bg-surface-card2
+  flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1 border-stroke border-b py-1 last:border-b-transparent max-sm:items-start max-sm:pt-2.5 max-sm:pb-2 bg-surface-card2
 expandable=true
-  flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1 border-stroke border-b py-1 last:border-b-transparent hover:bg-tbl-row-hover cursor-pointer
+  flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1 border-stroke border-b py-1 last:border-b-transparent max-sm:items-start max-sm:pt-2.5 max-sm:pb-2 hover:bg-tbl-row-hover cursor-pointer
 expandable=false
-  flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1 border-stroke border-b py-1 last:border-b-transparent hover:bg-tbl-row-hover
+  flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1 border-stroke border-b py-1 last:border-b-transparent max-sm:items-start max-sm:pt-2.5 max-sm:pb-2 hover:bg-tbl-row-hover
 
 ## components/Typography/index.tsx — typographyVariants
 

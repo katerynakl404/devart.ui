@@ -1,6 +1,13 @@
 export { TREE_INDENT } from './context';
-export { Tree, type TreeProps } from './Tree';
-export { TreeItem, type TreeItemProps, treeItemVariants } from './TreeItem';
+export { Tree, type TreeProps, treeVariants } from './Tree';
+export {
+  TreeItem,
+  type TreeItemProps,
+  treeItemActionsVariants,
+  treeItemIconVariants,
+  treeItemNameVariants,
+  treeItemVariants,
+} from './TreeItem';
 export {
   TreeLoadingRow,
   type TreeLoadingRowProps,

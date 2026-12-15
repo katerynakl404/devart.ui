@@ -28,13 +28,38 @@ import { cn } from '../../lib/utils';
 
    A `<mark>`, because that is what it is, its UA yellow and black replaced.
    An empty query renders the text as it is, so a caller passes the query
-   through without a condition of its own. */
+   through without a condition of its own.
+
+   `breakAfterSeparators` — for an identifier that may wrap
+   (`customer_order_line_items`, `sales.orders`): a `<wbr>` after every `_`
+   and `.`, so the line breaks between its words before it breaks inside
+   one. Nothing changes where the text does not wrap. */
+
+/** A part of the text with a `<wbr>` after each `_` and `.`; keys are
+ *  offsets. `last`: the part ends the whole text, where a break after
+ *  the final character would be one after nothing. A part that stops at
+ *  the edge of a match keeps its break, so a separator just before or at
+ *  the end of a match still lets the line break there. */
+const withBreaks = (text: string, key: string, last: boolean): ReactNode[] => {
+  const out: ReactNode[] = [];
+  let from = 0;
+  const end = last ? text.length - 1 : text.length;
+  for (let i = 0; i < end; i++) {
+    if (text[i] !== '_' && text[i] !== '.') continue;
+    out.push(text.slice(from, i + 1), <wbr key={`${key}-${i}`} />);
+    from = i + 1;
+  }
+  out.push(text.slice(from));
+  return out;
+};
 
 export interface HighlightTextProps {
   /** The whole string — a row's name. */
   text: string;
   /** What was searched for. Empty, or only spaces: the text as it is. */
   query?: string;
+  /** A line break allowed after every `_` and `.`. */
+  breakAfterSeparators?: boolean;
   /** Added to each marked part. */
   className?: string;
 }
@@ -42,16 +67,20 @@ export interface HighlightTextProps {
 export const HighlightText = ({
   text,
   query = '',
+  breakAfterSeparators = false,
   className,
 }: HighlightTextProps) => {
+  const plain = (part: string, key: string, last: boolean): ReactNode[] =>
+    breakAfterSeparators ? withBreaks(part, key, last) : [part];
   const q = query.trim().toLowerCase();
-  if (!q) return <>{text}</>;
+  if (!q) return <>{plain(text, 'all', true)}</>;
   const lower = text.toLowerCase();
   const parts: ReactNode[] = [];
   let from = 0;
   let at = lower.indexOf(q);
   while (at !== -1) {
-    if (at > from) parts.push(text.slice(from, at));
+    if (at > from)
+      parts.push(...plain(text.slice(from, at), `p${from}`, false));
     parts.push(
       <mark
         key={at}
@@ -61,12 +90,17 @@ export const HighlightText = ({
           className
         )}
       >
-        {text.slice(at, at + q.length)}
+        {plain(
+          text.slice(at, at + q.length),
+          `m${at}`,
+          at + q.length === text.length
+        )}
       </mark>
     );
     from = at + q.length;
     at = lower.indexOf(q, from);
   }
-  if (from < text.length) parts.push(text.slice(from));
+  if (from < text.length)
+    parts.push(...plain(text.slice(from), `p${from}`, true));
   return <>{parts}</>;
 };
