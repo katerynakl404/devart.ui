@@ -60,13 +60,14 @@ rewrites that entry; it does not add a section beside it.
 | `Alert` | §95 a description with no title is the message, and reads like one |
 | `Annotation` | §121 **new** — `AnnotationGroup`, labels that point at controls inside a lit area · draft |
 | `Avatar` | §215 the ladder is spelled as IconButton's, with the 24 step it lacked; the initials follow it |
+| `Autocomplete` | §226 `isMultipleSelect` — the row leads with a checkbox, not a trailing tick · draft |
 | `Badge` | §192 `tooltip` — a status that can explain itself, and `flat`, the opt-out from the hairline<br>§65 a fixed-height pill whose label could wrap<br>§83 `leading-none` clipped every descender<br>§86 `xs` was the same pill as `sm` — removed |
-| `Banner` | §85 the dismiss was a tertiary button on a painting<br>§90 `sm` kept the default's line gap |
+| `Banner` | §85 the dismiss was a tertiary button on a painting<br>§90 `sm` kept the default's line gap<br>§228 the close button reserves a corner, not the whole right edge |
 | `Button` and `IconButton` |§101 `IconButton` `3xs` — 20px, the tree-row toggle · draft<br>§208 the label sat up to 1.7px above the middle — `ButtonLabel` trims on the capitals<br>§231 `Button` reaches 24px (`2xs`) and takes a `square` axis|
 | `Card` | §4 `outline` — the hover border tint is gone<br>§59 `liftOnHover` — one elevation recipe, 1px<br>§60 `elevated` and `ghost` carry the card's box<br>§78 `variant="row"` — its height is padding, not a ceiling<br>§123 `CardFooter` `sticky` and `divided` — a tall card keeps its actions in reach, as a band of its own · draft<br>§162 `CardHeader` `actions` — the head's trailing link or button, on the title's line, a link at 14px · draft<br>§171 `CardHeader` — 4px between title and description, on the 4px step |
 | `File` | §191 the chip is a surface, and an interactive one says so |
 | `Foundations` | §194 **new** — the token system as pages, generated from the live tokens · draft |
-| `ChoiceCard` | §202 the card handed its click to its own description |
+| `ChoiceCard` | §202 the card handed its click to its own description<br>§227 `indicatorSide` — which edge the mark stands on<br>§232 `iconVariant` — a leading element that is a mark of its own |
 | `ClampedText` | §153 **new** — a text cut to N lines, See more only when there is more · draft |
 | `CodeBlock` | §48 a snippet and the control that copies it — a header, line numbers, a height, wrapping, an error tint, syntax colours, the kit's scrollbar · draft<br>§200 Copy stood on the scrolling code — the body holds a lane open at its end<br>§207 `copyValue` — show one string, copy another; the control is `CopyButton` now |
 | `ConfirmationDialog` | §157 `description` — a paragraph that may name its subject in bold |
@@ -87,7 +88,7 @@ rewrites that entry; it does not add a section beside it.
 | `ListSkeleton` | §219 **new** — a table's body while its rows are on their way |
 | `Modal` | §71 a `size` ladder — sm, md, lg, xl — and a height it cannot pass · draft<br>§159 **new** — `ModalDescription`, the line under the title, and the dialog's description · draft<br>§176 `ModalBody` — the scrollbar in the dialog's padding, the fields inset 16px on both sides<br>§185 the title clears the close button, and never truncates<br>§198 `ModalBody` — a scrolling body cut its last field in mid-air (with `ScrollShadow`) |
 | `PageHeader` | §15 the back control and the slots; `condensed`, moving as one; the title truncates, `wrapTitle` · draft |
-| `Pagination` | §82 `showPageNumbers` — a stream read in order · draft<br>§93 a `size` rung, and the `pageFloor` recipe · draft<br>§161 `totalItems` + `pageSize` — "Showing x–y of z" beside the pager · draft<br>§205 `hideOnSinglePage` — one page draws no pager · draft<br>§230 one ladder — every button in the row is the same square · draft |
+| `Pagination` | §82 `showPageNumbers` — a stream read in order · draft<br>§93 a `size` rung, and the `pageFloor` recipe · draft<br>§161 `totalItems` + `pageSize` — "Showing x–y of z" beside the pager · draft<br>§205 `hideOnSinglePage` — one page draws no pager · draft<br>§230 one ladder — every button in the row is the same square |
 | `PinToggle` | §136 **new** — pin a row · draft |
 | `Popover` | §34 a closed panel stayed painted<br>§88 floated on the page colour |
 | `PortalContainer` | §203 **new** — overlays render inside a themed subtree, not `document.body` · draft |
@@ -101,7 +102,7 @@ rewrites that entry; it does not add a section beside it.
 | `SelectableListCard` | §138 keyboard, `aria-selected`, `menu`<br>§190 the checkbox of a row whose content is two lines; `checkboxAlign` |
 | `Separator` | §170 a border, not a filled pixel — thick at 125% display scaling |
 | `Sheet` | §156 the edge in the system's line — a white stripe down a dark sheet<br>§178 `SheetBody` — the bar against the sheet's edge, the content inset alike |
-| `Sidebar` | §10 `SidebarHeader` owns the horizontal inset<br>§11 `SidebarMenuButton` tooltips had no styling<br>§12 `SidebarMenuButton` — a 32px box its padding did not fit<br>§14 collapsing could remove the only way to expand<br>§35 the fixed panel was pinned to the viewport<br>§39 `SidebarMenu` rows 4px apart where the kit says 2<br>§64 `SidebarContent` — the nav column had no gutter<br>§72 the collapsed rail was never finished<br>§94 the product shape — sections, chat row, promo slot, compact footer<br>§139 `SidebarUser` — the rail lost the name<br>§140 `SidebarProvider` — the sheet outlived the phone layout<br>§141 `SidebarChatItem` — the ⋮ where there is no hover, `countLabel`<br>§142 `SidebarNavItem` `badge`, an element as `icon`; the label at its icon on a button<br>§143 the triggers' tooltips<br>§144 `SidebarStat` `asChild` |
+| `Sidebar` | §10 `SidebarHeader` owns the horizontal inset<br>§11 `SidebarMenuButton` tooltips had no styling<br>§12 `SidebarMenuButton` — a 32px box its padding did not fit<br>§14 collapsing could remove the only way to expand<br>§35 the fixed panel was pinned to the viewport<br>§39 `SidebarMenu` rows 4px apart where the kit says 2<br>§64 `SidebarContent` — the nav column had no gutter<br>§72 the collapsed rail was never finished<br>§94 the product shape — sections, chat row, promo slot, compact footer<br>§139 `SidebarUser` — the rail lost the name<br>§140 `SidebarProvider` — the sheet outlived the phone layout<br>§141 `SidebarChatItem` — the ⋮ where there is no hover, `countLabel`<br>§142 `SidebarNavItem` `badge`, an element as `icon`; the label at its icon on a button<br>§143 the triggers' tooltips<br>§144 `SidebarStat` `asChild`<br>§229 `SidebarUser` — the monogram follows the disc it sits in |
 | `SplitPane` | §211 **new** — a list beside what is picked in it, the list pinned and scrolling on its own · draft |
 | `Spotlight` | §119 **new** — the scrim around a lit target, and `useTargetRect` · draft |
 | `StatusMark` | §188 **new** — one glyph that says the state, with its reason on hover · draft |
@@ -461,8 +462,8 @@ It is `md:pr-14` now: beside the action, where the button really is under the
 close button, the reserve stays; stacked, the banner keeps its own `px-5` /
 `p-4` on both sides.
 
-LinkAI carries the same rule as a bridge in `_shared/pages.css` until the next
-bundle; the bridge names this section and goes with it.
+LinkAI has no bridge for this in `_shared/pages.css`: the page gets the rule
+when the bundle is rebuilt, and there is nothing there to retire with it.
 
 ## 85. `Banner` — the dismiss answers with colour, not a fill
 
@@ -828,9 +829,10 @@ The row also carries `data-icon-variant`, so a product can see which shape it
 asked for — and so a kit's bridge over `[data-slot="choice-card-icon"]` has a
 string to retire itself against.
 
-Found in LinkAI, where both halves were CSS in `_shared/pages.css` scoped to a
-class the call site added (`.lk-mark-icon`). Insightis draws the same row in
-`WsDialogs` and has neither, which is what leaving it to the products costs:
+Found in LinkAI's directory picker. `_shared/pages.css` carries no bridge for
+it, so there is nothing there to retire against `data-icon-variant`; the row
+simply drew the disc under a mark that brings its own ground. Insightis builds
+the same row in `WsDialogs`, which is what leaving this to the products costs:
 one picker row, two looks.
 
 **minor.**
@@ -2365,11 +2367,16 @@ pixel-identical after the change, "10" included.
 - **One recipe stays** — `paginationEllipsisVariants`, because the "…" is a
   `<span>` and not a button, and it has to hold the same width in the row.
 - **The rung is renamed, not re-measured** — `size="xs"` becomes `size="2xs"`,
-  the same 24px. A draft prop, and it moves only a consumer that passes `size`
-  explicitly: in the LinkAI prototype none of the five call sites does
-  (`_shared/connections.jsx`, `_shared/form.jsx`, `prd/candidates.jsx` twice,
-  the `ListPage` story), so they all keep `sm` and nothing there changes. The
-  call sites that move are this package's own stories and review page.
+  the same 24px. A draft prop, but every consumer that passes `size` moves, and
+  **ten call sites in the LinkAI prototype pass `size="xs"`**:
+  `_shared/connections.jsx`, `_shared/form.jsx`, `_shared/workspaces.jsx`,
+  `_shared/principals.jsx`, `_shared/principals-improved.jsx` (three) and
+  `prd/candidates.jsx` (two). Under the new type that letter names no rung, so
+  CVA falls back to the default and every table footer there grows from 24 to
+  32px. They draw 24 today only because the bundle predates this change. The
+  rename and those ten call sites travel together, or `xs` stays as a second
+  name for the same 24px — undecided. This package's own stories and review
+  page move with it either way.
 
 **minor** (`.changeset/pagination-shared-size-ladder.md`).
 
