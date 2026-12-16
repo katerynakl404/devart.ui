@@ -18,8 +18,8 @@ a § that only adds a story moves the number without moving the review.
 
 | | |
 |---|---|
-| §s in the index | **164**, in **178** places (14 §s sit under more than one component) |
-| drafts | **54** — each needs her word before it is cut, used in a product or not |
+| §s in the index | **174**, in **190** places (10 §s sit under more than one component) |
+| drafts | **64** — each needs her word before it is cut, used in a product or not |
 | 🔴 | **0** |
 | never handed over | **3 §s** — §109 `HighlightText`, §150 / §212 `Tree`: they built their own (`661c366`, `cff804f`) |
 | house-rule debt the ratchet counts | **0 files** (`sync-audit`, theirs subtracted) |
@@ -70,7 +70,7 @@ Same size class, but each carries something their style keeps out of the code. C
 | 16 | `LinkButton` | §199 §201 §206 | 267 | — (they ported `LinkButton` themselves; this is the delta on top) |
 | 17 | `Typography` | §100 §113 §193 §231 §247 | 289 | §247 in Wave 0. 5 §s — at the limit, split if the diff grows |
 | 18 | `Badge` | §65 §83 §86 §192 §247 §250 | 396 | §247 in Wave 0; `oleksiip` already took the hairline (!43), so cut against that. **6 §s — over the limit**: cut §250 (the chip’s own colours, with the token block and the contrast test) as its own MR, the four older ones as a second |
-| 19 | `Alert` | §95 §247 | 420 | §247 in Wave 0 |
+| 19 | `Alert` | §95 §247 §259 | 429 | §247 in Wave 0 |
 | 20 | `SearchInput` | §216 | 430 | `SearchInput/types.ts` is 39% comment |
 | 21 | `ChoiceCard` | §202 §236 §241 | 402 | two `§` and a date in the source; `ChoiceCard/types.ts` 51% comment |
 
@@ -83,6 +83,10 @@ needs her word first.**
 | component | § | size | draft |
 |---|---|---|---|
 | `PortalContainer` | §203 | 49 | yes |
+| `TableRowName` | §251 | 164 | yes |
+| `DeltaBadge` | §254 | 303 | yes |
+| `Sparkline` | §253 | 473 | yes |
+| `LineChart` | §255 | 538 | yes · leans on nothing, but is the biggest of the four |
 | `StatusLine` | §209 | 174 | yes |
 | `CountDisclosure` | §210 | 206 | yes |
 | `ClampedText` | §153 | 222 | yes |
@@ -107,11 +111,12 @@ needs her word first.**
 | `ConfirmationDialog` | §157 | 365 |
 | `Toast` | §75 §233 §247 | 376 |
 | `Tooltip` | §189 | 380 · draft |
-| `ListPageLayout` | §133 | 391 |
+| `ListPageLayout` | §133 §260 | 420 |
 | `Autocomplete` | §235 | 490 · draft; a `§` in `OptionItem.tsx` |
 | `RowMenuButton` | §137 §227 | 535 · both draft |
+| `Button` and `IconButton` | §208 §240 §252 | 561 · §252 draft |
 | `Modal` | §71 §198 | 567 · §198 draft |
-| `PageHeader` | §15 | 700 · draft |
+| `PageHeader` | §15 §258 | 758 · both draft |
 | `SelectableListCard` | §138 §190 | 753 |
 
 ## Wave 5 — split by §, one commit each
@@ -128,7 +133,7 @@ are listed in the index.
 | `DropdownMenu` | §43 §55 §130 §131 §222 | 1037 | 4 of 5 draft |
 | `InputGroup` | §7 §9 §45 §196 §197 | 1055 | none draft — the biggest clean block in the queue |
 | `Foundations` | §194 | 1071 | draft; 29 files, docs-only — cheap to review, cut whole |
-| `Table` | §6 §42 §50 §53 §54 §56 §76 §195 §218 §227 §242 | 1326 | 11 §s. A date in `Table/index.tsx`; four files ≥50% comment (`TableCell` 59, `TableSortCell` 61, `TableActionsCell` 56, `TableRow` 55) — trim before cutting |
+| `Table` | §6 §42 §50 §53 §54 §56 §76 §195 §218 §227 §242 §256 §257 | 1795 | 13 §s — splits by §; the group head (§256 §257) is its own MR, and `TableRowName` is a component of its own. A date in `Table/index.tsx`; four files ≥50% comment (`TableCell` 59, `TableSortCell` 61, `TableActionsCell` 56, `TableRow` 55) — trim before cutting |
 | `FilterMenu` | §148 §224 §225 | 1536 | all three draft; they ported `FilterMenu` themselves (!32), so cut against theirs |
 | `StatusView` | §51 §104 §107 §229 §230 §233 §246 | 1642 | 7 §s; `GlyphIllustration.tsx` 35% comment |
 | `Tabs` | §8 §171 §214 §220 §234 | 1651 | §171 shared with `Card`; `TabsTrigger.tsx` 36% comment |
