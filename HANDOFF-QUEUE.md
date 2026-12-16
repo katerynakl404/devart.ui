@@ -18,7 +18,7 @@ a § that only adds a story moves the number without moving the review.
 
 | | |
 |---|---|
-| §s in the index | **163**, in **177** places (14 §s sit under more than one component) |
+| §s in the index | **164**, in **178** places (14 §s sit under more than one component) |
 | drafts | **54** — each needs her word before it is cut, used in a product or not |
 | 🔴 | **0** |
 | never handed over | **3 §s** — §109 `HighlightText`, §150 / §212 `Tree`: they built their own (`661c366`, `cff804f`) |
@@ -69,7 +69,7 @@ Same size class, but each carries something their style keeps out of the code. C
 | 15 | `Banner` | §85 §90 §237 | 252 | — (§237 is the 880 stacking, already in both products) |
 | 16 | `LinkButton` | §199 §201 §206 | 267 | — (they ported `LinkButton` themselves; this is the delta on top) |
 | 17 | `Typography` | §100 §113 §193 §231 §247 | 289 | §247 in Wave 0. 5 §s — at the limit, split if the diff grows |
-| 18 | `Badge` | §65 §83 §86 §192 §247 | 319 | §247 in Wave 0; `oleksiip` already took the hairline (!43), so cut against that |
+| 18 | `Badge` | §65 §83 §86 §192 §247 §250 | 396 | §247 in Wave 0; `oleksiip` already took the hairline (!43), so cut against that. **6 §s — over the limit**: cut §250 (the chip’s own colours, with the token block and the contrast test) as its own MR, the four older ones as a second |
 | 19 | `Alert` | §95 §247 | 420 | §247 in Wave 0 |
 | 20 | `SearchInput` | §216 | 430 | `SearchInput/types.ts` is 39% comment |
 | 21 | `ChoiceCard` | §202 §236 §241 | 402 | two `§` and a date in the source; `ChoiceCard/types.ts` 51% comment |
