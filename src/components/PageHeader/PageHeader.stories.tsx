@@ -80,6 +80,19 @@ export const WithTitleRight: Story = {
 };
 
 /**
+ * `titleBadge` — the title's chip, drawn by the header at one size
+ * (secondary, `lg`, a pill): a state, or with `titleBadgeIcon` the source a
+ * form is for.
+ */
+export const WithTitleBadge: Story = {
+  args: {
+    title: 'Marketing Hub',
+    onBack: () => {},
+    titleBadge: 'Inactive',
+  },
+};
+
+/**
  * `titleLeft` and `titleRight` together, each 12px from the title. With a back
  * control, `titleLeft` opens the row before the arrow.
  */

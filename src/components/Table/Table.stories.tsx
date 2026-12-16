@@ -3,6 +3,7 @@ import { MoreHorizontal, Pencil, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
 import { cn } from '../../lib/utils';
+import { Button } from '../Button';
 import { Checkbox } from '../Checkbox';
 import { IconButton } from '../IconButton';
 import { SortHandle, useSortable } from '../SortableList';
@@ -15,6 +16,7 @@ import {
   TableCaption,
   TableCell,
   TableFooter,
+  TableGroupTitle,
   TableHead,
   TableHeader,
   TableRow,
@@ -625,4 +627,99 @@ export const ReorderableRows: Story = {
       </Table>
     );
   },
+};
+
+/**
+ * `TableRow variant="group"` — the head of a group of rows, on the card's
+ * second surface, as `Tree`'s group heads; `TableGroupTitle` in its cell — the
+ * name (a link here), its count (the `Counter` a tab carries) and what acts on
+ * the group. The surface is on the row, so a clickable head's hover
+ * composites over it and reads a step deeper; the rows under it are `nested`.
+ */
+export const GroupRows: Story = {
+  render: () => {
+    const groups = [
+      {
+        name: 'Main CRM',
+        rows: [
+          ['accounts', '12,408', '2 min ago'],
+          ['opportunities', '3,912', '2 min ago'],
+        ],
+      },
+      { name: 'Warehouse', rows: [['orders', '1,204,551', '1 h ago']] },
+    ];
+    return (
+      <Table layout="fixed">
+        <TableHeader>
+          <TableRow>
+            <TableHead>Dataset</TableHead>
+            <TableHead width="md">Rows</TableHead>
+            <TableHead width="lg">Last load</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {groups.map((group) => [
+            <TableRow key={group.name} variant="group" data-interactive>
+              <TableCell colSpan={3}>
+                <TableGroupTitle
+                  name={group.name}
+                  href="#"
+                  count={group.rows.length}
+                  countLabel={`${group.rows.length} datasets`}
+                  actions={
+                    <Button variant="primaryTertiary" size="xs">
+                      Add Dataset
+                    </Button>
+                  }
+                />
+              </TableCell>
+            </TableRow>,
+            ...group.rows.map(([name, rows, last]) => (
+              <TableRow key={name} nested data-interactive>
+                <TableCell className="ps-8 text-ink-primary">{name}</TableCell>
+                <TableCell>{rows}</TableCell>
+                <TableCell>{last}</TableCell>
+              </TableRow>
+            )),
+          ])}
+        </TableBody>
+      </Table>
+    );
+  },
+};
+
+/**
+ * `hideBelow` on a column's `TableHead` and on each of its `TableCell`s: below
+ * that breakpoint the column is gone and the others share its width. Narrow
+ * the viewport — Method goes under 768px, Status under 640px.
+ */
+export const HideColumnsBelow: Story = {
+  render: () => (
+    <Table layout="fixed">
+      <TableHeader>
+        <TableRow>
+          <TableHead>Invoice</TableHead>
+          <TableHead width="md" hideBelow="sm">
+            Status
+          </TableHead>
+          <TableHead width="lg" hideBelow="md">
+            Method
+          </TableHead>
+          <TableHead width="md" className="text-right">
+            Amount
+          </TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {invoices.map((row) => (
+          <TableRow key={row.id}>
+            <TableCell className="text-ink-primary">{row.invoice}</TableCell>
+            <TableCell hideBelow="sm">{row.status}</TableCell>
+            <TableCell hideBelow="md">{row.method}</TableCell>
+            <TableCell className="text-right">{row.amount}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  ),
 };

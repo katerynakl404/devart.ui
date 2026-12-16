@@ -1,5 +1,29 @@
 import type { ComponentProps } from 'react';
+import { cva } from '../../lib/cva';
 import { cn } from '../../lib/utils';
+
+const tableRowVariants = cva('', {
+  variants: {
+    variant: {
+      default: '',
+      /* The head of a group of rows — a connection over its datasets, a source
+         over its metrics. The card's second surface, as `Tree`'s group heads
+         (`TreeItem variant="head"`): a step off the card, not the page's grey,
+         which on dark is darker than the card and reads as a hole.
+
+         Painted on the <tr>, not on the cells, on purpose. A row background
+         renders BELOW every <td>, and the cells' own states — hover, pressed,
+         selected — are translucent washes (`--tbl-row-*`), so they composite
+         on top of it: a hovered group head is a step deeper than a resting
+         one, as everywhere else. Painted on the cells, the opaque surface and
+         the wash would be two values of one `background-color`, and the
+         hover would REPLACE the head's surface with a wash over the white
+         card — lighter under the pointer than at rest. */
+      group: 'bg-surface-card2',
+    },
+  },
+  defaultVariants: { variant: 'default' },
+});
 
 interface TableRowProps extends ComponentProps<'tr'> {
   /**
@@ -18,9 +42,22 @@ interface TableRowProps extends ComponentProps<'tr'> {
    * cell (a chevron, a logo, both), which the table cannot know.
    */
   nested?: boolean;
+  /**
+   * `group` — the head of a group of rows, on the card's second surface
+   * (`bg-surface-card2`). Its states composite over that surface. What the
+   * head holds — a disclosure, a count, a name in a heavier weight — stays
+   * with the consumer.
+   * @default 'default'
+   */
+  variant?: 'default' | 'group';
 }
 
-function TableRow({ className, nested, ...props }: TableRowProps) {
+function TableRow({
+  className,
+  nested,
+  variant = 'default',
+  ...props
+}: TableRowProps) {
   return (
     <tr
       data-slot="table-row"
@@ -31,6 +68,7 @@ function TableRow({ className, nested, ...props }: TableRowProps) {
       // cells are what carry the padding, and they read it back off the row
       // through the group.
       data-nested={nested ? '' : undefined}
+      data-variant={variant === 'group' ? 'group' : undefined}
       className={cn(
         'group/row border-stroke border-b',
         // `data-interactive` already gets the hover fill (on the cells, see
@@ -49,6 +87,7 @@ function TableRow({ className, nested, ...props }: TableRowProps) {
         'data-[dragging]:[&>td]:opacity-50',
         'data-[drop=before]:[&>td]:shadow-[inset_0_2px_0_hsl(var(--brand-primary))]',
         'data-[drop=after]:[&>td]:shadow-[inset_0_-2px_0_hsl(var(--brand-primary))]',
+        tableRowVariants({ variant }),
         className
       )}
       {...props}
@@ -56,4 +95,4 @@ function TableRow({ className, nested, ...props }: TableRowProps) {
   );
 }
 
-export { TableRow };
+export { TableRow, tableRowVariants };

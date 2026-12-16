@@ -164,8 +164,35 @@ const buttonVariants = cva(
         true: '!w-auto aspect-square px-0',
         false: '',
       },
+      /** The start padding pulled back; the amount is per size below. */
+      flush: { true: 'justify-start', end: 'justify-end', false: '' },
+      /** Set by the component from `leftSlot` / `isLoading`: a leading glyph's ink sits ~3px inside its box. */
+      flushLead: { true: '', false: '' },
     },
     compoundVariants: [
+      ...(
+        [
+          ['xs', '-ms-2', '-ms-[calc(0.5rem+3px)]'],
+          ['sm', '-ms-3', '-ms-[calc(0.75rem+3px)]'],
+          ['md', '-ms-3', '-ms-[calc(0.75rem+3px)]'],
+          ['lg', '-ms-4', '-ms-[calc(1rem+3px)]'],
+          ['xl', '-ms-5', '-ms-[calc(1.25rem+3px)]'],
+        ] as const
+      ).flatMap(([size, bare, lead]) => [
+        { flush: true, flushLead: false, size, class: bare },
+        { flush: true, flushLead: true, size, class: lead },
+      ]),
+      /* flush="end": the last ink on the END edge — the label's, no glyph
+         after it — at the end of a row, over a right-aligned column head. */
+      ...(
+        [
+          ['xs', '-me-2'],
+          ['sm', '-me-3'],
+          ['md', '-me-3'],
+          ['lg', '-me-4'],
+          ['xl', '-me-5'],
+        ] as const
+      ).map(([size, end]) => ({ flush: 'end' as const, size, class: end })),
       { variant: 'transparent', class: 'p-0' },
       { size: '2xs', rounded: 'md', class: 'rounded' },
       { size: 'xs', rounded: 'md', class: 'rounded' },
@@ -180,9 +207,20 @@ const buttonVariants = cva(
   }
 );
 
+/* `flush` — a borderless button whose first ink stands on the text edge of
+   what is around it: a table column, a line of text. The button's own start
+   padding is pulled back (`-ms-*` = its `px-*`), and with a leading glyph 3px
+   more — a 14–16px lucide glyph carries its ink ~2–3px inside its box (Plus
+   2.9px, Settings 1.8px), so without them the mark stands off the column's
+   words. Left-aligned, so a label that outgrows the cell does not re-centre.
+   Only for the borderless variants: a bordered button's box is
+   what lines up. `flush="end"` is the mirror for the end of a row: the end
+   padding pulled back so the label's last letter stands on the column's end
+   edge (a right-aligned "Actions" head under it). */
+
 export interface ButtonProps
   extends ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+    Omit<VariantProps<typeof buttonVariants>, 'flushLead'> {
   asChild?: boolean;
   leftSlot?: ReactNode;
   rightSlot?: ReactNode;
@@ -208,6 +246,7 @@ const Button = ({
   fullWidth,
   square,
   align,
+  flush = false,
   asChild = false,
   isLoading = false,
   tooltip,
@@ -241,6 +280,8 @@ const Button = ({
           fullWidth,
           align,
           square,
+          flush,
+          flushLead: flush === true && hasLeading,
           className,
         }),
         isLoading && 'pointer-events-none opacity-disabled'

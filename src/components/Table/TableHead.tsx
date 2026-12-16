@@ -4,6 +4,7 @@ import { ChevronDown, ChevronsUpDown } from 'lucide-react';
 import type { ComponentProps } from 'react';
 import { cva, type VariantProps } from '../../lib/cva';
 import { cn } from '../../lib/utils';
+import { type TableHideBelow, tableHideBelowVariants } from './hide-below';
 
 /**
  * How a column claims its width, named by what the column holds.
@@ -99,6 +100,11 @@ interface TableHeadProps
   sortable?: boolean;
   sortDirection?: TableSortDirection;
   onSort?: () => void;
+  /**
+   * Below this breakpoint the column is gone (`display: none`). Put the same
+   * value on every `TableCell` of the column.
+   */
+  hideBelow?: TableHideBelow;
 }
 
 function SortIcon({ direction }: { direction: TableSortDirection }) {
@@ -120,6 +126,7 @@ function TableHead({
   sortable,
   sortDirection = undefined,
   onSort,
+  hideBelow,
   ...props
 }: TableHeadProps) {
   return (
@@ -134,7 +141,11 @@ function TableHead({
               : 'none'
           : undefined
       }
-      className={cn(tableHeadVariants({ width }), className)}
+      className={cn(
+        tableHeadVariants({ width }),
+        tableHideBelowVariants({ hideBelow }),
+        className
+      )}
       {...props}
     >
       {sortable ? (

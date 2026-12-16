@@ -4,6 +4,7 @@ import type { ComponentProps } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { cva } from '../../lib/cva';
 import { cn } from '../../lib/utils';
+import { type TableHideBelow, tableHideBelowVariants } from './hide-below';
 import type { TableActionsCellProps } from './TableActionsCell';
 import { TableActionsCell } from './TableActionsCell';
 import { TableBody } from './TableBody';
@@ -12,10 +13,11 @@ import type { TableCellProps } from './TableCell';
 import { TableCell } from './TableCell';
 import { TableContext } from './TableContext';
 import { TableFooter } from './TableFooter';
+import { TableGroupTitle, type TableGroupTitleProps } from './TableGroupTitle';
 import type { TableSortDirection } from './TableHead';
 import { TableHead } from './TableHead';
 import { TableHeader } from './TableHeader';
-import { TableRow } from './TableRow';
+import { TableRow, tableRowVariants } from './TableRow';
 import { TableSortCell } from './TableSortCell';
 
 export const tableVariants = cva('caption-bottom text-sm', {
@@ -141,12 +143,17 @@ export {
   TableCaption,
   TableCell,
   TableFooter,
+  TableGroupTitle,
   TableHead,
   TableHeader,
   TableRow,
   TableSortCell,
   type TableActionsCellProps,
   type TableCellProps,
+  tableHideBelowVariants,
+  tableRowVariants,
+  type TableGroupTitleProps,
+  type TableHideBelow,
   type TableProps,
   type TableSortDirection,
 };

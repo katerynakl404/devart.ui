@@ -72,6 +72,12 @@ const alertVariants = cva(
          taller than one line, so with it the copy centres on the plate
          instead of hanging off its top edge. */
       withIllustration: { true: 'items-center', false: '' },
+      /* A strip across a surface — the top of a card, a table, a preview — edge to
+         edge: no radius and no border of its own; the surface's dividers above and
+         below it are its lines, and a border of its own doubled them. */
+      /* one line across: the glyph, the words and the actions on one centre line (the 32px button would leave a
+         top-aligned line of copy hanging over its middle) */
+      bleed: { true: 'rounded-none border-0', false: '' },
     },
     /* sm is the default: every inline use of Alert predates md, and the component was drawn for
        the footnote case first. */
@@ -79,6 +85,7 @@ const alertVariants = cva(
       variant: 'neutral',
       size: 'sm',
       withIllustration: false,
+      bleed: false,
     },
   }
 );
@@ -190,6 +197,7 @@ const Alert = ({
   actionsClassName,
   variant,
   size,
+  bleed,
   className,
   ref,
   ...props
@@ -211,6 +219,7 @@ const Alert = ({
           variant,
           size,
           withIllustration: Boolean(illustration),
+          bleed,
         }),
         className
       )}

@@ -21,9 +21,11 @@ export const LIST_HEADER_HEIGHT_CSS_VAR = '--list-header-height';
 export const useListHeaderHeight = (
   headerRef: RefObject<HTMLDivElement | null>,
   targetRef: RefObject<HTMLDivElement | null>,
-  hasHeader: boolean
+  hasHeader: boolean,
+  /** The header is sticky at every width (`ListPageLayout pinnedHeader`). */
+  always = false
 ) => {
-  const isBelowLg = useMaxWidth(BREAKPOINTS.lg);
+  const isBelowLg = useMaxWidth(BREAKPOINTS.lg) || always;
 
   useLayoutEffect(() => {
     const target = targetRef.current;

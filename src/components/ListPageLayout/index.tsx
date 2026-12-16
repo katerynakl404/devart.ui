@@ -7,11 +7,24 @@ import {
   useRef,
   useState,
 } from 'react';
+import { cva } from '../../lib/cva';
 import { cn } from '../../lib/utils';
 import {
   LIST_HEADER_HEIGHT_CSS_VAR,
   useListHeaderHeight,
 } from './use-list-header-height';
+
+export const listPageHeaderVariants = cva(
+  'sticky top-0 z-10 flex flex-col gap-3 bg-surface-page px-3 pt-2.5 pb-3 md:px-8 lg:pt-9',
+  {
+    variants: {
+      /* Pinned, the header stays sticky at every width; off, it lets go from
+         `lg`, where a list page has room to scroll it away. */
+      pinnedHeader: { true: '', false: 'lg:static' },
+    },
+    defaultVariants: { pinnedHeader: false },
+  }
+);
 
 /** What the layout tells a `stickyHeader` render function. */
 interface ListPageLayoutHeaderState {
@@ -46,6 +59,12 @@ interface ListPageLayoutProps {
    * header never condenses.
    */
   condenseAfter?: number;
+  /**
+   * The header stays sticky — and condenses — at every width, not only below
+   * `lg`: a form page (a new item), whose title, Back and the item's context
+   * stay in view while the form scrolls. List pages leave it off.
+   */
+  pinnedHeader?: boolean;
   onScrollElementChange?: (element: HTMLDivElement | null) => void;
 }
 
@@ -56,6 +75,7 @@ const ListPageLayout = ({
   contentClassName,
   bodyClassName,
   condenseAfter,
+  pinnedHeader = false,
   scrollRestorationId,
   onScrollElementChange,
 }: ListPageLayoutProps) => {
@@ -69,7 +89,8 @@ const ListPageLayout = ({
   const isSticky = useListHeaderHeight(
     headerRef,
     innerRef,
-    Boolean(stickyHeader)
+    Boolean(stickyHeader),
+    pinnedHeader
   );
   const condensed = condenseAfter !== undefined && isSticky && scrolledPast;
 
@@ -129,7 +150,7 @@ const ListPageLayout = ({
             data-slot="list-page-layout-header"
             data-condensed={condensed ? '' : undefined}
             className={cn(
-              'sticky top-0 z-10 flex flex-col gap-3 bg-surface-page px-3 pt-2.5 pb-3 md:px-8 lg:static lg:pt-9',
+              listPageHeaderVariants({ pinnedHeader }),
               // Condensed, the inset tightens to 6px over PageHeader's own
               // collapse time, so the header shrinks as one thing.
               'transition-[padding] duration-slow data-[condensed]:py-1.5 motion-reduce:transition-none',

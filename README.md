@@ -187,7 +187,7 @@ row here; the rest are in `COMPONENTS.md` only.
 | **Button** | CVA + Radix Slot | `variant`, `size`, `align`, `rounded`, `fullWidth` |
 | **Card** | CVA | `variant`, `layout`, `rounded`, `fullWidth` |
 | **Checkbox** | Radix Checkbox + CVA | `variant`, `size`, `rounded`, `labelPosition`, `gap` |
-| **ChoiceCard** | CVA + Checkbox | `indicator`, `layout` *(`ChoiceGroup`: one answer or several, as cards; columns through `className`)* |
+| **ChoiceCard** | CVA + Checkbox | `indicator`, `layout` *(`ChoiceGroup`: one answer or several, as cards; columns through `className`; `icon` on a round plate, `media` — a logo — without one)* |
 | **CircularProgress** | Custom (SVG) | — |
 | **Collapsible** | Radix Collapsible | — |
 | **ConfirmationDialog** | Modal | `variant` *(a two-button confirmation, 360px)* |
@@ -195,6 +195,7 @@ row here; the rest are in `COMPONENTS.md` only.
 | **CopyButton** | IconButton | `size`, `variant` *(copies `value`; the glyph becomes a tick and the tooltip `Copied` for two seconds)* |
 | **CtaBanner** | Banner + Button | — *(a `Banner` with one call-to-action)* |
 | **Datepicker** | react-day-picker | — |
+| **DeltaBadge** | Badge | `goodWhen`, `muted` *(how much a value moved: an arrow and a sign, coloured by whether that is good; `deltaDirection`, `percentChange`)* |
 | **DialogTitleFallback** | Radix Dialog | — *(a11y helper: supplies a title when a dialog has none)* |
 | **DropdownMenu** | Radix DropdownMenu | `variant` |
 | **File** | CVA | `variant`, `size`, `rounded` |
@@ -206,6 +207,7 @@ row here; the rest are in `COMPONENTS.md` only.
 | **IconHint** | CVA + Radix Tooltip | `variant`, `size` *(the glyph that explains itself on hover, on focus, and on a tap where there is no hover; not a control — nothing is clickable on a desktop; `tooltip` and `label` required)* |
 | **Input** | HTML | — |
 | **InputGroup** | Custom | `variant`, `size`, `align` |
+| **LineChart** | Custom (SVG) | `variant` *(draft — one value over time: crosshair, tooltip, the arrow keys)* |
 | **ListPageLayout** | Custom | — *(one scroll container, centred column, sticky header)* |
 | **ListSelectionBar** | Custom | — *(count, select-all, actions, exit for a multi-select list)* |
 | **Modal** | Radix Dialog | `size`, `align`, `flexDirection` |
@@ -227,6 +229,7 @@ row here; the rest are in `COMPONENTS.md` only.
 | **Sheet** | Radix Dialog | `side` |
 | **Sidebar** | Custom + Radix Slot/Tooltip | `variant`, `size` |
 | **Skeleton** | CSS | `animation`, `rounded` |
+| **Sparkline** | Custom (SVG) | `variant`, `area` *(a value's recent points beside its number; `sparklinePath`)* |
 | **Spinner** | Custom | `size`, `color` |
 | **StatusMark** | CVA | `variant`, `size`, `interactive` *(the state's glyph alone, always `aria-hidden`; the explaining one is `IconHint`)* |
 | **StatusView** | CVA | `kind` (`notFound` · `auth` · `server` · `network` · `unknown` — glyph + accent), `ladder`, `size` (`xl` = the page rung), `surface` (`page` = the whole window), `tone`, `circles`; per part `iconSize`, `titleSize`, `contentWidth` |
@@ -234,7 +237,7 @@ row here; the rest are in `COMPONENTS.md` only.
 | **StepSlider** | Radix Slider | `size` |
 | **Stepper** | Custom | — |
 | **Switch** | Radix Switch | `variant`, `size`, `rounded`, `labelPosition`, `gap` |
-| **Table** | HTML | `layout` (`auto` \| `fixed`) |
+| **Table** | HTML | `layout` (`auto` \| `fixed`); `TableRow` `variant` (`group`); `TableHead` / `TableCell` `hideBelow` |
 | **Tabs** | Radix Tabs | `size` |
 | **TextArea** | HTML + CVA | `variant`, `size`, `rounded` |
 | **Timeline** | Radix Collapsible | `status` |

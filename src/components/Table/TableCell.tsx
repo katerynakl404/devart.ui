@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react';
 import { cn } from '../../lib/utils';
+import { type TableHideBelow, tableHideBelowVariants } from './hide-below';
 import { useTableColumnCount } from './TableContext';
 
 interface TableCellProps extends ComponentProps<'td'> {
@@ -12,9 +13,20 @@ interface TableCellProps extends ComponentProps<'td'> {
    * explicit `colSpan` still wins, and outside a `Table` this does nothing.
    */
   spanAll?: boolean;
+  /**
+   * Below this breakpoint the cell is gone (`display: none`) — the same value
+   * as its column's `TableHead`, or the row shifts left under the wrong head.
+   */
+  hideBelow?: TableHideBelow;
 }
 
-function TableCell({ className, spanAll, colSpan, ...props }: TableCellProps) {
+function TableCell({
+  className,
+  spanAll,
+  colSpan,
+  hideBelow,
+  ...props
+}: TableCellProps) {
   const columnCount = useTableColumnCount();
   // 0 while the frame has not counted yet, and `colSpan={0}` is not "all" in
   // any engine that ships — it is 1. So nothing is set until there is a count.
@@ -105,6 +117,7 @@ function TableCell({ className, spanAll, colSpan, ...props }: TableCellProps) {
         'group-[.is-selected]/row:group-active/row:!bg-tbl-row-pressed',
         'group-data-[state=selected]/row:group-hover/row:!bg-tbl-row-pressed',
         'group-data-[state=selected]/row:group-active/row:!bg-tbl-row-pressed',
+        tableHideBelowVariants({ hideBelow }),
         className
       )}
       colSpan={span}

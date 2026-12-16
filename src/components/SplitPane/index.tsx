@@ -16,6 +16,11 @@ import { ScrollShadow } from '../ScrollShadow';
      as the window leaves it down to whatever is sticky below (`stickyBottom`)
      — so picking another item never means scrolling back up past a long
      content pane. Only the rows scroll, in `ScrollShadow`.
+   - **`pin="content"` turns it round** — for a list that is a FORM (fields,
+     then a long column list) beside a preview: the form scrolls with the page,
+     one scroll for the whole screen, and the content pins between the same
+     offsets instead. A form scrolling inside a page that also scrolls is two
+     scrollbars side by side for one task.
    - **`head` and `foot` stay put** — the list's search, an Add at its end. A
      search that scrolls away with the rows is a control you have to go
      looking for.
@@ -30,12 +35,15 @@ import { ScrollShadow } from '../ScrollShadow';
    header, its save band — and are passed as CSS lengths (`calc()` and
    custom properties allowed), so the pane holds no knowledge of the page. */
 
-const splitPaneVariants = cva('flex border-stroke border-t', {
+const splitPaneVariants = cva('flex border-stroke', {
   variants: {
+    /** The rule on top, under a card's head. Off where it is the first thing in its card — the card's own
+        edge is the line there, and a second one doubled it. */
+    ruled: { true: 'border-t', false: '' },
     /** Below `stackBelow`: the list over the content. */
     stacked: { true: 'flex-col', false: '' },
   },
-  defaultVariants: { stacked: false },
+  defaultVariants: { stacked: false, ruled: true },
 });
 
 const splitPaneListVariants = cva('flex shrink-0 flex-col border-stroke', {
@@ -50,6 +58,8 @@ export interface SplitPaneProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   /** Pinned above the list's rows: its search. */
   head?: ReactNode;
+  /** The rule on top (default) — off when the pane is the first thing in its card. */
+  ruled?: boolean;
   /** The rows. */
   list: ReactNode;
   /** Pinned below the list's rows: an Add. */
@@ -64,6 +74,8 @@ export interface SplitPaneProps
   stickyBottom?: string;
   /** The height of the scrolling window. @default '100vh' */
   viewHeight?: string;
+  /** Which pane pins and scrolls on its own; the other scrolls with the page. @default 'list' */
+  pin?: 'list' | 'content';
   /** Below this width the panes stack. @default BREAKPOINTS.md */
   stackBelow?: number;
   ref?: Ref<HTMLDivElement>;
@@ -78,11 +90,17 @@ export function SplitPane({
   stickyTop = '0px',
   stickyBottom = '0px',
   viewHeight = '100vh',
+  pin = 'list',
   stackBelow = BREAKPOINTS.md,
+  ruled = true,
   className,
   ...props
 }: SplitPaneProps) {
   const stacked = useMaxWidth(stackBelow);
+  const pinned = {
+    top: stickyTop,
+    maxHeight: `calc(${viewHeight} - ${stickyTop} - ${stickyBottom})`,
+  };
 
   const headBlock = head ? (
     <div
@@ -102,7 +120,7 @@ export function SplitPane({
     <div
       data-slot="split-pane"
       data-stacked={stacked || undefined}
-      className={cn(splitPaneVariants({ stacked }), className)}
+      className={cn(splitPaneVariants({ stacked, ruled }), className)}
       {...props}
     >
       <div
@@ -110,20 +128,14 @@ export function SplitPane({
         className={splitPaneListVariants({ stacked })}
         style={stacked ? undefined : { width: listWidth }}
       >
-        {stacked ? (
+        {stacked || pin === 'content' ? (
           <>
             {headBlock}
             {list}
             {footBlock}
           </>
         ) : (
-          <div
-            className="sticky flex flex-col"
-            style={{
-              top: stickyTop,
-              maxHeight: `calc(${viewHeight} - ${stickyTop} - ${stickyBottom})`,
-            }}
-          >
+          <div className="sticky flex flex-col" style={pinned}>
             {headBlock}
             <ScrollShadow className="flex min-h-0 flex-col">
               {list}
@@ -136,7 +148,15 @@ export function SplitPane({
         data-slot="split-pane-content"
         className="flex min-w-0 flex-1 flex-col"
       >
-        {children}
+        {pin === 'content' && !stacked ? (
+          <div className="sticky flex flex-col" style={pinned}>
+            <ScrollShadow className="flex min-h-0 flex-1 flex-col">
+              {children}
+            </ScrollShadow>
+          </div>
+        ) : (
+          children
+        )}
       </div>
     </div>
   );

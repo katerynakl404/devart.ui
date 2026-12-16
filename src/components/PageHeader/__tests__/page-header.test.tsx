@@ -187,3 +187,24 @@ describe('PageHeader', () => {
     });
   });
 });
+
+describe('PageHeader titleBadge', () => {
+  /** One chip size beside every title: the products drew it at two. */
+  it('draws the chip as the secondary lg pill after the title', () => {
+    const { container } = render(
+      <PageHeader title="Marketing Hub" titleBadge="Inactive" />
+    );
+    const chip = container.querySelector(
+      '[data-slot="page-header-title-badge"]'
+    );
+    expect(chip).toHaveTextContent('Inactive');
+    expect(chip).toHaveClass('h-8', 'rounded-full', 'bg-badge-secondary-bg');
+  });
+
+  it('draws no chip without one', () => {
+    const { container } = render(<PageHeader title="Files" />);
+    expect(
+      container.querySelector('[data-slot="page-header-title-badge"]')
+    ).toBeNull();
+  });
+});

@@ -2,7 +2,7 @@
 
 # The components that exist
 
-These 91 are the whole library. **Nothing outside this list exists in this package.**
+These 95 are the whole library. **Nothing outside this list exists in this package.**
 In particular there is none of
 
 `Box` · `Stack` · `Container` · `Flex` · `Grid` · `Spacer` · `Text` (it is `Typography`) · `Divider` (it is `Separator`) · `Dialog` (it is `Modal`) · `Drawer` (it is `Sheet`) · `Chip` (it is `Badge`) · `Loader` (it is `Spinner`)
@@ -49,6 +49,7 @@ assembled wrong.
 | `Counter` | — |
 | `CtaBanner` | — |
 | `Datepicker` | `Calendar` · `CalendarDayButton` · `DateRangePicker` · `SingleDatePicker` |
+| `DeltaBadge` | — |
 | `DialogTitleFallback` | — |
 | `DropdownMenu` † | `DropdownMenuCheckboxItem` · `DropdownMenuContent` · `DropdownMenuGroup` · `DropdownMenuItem` · `DropdownMenuLabel` · `DropdownMenuPortal` · `DropdownMenuRadioGroup` · `DropdownMenuRadioItem` · `DropdownMenuRow` · `DropdownMenuSegmentedItem` · `DropdownMenuSeparator` · `DropdownMenuShortcut` · `DropdownMenuSub` · `DropdownMenuSubContent` · `DropdownMenuTrigger` |
 | `File` | `FileSkeleton` |
@@ -63,6 +64,7 @@ assembled wrong.
 | `InlineRename` † | — |
 | `Input` | — |
 | `InputGroup` † | `InputGroupAction` · `InputGroupAddon` · `InputGroupInput` |
+| `LineChart` | — |
 | `LinkButton` | — |
 | `ListPageLayout` | — |
 | `ListSelectionBar` | — |
@@ -92,6 +94,7 @@ assembled wrong.
 | `Sidebar` † | `SidebarChatItem` · `SidebarContent` · `SidebarFooter` · `SidebarGroup` · `SidebarHeader` · `SidebarInset` · `SidebarMenu` · `SidebarMenuButton` · `SidebarMenuItem` · `SidebarMenuRow` · `SidebarMenuSub` · `SidebarMenuSubButton` · `SidebarMenuSubItem` · `SidebarMobileTrigger` · `SidebarNavItem` · `SidebarNavigationItems` · `SidebarPanelHeader` · `SidebarPromo` · `SidebarProvider` · `SidebarRail` · `SidebarSection` · `SidebarStat` · `SidebarTrigger` · `SidebarUser` |
 | `Skeleton` | — |
 | `SortableList` † | `SortHandle` |
+| `Sparkline` | — |
 | `Spinner` | — |
 | `SplitPane` | — |
 | `Spotlight` † | — |
@@ -103,7 +106,8 @@ assembled wrong.
 | `StepSlider` | — |
 | `Stepper` | `StepperIndicator` |
 | `Switch` † | — |
-| `Table` † | `TableActionsCell` · `TableBody` · `TableCaption` · `TableCell` · `TableFooter` · `TableHead` · `TableHeader` · `TableRow` · `TableSortCell` |
+| `Table` † | `TableActionsCell` · `TableBody` · `TableCaption` · `TableCell` · `TableFooter` · `TableGroupTitle` · `TableHead` · `TableHeader` · `TableRow` · `TableSortCell` |
+| `TableRowName` | — |
 | `Tabs` † | `TabsContent` · `TabsList` · `TabsTrigger` |
 | `TextArea` | — |
 | `Timeline` | `TimelineContent` · `TimelineHeader` · `TimelineStep` · `TimelineStepMarker` |

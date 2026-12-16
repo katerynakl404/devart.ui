@@ -47,12 +47,19 @@ function Rows({
   );
 }
 
-function Demo({ withFoot = false }: { withFoot?: boolean }) {
+function Demo({
+  withFoot = false,
+  pin,
+}: {
+  withFoot?: boolean;
+  pin?: 'list' | 'content';
+}) {
   const [picked, setPicked] = useState('deals');
   return (
     <div className="rounded-lg border border-stroke bg-surface-card">
       <SplitPane
         viewHeight="32rem"
+        pin={pin}
         head={
           <div className="p-3">
             <SearchInput placeholder="Search tables" />
@@ -105,6 +112,9 @@ export const Default: Story = {};
 
 /** An Add pinned under the rows, as the search is pinned over them. */
 export const WithFoot: Story = { render: () => <Demo withFoot /> };
+
+/** A form beside a preview: the form scrolls with the page, the content pins. */
+export const PinContent: Story = { render: () => <Demo pin="content" /> };
 
 /** A phone's width: the list over the content. */
 export const Stacked: Story = {

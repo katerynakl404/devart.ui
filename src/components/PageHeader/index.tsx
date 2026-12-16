@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import type { ComponentProps, ReactNode } from 'react';
 import { cva } from '../../lib/cva';
 import { cn } from '../../lib/utils';
+import { Badge } from '../Badge';
 import { IconButton } from '../IconButton';
 import { Skeleton } from '../Skeleton';
 import { Typography } from '../Typography';
@@ -68,6 +69,17 @@ export interface PageHeaderProps
    * more control next to Save.
    */
   titleRight?: ReactNode;
+  /**
+   * The title's chip — a state ("Inactive"), the source a form is for — drawn
+   * by the header so it is one size everywhere: `Badge variant="secondary"
+   * size="lg" rounded="full"`, the height of the condensed title's line. It
+   * stands where `titleRight` does (12px after the title), after it when both
+   * are given. Drawn by hand, each page picked its own size — a 20px
+   * square-cornered one beside a 32px pill on the next.
+   */
+  titleBadge?: ReactNode;
+  /** A mark at the start of `titleBadge` — the source's logo. */
+  titleBadgeIcon?: ReactNode;
   /**
    * DRAFT. The same header, shorter: a `heading20` where the full one has a
    * `heading30` (`heading24` below `md`), and the back control a step smaller.
@@ -136,6 +148,8 @@ function PageHeader({
   actions,
   titleLeft,
   titleRight,
+  titleBadge,
+  titleBadgeIcon,
   condensed,
   wrapTitle,
   isLoading = false,
@@ -254,8 +268,24 @@ function PageHeader({
             the cluster belongs to the arrow, which is part of the title; a
             badge is a separate object sitting next to it and reads as glued on
             at 4px. */}
-        {titleRight && !isLoading ? (
-          <span className="ms-2 flex shrink-0 items-center">{titleRight}</span>
+        {(titleRight || titleBadge) && !isLoading ? (
+          <span className="ms-2 flex shrink-0 items-center gap-2">
+            {titleRight}
+            {titleBadge ? (
+              <Badge
+                variant="secondary"
+                size="lg"
+                rounded="full"
+                leftSlot={titleBadgeIcon}
+                /* a long name (a connection the person named) ellipsizes at 16rem, the whole of it in the tooltip */
+                className="max-w-64"
+                title={typeof titleBadge === 'string' ? titleBadge : undefined}
+                data-slot="page-header-title-badge"
+              >
+                {titleBadge}
+              </Badge>
+            ) : null}
+          </span>
         ) : null}
       </div>
 

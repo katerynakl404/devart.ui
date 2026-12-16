@@ -262,6 +262,22 @@ export const FullWidth: Story = {
  * children (left slot, label, right slot) while Radix’s Slot accepts exactly
  * one, so this threw until the label was routed through `Slottable`.
  */
+/** `flush` — in a table column: the act's first ink on the column's text edge, as the counts' words. */
+export const Flush: Story = {
+  render: () => (
+    <div className="flex w-48 flex-col gap-3 border-stroke border-l ps-4 text-ink-primary text-sm">
+      <span>12 metrics</span>
+      <Button flush size="xs" variant="primaryTertiary" leftSlot={<Plus />}>
+        Add Metric
+      </Button>
+      <Button flush size="xs" variant="primaryTertiary">
+        Add Metric
+      </Button>
+      <span>8 metrics</span>
+    </div>
+  ),
+};
+
 export const AsChild: Story = {
   render: (args) => (
     <div className="flex flex-wrap items-center gap-3">
