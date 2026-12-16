@@ -61,7 +61,7 @@ rewrites that entry; it does not add a section beside it.
 | `Annotation` | §121 **new** — `AnnotationGroup`, labels that point at controls inside a lit area · draft |
 | `Avatar` | §215 the ladder is spelled as IconButton's, with the 24 step it lacked; the initials follow it |
 | `Autocomplete` | §235 `isMultipleSelect` — the row leads with a checkbox, not a trailing tick · draft |
-| `Badge` | §247 the attention label went 2.40 to 3.05:1; the rest is Badge's own colour to come<br>§192 `tooltip` — a status that can explain itself, and `flat`, the opt-out from the hairline<br>§65 a fixed-height pill whose label could wrap<br>§83 `leading-none` clipped every descender<br>§86 `xs` was the same pill as `sm` — removed |
+| `Badge` | §250 **the chip's own colours** — the attention label reaches 4.5:1, and `brand` stops failing at 4.34<br>§247 the attention label went 2.40 to 3.05:1; the rest is Badge's own colour to come<br>§192 `tooltip` — a status that can explain itself, and `flat`, the opt-out from the hairline<br>§65 a fixed-height pill whose label could wrap<br>§83 `leading-none` clipped every descender<br>§86 `xs` was the same pill as `sm` — removed |
 | `Banner` | §85 the dismiss was a tertiary button on a painting<br>§90 `sm` kept the default's line gap<br>§237 the close button reserves a corner, not the whole right edge |
 | `Button` and `IconButton` |§208 the label sat up to 1.7px above the middle — `ButtonLabel` trims on the capitals<br>§240 `Button` reaches 24px (`2xs`) and takes a `square` axis|
 | `Card` | §4 `outline` — the hover border tint is gone<br>§59 `liftOnHover` — one elevation recipe, 1px<br>§60 `elevated` and `ghost` carry the card's box<br>§78 `variant="row"` — its height is padding, not a ceiling<br>§123 `CardFooter` `sticky` and `divided` — a tall card keeps its actions in reach, as a band of its own · draft<br>§162 `CardHeader` `actions` — the head's trailing link or button, on the title's line, a link at 14px · draft<br>§171 `CardHeader` — 4px between title and description, on the 4px step |
@@ -4431,6 +4431,107 @@ a click.
 ---
 
 # `Typography`
+
+## 250. `Badge` — the chip takes its own colours, and the attention label clears 4.5:1
+
+`globals.css` · `src/lib/constants.ts` · `src/components/Badge/index.tsx`
+
+```diff
+- attention: 'bg-fb-attention/15 text-fb-attention-text',
+- success:   'bg-fb-green/15 text-fb-green-text',
+- error:     'bg-fb-red/15 text-fb-red-text',
++ attention: 'bg-badge-attention-bg text-badge-attention-text',
++ success:   'bg-badge-success-bg text-badge-success-text',
++ error:     'bg-badge-error-bg text-badge-error-text',
+```
+
+§247 closed the warning glyph and said in writing what it was leaving open: a
+chip's label is the one place in this library where a feedback colour has to be
+**text**, and `--fb-attention-text` is a mark's step. It carried the gap as an
+`it.fails` row. This is that row turning into an ordinary one.
+
+**The two thresholds cannot share a token, and that is the whole entry.** A mark
+answers to 3:1 and a label to 4.5:1. Orange-500 is a warning's colour and has to
+stay loud; §247 put the mark's ink at Orange-600, correctly, for the glyphs. On
+Attention's own 15% wash that reads **3.93:1** as a label, and the step the label
+needs — Orange-700, **5.50:1** — would have dimmed every glyph in the package to
+buy one pill. So the chip stops reading the role and names its own step. Nothing
+about `--fb-attention*` moved.
+
+**The second failure was already in the half that looked finished.** Measuring
+every variant rather than only the one in the brief, `brand` read **4.34:1** in
+light and **4.30:1** in dark — and it is one of the two chips §247 held up as the
+shape to copy. At a 22% fill no ink mix rescues it: raise the mix to the pure
+step and it drops to 3.53, because the pull toward Ink/Primary was the only thing
+carrying it. The ink steps down the ramp instead — Brand-700 in light, Brand-400
+in dark, which also puts it on the step `--badge-primary-text` already uses.
+
+| | before | after | | before | after |
+|---|---|---|---|---|---|
+| `attention` light | **2.41** | 5.50 | `attention` dark | 5.15 | 5.89 |
+| `brand` light | **4.34** | 5.76 | `brand` dark | **4.30** | 5.24 |
+| `success` light | 6.21 | 7.18 | `success` dark | 6.22 | 7.02 |
+| `error` light | 5.00 | 6.10 | `error` dark | 4.89 | 5.71 |
+| `green` light | 6.20 | 6.20 | `green` dark | 5.49 | 5.49 |
+| `primary` light | 5.78 | 5.78 | `primary` dark | 4.77 | 4.77 |
+| `secondary` light | 9.42 | 9.42 | `secondary` dark | 14.55 | 14.55 |
+
+**No fill moved.** Every `-bg` here is the colour that variant already painted,
+written with the step named instead of the role: `--badge-attention-bg` is the
+same `color-mix(Orange-500 15%, transparent)` that `bg-fb-attention/15` compiled
+to, confirmed against computed styles in the browser rather than on paper. What
+changed is the label, which is what was failing. `green` does not move at all —
+it was already shaped this way, and only its source stopped going through
+`--fb-green-text`.
+
+**One recipe over the set.** Each colour is a fill step and an ink step — the
+split §167 gave the feedback roles — and the ink is pulled 15% toward
+Ink/Primary, which is the 85% `--badge-brand-text` and `--badge-green-text`
+already used. That pull is not decoration: on dark it is what lifts the label off
+its own wash, and on light what settles it into one.
+
+**Why the colour-named set was not built.** The obvious reading of "badges should
+have their own colours" is a `blue | green | orange | violet` axis. Measured, the
+set is already there under other names: brand is `primary` and `brand`, green is
+`success` and `green`, orange is `attention`, red is `error`, and neutral is
+`secondary` — the most contrasted chip in the component. The only hue genuinely
+absent is blue, and `--fb-info` is declared, exposed in `THEME_COLORS` and read by
+**no component** in the package: `Alert`'s and `Toast`'s `info` are
+`--brand-tertiary`. Adding a blue chip would have made a badge the first call site
+of a colour the library does not otherwise speak. The owner's call, 2026-12-16:
+add what is missing, not a parallel axis.
+
+**And why the two pairs stay.** `brand` beside `green` looks like one colour
+written twice until a palette pack is switched on: `--badge-brand-*` reads the
+`--brand-*` ramp, which a pack redeclares, and the green steps do not move. The
+owner, on the same day: *"брендовий не завжди буде зеленим"*. Folding them would
+be correct in exactly one palette.
+
+**The gate.** `contrast.test.ts` now carries a row per variant per theme, read off
+the two tokens the recipe names rather than re-derived from a role — fourteen
+rows where there were two. Reverted to the old values, `attention` and `brand`
+fail and the other five pass, which is the shape of the defect. §247's `it.fails`
+is gone; in its place one row holds the line the split is on — the chip's label
+must stay darker than the mark's ink, or the set has quietly collapsed back onto
+the feedback role.
+
+`Badge.stories.tsx` gained `ColourSet`, the seven chips in both themes side by
+side. Its JSDoc was on master with no story under it — a `DarkTheme` story had
+been lost at some point, leaving a comment documenting nothing. Looked at in
+Storybook, both themes: the labels carry the same weight either side of the line,
+and the burnt orange still reads as a warning rather than as brown.
+
+**Not touched, deliberately:** `--fb-attention-text` stays Orange-600 and
+`--fb-attention` Orange-500. That separation is the point. `--badge-primary-text`
+and `--badge-secondary-text` are also left alone — they read `--brand-secondary`
+and `--ink-body`, which are roles rather than feedback colours, so they were never
+part of the coupling; `Toggle` reads the primary pair too.
+
+**Still stale and still not refreshed here:** SPEC's token counts, for the reason
+§247 gave — the drift predates both changes and quietly rewriting one number
+would hide it.
+
+**Used in** — Insightis and LinkAI: every status column.
 
 ## 247. Attention gets its ink half, at the threshold a mark actually answers to
 

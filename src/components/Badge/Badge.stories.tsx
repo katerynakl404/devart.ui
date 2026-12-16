@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Sparkles } from 'lucide-react';
 import { fn } from 'storybook/test';
+import { cn } from '../../lib/utils';
 import { Badge } from './index';
 
 const meta = {
@@ -182,6 +183,55 @@ export const Flat: Story = {
 };
 
 /**
- * Dark theme. Every token is plain CSS cascade, so a scoped `.dark` re-themes
- * the subtree — no provider, no props, no JS.
+ * The whole colour set, in both themes at once.
+ *
+ * Every chip here is a fill and a label, and the two are not the same step:
+ * the fill is a wash, so it stays light, and the label has to clear 4.5:1 on
+ * top of it. That is why the set is the Badge's own and not the feedback
+ * roles' — `--fb-attention` is a mark's colour, which answers at 3:1, and on
+ * Attention's own wash it read 2.41:1 as a label.
+ *
+ * What to look at: the labels, not the fills. No fill moved. Read the two
+ * columns against each other — the same chip either side of the line should
+ * carry the same weight, and nothing should look washed out on the right.
+ *
+ * Dark is a scoped `.dark` on the right-hand column. Every token is plain CSS
+ * cascade, so a subtree re-themes with no provider, no props and no JS.
  */
+export const ColourSet: Story = {
+  render: () => {
+    const variants = [
+      'primary',
+      'secondary',
+      'attention',
+      'success',
+      'error',
+      'brand',
+      'green',
+    ] as const;
+
+    return (
+      <div className="grid grid-cols-2 divide-x divide-stroke overflow-hidden rounded-lg border border-stroke">
+        {(
+          [
+            ['Light', ''],
+            ['Dark', 'dark'],
+          ] as const
+        ).map(([label, theme]) => (
+          <div className={cn('bg-surface-card p-5', theme)} key={label}>
+            <span className="font-medium text-ink-secondary text-xxs uppercase leading-4 tracking-caps">
+              {label}
+            </span>
+            <div className="mt-3 flex flex-col items-start gap-2">
+              {variants.map((variant) => (
+                <Badge key={variant} variant={variant}>
+                  {variant}
+                </Badge>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  },
+};

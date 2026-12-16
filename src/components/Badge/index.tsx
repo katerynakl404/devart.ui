@@ -45,9 +45,13 @@ const badgeVariants = cva(
       variant: {
         primary: 'bg-badge-primary-bg text-badge-primary-text',
         secondary: 'bg-badge-secondary-bg text-badge-secondary-text',
-        attention: 'bg-fb-attention/15 text-fb-attention-text',
-        success: 'bg-fb-green/15 text-fb-green-text',
-        error: 'bg-fb-red/15 text-fb-red-text',
+        // Every colour here is the chip's own, not the feedback role's. The
+        // fills are the same washes they always were; the labels name a step
+        // chosen for 4.5:1 on top of them, which a role serving glyphs at 3:1
+        // could not also be.
+        attention: 'bg-badge-attention-bg text-badge-attention-text',
+        success: 'bg-badge-success-bg text-badge-success-text',
+        error: 'bg-badge-error-bg text-badge-error-text',
         // `brand` and `green` are fill choices, not "the bordered ones": they
         // keep their own opaque border token because their fill is opaque too.
         brand:

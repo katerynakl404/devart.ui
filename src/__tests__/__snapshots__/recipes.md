@@ -352,11 +352,11 @@ variant=primary
 variant=secondary
   inline-flex items-center border border-badge-border overflow-hidden whitespace-nowrap [&_svg]:shrink-0 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-focus-ring-brand focus:ring-offset-2 bg-badge-secondary-bg text-badge-secondary-text h-7 gap-2 px-2.5 text-xs [&_svg]:size-3.5 rounded-md
 variant=attention
-  inline-flex items-center border border-badge-border overflow-hidden whitespace-nowrap [&_svg]:shrink-0 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-focus-ring-brand focus:ring-offset-2 bg-fb-attention/15 text-fb-attention-text h-7 gap-2 px-2.5 text-xs [&_svg]:size-3.5 rounded-md
+  inline-flex items-center border border-badge-border overflow-hidden whitespace-nowrap [&_svg]:shrink-0 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-focus-ring-brand focus:ring-offset-2 bg-badge-attention-bg text-badge-attention-text h-7 gap-2 px-2.5 text-xs [&_svg]:size-3.5 rounded-md
 variant=success
-  inline-flex items-center border border-badge-border overflow-hidden whitespace-nowrap [&_svg]:shrink-0 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-focus-ring-brand focus:ring-offset-2 bg-fb-green/15 text-fb-green-text h-7 gap-2 px-2.5 text-xs [&_svg]:size-3.5 rounded-md
+  inline-flex items-center border border-badge-border overflow-hidden whitespace-nowrap [&_svg]:shrink-0 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-focus-ring-brand focus:ring-offset-2 bg-badge-success-bg text-badge-success-text h-7 gap-2 px-2.5 text-xs [&_svg]:size-3.5 rounded-md
 variant=error
-  inline-flex items-center border border-badge-border overflow-hidden whitespace-nowrap [&_svg]:shrink-0 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-focus-ring-brand focus:ring-offset-2 bg-fb-red/15 text-fb-red-text h-7 gap-2 px-2.5 text-xs [&_svg]:size-3.5 rounded-md
+  inline-flex items-center border border-badge-border overflow-hidden whitespace-nowrap [&_svg]:shrink-0 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-focus-ring-brand focus:ring-offset-2 bg-badge-error-bg text-badge-error-text h-7 gap-2 px-2.5 text-xs [&_svg]:size-3.5 rounded-md
 variant=brand
   inline-flex items-center border border-badge-border overflow-hidden whitespace-nowrap [&_svg]:shrink-0 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-focus-ring-brand focus:ring-offset-2 border-badge-brand-border bg-badge-brand-bg text-badge-brand-text h-7 gap-2 px-2.5 text-xs [&_svg]:size-3.5 rounded-md
 variant=green
