@@ -123,7 +123,7 @@ rewrites that entry; it does not add a section beside it.
 | `Tooltip` |§189 a long press where there is no hover · draft |
 | `Tour` | §122 **new** — a guided walk: Spotlight, their `GuideCard`, annotations; the card's placement, sheet, role and focus · draft |
 | `Tree` | §150 **new** — a hierarchy row by row: one step a level (12px below `sm`), a +/− toggle, an icon on every level, a long name wrapped below `sm` · **theirs is its own** (2.0.0)<br>§212 `pruneTree`, `filterTree`, `useTreeState` — the caller's half: search, filter, branches read on demand · **theirs is its own** (2.0.0) |
-| `Typography` | §247 the warning rung joined the attention ink half<br>§231 `textStyle="display"` did not survive its own component<br>§100 an 18px rung, as prod sets it<br>§113 `lineThrough` ran along the tops of the lowercase<br>§193 `h3` has no size below `md` — `texl-xl` in their file compiles to nothing |
+| `Typography` | §247 the warning rung joined the attention ink half<br>§231 `textStyle="display"` did not survive its own component<br>§100 an 18px rung, as prod sets it<br>§113 `lineThrough` ran along the tops of the lowercase<br>§261 `lineThrough` was as long as the box — the strike ran past the name in a tree row below `sm`<br>§193 `h3` has no size below `md` — `texl-xl` in their file compiles to nothing |
 | Tokens and colour | §2 dark destructive border — hover made it *less* visible<br>§5 `--ink-icon` / `--ink-icon-hover` — a standalone icon<br>§6a table rows as washes that stack; `--brand-300` retuned<br>§87 **new** — colour packs, `palettes.css` · draft<br>§48 `--code-*` — syntax colours, AA in both themes<br>§124 the chat-landing backgrounds were one product's — removed<br>§125 dark scrim on the page's grey, not on a navy<br>§167 green split like red — `--fb-green` a fill in both themes, `--fb-green-text` the ink<br>§174 dark `--ink-inactive` is grey — the placeholder no longer reads blue beside a faded control |
 | Sizes and glyphs |§92 glyph stroke — one weight, set in CSS |
 | Across components | §99 disabled controls — the not-allowed cursor<br>§155 `pressed:` — an open disclosure is not a held press<br>§186 a field's label — one owner, so `InputGroup`, `TextArea` and `Autocomplete` step together; `Autocomplete` takes `required` |
@@ -5673,6 +5673,51 @@ A form page (Insightis "New dataset") keeps its title, Back and the item's conte
 - Off by default: list pages let the header scroll away from `lg`.
 
 **minor** (`.changeset/list-page-pinned-header.md`).
+
+## 261. `Typography` — the strike was as long as the box, not as long as the text
+
+`src/components/Typography/index.tsx`
+
+§113 moved `lineThrough` off `text-decoration` and onto a background band,
+because DM Sans puts its strikeout at the top of the x-height. A background
+covers the element's BOX, and that is the text only while the element
+shrink-wraps. Stretch the element and the band stretches with it.
+
+Which is what a tree row does below `sm`: the name is a flex item that grows
+(`max-sm:flex-1`, §150), so a long name can wrap while the row's controls stay
+on the first line. Measured in LinkAI on a workspace's Data model, three items
+missing from the source, 2026-12-18:
+
+| window | `rating_old` | `legacy_payments` | `reports` |
+|---|---|---|---|
+| 639 | +319.6px | +282.0px | +362.8px |
+| 360 | +40.5px | +2.8px | +83.6px |
+| 640 and up | 0 | 0 | 0 |
+
+past the last letter — a rule running from the name to the row's warning and
+its bin, which read as a line pushing them aside. Nothing showed on the
+desktop, where the name hugs its text.
+
+```diff
+- <Component className={cn(typographyVariants({ …, lineThrough, … }))} {...props} />
++ <Component className={cn(typographyVariants({ …, … }))} {...rest}>
++   {lineThrough ? (
++     <span data-slot="line-through" className={lineThroughBand}>{children}</span>
++   ) : children}
++ </Component>
+```
+
+The band is drawn on an inline wrapper around the text, never on the element
+that carries the layout, so it hugs the text at any width and a run that wraps
+is struck line by line — each band as long as that line's own text, which is
+what `box-decoration-break: slice` gives an inline box. The recipe keeps its
+`lineThrough` variant, now pointing at the same constant, so a consumer of
+`typographyVariants` is unaffected.
+
+The wrapper carries `data-slot="line-through"`, which is how a product can see
+whether the bundle it holds has this fix.
+
+**patch.**
 
 # Build and tooling
 
