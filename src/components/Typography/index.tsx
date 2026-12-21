@@ -11,6 +11,17 @@ import type {
 import { cva, type VariantProps } from '../../lib/cva';
 import { cn } from '../../lib/utils';
 
+/* The strike (§113, and the correction below it). It is a BACKGROUND, so
+   it covers the element's box — which is the text only while the element
+   shrink-wraps. Stretch that element and the band stretches with it: in a
+   tree row below `sm` the name is a flex item that grows so a long name can
+   wrap, and the strike ran 283–363px past the last letter, up to the row's
+   warning and its bin (LinkAI, 2026-12-18, measured at 639). So the band is
+   drawn on an inline wrapper around the text, never on the element that
+   carries the layout. */
+const lineThroughBand =
+  'bg-[length:100%_max(1px,0.075em)] bg-[linear-gradient(currentColor,currentColor)] bg-[position:0_calc(50%+0.107em)] bg-no-repeat';
+
 export const typographyVariants = cva(null, {
   variants: {
     variant: {
@@ -126,7 +137,7 @@ export const typographyVariants = cva(null, {
        leading is added evenly above and below). `box-decoration-break` is
        left at `slice`, so a wrapped run is struck on every line. */
     lineThrough: {
-      true: 'bg-[length:100%_max(1px,0.075em)] bg-[linear-gradient(currentColor,currentColor)] bg-[position:0_calc(50%+0.107em)] bg-no-repeat',
+      true: lineThroughBand,
       false: null,
     },
     overline: {
@@ -193,6 +204,7 @@ export function Typography<E extends ElementType = 'p'>({
   leading,
   weight,
   ref,
+  children,
   ...props
 }: PropsWithChildren<TypographyProps<E>>) {
   const Component = element || (variant ? variantElementMap[variant] : 'p');
@@ -208,7 +220,6 @@ export function Typography<E extends ElementType = 'p'>({
           noWrap,
           textColor,
           weight,
-          lineThrough,
           underline,
           overline,
           leading,
@@ -216,6 +227,18 @@ export function Typography<E extends ElementType = 'p'>({
         })
       )}
       {...(props as ComponentPropsWithoutRef<E>)}
-    />
+    >
+      {/* The strike belongs to the TEXT: an inline wrapper hugs it at any
+          width, and a run that wraps is struck line by line, each band as
+          long as that line's text. On the element itself it would be as
+          long as the box. */}
+      {lineThrough ? (
+        <span data-slot="line-through" className={lineThroughBand}>
+          {children}
+        </span>
+      ) : (
+        children
+      )}
+    </Component>
   );
 }
