@@ -14,11 +14,11 @@ under ≈5 §s, no 🔴. Over any of those, **split by §**. One commit per §.
 deleted, read on 2026-12-16 against `a6417a2`. It is the honest size of the gap, not of the MR:
 a § that only adds a story moves the number without moving the review.
 
-## Where the count stands — 2026-12-16
+## Where the count stands — 2026-12-21
 
 | | |
 |---|---|
-| §s in the index | **174**, in **190** places (10 §s sit under more than one component) |
+| §s in the index | **175**, in **191** places (10 §s sit under more than one component) |
 | drafts | **64** — each needs her word before it is cut, used in a product or not |
 | 🔴 | **0** |
 | never handed over | **3 §s** — §109 `HighlightText`, §150 / §212 `Tree`: they built their own (`661c366`, `cff804f`) |
@@ -68,7 +68,7 @@ Same size class, but each carries something their style keeps out of the code. C
 | 14 | `StatusMark` | §188 §247 | 239 | §247 in Wave 0; §188 draft |
 | 15 | `Banner` | §85 §90 §237 | 252 | — (§237 is the 880 stacking, already in both products) |
 | 16 | `LinkButton` | §199 §201 §206 | 267 | — (they ported `LinkButton` themselves; this is the delta on top) |
-| 17 | `Typography` | §100 §113 §193 §231 §247 | 289 | §247 in Wave 0. 5 §s — at the limit, split if the diff grows |
+| 17 | `Typography` | §100 §113 §193 §231 §247 §261 | 316 | §247 in Wave 0, which leaves 5 §s — at the limit, split if the diff grows |
 | 18 | `Badge` | §65 §83 §86 §192 §247 §250 | 396 | §247 in Wave 0; `oleksiip` already took the hairline (!43), so cut against that. **6 §s — over the limit**: cut §250 (the chip’s own colours, with the token block and the contrast test) as its own MR, the four older ones as a second |
 | 19 | `Alert` | §95 §247 §259 | 429 | §247 in Wave 0 |
 | 20 | `SearchInput` | §216 | 430 | `SearchInput/types.ts` is 39% comment |
