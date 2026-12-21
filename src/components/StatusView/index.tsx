@@ -166,8 +166,13 @@ const statusViewDescriptionVariants = cva('text-balance', {
   defaultVariants: { caps: false, compact: false },
 });
 
-/* One action or two, and no more. `max-w-xs` caps the row so a stacked pair
-   does not stretch to the width of the block.
+/* One action or two, and no more. `max-w-xs` caps the row where the row
+   is a COLUMN — a stacked pair, and an inline pair that `fill` turns into one
+   below `sm` — so the buttons do not stretch to the width of the block. An
+   inline row is not capped: it is bounded by the block it stands in, and a cap
+   of 320 wrapped a pair the block had room for. LinkAI's catalog found it —
+   `Request a Data Source` (175.2) + gap 12 + `Connect via ODBC` (147.7) is
+   334.9, so the two stood one under the other at every width, 1440 included.
 
    The inline row wraps: a pair whose labels are longer than the cap used to
    shrink both buttons instead, which is how one of two buttons ends up with a
@@ -181,11 +186,11 @@ const statusViewDescriptionVariants = cva('text-balance', {
    row may wrap, so a pair in a narrow block on a wide screen puts its second
    action under the first instead of past the block's edge. Without `fill` the
    row is as it always was. */
-const statusViewActionsVariants = cva('flex w-full max-w-xs', {
+const statusViewActionsVariants = cva('flex w-full', {
   variants: {
     orientation: {
       inline: 'flex-row flex-wrap items-center justify-center gap-3',
-      stacked: 'flex-col gap-3',
+      stacked: 'max-w-xs flex-col gap-3',
     },
     fill: { true: '', false: '' },
   },
@@ -195,7 +200,11 @@ const statusViewActionsVariants = cva('flex w-full max-w-xs', {
       fill: true,
       // `w-full` on the actions, not `items-stretch` on the row: `Button` is
       // `w-fit`, which a stretch does not override.
-      className: 'max-sm:[&:has(>*~*)>*]:w-full max-sm:[&:has(>*~*)]:flex-col',
+      // The cap comes back where this row becomes a COLUMN: below `sm`,
+      // where a stacked pair at the block's full width would be two very wide
+      // buttons. Above `sm` the row is inline and keeps the block's width.
+      className:
+        'max-sm:max-w-xs max-sm:[&:has(>*~*)>*]:w-full max-sm:[&:has(>*~*)]:flex-col',
     },
   ],
   defaultVariants: { orientation: 'inline', fill: false },

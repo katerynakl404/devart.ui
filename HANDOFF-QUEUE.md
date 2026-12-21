@@ -18,7 +18,7 @@ a § that only adds a story moves the number without moving the review.
 
 | | |
 |---|---|
-| §s in the index | **175**, in **191** places (10 §s sit under more than one component) |
+| §s in the index | **176**, in **192** places (10 §s sit under more than one component) |
 | drafts | **64** — each needs her word before it is cut, used in a product or not |
 | 🔴 | **0** |
 | never handed over | **3 §s** — §109 `HighlightText`, §150 / §212 `Tree`: they built their own (`661c366`, `cff804f`) |

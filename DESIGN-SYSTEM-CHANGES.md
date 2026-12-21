@@ -113,7 +113,7 @@ rewrites that entry; it does not add a section beside it.
 | `Spotlight` | §119 **new** — the scrim around a lit target, and `useTargetRect` · draft |
 | `StatusMark` | §247 the warning mark took the fill half<br>§188 **new** — one glyph that says the state, with its reason on hover · draft |
 | `StatusLine` | §209 **new** — a state said as a sentence: `StatusMark` and the words, an Alert without its box · draft |
-| `StatusView` | §233 the illustration took the fill half of the red/green pair where it needed the ink<br>§229 the page rung — `surface="page"` + `size="xl"` + `kind`, the whole window as one state<br>§230 `GlyphIllustration` — a glyph made large enough to be the picture<br>§51 the illustration is a pack — empty, and empty search<br>§104 a wider message, 48ch inside the default block<br>§107 `EmptySearchIllustration` visible on a white card<br>§246 `actionsFill` — a pair of actions stacked below `sm`, opted into · draft |
+| `StatusView` | §233 the illustration took the fill half of the red/green pair where it needed the ink<br>§229 the page rung — `surface="page"` + `size="xl"` + `kind`, the whole window as one state<br>§230 `GlyphIllustration` — a glyph made large enough to be the picture<br>§51 the illustration is a pack — empty, and empty search<br>§104 a wider message, 48ch inside the default block<br>§107 `EmptySearchIllustration` visible on a white card<br>§246 `actionsFill` — a pair of actions stacked below `sm`, opted into · draft<br>§262 the actions row was capped at 320 inline as well as stacked — a pair the block had room for wrapped |
 | `StepProgress` | §117 `size="sm"`, a state on each bar, no tooltip without a title · draft |
 | `Stepper` | §36 `StepperIndicator` — the numbered rail the headless Stepper never shipped · draft |
 | `Table` | §6 `TableHead` — the sort glyph did not hover with its label<br>§42 `TableCell` — a row that could not grow<br>§50 `TableCell` — pressed belonged to whatever was pressed<br>§53 `TableHead` `width` — a share, not a size<br>§54 `TableRow` `nested` — the child row's 8px<br>§56 `density` — a compact row step · draft<br>§76 a clickable row kept the text cursor<br>§195 `TableActionsCell` — a disabled row action lit up under the pointer <br>§218 the frame counts its own columns; `TableCell spanAll`<br>§227 `TableActionsCell` — the reveal keys on keyboard focus, as `RowMenuButton` · draft<br>§242 `TableSortCell`; `TableRow` dims a dragged row and draws the landing line · draft<br>§256 `TableRow variant="group"` — a group head on the second surface; `hideBelow` — a column that folds away on a phone<br>§257 `TableGroupTitle` — a group head’s name, count and actions · draft |
@@ -3577,6 +3577,62 @@ the catalog's "No connector for …". Insightis: not checked.
    at the bottom) is the order given, as in `fill`; whether the main action
    goes on top is the same question as §187's, asked once for both.
 2. `sm` or the block's own width (a container query) as the threshold.
+
+## 262. `StatusView` — the actions row was capped at 320, inline as well as stacked
+
+`src/components/StatusView/index.tsx` (`statusViewActionsVariants`)
+
+The row of actions carried `max-w-xs` in the recipe's BASE, so it applied to
+both orientations. Its own comment says what it is for — «caps the row so a
+stacked pair does not stretch to the width of the block» — and that is true of
+a column: two buttons at the block's full width read as a form, not as a way
+out. An inline row needs no cap at all: it is already bounded by the block it
+stands in, and `flex-wrap` (§246) turns any excess into a second line.
+
+So a pair wider than 320 wrapped in a block that had room for it, at every
+width. Found in LinkAI's connector catalog, measured 2026-12-21 at 510 and at
+1440:
+
+| | width |
+|---|---|
+| `Request a Data Source` | 175.2 |
+| gap | 12 |
+| `Connect via ODBC` | 147.7 |
+| the pair | **334.9** |
+| the row | **320** |
+
+The cap is absolute, so the two stood one under the other on a 1440 screen as
+surely as on a phone. The other two-button empty state in that product —
+`Clear Search` + `Create Connection`, 294.2 — never reached it, which is why
+this went unseen from the bundle of 2026-11-20, where `flex-wrap` arrived and
+made the overflow a wrap.
+
+```diff
+- const statusViewActionsVariants = cva('flex w-full max-w-xs', {
++ const statusViewActionsVariants = cva('flex w-full', {
+    variants: {
+      orientation: {
+        inline: 'flex-row flex-wrap items-center justify-center gap-3',
+-       stacked: 'flex-col gap-3',
++       stacked: 'max-w-xs flex-col gap-3',
+```
+
+and the `fill` compound takes `max-sm:max-w-xs`, because that is where an
+inline row becomes a column. One action is unaffected either way: it is
+centred in the row, and the row's width never reached it.
+
+**Held by** a fifth story, `TwoLongActions`: the catalog's own pair in a wide
+block, with a `play` asserting one line — the second action starts after the
+first, not under it, and both stay inside the block.
+
+**Used in** — LinkAI, the connector catalog's `No connector for …`. A bridge
+in its `_shared/pages.css` carries it until the bundle lands, signed
+`gone-when: stacked: 'max-w-xs flex-col gap-3',`. **Insightis**: 40
+`StatusView` call sites, two of them a pair — the error pages' `Sign In
+Again` + `Go Home` (253.2) and `Try Again` + `Go Home` (230.7). Both are
+inside the old cap, so nothing there moves.
+
+**patch.**
 
 ---
 

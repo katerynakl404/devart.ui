@@ -476,6 +476,51 @@ export const TwoActions: Story = {
   },
 };
 
+/**
+ * A pair LONGER than 320 in a block that has room for it. The actions row is
+ * bounded by the block, not by a width of its own, so the two stay on one
+ * line. LinkAI's connector catalog is the case: `Request a Data Source` and
+ * `Connect via ODBC` need 334.9 together, and a cap of 320 on the inline row
+ * put them one under the other at every width.
+ */
+export const TwoLongActions: Story = {
+  ...TwoActions,
+  args: {
+    ...TwoActions.args,
+    title: 'No connector for “cc”',
+    description:
+      'ODBC is the universal one — it reaches anything with a driver on this machine.',
+    actions: (
+      <>
+        <Button size="sm" variant="secondary">
+          Request a Data Source
+        </Button>
+        <Button size="sm" variant="primary">
+          Connect via ODBC
+        </Button>
+      </>
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    // Fails, not skips, when the story is not at a width that has the room.
+    await expect(window.matchMedia('(min-width: 640px)').matches).toBe(true);
+    const box = (name: string) =>
+      within(canvasElement)
+        .getByRole('button', { name })
+        .getBoundingClientRect();
+    const request = box('Request a Data Source');
+    const odbc = box('Connect via ODBC');
+    // One line: the second action starts after the first, not under it.
+    await expect(odbc.top).toBe(request.top);
+    await expect(odbc.left).toBeGreaterThan(request.right);
+    const block = within(canvasElement)
+      .getByTestId('status-view')
+      .getBoundingClientRect();
+    await expect(request.left).toBeGreaterThanOrEqual(block.left);
+    await expect(odbc.right).toBeLessThanOrEqual(block.right);
+  },
+};
+
 const boxes = (root: HTMLElement) => {
   const box = (name: string) =>
     within(root).getByRole('button', { name }).getBoundingClientRect();
