@@ -7,6 +7,7 @@ import {
 } from '@testing-library/react';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
+import { filterMenuClearRowVariants } from '../FilterMenuClearRow';
 import { filterOptions } from '../filter-options';
 import {
   FilterMenu,
@@ -232,6 +233,20 @@ describe('FilterMenu multiple', () => {
     fireEvent.click(box(/Sales/));
     expect(screen.getByRole('status')).toHaveTextContent(/^2 selected$/);
     expect(clearButton()).toBeInTheDocument();
+  });
+
+  // jsdom lays nothing out: the foot is checked by the classes that pin it,
+  // and by there being no separator left to scroll away from it.
+  it('keeps the foot at the bottom while the list scrolls', async () => {
+    render(<Multi initial={['finance']} />);
+    await open();
+    const row = screen.getByRole('status').parentElement as HTMLElement;
+    expect(row).toHaveClass('sticky', '-bottom-1', 'border-t');
+    expect(filterMenuClearRowVariants()).toMatch(/\bsticky\b/);
+    const menu = row.closest('[role="menu"]') as HTMLElement;
+    expect(
+      menu.querySelectorAll('[data-slot="dropdown-menu-separator"]')
+    ).toHaveLength(0);
   });
 
   it('does not make the foot a menu row', async () => {

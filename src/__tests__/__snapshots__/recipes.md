@@ -1006,7 +1006,7 @@ compound[0] tree=false, searchable=true
 ## components/FilterMenu/FilterMenuClearRow.tsx — filterMenuClearRowVariants
 
 (defaults)
-  flex items-center gap-2 py-0.5 pr-0.5 pl-3
+  sticky -bottom-1 z-10 -mx-1 mt-1 -mb-1 flex items-center gap-2 border-stroke border-t bg-surface-card py-1 pr-1.5 pl-4
 
 ## components/FilterMenu/FilterMenuClearRow.tsx — filterMenuSelectedCountVariants
 
