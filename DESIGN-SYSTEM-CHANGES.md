@@ -89,7 +89,7 @@ rewrites that entry; it does not add a section beside it.
 | `ListSelectionBar` | §204 select-all was a copy of the link recipe — it IS the `LinkButton` now, and its labels are sentence case |
 | `ListSkeleton` | §219 **new** — a table's body while its rows are on their way |
 | `MetaRow` | §245 **new** — `MetaRowAction`, a selection action whose words go to the tooltip below `md` · draft |
-| `Modal` | §71 a `size` ladder — sm, md, lg, xl — and a height it cannot pass · draft<br>§198 `ModalBody` — a scrolling body cut its last field in mid-air (with `ScrollShadow`) |
+| `Modal` | §71 a `size` ladder — sm, md, lg, xl — and a height it cannot pass · draft<br>§198 `ModalBody` — a scrolling body cut its last field in mid-air (with `ScrollShadow`)<br>§263 the dialog's radius is 12, on the 4px step |
 | `PageHeader` | §15 the back control and the slots; `condensed`, moving as one; the title truncates, `wrapTitle` · draft<br>§258 `titleBadge` — the title’s chip at one size · draft |
 | `Pagination` | §82 `showPageNumbers` — a stream read in order · draft<br>§93 a `size` rung, and the `pageFloor` recipe · draft<br>§161 `totalItems` + `pageSize` — "Showing x–y of z" beside the pager · draft<br>§205 `hideOnSinglePage` — one page draws no pager · draft<br>§239 one ladder — every button in the row is the same square |
 | `PinToggle` | §136 **new** — pin a row · draft |
@@ -2156,6 +2156,22 @@ it compiled to nothing and the cap was never applied at all.
 
 `dvh`, not `vh`: on a window whose chrome can retract, `vh` measures the
 larger state and a dialog sized against it is clipped in the smaller one.
+
+## 263. `Modal` — the dialog's radius is 12, on the 4px step
+
+`src/components/Modal/ModalContent.tsx`
+
+```diff
+- 'rounded-2xl',
++ 'rounded-xl',
+```
+
+- **Was** — 14px (`--radius-2xl: 0.875rem`), carried over from the old kit's `.dlg` on 2026-09-15; no decision stood behind the number.
+- **Now** — 12px (`--radius-xl`), a step both this package and the developers' already have.
+- **Why** — owner, 2026-12-23: «радіус 14 на модалці точно дивний … стараємось уникати не 4х кратних значень».
+- **Left** — `--radius-2xl` and its preset mapping stay; nothing in `src/` reads them now.
+
+**patch** (`.changeset/modal-radius-12.md`).
 
 ## 198. `ModalBody` and `ScrollShadow` — a body that scrolls cut its last field in mid-air
 

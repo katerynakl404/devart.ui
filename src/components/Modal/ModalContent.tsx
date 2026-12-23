@@ -92,7 +92,7 @@ export function ModalContent({
             'flex max-h-modal flex-col',
             modalContentVariants({ size }),
             'fixed top-1/2 left-1/2 z-[100] w-[calc(100%-1.5rem)] -translate-x-1/2 -translate-y-1/2',
-            'rounded-2xl',
+            'rounded-xl',
             // Own compositing layer: without it a partial repaint inside the
             // dialog (e.g. the close button's hover transition) re-rasterizes
             // with a rectangular clip and square child corners leak over the
